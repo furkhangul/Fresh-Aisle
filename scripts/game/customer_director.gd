@@ -31,7 +31,8 @@ func clear_all() -> void:
 
 func _process(delta: float) -> void:
 	# automatic sliding doors open for anyone within 2.2 m
-	var bodies: Array = active.duplicate()
+	var bodies: Array = []
+	bodies.append_array(active)
 	bodies.append_array(get_tree().get_nodes_in_group("player"))
 	for d: Dictionary in store.get("doors", []):
 		var dn: Node3D = d["node"]
