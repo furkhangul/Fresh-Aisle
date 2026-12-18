@@ -36,7 +36,11 @@ func _ready() -> void:
 	Clock.store_closed.connect(func() -> void: print("[bot] store closed at ", Clock.format_time(), " in_store=", Population.in_store))
 
 
+var _last_hour := -1
 func _process(_d: float) -> void:
+	if Clock.hour() != _last_hour:
+		_last_hour = Clock.hour()
+		print("[bot] %s %s in_store=%d queue=%d fps=%d paused=%s" % [Clock.format_date(), Clock.format_time(), Population.in_store, co.queue.size(), Engine.get_frames_per_second(), Clock.paused])
 	# scan everything on the belt like a cashier would
 	if co._serving != null and not co._belt_items.is_empty():
 		co._scan(co._belt_items[0])
@@ -50,6 +54,9 @@ func _report(r: Dictionary) -> void:
 	print("[bot] DAY %d  customers=%d items=%d revenue=%s net=%s cash=%s stars=%.2f lost=%s spawned=%d served_till=%d max_in_store=%d" % [
 		int(r.day), int(r.customers), int(r.items_sold), Money.fmt(int(r.revenue)), Money.fmt(int(r.net_profit)),
 		Money.fmt(int(r.cash_end)), Reputation.stars, str(r.lost_sales), _spawned, _served, _max_in_store])
+	var st: Dictionary = Customer.stats
+	print("[bot]   visits=%d angry=%d avg_visit_min=%.1f teleports=%d" % [st.visits, st.angry, st.minutes / maxf(1, st.visits), st.teleports])
+	Customer.stats = {"visits": 0, "angry": 0, "minutes": 0.0, "teleports": 0}
 	_spawned = 0
 	_served = 0
 	_max_in_store = 0

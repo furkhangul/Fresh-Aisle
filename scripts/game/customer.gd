@@ -23,6 +23,11 @@ var _fixture: Fixture
 var _wait := 0.0
 var _queue_start_min := -1
 var _queue_minutes := 0.0
+var _waited_s := 0.0            # real seconds spent queueing (not while being scanned)
+const PATIENCE_SECONDS_PER_MIN := 8.0
+static var stats := {"visits": 0, "angry": 0, "minutes": 0.0, "teleports": 0}
+var _born_min := 0
+var _paid := 0
 var _agent: NavigationAgent3D
 var _anim: AnimationPlayer
 var _anim_names := {"idle": "", "walk": "", "pick": "", "talk": ""}
@@ -70,6 +75,7 @@ func setup(p_visit: Dictionary, p_store: Dictionary) -> Customer:
 
 
 func _ready() -> void:
+	_born_min = Clock.minutes
 	_go(store["entry"])
 
 
@@ -185,6 +191,7 @@ func _physics_process(delta: float) -> void:
 	if _stuck > 7.0 and not _agent.is_navigation_finished():
 		global_position = global_position.move_toward(_agent.target_position, 0.6)
 		_stuck = 0.0
+		stats["teleports"] += 1
 
 
 func _on_velocity(v: Vector3) -> void:
@@ -230,7 +237,7 @@ func _tick(delta: float) -> void:
 				if co.position_in_queue(self) == 0:
 					co.start_unload(self, basket)
 					state = S.WAIT_SCAN
-					_queue_minutes = float(Clock.minutes - _queue_start_min)
+					_queue_minutes = _waited_s / PATIENCE_SECONDS_PER_MIN
 			_check_patience()
 		S.WAIT_SCAN:
 			_check_patience()
@@ -296,7 +303,7 @@ func _pick_current() -> void:
 			say("This is expired!")
 			break
 		var price := Inventory.get_price(pid)
-		if not Market.will_buy(visit, pid, price, days_left):
+		if _basket_total() + price > int(visit.get("budget", 1 << 30)) or not Market.will_buy(visit, pid, price, days_left):
 			too_expensive.append(pid)
 			Economy.record_lost_sale(pid, "price")
 			if randf() < 0.6:
@@ -311,6 +318,13 @@ func _pick_current() -> void:
 		pass
 	if took == 0 and pid not in too_expensive and expired_seen == 0:
 		missing.append(pid)
+
+
+func _basket_total() -> int:
+	var t := 0
+	for it: Dictionary in basket:
+		t += int(it["price"])
+	return t
 
 
 func _short(pid: String) -> String:
@@ -349,9 +363,10 @@ func _check_patience() -> void:
 	if _queue_start_min < 0:
 		return
 	var co: CheckoutCounter = store["checkout"]
-	if co.is_serving(self) and state == S.WAIT_SCAN and co.till_active:
+	if co.is_serving(self) and (co.till_active or state == S.PAY):
 		return
-	var waited := float(Clock.minutes - _queue_start_min)
+	_waited_s += get_physics_process_delta_time() / maxf(Clock.seconds_per_minute, 0.01)
+	var waited := _waited_s / PATIENCE_SECONDS_PER_MIN
 	if waited > float(visit.get("patience_min", 6.0)):
 		_left_angry = true
 		_queue_minutes = waited
@@ -359,9 +374,27 @@ func _check_patience() -> void:
 		Sfx.play_random("customer_angry", 2, global_position, -4.0)
 		for it: Dictionary in basket:
 			Economy.record_lost_sale(it["product_id"], "queue")
+			_restock_returned(it)
 		basket.clear()
 		co.leave_queue(self)
 		_leave()
+
+
+## Abandoned baskets go back on a shelf (same product first, else an empty slot of the right type).
+func _restock_returned(it: Dictionary) -> void:
+	var pid: String = it["product_id"]
+	var cid := Inventory.create_case(pid, 1, "backroom")
+	var targets := Array(Inventory.slots_with(pid))
+	var st: String = Catalog.get_product(pid).get("shelf_type", "")
+	for fx: Fixture in store["fixtures"].values():
+		if fx.def["shelf_type"] == st:
+			for sid in fx.slot_ids():
+				if Inventory.get_slot(sid).get("units", []).is_empty():
+					targets.append(sid)
+	for sid: String in targets:
+		if Inventory.place_from_case(sid, cid, 1) > 0:
+			break
+	Inventory.remove_case(cid)
 
 
 ## Called by the checkout when the belt is empty.
@@ -412,3 +445,6 @@ func _report(paid: int, change_error: int) -> void:
 		"left_angry": _left_angry,
 	}
 	Population.report_visit(str(visit.get("visit_id", "")), outcome)
+	stats["visits"] += 1
+	stats["angry"] += 1 if _left_angry else 0
+	stats["minutes"] += float(Clock.minutes - _born_min)

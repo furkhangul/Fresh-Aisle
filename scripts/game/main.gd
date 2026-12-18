@@ -60,6 +60,9 @@ func _ready() -> void:
 		_new_game()
 		if OS.get_cmdline_user_args().has("--bot"):
 			add_child(DebugBot.new().setup(self, co))
+		for a in OS.get_cmdline_user_args():
+			if a.begins_with("--shots="):
+				add_child(ShotTool.new().setup(self, a.substr(8)))
 	else:
 		_to_menu()
 

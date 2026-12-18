@@ -1,0 +1,59 @@
+class_name ShotTool
+extends Node
+## Visual check (user arg --shots=<dir>): renders a fixed set of views at chosen times and quits.
+## Run windowed (not headless): godot --path . -- --autostart --shots=/abs/dir
+
+var main: Node
+var dir := ""
+var _i := 0
+var _wait := 0.0
+const VIEWS := [
+	# name, game minute of day, camera pos, look-at
+	["01_entrance_morning", 600, Vector3(-2.4, 1.65, 3.6), Vector3(0.5, 1.2, -4.0)],
+	["02_aisle", 640, Vector3(-2.3, 1.62, 1.8), Vector3(-2.3, 1.0, -4.5)],
+	["03_checkout", 700, Vector3(4.6, 1.7, 4.3), Vector3(2.6, 0.9, 2.4)],
+	["04_fridges", 760, Vector3(-0.4, 1.6, -2.2), Vector3(-0.3, 1.2, -4.6)],
+	["05_backroom", 800, Vector3(3.0, 1.62, -6.0), Vector3(1.4, 0.4, -8.4)],
+	["06_street_day", 820, Vector3(4.0, 1.7, 12.5), Vector3(-1.0, 2.0, 5.0)],
+	["07_street_dusk", 1190, Vector3(4.0, 1.7, 12.5), Vector3(-1.0, 2.0, 5.0)],
+	["08_street_night", 1290, Vector3(-6.0, 1.7, 11.0), Vector3(-1.0, 2.2, 5.0)],
+	["09_inside_night", 1300, Vector3(5.0, 1.65, 4.0), Vector3(-3.0, 1.0, -3.0)],
+]
+
+
+func setup(p_main: Node, p_dir: String) -> ShotTool:
+	main = p_main
+	dir = p_dir
+	DirAccess.make_dir_recursive_absolute(dir)
+	return self
+
+
+func _ready() -> void:
+	_apply(0)
+
+
+func _apply(i: int) -> void:
+	var v: Array = VIEWS[i]
+	Clock.minutes = (Clock.day() - 1) * 1440 + int(v[1])
+	Clock.paused = true
+	var cam: Camera3D = main.player.camera
+	main.player.input_enabled = false
+	main.player.global_position = Vector3(v[2].x, 0.0, v[2].z)
+	cam.global_position = v[2]
+	cam.look_at(v[3])
+	_wait = 2.5 if i == 0 else 1.2
+
+
+func _process(delta: float) -> void:
+	_wait -= delta
+	if _wait > 0.0:
+		return
+	var img := get_viewport().get_texture().get_image()
+	var path := dir.path_join("%s.png" % VIEWS[_i][0])
+	img.save_png(path)
+	print("[shot] ", path)
+	_i += 1
+	if _i >= VIEWS.size():
+		get_tree().quit()
+		return
+	_apply(_i)
