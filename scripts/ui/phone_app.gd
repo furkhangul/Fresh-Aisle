@@ -46,6 +46,24 @@ func _today() -> Control:
 		v.add_child(UIKit.label("⚠ %d sales lost to empty shelves today." % int(lost.stockout), 17, UIKit.RED))
 	if int(lost.get("price", 0)) > 0:
 		v.add_child(UIKit.label("⚠ %d customers put items back because of price." % int(lost.price), 17, UIKit.RED))
+	var co: CheckoutCounter = ui.get_tree().get_first_node_in_group("checkouts")
+	if co:
+		var staff := UIKit.hbox(12)
+		if co.cashier:
+			staff.add_child(UIKit.label("Cashier on shift · %s / day" % Money.fmt(CheckoutCounter.CASHIER_WAGE), 17, UIKit.GREEN_D))
+			staff.add_child(UIKit.button("Let them go", func() -> void:
+				co.set_cashier(false)
+				ui.pop(self)
+				ui.hud.toast("You're on the till again.", UIKit.GOLD)))
+		else:
+			staff.add_child(UIKit.label("Stuck at the till? A cashier costs %s per day." % Money.fmt(CheckoutCounter.CASHIER_WAGE), 17))
+			staff.add_child(UIKit.button("Hire a cashier", func() -> void:
+				if co.till_active:
+					co.exit_till()
+				co.set_cashier(true)
+				ui.pop(self)
+				ui.hud.toast("Your new cashier starts right away. Wages are paid each morning.", UIKit.GREEN)))
+		v.add_child(staff)
 	v.add_child(UIKit.spacer())
 	var can_sleep := not Clock.is_open() and Population.in_store == 0 and (Clock.hour() >= 20 or Clock.hour() < 6)
 	var sl := UIKit.button("Lock up and sleep until morning  ☾", _sleep)

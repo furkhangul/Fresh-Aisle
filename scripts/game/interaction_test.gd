@@ -170,6 +170,20 @@ func _run() -> void:
 	co.exit_till()
 	await _frames(2)
 	_ok(p.input_enabled, "till mode off")
+	# --- hired cashier serves a queue on their own
+	co.set_cashier(true)
+	var cash1 := Economy.cash_cents
+	var fake2 := FakeShopper.new()
+	add_child(fake2)
+	fake2.basket = [{"product_id": "pasta_500", "price": 249}]
+	co.join_queue(fake2)
+	co.start_unload(fake2, fake2.basket)
+	for i in 50:
+		await get_tree().create_timer(0.1).timeout
+		if fake2.done_total >= 0:
+			break
+	_ok(fake2.done_total == 249 and Economy.cash_cents - cash1 == 249, "cashier scanned and took payment alone")
+	_ok(ui.find_children("*", "PaymentPanel", true, false).is_empty(), "no payment UI while the cashier works")
 	# --- save and load round trip keeps cash and loose cases
 	var cash_before := Economy.cash_cents
 	_ok(SaveGame.save_game(UIRoot.slot), "save")
@@ -178,6 +192,7 @@ func _run() -> void:
 	await _frames(5)
 	_ok(Economy.cash_cents == cash_before, "load restores cash")
 	_ok(get_tree().current_scene.find_children("*", "CaseBox", true, false).size() >= 1, "cases respawned after load")
+	_ok(co.cashier != null, "cashier still hired after load")
 	_finish()
 
 

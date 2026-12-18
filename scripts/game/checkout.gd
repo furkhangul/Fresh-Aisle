@@ -21,6 +21,10 @@ var _pay_cash := false
 var _pay_given := 0
 var station: Interactable
 var display: Label3D
+## Hired staff (StoreState saves it). Scans and takes payment when the player is not at the till.
+var cashier: Node3D = null
+const CASHIER_WAGE := 8500         # cents per working day
+var _auto_t := 0.0
 
 
 func build() -> CheckoutCounter:
@@ -166,6 +170,66 @@ func is_serving(c: Node) -> bool:
 	return c == _serving
 
 
+func set_cashier(on: bool) -> void:
+	if on == (cashier != null):
+		return
+	if not on:
+		cashier.queue_free()
+		cashier = null
+		return
+	cashier = Node3D.new()
+	cashier.name = "Cashier"
+	add_child(cashier)
+	cashier.position = Vector3(0.35, 0, -0.75)
+	cashier.rotation.y = 0.0
+	var path := ""
+	var f := FileAccess.open("res://assets/characters/manifest.json", FileAccess.READ)
+	if f:
+		var d: Variant = JSON.parse_string(f.get_as_text())
+		if d is Dictionary and not (d.get("models", []) as Array).is_empty():
+			path = d["models"][-1]
+			var anims: Dictionary = d.get("anims", {})
+			cashier.set_meta("idle", anims.get("idle", ""))
+	if path != "" and ResourceLoader.exists(path):
+		var m := (load(path) as PackedScene).instantiate()
+		cashier.add_child(m)
+		for n in m.find_children("*", "AnimationPlayer", true, false):
+			var a := n as AnimationPlayer
+			var idle: String = cashier.get_meta("idle", "")
+			if a.has_animation(idle):
+				a.play(idle)
+	else:
+		var body := MeshInstance3D.new()
+		var cap := CapsuleMesh.new()
+		cap.radius = 0.24
+		cap.height = 1.7
+		body.mesh = cap
+		body.position.y = 0.85
+		body.material_override = Mats.get_mat("brand")
+		cashier.add_child(body)
+	var tag := Label3D.new()
+	tag.text = "CASHIER"
+	tag.font_size = 28
+	tag.pixel_size = 0.003
+	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	tag.position.y = 2.0
+	tag.modulate = Color(0.75, 1.0, 0.85)
+	cashier.add_child(tag)
+
+
+func _process(delta: float) -> void:
+	if cashier == null or till_active or _serving == null:
+		return
+	_auto_t += delta
+	if not _belt_items.is_empty():
+		if _auto_t > 0.7:
+			_auto_t = 0.0
+			_scan(_belt_items[0])
+	elif _paying and _auto_t > 2.0:
+		_auto_t = 0.0
+		complete_payment(0)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not till_active:
 		return
@@ -212,7 +276,9 @@ func _begin_payment() -> void:
 	_pay_given = given
 	_set_display("TOTAL\n%s" % Money.fmt(_total))
 	_serving.call("go_pay")
-	payment_requested.emit(_total, pays_cash, given)
+	_auto_t = 0.0
+	if till_active:
+		payment_requested.emit(_total, pays_cash, given)
 
 
 func _cash_given(total: int) -> int:
@@ -255,6 +321,9 @@ func _set_display(t: String) -> void:
 # ---------- Till mode ----------
 func _on_station_used(p: Node) -> void:
 	player = p as Player
+	if cashier:
+		player.message.emit("Your cashier is on shift. Let them go from the phone to work the till yourself.")
+		return
 	if player.carried:
 		player.message.emit("Put the case down before working the till.")
 		return

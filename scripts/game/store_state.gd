@@ -83,7 +83,7 @@ func to_save() -> Dictionary:
 		if is_instance_valid(c):
 			var p := c.global_position
 			cases[id] = [p.x, p.y, p.z, c.global_rotation.y]
-	var d := {"cases": cases}
+	var d := {"cases": cases, "cashier": (store["checkout"] as CheckoutCounter).cashier != null}
 	if player:
 		d["player"] = [player.global_position.x, player.global_position.y, player.global_position.z, player.rotation.y]
 	return d
@@ -91,6 +91,7 @@ func to_save() -> Dictionary:
 
 func from_save(d: Dictionary) -> void:
 	_pending_pos = d.get("cases", {})
+	(store["checkout"] as CheckoutCounter).set_cashier(bool(d.get("cashier", false)))
 	if player and d.has("player"):
 		var a: Array = d["player"]
 		player.global_position = Vector3(a[0], a[1], a[2])
@@ -99,3 +100,11 @@ func from_save(d: Dictionary) -> void:
 
 func reset_new_game() -> void:
 	_pending_pos.clear()
+	(store["checkout"] as CheckoutCounter).set_cashier(false)
+
+
+func _ready() -> void:
+	Clock.day_started.connect(func(_d: int) -> void:
+		var co: CheckoutCounter = store["checkout"]
+		if co.cashier:
+			Economy.spend(CheckoutCounter.CASHIER_WAGE, "wages"))
