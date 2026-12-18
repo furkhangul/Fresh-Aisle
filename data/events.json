@@ -1,0 +1,12 @@
+{
+  "heat": {"categories": {"drinks": 2.2}, "products": {"ice_cream": 3.0}, "fridge_power": 1.4},
+  "rain": {"traffic": 0.75, "products": {"umbrella": 6.0, "soup_can": 1.5}},
+  "snow": {"traffic": 0.65, "products": {"soup_can": 2.0, "tea_100": 2.0, "coffee_250": 2.0}},
+  "fair": {"name": "Harvest Fair", "season": 2, "day": 10, "traffic": 1.6, "products": {"pumpkin": 8.0, "flour_1kg": 2.0, "sugar_1kg": 2.0}, "categories": {"bakery": 2.0}},
+  "lights": {"name": "Winter Lights", "season": 3, "day": 12, "traffic": 1.8, "products": {"chocolate_bar": 3.0}},
+  "competitor": {"opens_day": 30},
+  "price_war": {"after_day": 30, "discount": 0.1, "products_count": 8, "days": 7},
+  "strike": {"weekly_chance": 0.03, "days": 2},
+  "outage": {"weekly_chance": 0.02, "hours_to_spoil": 3},
+  "inspection": {"minimum_per_season": 1}
+}

@@ -1,0 +1,10 @@
+{
+  "kinds": ["sunny", "cloudy", "rain", "heat", "snow"],
+  "seasons": [
+    {"weights": [42, 28, 30, 0, 0], "temp": [9, 22]},
+    {"weights": [55, 15, 10, 20, 0], "temp": [21, 31]},
+    {"weights": [32, 33, 35, 0, 0], "temp": [7, 19]},
+    {"weights": [20, 35, 15, 0, 30], "temp": [-4, 9]}
+  ],
+  "heat_temp": [32, 41], "snow_temp": [-9, 1]
+}
