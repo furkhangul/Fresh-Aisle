@@ -1,0 +1,6 @@
+.godot/
+*.import.tmp
+build/
+export/
+.DS_Store
+*.blend1
