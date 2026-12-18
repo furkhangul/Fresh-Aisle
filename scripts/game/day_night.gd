@@ -23,12 +23,8 @@ func setup(p_store: Dictionary) -> DayNight:
 	sky_mat.ground_bottom_color = Color(0.2, 0.19, 0.18)
 	sky.sky_material = sky_mat
 	env.sky = sky
-	for k in ["day", "dusk", "night"]:
-		var p := "res://assets/hdri/%s.hdr" % k
-		if ResourceLoader.exists(p):
-			_hdri[k] = load(p)
-	if not _hdri.is_empty():
-		_pano = PanoramaSkyMaterial.new()
+	# The photo HDRIs show a real riverside that clashes with the street, so the
+	# visible sky stays procedural (tinted per time of day and weather below).
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.ambient_light_sky_contribution = 0.6
 	env.ambient_light_energy = 0.8
@@ -122,6 +118,7 @@ func _process(_delta: float) -> void:
 	if oc:
 		oc.text = "OPEN" if open else "CLOSED"
 		oc.modulate = Color(0.3, 1.0, 0.5) if open else Color(1, 0.3, 0.25)
+	_update_poster()
 	var wc: Label3D = store.get("wall_clock")
 	if wc:
 		wc.text = Clock.format_time()
@@ -172,3 +169,20 @@ func _on_weather(today: Dictionary) -> void:
 		_rain.lifetime = 1.2
 		(_rain.draw_pass_1 as QuadMesh).size = Vector2(0.012, 0.35)
 	Sfx.ambience("rain_roof_loop", -6.0 if kind == "rain" else -80.0)
+
+
+var _poster_season := -1
+func _update_poster() -> void:
+	var n: Node3D = store.get("season_poster")
+	if n == null or Clock.season() == _poster_season:
+		return
+	_poster_season = Clock.season()
+	var file: String = ["spring", "summer", "autumn", "winter"][_poster_season]
+	var path := "res://assets/art/posters/poster_%s.png" % file
+	if not ResourceLoader.exists(path):
+		return
+	var tex: Texture2D = load(path)
+	for q in n.get_children():
+		var m := (q as MeshInstance3D).material_override as StandardMaterial3D
+		m.albedo_texture = tex
+		m.emission_texture = tex

@@ -27,6 +27,7 @@ func build(parent: Node3D) -> Dictionary:
 	_checkout()
 	_office()
 	_signage()
+	_decor()
 	refs["entry"] = Vector3(-2.4, 0, 3.6)
 	refs["exit"] = Vector3(-9.0, 0, 6.6)
 	refs["spawn_left"] = Vector3(-12.0, 0, 6.6)
@@ -193,6 +194,7 @@ func _street() -> void:
 					win.set_meta("lit", rng.randf())
 					refs["neon"].append(win)
 		x += w
+	_neighbours(deco)
 	# street lamps along our sidewalk
 	for lx in [-9.0, 0.0, 9.0]:
 		var placed := _glb("res://assets/building/street_lamp.glb", Vector3(lx, 0.07, 8.4), 0.0, deco)
@@ -218,6 +220,7 @@ func _fixture(kind: String, fname: String, pos: Vector3, rot: float) -> Fixture:
 	f.rotation.y = rot
 	nav.add_child(f)
 	f.setup(kind, fname)
+	f.set_meta("category", "")
 	refs["fixtures"][fname] = f
 	return f
 
@@ -302,22 +305,22 @@ func _signage() -> void:
 	var sign_node := _glb("res://assets/building/store_sign.glb", Vector3(0, H + 0.05, 5.3), 0.0)
 	if sign_node == null:
 		_solid(Vector3(5.0, 0.8, 0.15), Vector3(0, H + 0.45, 5.3), Mats.get_mat("brand"), null, false)
-	var l := Label3D.new()
-	l.text = "FRESH AISLE"
-	l.font_size = 140
-	l.pixel_size = 0.004
-	l.position = Vector3(0, H + 0.45, 5.39)
-	l.modulate = Color(1, 0.98, 0.9)
-	l.outline_size = 0
-	root.add_child(l)
-	refs["sign_label"] = l
-	var sub := Label3D.new()
-	sub.text = "groceries · fresh produce · bakery"
-	sub.font_size = 48
-	sub.pixel_size = 0.004
-	sub.position = Vector3(0, H + 0.12, 5.39)
-	sub.modulate = Color(0.85, 1, 0.9)
-	root.add_child(sub)
+		var l := Label3D.new()
+		l.text = "FRESH AISLE"
+		l.font_size = 140
+		l.pixel_size = 0.004
+		l.position = Vector3(0, H + 0.45, 5.39)
+		l.modulate = Color(1, 0.98, 0.9)
+		l.outline_size = 0
+		root.add_child(l)
+		refs["sign_label"] = l
+		var sub := Label3D.new()
+		sub.text = "groceries · fresh produce · bakery"
+		sub.font_size = 48
+		sub.pixel_size = 0.004
+		sub.position = Vector3(0, H + 0.12, 5.39)
+		sub.modulate = Color(0.85, 1, 0.9)
+		root.add_child(sub)
 	# open/closed sign on the door glass
 	var oc := Label3D.new()
 	oc.text = "CLOSED"
@@ -325,6 +328,7 @@ func _signage() -> void:
 	oc.pixel_size = 0.003
 	oc.position = Vector3(-1.4, 1.7, 5.14)
 	oc.modulate = Color(1, 0.3, 0.25)
+	oc.double_sided = false
 	root.add_child(oc)
 	refs["open_sign"] = oc
 	# wall clock inside, above the fridges
@@ -336,6 +340,152 @@ func _signage() -> void:
 	clock.modulate = Color(0.95, 0.35, 0.25)
 	root.add_child(clock)
 	refs["wall_clock"] = clock
+
+
+const FIXTURE_CATEGORY := {"W1": "dry", "W2": "dry", "E1": "dry", "A1": "snacks", "A2": "snacks",
+	"B1": "drinks", "B2": "drinks", "C1": "household", "C2": "household", "F1": "dairy", "F2": "drinks",
+	"Z1": "frozen", "P1": "produce", "K1": "bakery"}
+
+
+func _art(path: String) -> Texture2D:
+	return load(path) if ResourceLoader.exists(path) else null
+
+
+func _picture(tex: Texture2D, size: Vector2, pos: Vector3, rot_y: float, two_sided := false, glow := 0.25) -> Node3D:
+	var n := Node3D.new()
+	n.position = pos
+	n.rotation.y = rot_y
+	root.add_child(n)
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = tex
+	m.roughness = 0.6
+	m.emission_enabled = true
+	m.emission_texture = tex
+	m.emission_energy_multiplier = glow
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	for side in ([0.0, PI] if two_sided else [0.0]):
+		var q := MeshInstance3D.new()
+		var qm := QuadMesh.new()
+		qm.size = size
+		q.mesh = qm
+		q.material_override = m
+		q.rotation.y = side
+		q.position.z = 0.006 if side == 0.0 else -0.006
+		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		n.add_child(q)
+	return n
+
+
+func _hang_sign(file: String, pos: Vector3, rot_y: float, w := 1.35) -> void:
+	var tex := _art("res://assets/art/signs/%s.png" % file)
+	if tex == null:
+		return
+	var h := w / 3.0
+	_picture(tex, Vector2(w, h), pos, rot_y, true, 0.35)
+	for dx in [-w * 0.4, w * 0.4]:
+		var wire := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = 0.004
+		cm.bottom_radius = 0.004
+		cm.height = H - pos.y - h * 0.5
+		wire.mesh = cm
+		wire.material_override = Mats.get_mat("steel_dark")
+		wire.position = pos + Vector3(dx * cos(rot_y), h * 0.5 + cm.height * 0.5, -dx * sin(rot_y))
+		root.add_child(wire)
+
+
+func _neighbours(deco: Node3D) -> void:
+	# a row of buildings either side of the store so it sits in a real street
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	for x in [-10.3, -18.3, -26.3, 10.3, 18.3, 26.3]:
+		var kind := "a" if rng.randf() < 0.5 else "b"
+		var f := _glb("res://assets/building/facade_%s.glb" % kind, Vector3(x, 0, 5.0), 0.0, deco)
+		var h := 9.6 if kind == "a" else 11.0
+		if f == null:
+			h = rng.randf_range(7.0, 12.0)
+		var m := StandardMaterial3D.new()
+		m.albedo_color = Color.from_hsv(rng.randf_range(0.03, 0.1), 0.25, rng.randf_range(0.35, 0.55))
+		m.roughness = 0.95
+		_solid(Vector3(7.98, h, 14.0), Vector3(x, h * 0.5, -2.35), m, deco, false)
+	# trees in pits along the kerb
+	var bark := StandardMaterial3D.new()
+	bark.albedo_color = Color(0.3, 0.22, 0.16)
+	bark.roughness = 1.0
+	for i in 5:
+		var tx := -22.0 + i * 11.0
+		if absf(tx - (-2.4)) < 2.5:
+			tx += 3.0
+		var tree := Node3D.new()
+		tree.position = Vector3(tx, 0.07, 8.35)
+		deco.add_child(tree)
+		var trunk := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = 0.09
+		cm.bottom_radius = 0.14
+		cm.height = 2.6
+		trunk.mesh = cm
+		trunk.position.y = 1.3
+		trunk.material_override = bark
+		tree.add_child(trunk)
+		var leaf := StandardMaterial3D.new()
+		leaf.albedo_color = Color.from_hsv(rng.randf_range(0.24, 0.32), 0.55, rng.randf_range(0.32, 0.45))
+		leaf.roughness = 0.9
+		for k in 6:
+			var blob := MeshInstance3D.new()
+			var sm := SphereMesh.new()
+			var r := rng.randf_range(0.7, 1.1)
+			sm.radius = r
+			sm.height = r * 1.7
+			blob.mesh = sm
+			blob.position = Vector3(rng.randf_range(-0.7, 0.7), 2.9 + rng.randf_range(0.0, 1.1), rng.randf_range(-0.7, 0.7))
+			blob.material_override = leaf
+			tree.add_child(blob)
+		tree.set_meta("leaf", leaf)
+		refs["trees"] = refs.get("trees", []) + [tree]
+	# storefront dressing
+	for p: Vector3 in [Vector3(-3.6, 0.07, 5.6), Vector3(-1.2, 0.07, 5.6), Vector3(5.6, 0.07, 5.6)]:
+		_glb("res://assets/props/plant_pot.glb", p, 0.0, deco)
+	for i in 3:
+		_glb("res://assets/props/cart.glb", Vector3(-5.2 + i * 0.22, 0.07, 5.75), 0.0, deco)
+	_glb("res://assets/props/atm.glb", Vector3(4.6, 0.07, 5.45), 0.0, deco)
+
+
+func _decor() -> void:
+	for fname: String in FIXTURE_CATEGORY:
+		if refs["fixtures"].has(fname):
+			(refs["fixtures"][fname] as Node).set_meta("category", FIXTURE_CATEGORY[fname])
+	# green accent band around the sales floor at 2.35 m
+	var band := Mats.get_mat("wall_accent")
+	_solid(Vector3(12.0, 0.16, 0.02), Vector3(0, 2.35, -4.99), band, null, false)
+	_solid(Vector3(0.02, 0.16, 10.0), Vector3(-5.99, 2.35, 0), band, null, false)
+	_solid(Vector3(0.02, 0.16, 10.0), Vector3(5.99, 2.35, 0), band, null, false)
+	# hanging aisle signs
+	_hang_sign("sign_snacks", Vector3(-3.35, 2.55, -1.21), 0.0)
+	_hang_sign("sign_drinks", Vector3(-1.25, 2.55, -1.21), 0.0)
+	_hang_sign("sign_household", Vector3(1.6, 2.55, -1.21), 0.0)
+	_hang_sign("sign_dry", Vector3(-4.0, 2.62, -4.4), 0.0, 1.5)
+	_hang_sign("sign_dairy", Vector3(-0.3, 2.62, -4.1), 0.0, 1.2)
+	_hang_sign("sign_frozen", Vector3(2.4, 2.62, -3.9), 0.0, 1.2)
+	_hang_sign("sign_produce", Vector3(-5.0, 2.55, 2.2), PI * 0.5, 1.4)
+	_hang_sign("sign_bakery", Vector3(-5.2, 2.55, -0.35), PI * 0.5, 1.1)
+	_hang_sign("sign_checkout", Vector3(3.0, 2.6, 2.7), 0.0, 1.3)
+	for i in 4:
+		_glb("res://assets/props/basket.glb", Vector3(-3.6, 0.0 + i * 0.12, 4.3), 0.0)
+	_glb("res://assets/props/mop_bucket.glb", Vector3(5.4, 0.0, -8.4), 0.6)
+	_glb("res://assets/props/plant_pot.glb", Vector3(5.5, 0.0, 4.5), 0.0)
+	var staff := _art("res://assets/art/signs/sign_staff_only.png")
+	if staff:
+		_picture(staff, Vector2(1.05, 0.35), Vector3(4.5, 2.72, -4.98), 0.0, false, 0.3)
+	# posters
+	for p: Array in [["poster_fresh", Vector3(5.98, 1.6, -2.6), -PI * 0.5], ["poster_lowprices", Vector3(-5.98, 1.55, 4.0), PI * 0.5]]:
+		var t := _art("res://assets/art/posters/%s.png" % p[0])
+		if t:
+			_picture(t, Vector2(0.7, 1.05), p[1], p[2])
+	var hiring := _art("res://assets/art/posters/poster_hiring.png")
+	if hiring:
+		_picture(hiring, Vector2(0.55, 0.82), Vector3(3.6, 1.35, 5.06), 0.0)
+	refs["season_poster"] = _picture(_art("res://assets/art/posters/poster_spring.png"), Vector2(0.7, 1.05), Vector3(5.98, 1.6, 3.6), -PI * 0.5)
 
 
 func _bake_nav() -> void:

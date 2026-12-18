@@ -8,7 +8,7 @@ static var _cache: Dictionary = {}
 const FLAT := {
 	"floor_tiles": {"color": Color(0.86, 0.85, 0.82), "rough": 0.25, "tex": "floor_tiles_store", "uv": 1.0},
 	"floor_concrete": {"color": Color(0.55, 0.55, 0.54), "rough": 0.8, "tex": "floor_concrete", "uv": 0.5},
-	"wall_paint": {"color": Color(0.93, 0.92, 0.88), "rough": 0.85, "tex": "wall_paint", "uv": 0.5},
+	"wall_paint": {"color": Color(0.94, 0.91, 0.84), "rough": 0.85, "tex": "wall_paint", "uv": 0.5, "no_albedo": true},
 	"wall_accent": {"color": Color(0.16, 0.42, 0.33), "rough": 0.8},
 	"brick": {"color": Color(0.55, 0.3, 0.24), "rough": 0.9, "tex": "brick", "uv": 0.5},
 	"asphalt": {"color": Color(0.17, 0.17, 0.18), "rough": 0.9, "tex": "asphalt", "uv": 0.25},
@@ -65,22 +65,24 @@ static func get_mat(key: String) -> Material:
 			m.roughness = d.get("rough", 0.5)
 			m.metallic = d.get("metal", 0.0)
 			if d.has("tex"):
-				_apply_textures(m, d["tex"], d.get("uv", 1.0))
+				_apply_textures(m, d["tex"], d.get("uv", 1.0), d.get("no_albedo", false))
 	_cache[key] = m
 	return m
 
 
-static func _apply_textures(m: StandardMaterial3D, tex: String, uv: float) -> void:
+static func _apply_textures(m: StandardMaterial3D, tex: String, uv: float, no_albedo := false) -> void:
 	var dir := "res://assets/textures/%s/" % tex
 	var albedo := _find(dir, "albedo")
 	if albedo == null:
 		return
-	m.albedo_color = Color.WHITE
-	m.albedo_texture = albedo
+	if not no_albedo:
+		m.albedo_color = Color.WHITE
+		m.albedo_texture = albedo
 	var n := _find(dir, "normal")
 	if n:
 		m.normal_enabled = true
 		m.normal_texture = n
+		m.normal_scale = 0.5 if no_albedo else 1.0
 	var r := _find(dir, "roughness")
 	if r:
 		m.roughness = 1.0

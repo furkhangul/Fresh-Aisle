@@ -38,6 +38,7 @@ func _apply(i: int) -> void:
 	Clock.paused = true
 	var cam: Camera3D = main.player.camera
 	main.player.input_enabled = false
+	main.player.set_physics_process(false)
 	main.player.global_position = Vector3(v[2].x, 0.0, v[2].z)
 	cam.global_position = v[2]
 	cam.look_at(v[3])

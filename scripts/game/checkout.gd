@@ -55,6 +55,7 @@ func build() -> CheckoutCounter:
 	display.modulate = Color(0.5, 1.0, 0.7)
 	display.position = Vector3(0.7, 1.26, -0.305)
 	display.rotation.y = PI
+	display.double_sided = false
 	add_child(display)
 	var cust_disp := display.duplicate() as Label3D
 	cust_disp.rotation.y = 0

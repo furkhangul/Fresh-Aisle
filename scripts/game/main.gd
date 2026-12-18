@@ -53,6 +53,7 @@ func _ready() -> void:
 	Clock.store_opened.connect(_on_open)
 	Clock.store_closed.connect(_on_close)
 	Clock.hour_changed.connect(func(_h: int) -> void: _street_ambience())
+	Economy.level_up.connect(func(_l: int) -> void: _update_lock_labels())
 	Sim.new_game(1)
 	_register_fixtures()
 	Settings.load_all()
@@ -114,6 +115,7 @@ func _new_game() -> void:
 	state.sync_cases()
 	_starter_stock()
 	_refresh_fixtures()
+	_update_lock_labels()
 	player.global_position = store["player_start"]
 	player.rotation.y = 0.0
 	_enter_game()
@@ -134,8 +136,36 @@ func _continue() -> void:
 		return
 	state.sync_cases()
 	_refresh_fixtures()
+	_update_lock_labels()
 	_tut = 0
 	_enter_game()
+
+
+## Fixtures whose products are still locked show a card instead of looking broken.
+func _update_lock_labels() -> void:
+	var min_level := {}
+	for id in Catalog.all_ids():
+		var p := Catalog.get_product(id)
+		min_level[p.shelf_type] = mini(int(min_level.get(p.shelf_type, 99)), int(p.licence))
+	for f: Fixture in store["fixtures"].values():
+		var need: int = min_level.get(f.def["shelf_type"], 1)
+		var lab := f.get_node_or_null("LockCard") as Label3D
+		if need <= Economy.store_level:
+			if lab:
+				lab.queue_free()
+			continue
+		if lab == null:
+			lab = Label3D.new()
+			lab.name = "LockCard"
+			lab.font_size = 42
+			lab.pixel_size = 0.0035
+			lab.outline_size = 12
+			lab.modulate = Color(1, 0.95, 0.85)
+			lab.outline_modulate = Color(0.12, 0.3, 0.24)
+			lab.position = Vector3(0, f.def["size"].y + 0.25, 0.1)
+			lab.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+			f.add_child(lab)
+		lab.text = "Coming soon\nunlocks at store level %d" % need
 
 
 func _drop_carried() -> void:
@@ -160,14 +190,19 @@ func _starter_stock() -> void:
 	rng.seed = Sim.seed
 	for f: Fixture in store["fixtures"].values():
 		var st: String = f.def["shelf_type"]
-		var pool: Array = by_type.get(st, [])
-		if pool.is_empty():
+		var cat: String = f.get_meta("category", "")
+		var all_of_type: Array = by_type.get(st, [])
+		if all_of_type.is_empty():
 			continue
+		var pool: Array = all_of_type.filter(func(id: String) -> bool: return Catalog.get_product(id).category == cat)
+		if pool.is_empty():
+			pool = all_of_type
 		for sid in f.slot_ids():
 			if rng.randf() < 0.3:
 				continue
-			var pid: String = pool[int(used.get(st, 0)) % pool.size()]
-			used[st] = int(used.get(st, 0)) + 1
+			var key := st + cat
+			var pid: String = pool[int(used.get(key, 0)) % pool.size()]
+			used[key] = int(used.get(key, 0)) + 1
 			var cap := Inventory.slot_capacity(sid, pid)
 			if cap <= 0:
 				continue
