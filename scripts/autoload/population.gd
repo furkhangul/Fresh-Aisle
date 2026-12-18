@@ -1,0 +1,162 @@
+extends Node
+## Owns resident history and the daily queue. Scenes acknowledge admission with spawned().
+signal customer_due(visit: Dictionary)
+
+const Generator := preload("res://scripts/sim/resident_generator.gd")
+const Planner := preload("res://scripts/sim/visit_planner.gd")
+const Loyalty := preload("res://scripts/sim/loyalty_model.gd")
+const Writer := preload("res://scripts/sim/review_writer.gd")
+const Shopper := preload("res://scripts/sim/virtual_shopper.gd")
+
+var max_in_store: int = 14
+var in_store: int
+var _people: Array[Dictionary] = []
+var _homes: Array = []
+var _queue: Array[Dictionary] = []
+var _active := {}
+var _offered := {}
+var _profiles: Array
+var _names: Dictionary
+var _cfg: Dictionary
+var _feedback: Dictionary
+
+
+func _ready() -> void:
+	Clock.day_started.connect(_plan)
+	Clock.minute_tick.connect(_tick)
+	Clock.store_closed.connect(_close)
+
+
+func reset_new_game() -> void:
+	_cfg = Sim.config.population
+	_feedback = Sim.config.feedback
+	_profiles = Sim.read_data("archetypes")
+	_names = Sim.read_data("names")
+	max_in_store = _cfg.max_in_store
+	in_store = 0
+	_homes.clear()
+	_active.clear()
+	_offered.clear()
+	_people = Generator.generate(_cfg.residents, 0, _names, _profiles, _cfg, Sim.rng("residents"), _homes)
+	_plan(Clock.day())
+
+
+func residents() -> Array[Dictionary]:
+	return _people.duplicate(true)
+
+
+func resident(id: int) -> Dictionary:
+	return _people[id].duplicate(true) if id >= 0 and id < _people.size() else {}
+
+
+func _plan(day: int) -> void:
+	if day > 1 and (day - 1) % int(_cfg.month_days) == 0:
+		_grow()
+	var traffic := 1.0
+	for event: Dictionary in Market.active_events():
+		traffic *= event.get("traffic", 1.0)
+	var products: Array[Dictionary] = []
+	for id: String in Catalog.all_ids():
+		if Catalog.is_unlocked(id):
+			var p := Catalog.get_product(id)
+			products.append({"id": id, "category": p.category,
+				"weight": p.popularity * Market.demand_multiplier(id)})
+	_queue = Planner.plan(_people, _homes, _profiles, products, day, Clock.opening_minute_of_day(day),
+		Clock.closing_minute_of_day(day), traffic, _cfg, Sim.rng("schedule"))
+
+
+func _grow() -> void:
+	var rate := lerpf(_cfg.growth[0], _cfg.growth[1], Reputation.stars / 5.0)
+	var change := roundi(rate * _people.size())
+	if change > 0:
+		_people.append_array(Generator.generate(change, _people.size(), _names, _profiles, _cfg,
+			Sim.rng("residents"), _homes))
+	elif change < 0 and _active.is_empty():
+		_people.resize(maxi(1, _people.size() + change))
+	for person: Dictionary in _people:
+		person.weekly_budget = roundi(person.weekly_budget * (1.0 + _cfg.wage_growth))
+
+
+func _tick(now: int) -> void:
+	while not _queue.is_empty() and _queue[0].time <= now:
+		if now - _queue[0].time >= _cfg.delay_minutes:
+			_queue.pop_front()
+			Economy.record_lost_sale("", "queue")
+			continue
+		if in_store + _offered.size() >= max_in_store or not Clock.is_open():
+			return
+		var visit: Dictionary = _queue.pop_front().visit
+		_offered[visit.visit_id] = visit
+		if Clock.sleeping:
+			resolve_virtual(visit)
+		else:
+			customer_due.emit(visit.duplicate(true))
+
+
+func _close() -> void:
+	for entry: Dictionary in _queue:
+		Economy.record_lost_sale("", "queue")
+	_queue.clear()
+	_offered.clear()
+
+
+func spawned(visit_id: String) -> void:
+	if _offered.has(visit_id):
+		_active[visit_id] = _offered[visit_id]
+		_offered.erase(visit_id)
+		in_store += 1
+
+
+func resolve_virtual(visit: Dictionary) -> void:
+	if not _offered.has(visit.visit_id):
+		return
+	spawned(visit.visit_id)
+	var wait := Sim.rng("queue").randf_range(_cfg.virtual_queue[0], _cfg.virtual_queue[1])
+	var outcome := Shopper.shop(visit, Inventory, Market, Economy, Clock.day(), wait)
+	report_visit(visit.visit_id, outcome)
+
+
+func report_visit(visit_id: String, outcome: Dictionary) -> void:
+	if not _active.has(visit_id):
+		return
+	var visit: Dictionary = _active[visit_id]
+	_active.erase(visit_id)
+	in_store -= 1
+	var person: Dictionary = _people[visit.resident_id]
+	if outcome.paid > 0:
+		Economy.record_customer()
+		_homes[person.household].last_shop = Clock.day()
+	var ratio := 0.0
+	var samples := 0
+	for line: Dictionary in outcome.bought:
+		ratio += float(line.price) / Market.reference_price(line.product_id)
+		samples += 1
+	for id: String in outcome.too_expensive:
+		ratio += float(Inventory.get_price(id)) / Market.reference_price(id)
+		samples += 1
+	ratio = ratio / samples if samples > 0 else person.price_perception
+	var score := Loyalty.update(person, visit, outcome, Clock.day(), ratio, _feedback)
+	Loyalty.spread(_people, person.id, score, _feedback, Sim.rng("neighbors"))
+	Reputation.add_satisfaction(score)
+	Reputation.expired_seen(outcome.expired_seen)
+	var rng := Sim.rng("reviews")
+	if rng.randf() < _feedback.review_chance:
+		var ids: PackedStringArray = outcome.missing if not outcome.missing.is_empty() else outcome.too_expensive
+		var item: String = "" if ids.is_empty() else Catalog.get_product(ids[0]).get("name", ids[0])
+		Reputation.add_review({"day": Clock.day(), "minute": Clock.minutes, "name": visit.name,
+			"stars": maxi(1, roundi(score * 5.0)), "text": Writer.write(outcome, score, item, rng)})
+
+
+func to_save() -> Dictionary:
+	return {"people": _people, "homes": _homes, "queue": _queue, "active": _active,
+		"offered": _offered, "limit": max_in_store}.duplicate(true)
+
+
+func from_save(d: Dictionary) -> void:
+	_people.assign(d.people.duplicate(true))
+	_homes = d.homes.duplicate(true)
+	_queue.assign(d.queue.duplicate(true))
+	_active = d.active.duplicate(true)
+	_offered = d.offered.duplicate(true)
+	in_store = _active.size()
+	max_in_store = d.limit
