@@ -60,3 +60,8 @@ Generated and visually reviewed 27 sRGB PNGs in `assets/art/` on `chatgpt/art`. 
 Pillow verified all dimensions, profiles and wordmark transparency. A clean, isolated Godot 4.8 import and texture load verified all 27 files at their expected dimensions. Ran all four TECH §9 commands in the worktree. The import reported missing autoloads and `scenes/main.tscn`, and the main scene could not boot. The branch lacks `tests/run_tests.gd` and `tools/validate_assets.gd`, so neither suite ran. Godot also lacked write access to its default user log. No game files were changed to work around those errors.
 
 Git could not lock the linked worktree index. Commits used a temporary index, leaving the default index at the starting revision. Refresh just these paths with `git restore --staged -- assets/art docs/LOG.md` from a writable terminal before further staging in this worktree.
+
+## 2026-12-18 Codex — Save tests and runner exit status
+- Renamed the only conflicting test class to `TestSaveProvider`. The runner now names unloadable suites and explicitly exits 1 on failures, errors or zero tests. The original collision also exited 1 locally.
+- Import exited 0. All 26 tests passed (2,743 assertions, errors=0). Temporary load and assertion failures each exited 1.
+- Separate TECH §9 findings remain outside this fix. Godot logged a macOS certificate error, asset validation found 114 unlisted files, and the 600-frame boot exited 0 with shutdown leaks.
