@@ -26,7 +26,8 @@ func _run() -> void:
 	OS.remove_logger(_counter)
 	print("TESTS total=%d passed=%d failed=%d assertions=%d errors=%d" % [
 		_tests, _tests - _failed, _failed, _assertions, _counter.errors])
-	quit(0 if _tests > 0 and _failed == 0 and _counter.errors == 0 else 1)
+	var unsuccessful := _tests == 0 or _failed > 0 or _counter.errors > 0
+	quit(1 if unsuccessful else 0)
 
 
 func _scan(path: String) -> void:
@@ -38,6 +39,7 @@ func _scan(path: String) -> void:
 		var script: GDScript = load(path.path_join(file))
 		if script == null or not script.can_instantiate():
 			_counter.errors += 1
+			printerr("FAIL unable to load test suite %s" % path.path_join(file))
 			continue
 		for method: Dictionary in script.get_script_method_list():
 			if String(method.name).begins_with("test_"):

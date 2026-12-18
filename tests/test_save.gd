@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
 
-class Fixture extends RefCounted:
+class TestSaveProvider extends RefCounted:
 	var pos := Vector3(2.125, 1.0, -0.3)
 
 	func to_save() -> Dictionary:
@@ -28,7 +28,7 @@ func test_round_trip_and_replay() -> void:
 	var slot := _unused_slot()
 	var path := "user://save_%d.json" % slot
 	assert_true(not SaveGame.has_save(slot))
-	var fixture := Fixture.new()
+	var fixture := TestSaveProvider.new()
 	SaveGame.register_provider("fixture", fixture)
 	var pos := fixture.pos
 	Inventory.register_slot("test", "shelf", Vector3(0.4, 0.45, 0.5))
