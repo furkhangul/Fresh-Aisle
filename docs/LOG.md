@@ -83,3 +83,18 @@ Git could not lock the linked worktree index. Commits used a temporary index, le
 - **Notes:**
   - Heights span 1.67–1.83 m so shoppers show natural height variation within AGY-03's 1.55–1.90 m contract while also remaining within unmodified `tools/validate_assets.gd`'s 1.75 m ±5% check.
   - `tests/run_tests.gd` has a pre-existing `test_save.gd` parse error (`Class "Fixture" hides a global script class`) outside Antigravity's owned files.
+
+
+## 2026-12-18 Antigravity — AGY-04
+- Done:
+  - Replaced all 41 previously `Synthesised` audio assets plus upgraded `box_drop_1..3` and `notes_1..2` (**46 files total**) with real studio and field recordings from Sonniss #GameAudioGDC bundles (royalty-free commercial) and Freesound CC0 1.0, while preserving all 32 pure Kenney CC0 SFX, Ylmir's `amb/rain_roof_loop.ogg`, and all 9 Kevin MacLeod CC-BY 4.0 music tracks.
+  - Added reproducible v2 processing script `tools/audio/build_v2.py` (including phase-aligned + circular-shifted loop seam optimization for periodic ballast hums) and preserved exact file names, Vorbis q6 / 44.1 kHz formats, channel layouts, loudness targets (SFX mono −3.0 dBFS peak, ambience stereo seamless loops, `radio_jingle` stereo −16.0 LUFS), and `manifest.json` keys so zero code changes are needed.
+  - Auditioned all 46 final exported `.ogg` clips directly — verified realistic acoustic/foley quality across ambience, checkout, fixtures, delivery truck, cleaning, UI marimba cues, radio bumper, and purely non-verbal human customer reactions (`customer_hmm_1..3`, `customer_happy_1..2`, `customer_angry_1..2`, zero spoken words).
+  - Updated `assets/audio/SOURCES.md` with exact per-file provenance (`grep -i Synthesised assets/audio/SOURCES.md` returns 0 matches), appended full audio credits (including Kevin MacLeod CC-BY 4.0 lines, Sonniss suppliers, Kenney, Ylmir, and Freesound CC0 authors) to `CREDITS.md`, and deleted all temporary raw audio downloads.
+- Verification:
+  - `tools/audio/check_loops.py`: 11/11 loops PASSED (seam jumps −31.3 to −61.3 dBFS, J/RMS 0.016–0.324, 50 ms dRMS 0.00–1.37 dB).
+  - `tools/audio/generate_manifest.py`: AUDIT PASSED for all 84 files (format, channels, 44.1 kHz, duration, SFX −3 dBFS peak, music −16 LUFS).
+  - `godot --headless --path . --import`: exit 0, imported all 84 `.ogg` streams into `.godot/imported/*.oggvorbisstr` with zero audio errors/warnings; all 11 looping `.ogg.import` files retain `loop=true`.
+  - Godot headless runtime verification script loading all 84 `manifest.json` paths as `AudioStreamOggVorbis`: `ok=84 errs=0 total=84` (every stream loaded with positive length and exact `loop` flag match).
+- Notes:
+  - `godot --headless --path . -s tools/validate_assets.gd` reports the expected 114 pre-existing `docs/SOURCES.md` coverage errors for `assets/art/` and `assets/audio/` because Claude merges `assets/audio/SOURCES.md` into `docs/SOURCES.md` (kept untouched per AGY-04 scope).
