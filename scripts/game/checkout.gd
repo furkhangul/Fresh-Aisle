@@ -52,10 +52,13 @@ func build() -> CheckoutCounter:
 		_box(Vector3(0.38, 0.28, 0.04), Vector3(0.7, 1.22, -0.28), Mats.get_mat("plastic_black"))
 		_box(Vector3(0.12, 0.05, 0.18), Vector3(0.25, 0.93, -0.3), Mats.get_mat("plastic_black"))
 		_box(Vector3(0.55, 0.1, 0.55), Vector3(1.05, 0.93, 0.05), Mats.get_mat("steel_white"))
+	# pole-mounted two-sided price display (cashier side and customer side)
+	_box(Vector3(0.03, 0.36, 0.03), Vector3(0.7, 1.06, -0.28), Mats.get_mat("plastic_black"))
+	_box(Vector3(0.44, 0.24, 0.04), Vector3(0.7, 1.26, -0.28), Mats.get_mat("plastic_black"))
 	display = Label3D.new()
 	display.text = "WELCOME"
-	display.font_size = 48
-	display.pixel_size = 0.0012
+	display.font_size = 40
+	display.pixel_size = 0.001
 	display.modulate = Color(0.5, 1.0, 0.7)
 	display.position = Vector3(0.7, 1.26, -0.305)
 	display.rotation.y = PI

@@ -7,6 +7,7 @@ var main: Node
 var dir := ""
 var _i := 0
 var _wait := 0.0
+var _running := false
 const VIEWS := [
 	# name, game minute of day, camera pos, look-at
 	["01_entrance_morning", 600, Vector3(-2.4, 1.65, 3.6), Vector3(0.5, 1.2, -4.0)],
@@ -18,6 +19,9 @@ const VIEWS := [
 	["07_street_dusk", 1190, Vector3(4.0, 1.7, 12.5), Vector3(-1.0, 2.0, 5.0)],
 	["08_street_night", 1290, Vector3(-6.0, 1.7, 11.0), Vector3(-1.0, 2.2, 5.0)],
 	["09_inside_night", 1300, Vector3(5.0, 1.65, 4.0), Vector3(-3.0, 1.0, -3.0)],
+	# views below let the store run first so customers are inside
+	["10_customers_aisle", -1, Vector3(5.2, 1.7, 3.8), Vector3(-2.0, 0.9, -1.0)],
+	["11_customers_queue", -1, Vector3(4.4, 1.6, -0.2), Vector3(1.6, 1.0, 3.6)],
 ]
 
 
@@ -34,15 +38,25 @@ func _ready() -> void:
 
 func _apply(i: int) -> void:
 	var v: Array = VIEWS[i]
-	Clock.minutes = (Clock.day() - 1) * 1440 + int(v[1])
-	Clock.paused = true
+	if int(v[1]) >= 0:
+		Clock.minutes = (Clock.day() - 1) * 1440 + int(v[1])
+		Clock.paused = true
+	elif Clock.paused:
+		# reopen at 10:00 and let customers arrive for a while
+		Clock.minutes = (Clock.day() - 1) * 1440 + 600
+		Clock.paused = false
+		Engine.time_scale = 4.0
+		_wait = 22.0
+		_running = true
 	var cam: Camera3D = main.player.camera
 	main.player.input_enabled = false
 	main.player.set_physics_process(false)
 	main.player.global_position = Vector3(v[2].x, 0.0, v[2].z)
 	cam.global_position = v[2]
 	cam.look_at(v[3])
-	_wait = 2.5 if i == 0 else 1.2
+	if not _running:
+		_wait = 2.5 if i == 0 else 1.2
+	_running = false
 
 
 func _process(delta: float) -> void:
