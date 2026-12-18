@@ -28,9 +28,6 @@ func _ready() -> void:
 	Engine.physics_ticks_per_second = 150
 	Engine.max_physics_steps_per_frame = 40
 	_start_day = Clock.day()
-	co.payment_requested.connect(func(_t: int, _c: bool, _g: int) -> void:
-		_served += 1
-		co.call_deferred("complete_payment", 0))
 	Population.customer_due.connect(func(_v: Dictionary) -> void: _spawned += 1)
 	Economy.day_report_ready.connect(_report)
 	Clock.store_closed.connect(func() -> void: print("[bot] store closed at ", Clock.format_time(), " in_store=", Population.in_store))
@@ -44,6 +41,9 @@ func _process(_d: float) -> void:
 	# scan everything on the belt like a cashier would
 	if co._serving != null and not co._belt_items.is_empty():
 		co._scan(co._belt_items[0])
+	elif co._serving != null and co._paying:
+		_served += 1
+		co.complete_payment(0)
 	_max_in_store = maxi(_max_in_store, Population.in_store)
 	# once closed and empty, sleep through to the next morning
 	if not Clock.is_open() and Clock.hour() >= 22 and Population.in_store == 0 and not Clock.sleeping:
