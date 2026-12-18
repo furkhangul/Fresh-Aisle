@@ -7,6 +7,8 @@ signal new_game_requested
 signal continue_requested
 signal quit_to_menu_requested
 
+## Save slot; test runs use 9 so they never touch the player's save.
+static var slot := 0
 var hud: HUD
 var player: Player
 var _stack: Array[Control] = []
@@ -218,7 +220,7 @@ func open_pause() -> void:
 
 
 func _save() -> void:
-	if SaveGame.save_game(0):
+	if SaveGame.save_game(UIRoot.slot):
 		hud.toast("Game saved.", UIKit.GREEN, 2.0)
 	else:
 		hud.toast("Could not save the game!", UIKit.RED, 4.0)
@@ -315,7 +317,7 @@ func open_day_report(r: Dictionary) -> void:
 		body.add_child(tl)
 	body.add_child(UIKit.button("Start the next day  →", func() -> void:
 		pop()
-		SaveGame.save_game(0)))
+		SaveGame.save_game(UIRoot.slot)))
 	Sfx.play("receipt_print", Vector3.INF, -8.0, 0.0)
 	push(w["root"], true)
 
@@ -369,10 +371,10 @@ func show_main_menu() -> void:
 	sub.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
 	col.add_child(sub)
 	col.add_child(Control.new())
-	if SaveGame.has_save(0):
+	if SaveGame.has_save(UIRoot.slot):
 		col.add_child(_menu_btn("Continue", func() -> void: continue_requested.emit()))
 	col.add_child(_menu_btn("New store", func() -> void:
-		if SaveGame.has_save(0):
+		if SaveGame.has_save(UIRoot.slot):
 			_confirm("Start over? Your current store will be replaced when you next save.", func() -> void: new_game_requested.emit())
 		else:
 			new_game_requested.emit()))

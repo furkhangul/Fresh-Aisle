@@ -16,6 +16,9 @@ var _tut := 0          # 0 = off; 1..5 first-day hints
 
 func _ready() -> void:
 	InputSetup.setup()
+	var args := Array(OS.get_cmdline_user_args())
+	if args.has("--bot") or args.has("--itest") or args.any(func(a: String) -> bool: return a.begins_with("--shots")):
+		UIRoot.slot = 9
 	sfx = Sfx.new()
 	sfx.name = "Sfx"
 	add_child(sfx)
@@ -61,6 +64,8 @@ func _ready() -> void:
 		_new_game()
 		if OS.get_cmdline_user_args().has("--bot"):
 			add_child(DebugBot.new().setup(self, co))
+		if OS.get_cmdline_user_args().has("--itest"):
+			add_child(InteractionTest.new().setup(self))
 		for a in OS.get_cmdline_user_args():
 			if a.begins_with("--shots="):
 				add_child(ShotTool.new().setup(self, a.substr(8)))
@@ -122,7 +127,7 @@ func _new_game() -> void:
 	ui.hud.toast("Welcome to Fresh Aisle! You have %s and a half-empty store. Doors open at 08:00." % Money.fmt(Economy.cash_cents), UIKit.GREEN, 7.0)
 	_hint("Cases are waiting on the pallet behind you. Look at one and press [E] to pick it up.")
 	_tut = 1
-	SaveGame.save_game(0)
+	SaveGame.save_game(UIRoot.slot)
 
 
 func _continue() -> void:
@@ -130,7 +135,7 @@ func _continue() -> void:
 	_drop_carried()
 	Sim.new_game(1)
 	_register_fixtures()
-	if not SaveGame.load_game(0):
+	if not SaveGame.load_game(UIRoot.slot):
 		ui.hud.toast("The save file could not be read. Starting a new store.", UIKit.RED, 6.0)
 		_new_game()
 		return
