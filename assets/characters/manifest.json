@@ -1,0 +1,19 @@
+{
+  "models": [
+    "res://assets/characters/customer_01_maya.glb",
+    "res://assets/characters/customer_02_marcus.glb",
+    "res://assets/characters/customer_03_elena.glb",
+    "res://assets/characters/customer_04_arthur.glb",
+    "res://assets/characters/customer_05_dorothy.glb",
+    "res://assets/characters/customer_06_kenji.glb",
+    "res://assets/characters/customer_07_sofia.glb",
+    "res://assets/characters/customer_08_viktor.glb"
+  ],
+  "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "pick": "pick",
+    "talk": "talk"
+  },
+  "height_m": 1.75
+}
