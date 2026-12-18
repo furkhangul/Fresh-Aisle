@@ -1,0 +1,94 @@
+extends Node
+## Prices change at week and season boundaries. Demand also reflects today's events.
+
+const Demand := preload("res://scripts/sim/demand_model.gd")
+const Inflation := preload("res://scripts/sim/inflation_model.gd")
+
+var inflation_index: float
+var _previous: float
+var _rate: float
+var _cfg: Dictionary
+
+
+func _ready() -> void:
+	Clock.hour_changed.connect(_on_hour)
+
+
+func reset_new_game() -> void:
+	_cfg = Sim.config.market
+	inflation_index = 1.0
+	_previous = 1.0
+	_rate = (_cfg.weekly_min + _cfg.weekly_max) / 2.0
+
+
+func _on_hour(hour: int) -> void:
+	if hour == 0 and Clock.weekday() == 0:
+		_previous = inflation_index
+		_rate = Inflation.next_rate(_rate, Sim.rng("inflation"), _cfg)
+		inflation_index *= 1.0 + _rate
+
+
+func _factor(p: Dictionary, index: float, season: int) -> float:
+	return Inflation.factor(index, p.season[season], _cfg)
+
+
+func reference_price(id: String) -> int:
+	var p := Catalog.get_product(id)
+	return Inflation.retail(p.base_price * _factor(p, inflation_index, Clock.season()))
+
+
+func unit_cost(id: String) -> int:
+	var p := Catalog.get_product(id)
+	return maxi(1, roundi(p.cost * _factor(p, inflation_index, Clock.season())))
+
+
+func case_cost(id: String) -> int:
+	return unit_cost(id) * Catalog.get_product(id).case_units
+
+
+func cost_trend(id: String) -> int:
+	if Clock.day() <= 7:
+		return 0
+	var season := (Clock.day() - 8) / int(Sim.config.clock.season_days) % 4
+	var p := Catalog.get_product(id)
+	return signi(unit_cost(id) - maxi(1, roundi(p.cost * _factor(p, _previous, season))))
+
+
+func active_events() -> Array[Dictionary]:
+	var result: Array[Dictionary] = [Sim.events.get(Weather.today().kind, {})]
+	for key: String in ["fair", "lights"]:
+		var e: Dictionary = Sim.events[key]
+		if e.season == Clock.season() and e.day == Clock.day_of_season():
+			result.append(e)
+	return result
+
+
+func demand_multiplier(id: String) -> float:
+	return Demand.multiplier(Catalog.get_product(id), Clock.season(), active_events())
+
+
+func will_buy(visit: Dictionary, id: String, shelf_price: int, days_to_expiry: int) -> bool:
+	var ref := reference_price(id)
+	if not Demand.eligible(shelf_price, ref, days_to_expiry, _cfg):
+		return false
+	var chance := Demand.probability(float(shelf_price) / ref, visit.price_sensitivity,
+		visit.get("popularity_mod", 1.0), _cfg)
+	return Sim.rng("purchases").randf() < chance
+
+
+func news() -> PackedStringArray:
+	var lines := PackedStringArray(["Price index %.2f%%" % (inflation_index * 100.0)])
+	for event: Dictionary in active_events():
+		if event.has("name"):
+			lines.append(event.name)
+	return lines
+
+
+func to_save() -> Dictionary:
+	return {"index": inflation_index, "previous": _previous, "rate": _rate}
+
+
+func from_save(d: Dictionary) -> void:
+	inflation_index = d.index
+	_previous = d.previous
+	_rate = d.rate
