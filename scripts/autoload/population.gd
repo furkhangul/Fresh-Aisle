@@ -19,12 +19,15 @@ var _profiles: Array
 var _names: Dictionary
 var _cfg: Dictionary
 var _feedback: Dictionary
+var _month_stars: float
+var _month_days: int
 
 
 func _ready() -> void:
 	Clock.day_started.connect(_plan)
 	Clock.minute_tick.connect(_tick)
 	Clock.store_closed.connect(_close)
+	Clock.day_ended.connect(_sample_stars)
 
 
 func reset_new_game() -> void:
@@ -34,6 +37,8 @@ func reset_new_game() -> void:
 	_names = Sim.read_data("names")
 	max_in_store = _cfg.max_in_store
 	in_store = 0
+	_month_stars = 0.0
+	_month_days = 0
 	_homes.clear()
 	_active.clear()
 	_offered.clear()
@@ -65,8 +70,16 @@ func _plan(day: int) -> void:
 		Clock.closing_minute_of_day(day), traffic, _cfg, Sim.rng("schedule"))
 
 
+func _sample_stars(_day: int) -> void:
+	_month_stars += Reputation.stars
+	_month_days += 1
+
+
 func _grow() -> void:
-	var rate := lerpf(_cfg.growth[0], _cfg.growth[1], Reputation.stars / 5.0)
+	var average := _month_stars / _month_days if _month_days > 0 else Reputation.stars
+	_month_stars = 0.0
+	_month_days = 0
+	var rate := lerpf(_cfg.growth[0], _cfg.growth[1], average / 5.0)
 	var change := roundi(rate * _people.size())
 	if change > 0:
 		_people.append_array(Generator.generate(change, _people.size(), _names, _profiles, _cfg,
@@ -144,12 +157,13 @@ func report_visit(visit_id: String, outcome: Dictionary) -> void:
 		var ids: PackedStringArray = outcome.missing if not outcome.missing.is_empty() else outcome.too_expensive
 		var item: String = "" if ids.is_empty() else Catalog.get_product(ids[0]).get("name", ids[0])
 		Reputation.add_review({"day": Clock.day(), "minute": Clock.minutes, "name": visit.name,
-			"stars": maxi(1, roundi(score * 5.0)), "text": Writer.write(outcome, score, item, rng)})
+			"stars": maxi(1, roundi(score * 5.0)), "text": Writer.write(outcome, score, item, rng, _feedback)})
 
 
 func to_save() -> Dictionary:
 	return {"people": _people, "homes": _homes, "queue": _queue, "active": _active,
-		"offered": _offered, "limit": max_in_store}.duplicate(true)
+		"offered": _offered, "limit": max_in_store, "month_stars": _month_stars,
+		"month_days": _month_days}.duplicate(true)
 
 
 func from_save(d: Dictionary) -> void:
@@ -159,4 +173,6 @@ func from_save(d: Dictionary) -> void:
 	_active = d.active.duplicate(true)
 	_offered = d.offered.duplicate(true)
 	in_store = _active.size()
+	_month_days = d.month_days
+	_month_stars = d.month_stars
 	max_in_store = d.limit

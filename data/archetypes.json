@@ -1,9 +1,79 @@
 [
-  {"name": "Student", "price_sensitivity": 10, "budget": [3500, 7000], "patience": [3, 6], "cash": 0.6, "frequency": [2, 4], "basket_size": [3, 5], "hours": [1, 1, 2, 3, 6, 5, 3, 4, 5, 7, 8, 9, 8, 6], "basket": {"dry": 3, "snacks": 5, "drinks": 4, "dairy": 2, "frozen": 3, "produce": 1, "bakery": 2, "household": 1}},
-  {"name": "Young worker", "price_sensitivity": 4, "budget": [6000, 12000], "patience": [3, 5], "cash": 0.6, "frequency": [2, 4], "basket_size": [3, 6], "hours": [5, 3, 1, 1, 5, 4, 1, 2, 4, 9, 10, 7, 4, 2], "basket": {"dry": 4, "snacks": 3, "drinks": 4, "dairy": 3, "frozen": 3, "produce": 3, "bakery": 2, "household": 1}},
-  {"name": "Family", "price_sensitivity": 6, "budget": [10000, 20000], "patience": [5, 8], "cash": 0.6, "frequency": [2, 3], "basket_size": [6, 10], "hours": [2, 4, 6, 5, 4, 3, 3, 5, 7, 10, 9, 6, 3, 1], "basket": {"dry": 7, "snacks": 3, "drinks": 3, "dairy": 5, "frozen": 3, "produce": 6, "bakery": 4, "household": 3}},
-  {"name": "Retiree", "price_sensitivity": 7, "budget": [4500, 9500], "patience": [6, 9], "cash": 0.8, "frequency": [2, 4], "basket_size": [3, 5], "hours": [6, 9, 10, 8, 5, 3, 5, 6, 4, 2, 1, 1, 1, 1], "basket": {"dry": 5, "snacks": 1, "drinks": 2, "dairy": 4, "frozen": 1, "produce": 6, "bakery": 3, "household": 2}},
-  {"name": "Bargain hunter", "price_sensitivity": 9, "budget": [5000, 11000], "patience": [4, 8], "cash": 0.6, "frequency": [2, 4], "basket_size": [4, 7], "hours": [9, 7, 6, 4, 4, 4, 4, 4, 5, 6, 5, 5, 7, 9], "basket": {"dry": 6, "snacks": 4, "drinks": 3, "dairy": 3, "frozen": 3, "produce": 3, "bakery": 2, "household": 3}},
-  {"name": "Health-conscious", "price_sensitivity": 3, "budget": [7500, 15000], "patience": [4, 7], "cash": 0.6, "frequency": [2, 4], "basket_size": [4, 7], "hours": [6, 5, 3, 3, 5, 5, 4, 3, 6, 8, 8, 5, 3, 2], "basket": {"dry": 4, "snacks": 1, "drinks": 3, "dairy": 4, "frozen": 1, "produce": 9, "bakery": 2, "household": 1}},
-  {"name": "Night-shift", "price_sensitivity": 5, "budget": [5500, 11000], "patience": [3, 6], "cash": 0.6, "frequency": [2, 4], "basket_size": [3, 6], "hours": [10, 7, 3, 1, 1, 1, 2, 2, 3, 3, 5, 6, 8, 10], "basket": {"dry": 3, "snacks": 4, "drinks": 6, "dairy": 2, "frozen": 4, "produce": 1, "bakery": 2, "household": 1}}
+  {
+    "name": "Student",
+    "price_sensitivity": 10,
+    "budget": [3500, 7000],
+    "patience": [3, 6],
+    "cash": 0.6,
+    "frequency": [1, 2],
+    "basket_size": [3, 5],
+    "hours": [1, 1, 2, 3, 6, 5, 3, 4, 5, 7, 8, 9, 8, 6],
+    "basket": {"dry": 3, "snacks": 5, "drinks": 4, "dairy": 2, "frozen": 3, "produce": 1, "bakery": 2, "household": 1}
+  },
+  {
+    "name": "Young worker",
+    "price_sensitivity": 4,
+    "budget": [6000, 12000],
+    "patience": [3, 5],
+    "cash": 0.6,
+    "frequency": [1, 2],
+    "basket_size": [3, 6],
+    "hours": [5, 3, 1, 1, 5, 4, 1, 2, 4, 9, 10, 7, 4, 2],
+    "basket": {"dry": 4, "snacks": 3, "drinks": 4, "dairy": 3, "frozen": 3, "produce": 3, "bakery": 2, "household": 1}
+  },
+  {
+    "name": "Family",
+    "price_sensitivity": 6,
+    "budget": [10000, 20000],
+    "patience": [5, 8],
+    "cash": 0.6,
+    "frequency": [1, 1.5],
+    "basket_size": [6, 10],
+    "hours": [2, 4, 6, 5, 4, 3, 3, 5, 7, 10, 9, 6, 3, 1],
+    "basket": {"dry": 7, "snacks": 3, "drinks": 3, "dairy": 5, "frozen": 3, "produce": 6, "bakery": 4, "household": 3}
+  },
+  {
+    "name": "Retiree",
+    "price_sensitivity": 7,
+    "budget": [4500, 9500],
+    "patience": [6, 9],
+    "cash": 0.8,
+    "frequency": [1.5, 2.5],
+    "basket_size": [3, 5],
+    "hours": [6, 9, 10, 8, 5, 3, 5, 6, 4, 2, 1, 1, 1, 1],
+    "basket": {"dry": 5, "snacks": 1, "drinks": 2, "dairy": 4, "frozen": 1, "produce": 6, "bakery": 3, "household": 2}
+  },
+  {
+    "name": "Bargain hunter",
+    "price_sensitivity": 9,
+    "budget": [5000, 11000],
+    "patience": [4, 8],
+    "cash": 0.6,
+    "frequency": [1, 2],
+    "basket_size": [4, 7],
+    "hours": [9, 7, 6, 4, 4, 4, 4, 4, 5, 6, 5, 5, 7, 9],
+    "basket": {"dry": 6, "snacks": 4, "drinks": 3, "dairy": 3, "frozen": 3, "produce": 3, "bakery": 2, "household": 3}
+  },
+  {
+    "name": "Health-conscious",
+    "price_sensitivity": 3,
+    "budget": [7500, 15000],
+    "patience": [4, 7],
+    "cash": 0.6,
+    "frequency": [1, 2],
+    "basket_size": [4, 7],
+    "hours": [6, 5, 3, 3, 5, 5, 4, 3, 6, 8, 8, 5, 3, 2],
+    "basket": {"dry": 4, "snacks": 1, "drinks": 3, "dairy": 4, "frozen": 1, "produce": 9, "bakery": 2, "household": 1}
+  },
+  {
+    "name": "Night-shift",
+    "price_sensitivity": 5,
+    "budget": [5500, 11000],
+    "patience": [3, 6],
+    "cash": 0.6,
+    "frequency": [1, 2],
+    "basket_size": [3, 6],
+    "hours": [10, 7, 3, 1, 1, 1, 2, 2, 3, 3, 5, 6, 8, 10],
+    "basket": {"dry": 3, "snacks": 4, "drinks": 6, "dairy": 2, "frozen": 4, "produce": 1, "bakery": 2, "household": 1}
+  }
 ]

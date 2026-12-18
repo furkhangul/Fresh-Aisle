@@ -41,15 +41,16 @@ const TEMPLATES := {
 }
 
 
-static func write(outcome: Dictionary, score: float, item: String, rng: RandomNumberGenerator) -> String:
-	var kind := "happy" if score >= 0.85 else "ordinary"
+static func write(outcome: Dictionary, score: float, item: String, rng: RandomNumberGenerator,
+		cfg: Dictionary) -> String:
+	var kind := "happy" if score >= cfg.review_positive else "ordinary"
 	if outcome.change_error < 0:
 		kind = "change"
 	elif outcome.expired_seen > 0:
 		kind = "expired"
-	elif outcome.left_angry or outcome.queue_minutes > 5.0:
+	elif outcome.left_angry or outcome.queue_minutes > cfg.review_queue:
 		kind = "queue"
-	elif outcome.cleanliness < 0.5:
+	elif outcome.cleanliness < cfg.review_dirty:
 		kind = "dirty"
 	elif not outcome.missing.is_empty():
 		kind = "missing"
