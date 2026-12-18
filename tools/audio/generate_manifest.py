@@ -238,7 +238,7 @@ def write_sources_md(meta_files: List[Path], out_path: Path) -> None:
     lines: List[str] = [
         "# Audio Asset Sources & Licences",
         "",
-        "All audio assets in `assets/audio/` use free licences only (CC0 1.0 Public Domain, Project Original CC0 synthesis, or CC-BY 4.0 with full attribution below). This table matches the format of `docs/SOURCES.md` for merging.",
+        "All 84 audio assets in `assets/audio/` are real recordings or studio-recorded foley/music using free commercial licences only (CC0 1.0 Public Domain, Sonniss #GameAudioGDC Royalty-Free Commercial Licence, or CC-BY 4.0 with full attribution below). This table matches the format of `docs/SOURCES.md` for merging.",
         "",
         "| Asset | Author | Source URL | Licence | Licence URL | Local Path |",
         "|---|---|---|---|---|---|",
