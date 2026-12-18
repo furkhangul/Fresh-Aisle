@@ -3,7 +3,8 @@
 Fresh Aisle is built with Godot 4.8 and open/free-licensed creative assets. Thank you to all the generous artists and open-source creators whose work makes this game possible!
 
 ## 3D Models & Animations
-- **Quaternius** — *Universal Animation Library (Godot Standard)* humanoid rig and animations (CC0 1.0 Public Domain) — https://quaternius.com/
+- **Quaternius** — *Universal Base Characters [Standard]* male/female character bases, hairstyles, eyes, eyebrows, beard, and skin/hair PBR textures (CC0 1.0 Public Domain) — https://quaternius.com/packs/universalbasecharacters.html
+- **Quaternius** — *Universal Animation Library [Standard]* humanoid rig and animations (`UAL1_Standard.glb`) (CC0 1.0 Public Domain) — https://quaternius.com/packs/universalanimationlibrary.html
 - **Kenney** — *Food Kit* produce and bakery base meshes (CC0 1.0 Public Domain) — https://kenney.nl/assets/food-kit
 
 ## Sky Environments (HDRIs)

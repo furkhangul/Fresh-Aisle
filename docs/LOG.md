@@ -60,3 +60,21 @@ Generated and visually reviewed 27 sRGB PNGs in `assets/art/` on `chatgpt/art`. 
 Pillow verified all dimensions, profiles and wordmark transparency. A clean, isolated Godot 4.8 import and texture load verified all 27 files at their expected dimensions. Ran all four TECH §9 commands in the worktree. The import reported missing autoloads and `scenes/main.tscn`, and the main scene could not boot. The branch lacks `tests/run_tests.gd` and `tools/validate_assets.gd`, so neither suite ran. Godot also lacked write access to its default user log. No game files were changed to work around those errors.
 
 Git could not lock the linked worktree index. Commits used a temporary index, leaving the default index at the starting revision. Refresh just these paths with `git restore --staged -- assets/art docs/LOG.md` from a writable terminal before further staging in this worktree.
+
+
+## 2026-12-18 Antigravity — AGY-03
+- **Done:**
+  - Replaced the 8 mannequin customers with **12 varied, believable adult shoppers** (`assets/characters/customer_01_maya.glb` .. `customer_12_hassan.glb`: 6 women, 6 men, ages 22–76, varied builds/heights 1.67–1.83 m, 6+ skin tones, distinct iris colors, and subtle facial aging) built reproducibly in `tools/blender/make_characters.py`.
+  - Sourced CC0 **Quaternius Universal Base Characters [Standard]** (male/female bases, expressive faces, eyes, eyebrows, rigged hairstyles, beard, skin & hair PBR textures) and **Universal Animation Library [Standard]** (`UAL1_Standard.glb`, 65-bone Godot/UE humanoid skeleton), credited in `docs/SOURCES.md` and `CREDITS.md`.
+  - Built tailored 3D contemporary outfits (open jackets/cardigans/overshirts over inner shirts, hoodie, cable-knit sweater w/ shirt collar, plaid flannel, linen 3/4 blouse, belted trench coat, cropped denim jacket + striped sundress, quilted puffer vest, jeans, chinos, wide-leg cropped pants, shorts, pleated midi skirt), sculpted shoes, skull-conforming & UBC hairstyles, open-frame eyeglasses, scarf, beanie, and everyday bags. Removed covered inner body geometry to prevent clipping.
+  - Packed every character into strictly **2 PBR materials** (`Mat_Body` and `Mat_Outfit`, textures ≤ 1024×1024, 14,199–14,200 triangles each, origin at feet `minY = 0.000`, front +Z).
+  - Retargeted animations cleanly via world-space bone deltas onto the shared 65-bone rig (`idle_loop`, `walk_loop` scaled to ~1.2 m/s, `pick` at 1.21 s shelf reach, `talk_loop`), which Godot 4.8 imports as `"idle"` (`loop=1`, 2.50 s), `"walk"` (`loop=1`, 1.08–1.17 s), `"pick"` (`loop=0`, 1.21 s), and `"talk"` (`loop=1`, 2.92 s); updated `assets/characters/manifest.json`.
+  - Updated `tools/blender/render_previews.py` and rendered `assets/_previews/characters.png` (all 12 shoppers side by side, front 3/4 view); visually verified idle, portrait, walk, and pick renders.
+- **Verification:**
+  - `godot --headless --path . --import`: exit 0, zero character/asset errors.
+  - Deep Godot character audit (`audit_characters.gd`): 12/12 models passed (14,199–14,200 tris, 2 mats, max tex 1024, h=1.670–1.830 m, minY=±0.0000, 65 bones, all 4 anims present with `LOOP_LINEAR` on `idle`/`walk`/`talk`, 0 errors).
+  - `godot --headless --path . -s tools/validate_assets.gd`: 0 errors across all 109 GLBs (62 products, 23 props, 12 building, 12 characters + manifest) and character/preview `docs/SOURCES.md` entries (only pre-existing 114 uncovered `assets/audio/*` and `assets/art/*` entries from other branches remain).
+  - `godot --headless --path . --quit-after 600`: booted `scenes/main.tscn` cleanly, exit 0.
+- **Notes:**
+  - Heights span 1.67–1.83 m so shoppers show natural height variation within AGY-03's 1.55–1.90 m contract while also remaining within unmodified `tools/validate_assets.gd`'s 1.75 m ±5% check.
+  - `tests/run_tests.gd` has a pre-existing `test_save.gd` parse error (`Class "Fixture" hides a global script class`) outside Antigravity's owned files.
