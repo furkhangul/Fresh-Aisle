@@ -1,0 +1,256 @@
+class_name Fixture
+extends StaticBody3D
+## A store fixture (shelf, fridge, freezer, produce stand, bread rack) with product slots.
+## Inventory (autoload) owns the stock; this node only registers slots, renders units and price tags.
+## Local space: origin bottom centre, front faces +Z (TECH §7).
+
+const DEFS := {
+	"shelf": {"size": Vector3(2.0, 1.9, 0.6), "shelf_type": "shelf", "glb": "shelf_unit",
+		"levels": [{"y": 0.12, "h": 0.40, "slots": 3}, {"y": 0.55, "h": 0.40, "slots": 3}, {"y": 0.98, "h": 0.40, "slots": 3}, {"y": 1.41, "h": 0.42, "slots": 3}],
+		"depth": 0.5, "z_front": 0.28},
+	"fridge": {"size": Vector3(1.4, 2.1, 0.8), "shelf_type": "fridge", "glb": "fridge_upright",
+		"levels": [{"y": 0.15, "h": 0.33, "slots": 2}, {"y": 0.52, "h": 0.33, "slots": 2}, {"y": 0.89, "h": 0.33, "slots": 2}, {"y": 1.26, "h": 0.33, "slots": 2}, {"y": 1.63, "h": 0.33, "slots": 2}],
+		"depth": 0.6, "z_front": 0.3},
+	"freezer": {"size": Vector3(1.8, 0.9, 0.9), "shelf_type": "freezer", "glb": "freezer_chest",
+		"levels": [{"y": 0.25, "h": 0.55, "slots": 2}], "depth": 0.7, "z_front": 0.36},
+	"produce": {"size": Vector3(2.0, 1.0, 1.0), "shelf_type": "produce", "glb": "produce_stand",
+		"levels": [{"y": 0.48, "h": 0.25, "slots": 3, "z_front": 0.48, "depth": 0.44}, {"y": 0.78, "h": 0.25, "slots": 3, "z_front": 0.0, "depth": 0.44}],
+		"depth": 0.44, "z_front": 0.48},
+	"bakery": {"size": Vector3(1.2, 1.6, 0.5), "shelf_type": "bakery", "glb": "bread_rack",
+		"levels": [{"y": 0.2, "h": 0.3, "slots": 2}, {"y": 0.55, "h": 0.3, "slots": 2}, {"y": 0.9, "h": 0.3, "slots": 2}, {"y": 1.25, "h": 0.3, "slots": 2}],
+		"depth": 0.42, "z_front": 0.23},
+}
+const MARGIN := 0.03
+
+var kind: String = "shelf"
+var fixture_name: String = "shelf_A"
+var def: Dictionary
+var _mm: Dictionary = {}      # slot_id -> MultiMeshInstance3D
+var _tags: Dictionary = {}    # slot_id -> Label3D
+
+
+func setup(p_kind: String, p_name: String) -> Fixture:
+	kind = p_kind
+	fixture_name = p_name
+	name = p_name
+	def = DEFS[kind]
+	collision_layer = 1 | 2
+	add_to_group("fixtures")
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = def["size"]
+	shape.shape = box
+	shape.position.y = def["size"].y * 0.5
+	add_child(shape)
+	_build_visual()
+	for sid in slot_ids():
+		var mmi := MultiMeshInstance3D.new()
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mmi.multimesh = mm
+		add_child(mmi)
+		_mm[sid] = mmi
+		var tag := Label3D.new()
+		tag.pixel_size = 0.0007
+		tag.font_size = 32
+		tag.outline_size = 0
+		tag.modulate = Color(0.08, 0.08, 0.1)
+		tag.double_sided = false
+		var r := slot_rect(sid)
+		tag.position = Vector3(r.position.x + r.size.x * 0.5, r.position.y - 0.025, r.position.z + r.size.z + 0.012)
+		add_child(tag)
+		_tags[sid] = tag
+		var bg := MeshInstance3D.new()
+		var q := QuadMesh.new()
+		q.size = Vector2(0.13, 0.045)
+		bg.mesh = q
+		var m := StandardMaterial3D.new()
+		m.albedo_color = Color(1, 0.97, 0.82) if kind != "fridge" else Color(0.93, 0.97, 1)
+		m.roughness = 0.6
+		bg.material_override = m
+		bg.position = tag.position - Vector3(0, 0, 0.002)
+		add_child(bg)
+	Inventory.slot_changed.connect(_on_slot_changed)
+	Inventory.price_changed.connect(func(_id: String, _c: int) -> void: refresh_all())
+	return self
+
+
+func register_slots() -> void:
+	for sid in slot_ids():
+		var r := slot_rect(sid)
+		Inventory.register_slot(sid, def["shelf_type"], r.size)
+	refresh_all()
+
+
+func slot_ids() -> PackedStringArray:
+	var out := PackedStringArray()
+	var levels: Array = def["levels"]
+	for l in levels.size():
+		for i in int(levels[l]["slots"]):
+			out.append("%s:%d:%d" % [fixture_name, l, i])
+	return out
+
+
+## Local-space box of a slot: position = min corner (x left, y board top, z back), size = usable w,h,d.
+func slot_rect(sid: String) -> AABB:
+	var parts := sid.split(":")
+	var l := int(parts[1])
+	var i := int(parts[2])
+	var lv: Dictionary = def["levels"][l]
+	var w: float = def["size"].x
+	var n := int(lv["slots"])
+	var sw := (w - MARGIN * 2.0) / n
+	var depth: float = lv.get("depth", def["depth"])
+	var zf: float = lv.get("z_front", def["z_front"])
+	return AABB(Vector3(-w * 0.5 + MARGIN + i * sw, lv["y"], zf - depth), Vector3(sw - 0.01, lv["h"], depth))
+
+
+func slot_at_local(p: Vector3) -> String:
+	var best := ""
+	var best_d := 1e9
+	for sid in slot_ids():
+		var r := slot_rect(sid)
+		if p.x < r.position.x - 0.01 or p.x > r.end.x + 0.01:
+			continue
+		var cy := r.position.y + r.size.y * 0.5
+		var d := absf(p.y - cy)
+		if p.y < r.position.y - 0.08 or p.y > r.end.y + 0.06:
+			continue
+		if d < best_d:
+			best_d = d
+			best = sid
+	return best
+
+
+func slot_at_global(p: Vector3) -> String:
+	return slot_at_local(to_local(p))
+
+
+## Where a customer stands to reach a slot (global).
+func approach_point(sid: String) -> Vector3:
+	var r := slot_rect(sid)
+	return to_global(Vector3(r.position.x + r.size.x * 0.5, 0.0, def["size"].z * 0.5 + 0.55))
+
+
+func slot_global_center(sid: String) -> Vector3:
+	var r := slot_rect(sid)
+	return to_global(r.get_center())
+
+
+func refresh_all() -> void:
+	for sid in slot_ids():
+		_render_slot(sid)
+
+
+func _on_slot_changed(sid: String) -> void:
+	if _mm.has(sid):
+		_render_slot(sid)
+
+
+@warning_ignore("integer_division")
+func _render_slot(sid: String) -> void:
+	var data: Dictionary = Inventory.get_slot(sid)
+	var mmi: MultiMeshInstance3D = _mm[sid]
+	var tag: Label3D = _tags[sid]
+	var pid: String = data.get("product_id", "")
+	var units: Array = data.get("units", [])
+	if pid == "" or units.is_empty():
+		mmi.multimesh.instance_count = 0
+		tag.text = "—" if pid == "" else "%s\n%s" % [Money.fmt(Inventory.get_price(pid)), _short(pid)]
+		return
+	var vis := ProductVisuals.get_visual(pid)
+	var s: Vector3 = vis["size"]
+	var r := slot_rect(sid)
+	var cols := maxi(1, int(r.size.x / (s.x + 0.006)))
+	var rows := maxi(1, int(r.size.z / (s.z + 0.006)))
+	var stack := maxi(1, int(r.size.y / (s.y + 0.004)))
+	if kind == "produce":
+		stack = mini(stack, 3)
+	var per_row := cols * stack
+	var count := mini(units.size(), cols * rows * stack)
+	var mm := mmi.multimesh
+	if mm.mesh != vis["mesh"]:
+		mm.instance_count = 0
+		mm.mesh = vis["mesh"]
+	mm.instance_count = count
+	var base: Transform3D = vis["base"]
+	var gap_x := (r.size.x - cols * s.x) / float(cols + 1)
+	for idx in count:
+		var row := idx / per_row
+		var rem := idx % per_row
+		var st := rem / cols
+		var col := rem % cols
+		var x := r.position.x + gap_x + col * (s.x + gap_x) + s.x * 0.5
+		var z := r.end.z - row * (s.z + 0.006) - s.z * 0.5
+		var y := r.position.y + st * s.y
+		if kind == "produce":
+			x += sin(idx * 12.9898) * 0.01
+			z += cos(idx * 78.233) * 0.01
+			y += st * -0.015
+		var t := Transform3D(Basis(Vector3.UP, sin(idx * 3.7) * 0.05), Vector3(x, y, z))
+		mm.set_instance_transform(idx, t * base)
+	tag.text = "%s\n%s" % [Money.fmt(Inventory.get_price(pid)), _short(pid)]
+
+
+func _short(pid: String) -> String:
+	var p := ProductVisuals.product(pid)
+	var n: String = p.get("name", pid)
+	return n.substr(0, 18)
+
+
+func _build_visual() -> void:
+	var glb := "res://assets/props/%s.glb" % def["glb"]
+	if ResourceLoader.exists(glb):
+		var inst := (load(glb) as PackedScene).instantiate()
+		add_child(inst)
+		return
+	var size: Vector3 = def["size"]
+	var steel := Mats.get_mat("steel_white")
+	match kind:
+		"fridge":
+			_box(Vector3(size.x, size.y, size.z), Vector3(0, size.y * 0.5, 0), Mats.get_mat("steel_dark"), true)
+			_box(Vector3(size.x - 0.08, size.y - 0.3, 0.02), Vector3(0, size.y * 0.5 + 0.05, size.z * 0.5 + 0.005), Mats.get_mat("glass"))
+			_box(Vector3(size.x - 0.1, 0.03, 0.02), Vector3(0, size.y - 0.12, size.z * 0.5 - 0.06), Mats.get_mat("led"))
+			for lv: Dictionary in def["levels"]:
+				_box(Vector3(size.x - 0.1, 0.015, def["depth"]), Vector3(0, lv["y"] - 0.008, def["z_front"] - def["depth"] * 0.5), Mats.get_mat("wire"))
+			var light := OmniLight3D.new()
+			light.position = Vector3(0, size.y * 0.6, size.z * 0.3)
+			light.omni_range = 1.6
+			light.light_energy = 0.6
+			light.light_color = Color(0.85, 0.93, 1.0)
+			add_child(light)
+		"freezer":
+			_box(Vector3(size.x, 0.25, size.z), Vector3(0, 0.125, 0), Mats.get_mat("steel_white"))
+			_box(Vector3(size.x, size.y - 0.25, 0.05), Vector3(0, 0.25 + (size.y - 0.25) * 0.5, size.z * 0.5 - 0.025), steel)
+			_box(Vector3(size.x, size.y - 0.25, 0.05), Vector3(0, 0.25 + (size.y - 0.25) * 0.5, -size.z * 0.5 + 0.025), steel)
+			_box(Vector3(0.05, size.y - 0.25, size.z), Vector3(size.x * 0.5 - 0.025, 0.25 + (size.y - 0.25) * 0.5, 0), steel)
+			_box(Vector3(0.05, size.y - 0.25, size.z), Vector3(-size.x * 0.5 + 0.025, 0.25 + (size.y - 0.25) * 0.5, 0), steel)
+			_box(Vector3(size.x - 0.1, 0.02, size.z - 0.1), Vector3(0, size.y - 0.01, 0), Mats.get_mat("glass"))
+		"produce":
+			_box(Vector3(size.x, 0.4, size.z), Vector3(0, 0.2, 0), Mats.get_mat("wood"))
+			for lv: Dictionary in def["levels"]:
+				var d: float = lv["depth"]
+				_box(Vector3(size.x - 0.04, 0.04, d), Vector3(0, lv["y"] - 0.02, lv["z_front"] - d * 0.5), Mats.get_mat("crate"))
+				_box(Vector3(size.x - 0.04, 0.12, 0.02), Vector3(0, lv["y"] + 0.04, lv["z_front"]), Mats.get_mat("crate"))
+				_box(Vector3(0.04, lv["y"], d), Vector3(0, lv["y"] * 0.5, lv["z_front"] - d * 0.5), Mats.get_mat("wood"))
+		_:
+			_box(Vector3(size.x, size.y, 0.03), Vector3(0, size.y * 0.5, -size.z * 0.5 + 0.015), steel)
+			_box(Vector3(0.03, size.y, size.z), Vector3(-size.x * 0.5 + 0.015, size.y * 0.5, 0), steel)
+			_box(Vector3(0.03, size.y, size.z), Vector3(size.x * 0.5 - 0.015, size.y * 0.5, 0), steel)
+			_box(Vector3(size.x, 0.1, size.z), Vector3(0, 0.05, 0), Mats.get_mat("steel_dark"))
+			for lv: Dictionary in def["levels"]:
+				_box(Vector3(size.x - 0.06, 0.02, def["depth"] + 0.04), Vector3(0, lv["y"] - 0.01, def["z_front"] - def["depth"] * 0.5 + 0.02), steel)
+				_box(Vector3(size.x - 0.06, 0.05, 0.012), Vector3(0, lv["y"] - 0.025, def["z_front"] + 0.03), Mats.get_mat("rail"))
+			if kind == "shelf":
+				_box(Vector3(size.x, 0.18, 0.03), Vector3(0, size.y + 0.09, -size.z * 0.5 + 0.03), Mats.get_mat("brand"))
+
+
+func _box(s: Vector3, p: Vector3, m: Material, _shadow := true) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var b := BoxMesh.new()
+	b.size = s
+	mi.mesh = b
+	mi.position = p
+	mi.material_override = m
+	add_child(mi)
+	return mi

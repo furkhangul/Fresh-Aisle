@@ -1,0 +1,414 @@
+class_name Customer
+extends CharacterBody3D
+## An in-store shopper driven by a Population visit (TECH §3.10). Walks with a NavigationAgent3D,
+## picks products by price/expiry (Market.will_buy), queues, pays, and reports the outcome.
+
+enum S { ENTER, SHOP, BROWSE, TO_QUEUE, QUEUE, UNLOAD, WAIT_SCAN, PAY, LEAVE, DONE }
+
+static var _models: Array = []
+static var _anims: Dictionary = {}
+static var _manifest_loaded := false
+
+var visit: Dictionary
+var store: Dictionary            # refs from StoreBuilder: entry, exit, checkout, fixtures
+var state: S = S.ENTER
+var basket: Array = []           # [{product_id, price, expiry}]
+var missing := PackedStringArray()
+var too_expensive := PackedStringArray()
+var expired_seen := 0
+var _list: Array = []
+var _cur: Dictionary = {}
+var _slot := ""
+var _fixture: Fixture
+var _wait := 0.0
+var _queue_start_min := -1
+var _queue_minutes := 0.0
+var _agent: NavigationAgent3D
+var _anim: AnimationPlayer
+var _anim_names := {"idle": "", "walk": "", "pick": "", "talk": ""}
+var _bubble: Label3D
+var _stuck := 0.0
+var _last_pos := Vector3.ZERO
+var _speed := 1.2
+var _left_angry := false
+
+
+func setup(p_visit: Dictionary, p_store: Dictionary) -> Customer:
+	visit = p_visit
+	store = p_store
+	name = "Customer_%s" % str(visit.get("visit_id", randi()))
+	_speed = float(visit.get("walk_speed", 1.2))
+	for it: Dictionary in visit.get("list", []):
+		_list.append(it.duplicate())
+	collision_layer = 0
+	collision_mask = 1
+	var cs := CollisionShape3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.26
+	cap.height = 1.7
+	cs.shape = cap
+	cs.position.y = 0.85
+	add_child(cs)
+	_agent = NavigationAgent3D.new()
+	_agent.path_desired_distance = 0.45
+	_agent.target_desired_distance = 0.4
+	_agent.radius = 0.32
+	_agent.avoidance_enabled = true
+	_agent.max_speed = 1.6
+	_agent.velocity_computed.connect(_on_velocity)
+	add_child(_agent)
+	_build_body()
+	_bubble = Label3D.new()
+	_bubble.position.y = 2.05
+	_bubble.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_bubble.font_size = 40
+	_bubble.pixel_size = 0.004
+	_bubble.outline_size = 10
+	_bubble.modulate = Color(1, 1, 1, 0)
+	add_child(_bubble)
+	return self
+
+
+func _ready() -> void:
+	_go(store["entry"])
+
+
+# ---------- body & animation ----------
+func _build_body() -> void:
+	_load_manifest()
+	if not _models.is_empty():
+		var path: String = _models[abs(hash(visit.get("resident_id", 0))) % _models.size()]
+		if ResourceLoader.exists(path):
+			var m := (load(path) as PackedScene).instantiate()
+			m.rotation.y = 0.0
+			add_child(m)
+			_anim = _find_anim(m)
+			if _anim:
+				for k: String in _anim_names:
+					_anim_names[k] = _anims.get(k, "")
+				_play("idle")
+			return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(visit.get("resident_id", 0))
+	var skin := Color.from_hsv(rng.randf_range(0.03, 0.09), rng.randf_range(0.25, 0.6), rng.randf_range(0.35, 0.92))
+	var shirt := Color.from_hsv(rng.randf(), rng.randf_range(0.3, 0.7), rng.randf_range(0.35, 0.85))
+	var pants := Color.from_hsv(rng.randf_range(0.55, 0.7), rng.randf_range(0.1, 0.5), rng.randf_range(0.12, 0.45))
+	_part(CapsuleMesh.new(), Vector3(0, 1.12, 0), Vector3(0.42, 0.62, 0.3), shirt)
+	_part(CapsuleMesh.new(), Vector3(0, 0.45, 0), Vector3(0.36, 0.9, 0.26), pants)
+	_part(SphereMesh.new(), Vector3(0, 1.6, 0), Vector3(0.22, 0.26, 0.24), skin)
+	var hair := Color.from_hsv(0.08, 0.5, rng.randf_range(0.05, 0.6)) if rng.randf() > 0.2 else Color(0.85, 0.85, 0.85)
+	_part(SphereMesh.new(), Vector3(0, 1.66, 0.02), Vector3(0.235, 0.2, 0.25), hair)
+
+
+func _part(mesh: PrimitiveMesh, pos: Vector3, scl: Vector3, col: Color) -> void:
+	var mi := MeshInstance3D.new()
+	mesh.set("radius", 0.5)
+	mesh.set("height", 1.0)
+	mi.mesh = mesh
+	mi.position = pos
+	mi.scale = scl
+	var m := StandardMaterial3D.new()
+	m.albedo_color = col
+	m.roughness = 0.8
+	mi.material_override = m
+	add_child(mi)
+
+
+static func _load_manifest() -> void:
+	if _manifest_loaded:
+		return
+	_manifest_loaded = true
+	var f := FileAccess.open("res://assets/characters/manifest.json", FileAccess.READ)
+	if f == null:
+		return
+	var d: Variant = JSON.parse_string(f.get_as_text())
+	if d is Dictionary:
+		_models = (d as Dictionary).get("models", [])
+		_anims = (d as Dictionary).get("anims", {})
+
+
+func _find_anim(n: Node) -> AnimationPlayer:
+	if n is AnimationPlayer:
+		return n
+	for c in n.get_children():
+		var r := _find_anim(c)
+		if r:
+			return r
+	return null
+
+
+func _play(k: String) -> void:
+	if _anim == null:
+		return
+	var a: String = _anim_names.get(k, "")
+	if a == "" or not _anim.has_animation(a):
+		return
+	if _anim.current_animation != a:
+		_anim.play(a, 0.25)
+
+
+func say(t: String, secs: float = 2.5) -> void:
+	_bubble.text = t
+	var tw := create_tween()
+	tw.tween_property(_bubble, "modulate:a", 1.0, 0.2)
+	tw.tween_interval(secs)
+	tw.tween_property(_bubble, "modulate:a", 0.0, 0.4)
+
+
+# ---------- movement ----------
+func _go(p: Vector3) -> void:
+	_agent.target_position = p
+	_stuck = 0.0
+
+
+func _arrived() -> bool:
+	return _agent.is_navigation_finished()
+
+
+func _physics_process(delta: float) -> void:
+	if Clock.paused:
+		velocity = Vector3.ZERO
+		return
+	if not _agent.is_navigation_finished():
+		var next := _agent.get_next_path_position()
+		var dir := next - global_position
+		dir.y = 0
+		var v := dir.normalized() * _speed if dir.length() > 0.01 else Vector3.ZERO
+		_agent.velocity = v
+	else:
+		_on_velocity(Vector3.ZERO)
+	_tick(delta)
+	_stuck += delta
+	if global_position.distance_to(_last_pos) > 0.3:
+		_stuck = 0.0
+		_last_pos = global_position
+	if _stuck > 7.0 and not _agent.is_navigation_finished():
+		global_position = global_position.move_toward(_agent.target_position, 0.6)
+		_stuck = 0.0
+
+
+func _on_velocity(v: Vector3) -> void:
+	velocity = Vector3(v.x, velocity.y - 9.8 * get_physics_process_delta_time(), v.z)
+	if is_on_floor():
+		velocity.y = 0.0
+	move_and_slide()
+	var flat := Vector2(v.x, v.z)
+	if flat.length() > 0.1:
+		rotation.y = lerp_angle(rotation.y, atan2(v.x, v.z), 0.15)
+		_play("walk")
+	elif state != S.BROWSE:
+		_play("idle")
+
+
+# ---------- behaviour ----------
+func _tick(delta: float) -> void:
+	match state:
+		S.ENTER:
+			if _arrived():
+				Sfx.play("door_chime", global_position, -8.0, 0.0)
+				state = S.SHOP
+				_next_item()
+		S.SHOP:
+			if _arrived():
+				state = S.BROWSE
+				_wait = randf_range(1.0, 2.4)
+				if _fixture:
+					var c := _fixture.slot_global_center(_slot)
+					rotation.y = atan2(c.x - global_position.x, c.z - global_position.z)
+		S.BROWSE:
+			_wait -= delta
+			if _wait <= 0.6:
+				_play("pick")
+			if _wait <= 0.0:
+				_pick_current()
+				_next_item()
+		S.TO_QUEUE, S.QUEUE:
+			_update_queue()
+		S.UNLOAD:
+			if _arrived():
+				var co: CheckoutCounter = store["checkout"]
+				if co.position_in_queue(self) == 0:
+					co.start_unload(self, basket)
+					state = S.WAIT_SCAN
+					_queue_minutes = float(Clock.minutes - _queue_start_min)
+			_check_patience()
+		S.WAIT_SCAN:
+			_check_patience()
+		S.PAY:
+			pass
+		S.LEAVE:
+			if _arrived():
+				state = S.DONE
+				queue_free()
+
+
+func _next_item() -> void:
+	while not _list.is_empty():
+		_cur = _list.pop_front()
+		var pid: String = _cur["product_id"]
+		var best := ""
+		var best_f: Fixture = null
+		var best_d := 1e9
+		for sid in Inventory.slots_with(pid):
+			var units: Array = Inventory.get_slot(sid).get("units", [])
+			if units.is_empty():
+				continue
+			var f := _fixture_of(sid)
+			if f == null:
+				continue
+			var d := global_position.distance_to(f.approach_point(sid))
+			if d < best_d:
+				best_d = d
+				best = sid
+				best_f = f
+		if best == "":
+			missing.append(pid)
+			Economy.record_lost_sale(pid, "stockout")
+			if randf() < 0.5:
+				say("No %s?" % _short(pid))
+			continue
+		_slot = best
+		_fixture = best_f
+		_go(best_f.approach_point(best))
+		state = S.SHOP
+		return
+	_finish_shopping()
+
+
+func _fixture_of(sid: String) -> Fixture:
+	var fname := sid.split(":")[0]
+	return store["fixtures"].get(fname)
+
+
+func _pick_current() -> void:
+	var pid: String = _cur["product_id"]
+	var qty: int = int(_cur.get("qty", 1))
+	var took := 0
+	for i in qty:
+		var s: Dictionary = Inventory.get_slot(_slot)
+		var units: Array = s.get("units", [])
+		if units.is_empty() or s.get("product_id", "") != pid:
+			break
+		var days_left: int = int(units[0]) - Clock.day()
+		if days_left < 0:
+			expired_seen += 1
+			Economy.record_lost_sale(pid, "expired")
+			say("This is expired!")
+			break
+		var price := Inventory.get_price(pid)
+		if not Market.will_buy(visit, pid, price, days_left):
+			too_expensive.append(pid)
+			Economy.record_lost_sale(pid, "price")
+			if randf() < 0.6:
+				say("%s for %s? No." % [Money.fmt(price), _short(pid)])
+			break
+		var u := Inventory.take_front_unit(_slot)
+		if u.is_empty():
+			break
+		basket.append({"product_id": pid, "price": price, "expiry": u.get("expiry_day", 9999)})
+		took += 1
+	if took < qty and took > 0:
+		pass
+	if took == 0 and pid not in too_expensive and expired_seen == 0:
+		missing.append(pid)
+
+
+func _short(pid: String) -> String:
+	return String(ProductVisuals.product(pid).get("name", pid)).split(" ")[0].to_lower()
+
+
+func _finish_shopping() -> void:
+	if basket.is_empty():
+		if missing.size() > 0:
+			say("Nothing I need here...")
+		_leave()
+		return
+	var co: CheckoutCounter = store["checkout"]
+	co.join_queue(self)
+	_queue_start_min = Clock.minutes
+	state = S.QUEUE
+	_update_queue()
+
+
+func _update_queue() -> void:
+	var co: CheckoutCounter = store["checkout"]
+	var i := co.position_in_queue(self)
+	if i < 0:
+		return
+	if i == 0:
+		_go(co.unload_point())
+		state = S.UNLOAD
+	else:
+		var p := co.queue_point(i - 1)
+		if _agent.target_position.distance_to(p) > 0.2:
+			_go(p)
+	_check_patience()
+
+
+func _check_patience() -> void:
+	if _queue_start_min < 0:
+		return
+	var co: CheckoutCounter = store["checkout"]
+	if co.is_serving(self) and state == S.WAIT_SCAN and co.till_active:
+		return
+	var waited := float(Clock.minutes - _queue_start_min)
+	if waited > float(visit.get("patience_min", 6.0)):
+		_left_angry = true
+		_queue_minutes = waited
+		say("Forget it, I'm leaving!")
+		Sfx.play_random("customer_angry", 2, global_position, -4.0)
+		for it: Dictionary in basket:
+			Economy.record_lost_sale(it["product_id"], "queue")
+		basket.clear()
+		co.leave_queue(self)
+		_leave()
+
+
+## Called by the checkout when the belt is empty.
+func go_pay() -> void:
+	state = S.PAY
+	_go((store["checkout"] as CheckoutCounter).pay_point())
+
+
+func pays_cash() -> bool:
+	return bool(visit.get("pays_cash", false))
+
+
+## Called by the checkout after payment. change_error: + customer got too much.
+func checkout_done(total: int, change_error: int) -> void:
+	SaleBook.commit(basket, total, change_error)
+	if change_error < 0:
+		say("You owe me %s!" % Money.fmt(-change_error))
+	elif randf() < 0.3:
+		say("Thanks!")
+		Sfx.play_random("customer_happy", 2, global_position, -8.0)
+	_report(total, change_error)
+	_leave(false)
+
+
+func _leave(report: bool = true) -> void:
+	state = S.LEAVE
+	_go(store["exit"])
+	if report:
+		_report(0, 0)
+
+
+func _report(paid: int, change_error: int) -> void:
+	var bought := {}
+	for it: Dictionary in basket:
+		var k: String = it["product_id"]
+		if not bought.has(k):
+			bought[k] = {"product_id": k, "qty": 0, "price": it["price"]}
+		bought[k]["qty"] += 1
+	var outcome := {
+		"bought": bought.values(),
+		"missing": missing,
+		"too_expensive": too_expensive,
+		"expired_seen": expired_seen,
+		"queue_minutes": _queue_minutes,
+		"cleanliness": float(store.get("cleanliness", 1.0)),
+		"paid": paid,
+		"change_error": change_error,
+		"left_angry": _left_angry,
+	}
+	Population.report_visit(str(visit.get("visit_id", "")), outcome)
