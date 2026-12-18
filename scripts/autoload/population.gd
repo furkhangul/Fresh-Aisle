@@ -91,6 +91,13 @@ func _grow() -> void:
 
 
 func _tick(now: int) -> void:
+	# A scene may defer spawning. Reserve the place until it acknowledges the
+	# visit or its original queue deadline passes, even across save/load.
+	if not _offered.is_empty():
+		for key: String in _offered.keys():
+			if now - _offered[key].time >= _cfg.delay_minutes:
+				_offered.erase(key)
+				Economy.record_lost_sale("", "queue")
 	while not _queue.is_empty() and _queue[0].time <= now:
 		if now - _queue[0].time >= _cfg.delay_minutes:
 			_queue.pop_front()
@@ -98,8 +105,9 @@ func _tick(now: int) -> void:
 			continue
 		if in_store + _offered.size() >= max_in_store or not Clock.is_open():
 			return
-		var visit: Dictionary = _queue.pop_front().visit
-		_offered[visit.visit_id] = visit
+		var entry: Dictionary = _queue.pop_front()
+		var visit: Dictionary = entry.visit
+		_offered[visit.visit_id] = entry
 		if Clock.sleeping:
 			resolve_virtual(visit)
 		else:
@@ -107,7 +115,7 @@ func _tick(now: int) -> void:
 
 
 func _close() -> void:
-	for entry: Dictionary in _queue:
+	for i: int in _queue.size() + _offered.size():
 		Economy.record_lost_sale("", "queue")
 	_queue.clear()
 	_offered.clear()
@@ -115,7 +123,7 @@ func _close() -> void:
 
 func spawned(visit_id: String) -> void:
 	if _offered.has(visit_id):
-		_active[visit_id] = _offered[visit_id]
+		_active[visit_id] = _offered[visit_id].visit
 		_offered.erase(visit_id)
 		in_store += 1
 

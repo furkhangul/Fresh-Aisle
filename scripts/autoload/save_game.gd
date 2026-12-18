@@ -96,5 +96,6 @@ func to_save() -> Dictionary:
 	return {}
 
 
-func from_save(_d: Dictionary) -> void:
+@warning_ignore("unused_parameter")
+func from_save(d: Dictionary) -> void:
 	pass

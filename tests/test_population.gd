@@ -167,3 +167,18 @@ func test_planner_and_tick_budget() -> void:
 	print("PERF 380 residents, full catalogue | mean schedule %.1f us | mean minute %.1f us" % [planning, tick])
 	assert_true(planning < 5000.0)
 	assert_true(tick < 500.0)
+
+
+func test_unacknowledged_arrival_releases_place() -> void:
+	Population.max_in_store = 1
+	var offers := []
+	var observe := func(v: Dictionary) -> void: offers.append(v.visit_id)
+	Population.customer_due.connect(observe)
+	var queue: Array = Population.to_save().queue
+	Clock.advance(queue[0].time + 30 - Clock.minutes)
+	assert_true(Economy.today().lost_sales.queue >= 1)
+	Population.spawned(offers[0])
+	assert_eq(Population.in_store, 0)
+	Clock.advance(90)
+	Population.customer_due.disconnect(observe)
+	assert_true(offers.size() > 1)

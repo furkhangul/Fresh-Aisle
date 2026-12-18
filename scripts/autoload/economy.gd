@@ -72,12 +72,14 @@ func record_customer() -> void:
 	_book.customers += 1
 
 
-func record_lost_sale(_product_id: String, reason: String) -> void:
+@warning_ignore("unused_parameter")
+func record_lost_sale(product_id: String, reason: String) -> void:
 	if _book.lost.has(reason):
 		_book.lost[reason] += 1
 
 
-func record_waste(_product_id: String, qty: int, cost_cents: int) -> void:
+@warning_ignore("unused_parameter")
+func record_waste(product_id: String, qty: int, cost_cents: int) -> void:
 	if qty > 0 and cost_cents >= 0:
 		_book.waste += qty * cost_cents
 

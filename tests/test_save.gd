@@ -17,8 +17,15 @@ func _snapshot() -> Dictionary:
 	return result
 
 
-func test_round_trip_and_replay() -> void:
+func _unused_slot() -> int:
 	var slot := -OS.get_process_id()
+	while SaveGame.has_save(slot) or FileAccess.file_exists("user://save_%d.json.tmp" % slot):
+		slot -= 1
+	return slot
+
+
+func test_round_trip_and_replay() -> void:
+	var slot := _unused_slot()
 	var path := "user://save_%d.json" % slot
 	assert_true(not SaveGame.has_save(slot))
 	var fixture := Fixture.new()
@@ -30,6 +37,8 @@ func test_round_trip_and_replay() -> void:
 	Inventory.set_price("pasta_500", 149)
 	Orders.place_order([{"product_id": "pasta_500", "cases": 2}], false)
 	Economy.record_sale("pasta_500", 1, 149, 80)
+	for id: String in Catalog.all_ids():
+		Economy.record_sale(id, 1, 99, 50)
 	Population.customer_due.connect(Population.resolve_virtual)
 	Clock.advance(250)
 	var before := _snapshot()
@@ -55,7 +64,7 @@ func test_round_trip_and_replay() -> void:
 
 
 func test_reject_corruption_without_mutation() -> void:
-	var slot := -OS.get_process_id()
+	var slot := _unused_slot()
 	var path := "user://save_%d.json" % slot
 	assert_true(not SaveGame.load_game(slot))
 	for text: String in ["{", '{"version":2}', '{"version":1,"data":{},"checksum":"x"}']:

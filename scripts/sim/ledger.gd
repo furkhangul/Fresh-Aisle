@@ -36,7 +36,8 @@ func profit() -> int:
 
 func report(day: int, cash: int, delta: float) -> Dictionary:
 	var top: Array = products.values().duplicate(true)
-	top.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.qty > b.qty)
+	top.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return a.qty > b.qty if a.qty != b.qty else a.id < b.id)
 	return {
 		"day": day, "revenue": revenue, "cogs": cogs, "gross_profit": revenue - cogs,
 		"expenses": expenses.duplicate(), "net_profit": profit(), "customers": customers,
