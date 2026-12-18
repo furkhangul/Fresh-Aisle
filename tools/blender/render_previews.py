@@ -1,32 +1,37 @@
 #!/usr/bin/env python3
-"""Render Eevee preview images in assets/_previews/:
+"""Render preview images in assets/_previews/:
   - products_grid.png  (all 62 products)
   - props.png          (all 23 props + store sign)
-  - characters.png     (all 8 adult characters)
+  - characters.png     (all shoppers side by side, front 3/4 view)
 Run headless:
-  /Applications/Blender.app/Contents/MacOS/Blender -b -P tools/blender/render_previews.py
+  /Applications/Blender.app/Contents/MacOS/Blender -b -P tools/blender/render_previews.py -- --only-characters
 """
+import argparse
 import bpy
 import json
 import math
 import os
+import sys
 from mathutils import Vector
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_DIR = os.path.join(REPO_ROOT, "assets", "_previews")
 
 
-def setup_studio(res_x=1920, res_y=1080, bg_color=(0.74, 0.72, 0.68, 1.0)):
+def setup_studio(res_x=1920, res_y=1080, bg_color=(0.76, 0.74, 0.70, 1.0), engine="CYCLES", samples=32):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
-    # Use EEVEE (Blender 5.3 uses BLENDER_EEVEE)
-    scene.render.engine = "BLENDER_EEVEE"
+    scene.render.engine = engine
+    if engine == "CYCLES":
+        scene.cycles.device = "CPU"
+        scene.cycles.samples = samples
+        scene.cycles.use_denoising = False
     scene.render.resolution_x = res_x
     scene.render.resolution_y = res_y
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
     scene.view_settings.view_transform = "AgX"
-    scene.view_settings.exposure = -0.35
+    scene.view_settings.exposure = -0.18
 
     # Soft warm world background
     world = bpy.data.worlds.new("StudioWorld")
@@ -177,26 +182,34 @@ def render_props():
     print("Rendered", scene.render.filepath)
 
 
-def render_characters():
-    scene = setup_studio(res_x=2048, res_y=960)
+def render_characters(engine="CYCLES", samples=32):
+    scene = setup_studio(res_x=2560, res_y=960, engine=engine, samples=samples)
     with open(os.path.join(REPO_ROOT, "assets/characters/manifest.json"), "r", encoding="utf-8") as f:
         manifest = json.load(f)
 
     models = manifest["models"]
-    spacing = 1.05
+    idle_base = manifest.get("anims", {}).get("idle", "idle")
+    idle_candidates = {idle_base, f"{idle_base}_loop", "idle_loop", "idle"}
+    spacing = 0.88
     for idx, res_p in enumerate(models):
         rel = res_p.replace("res://", "")
         x = (idx - (len(models) - 1) * 0.5) * spacing
-        added = import_and_place(os.path.join(REPO_ROOT, rel), (x, 0.0, 0.0),
-                                 rot_z=0.18 if idx % 2 == 0 else -0.18)
-        # Pose them in their `idle` action at frame 10 so arms hang naturally instead of T-pose!
+        # Gentle front 3/4 view angle so faces, outfits, hair, and depth read clearly
+        added = import_and_place(
+            os.path.join(REPO_ROOT, rel),
+            (x, 0.0, 0.0),
+            rot_z=0.26 if idx % 2 == 0 else -0.26,
+        )
         for o in added:
             if o.type == "ARMATURE" and o.animation_data:
+                o.animation_data.action = None
                 for tr in o.animation_data.nla_tracks:
-                    tr.mute = (tr.name != "idle")
+                    tr.mute = (tr.name not in idle_candidates)
     scene.frame_set(12)
 
-    point_camera(scene, (0.0, -9.6, 1.35), (0.0, 0.0, 0.88), lens=42.0)
+    span = max(1.0, (len(models) - 1) * spacing + 1.2)
+    cam_y = -(span * 1.15)
+    point_camera(scene, (0.0, cam_y, 1.28), (0.0, 0.0, 0.90), lens=44.0)
     os.makedirs(OUT_DIR, exist_ok=True)
     scene.render.filepath = os.path.join(OUT_DIR, "characters.png")
     bpy.ops.render.render(write_still=True)
@@ -204,9 +217,20 @@ def render_characters():
 
 
 def main():
-    render_products_grid()
-    render_props()
-    render_characters()
+    argv = sys.argv
+    extra = argv[argv.index("--") + 1 :] if "--" in argv else []
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only-characters", action="store_true")
+    ap.add_argument("--engine", default="CYCLES", choices=["CYCLES", "BLENDER_EEVEE"])
+    ap.add_argument("--samples", type=int, default=32)
+    args = ap.parse_args(extra)
+
+    if args.only_characters:
+        render_characters(engine=args.engine, samples=args.samples)
+    else:
+        render_products_grid()
+        render_props()
+        render_characters(engine=args.engine, samples=args.samples)
 
 
 if __name__ == "__main__":
