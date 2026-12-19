@@ -33,6 +33,7 @@ func setup(p_main: Node, p_dir: String) -> ShotTool:
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS   # keep shooting while a modal pauses the tree
 	_apply(0)
 
 
@@ -64,11 +65,34 @@ func _process(delta: float) -> void:
 	if _wait > 0.0:
 		return
 	var img := get_viewport().get_texture().get_image()
-	var path := dir.path_join("%s.png" % VIEWS[_i][0])
+	var path := dir.path_join("%s.png" % _shot_name(_i))
 	img.save_png(path)
 	print("[shot] ", path)
 	_i += 1
-	if _i >= VIEWS.size():
+	if _i >= VIEWS.size() + UI_SHOTS.size():
 		get_tree().quit()
 		return
+	if _i >= VIEWS.size():
+		_apply_ui(_i - VIEWS.size())
+		return
 	_apply(_i)
+
+
+const UI_SHOTS := ["12_phone", "13_supply_order", "14_price_editor", "15_day_report", "16_main_menu"]
+
+
+func _shot_name(i: int) -> String:
+	return VIEWS[i][0] if i < VIEWS.size() else UI_SHOTS[i - VIEWS.size()]
+
+
+func _apply_ui(k: int) -> void:
+	var ui: UIRoot = main.ui
+	Engine.time_scale = 1.0
+	ui.close_all()
+	match k:
+		0: ui.open_phone()
+		1: ui.open_computer()
+		2: ui.open_price_editor("pasta_500")
+		3: ui.open_day_report(Economy.today())
+		4: ui.show_main_menu()
+	_wait = 1.0

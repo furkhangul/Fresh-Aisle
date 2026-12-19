@@ -7,6 +7,7 @@ for supermarket-specific hardware, doors, vehicles, liquids, and non-verbal voca
 
 from __future__ import annotations
 
+import os
 import argparse
 import json
 from pathlib import Path
@@ -35,9 +36,7 @@ from audio_utils import (
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = REPO_ROOT / "assets" / "audio" / "sfx"
-DEFAULT_KENNEY = Path(
-    "/Users/furkan/.gemini/antigravity-cli/brain/df719945-233c-44e9-81e6-7fd99e3d28c1/scratch/downloads/kenney"
-)
+DEFAULT_KENNEY = Path(os.environ.get("FA_DOWNLOADS", REPO_ROOT / ".downloads")) / "kenney"
 
 KENNEY_META = {
     "interface-sounds": ("Kenney — Interface Sounds", "https://kenney.nl/assets/interface-sounds"),

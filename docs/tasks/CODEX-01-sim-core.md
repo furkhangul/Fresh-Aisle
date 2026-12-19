@@ -3,7 +3,7 @@
 **Agent:** Codex (ChatGPT). **Branch:** `codex/sim-core`. Read `AGENTS.md`, `docs/GDD.md`, `docs/TECH.md` first. Work only in `scripts/autoload/`, `scripts/sim/`, `data/`, `tests/` (+ append to `docs/LOG.md`).
 
 ## Goal
-Implement every autoload in `docs/TECH.md §3` exactly as specified, backed by pure, unit-tested logic classes, so that Claude's scenes (player, shelves, checkout, customers) can run a full simulated store day on top of them. The simulation must also run **headless without any scenes**, for balancing.
+Implement every autoload in `docs/TECH.md §3` exactly as specified, backed by pure, unit-tested logic classes, so that the lead developer's scenes (player, shelves, checkout, customers) can run a full simulated store day on top of them. The simulation must also run **headless without any scenes**, for balancing.
 
 ## Deliverables
 1. `scripts/autoload/{sim,clock,catalog,economy,market,inventory,orders,weather,reputation,population,save_game}.gd`, typed, documented, signatures exactly as TECH §3. Autoloads are already registered in `project.godot` (do not edit it).

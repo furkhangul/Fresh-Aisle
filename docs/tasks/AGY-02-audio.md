@@ -1,6 +1,6 @@
 # AGY-02 — Audio: SFX, ambience, in-store radio
 
-**Agent:** Antigravity (agy). **Branch:** `agy/audio`. Read `AGENTS.md`, `docs/GDD.md §14`, `docs/TECH.md §7` first. Work only in `assets/audio/` and `tools/audio/` (+ append to `docs/LOG.md`). Credit every file in **`assets/audio/SOURCES.md`** (same table format as docs/SOURCES.md; Claude merges it).
+**Agent:** Antigravity (agy). **Branch:** `agy/audio`. Read `AGENTS.md`, `docs/GDD.md §14`, `docs/TECH.md §7` first. Work only in `assets/audio/` and `tools/audio/` (+ append to `docs/LOG.md`). Credit every file in **`assets/audio/SOURCES.md`** (same table format as docs/SOURCES.md; the lead developer merges it).
 
 ## Goal
 A complete, polished soundscape for a supermarket day. **Free sources only** (CC0 preferred; CC-BY allowed with exact attribution; Sonniss GDC bundles allowed). Where no good free file exists, **synthesise** it with Python (numpy) in `tools/audio/` (e.g. scanner beeps, card terminal tones, door chime, fluorescent hum, fridge hum, radio jingle) — synthesised sounds must sound natural (envelopes, filtering, slight randomisation, room reverb).

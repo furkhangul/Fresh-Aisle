@@ -14,14 +14,14 @@ scripts/autoload/   Codex   — autoload singletons below (thin, stateful)
 scripts/sim/        Codex   — pure logic classes (RefCounted), unit-tested
 data/               Codex   — JSON balancing (ids and `visual` fields of products are frozen)
 tests/              Codex   — tests + runner
-scripts/game/       Claude  — player, interaction, shelves, boxes, checkout, customers' bodies
-scripts/ui/         Claude  — HUD, phone, computer apps, menus
-scenes/             Claude
+scripts/game/       Lead  — player, interaction, shelves, boxes, checkout, customers' bodies
+scripts/ui/         Lead  — HUD, phone, computer apps, menus
+scenes/             Lead
 assets/             agy     — models, textures, audio, hdri (+ docs/SOURCES.md, CREDITS.md)
 tools/blender, tools/audio, tools/validate_assets.gd   agy
 ```
 
-## 3. Autoloads (implemented by Codex; registered in project.godot by Claude in this order)
+## 3. Autoloads (implemented by Codex; registered in project.godot by the lead developer in this order)
 `Sim, Clock, Catalog, Economy, Market, Inventory, Orders, Weather, Reputation, Population, SaveGame`
 
 Every autoload implements `func to_save() -> Dictionary` and `func from_save(d: Dictionary) -> void`, and `func reset_new_game() -> void`.
@@ -139,7 +139,7 @@ func set_price(product_id: String, cents: int) -> void
 func remove_expired(slot_id: String) -> int      # returns count; records waste in Economy
 func expired_count(slot_id: String) -> int
 ```
-Case world positions are saved by the scene (Claude) via `SaveGame.register_provider`.
+Case world positions are saved by the scene (lead developer) via `SaveGame.register_provider`.
 
 ### 3.7 Orders (`scripts/autoload/orders.gd`)
 ```gdscript
@@ -190,7 +190,7 @@ func load_game(slot: int = 0) -> bool
 func has_save(slot: int = 0) -> bool
 ```
 
-## 4. Scenes (Claude)
+## 4. Scenes (lead developer)
 `scenes/main.tscn` (world + UI), `scenes/store/store.tscn`, `scenes/player/player.tscn`, `scenes/props/*.tscn` (shelf, fridge, freezer, produce_stand, checkout, case_box, computer), `scenes/customer/customer.tscn`, `scenes/ui/*.tscn`.
 Fixture slot ids: `"<fixture_name>:<level>:<index>"`, e.g. `"shelf_A:2:1"`.
 

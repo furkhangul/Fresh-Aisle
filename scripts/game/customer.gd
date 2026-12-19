@@ -271,7 +271,7 @@ func _next_item() -> void:
 		if best == "":
 			missing.append(pid)
 			Economy.record_lost_sale(pid, "stockout")
-			if randf() < 0.5:
+			if randf() < 0.25:
 				say("No %s?" % _short(pid))
 			continue
 		_slot = best
@@ -306,7 +306,7 @@ func _pick_current() -> void:
 		if _basket_total() + price > int(visit.get("budget", 1 << 30)) or not Market.will_buy(visit, pid, price, days_left):
 			too_expensive.append(pid)
 			Economy.record_lost_sale(pid, "price")
-			if randf() < 0.6:
+			if randf() < 0.2:
 				say("%s for %s? No." % [Money.fmt(price), _short(pid)])
 			break
 		var u := Inventory.take_front_unit(_slot)

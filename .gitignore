@@ -4,3 +4,4 @@ build/
 export/
 .DS_Store
 *.blend1
+.downloads/

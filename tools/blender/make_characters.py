@@ -39,10 +39,7 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_DIR = os.path.join(REPO_ROOT, "assets", "characters")
 MANIFEST_HEIGHT = 1.75
 
-DEFAULT_SOURCES_DIR = (
-    "/Users/furkan/.gemini/antigravity-cli/brain/"
-    "fdd401e2-cc34-4daa-a122-4745d2e62f9b/scratch/downloads"
-)
+DEFAULT_SOURCES_DIR = os.environ.get("FA_DOWNLOADS", os.path.join(REPO_ROOT, ".downloads"))
 
 # ---------------------------------------------------------------------------
 # 12 Distinct Adult Neighbourhood Shoppers (6 Women, 6 Men; Ages 22–76)

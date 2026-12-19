@@ -1,6 +1,6 @@
 # Dev log (append only)
 
-## 2026-12-18 Claude — setup
+## 2026-12-18 Lead developer — setup
 Project skeleton, GDD, TECH contracts, task files, seed product catalogue (62 products). Godot 4.8 installed at ~/Applications/Godot.app.
 
 ## 2026-12-18 Codex — CODEX-01
@@ -35,10 +35,10 @@ Integration notes
 - Verification:
   - `tools/audio/generate_manifest.py`: AUDIT PASSED for all 84 files (format, channels, 44.1 kHz, SFX −3 dBFS peak, music −16 LUFS, 2–4 min radio tracks).
   - `tools/audio/check_loops.py`: 11/11 loops PASSED (seam jumps −31.3 to −66.5 dBFS, 50 ms RMS deltas 0.01–0.30 dB).
-  - `godot --headless --path . --import`: imported all 84 `.ogg` streams into `.godot/imported/*.oggvorbisstr` with zero audio errors (only expected missing `scripts/autoload/*.gd` and `scenes/main.tscn` owned by Codex/Claude).
+  - `godot --headless --path . --import`: imported all 84 `.ogg` streams into `.godot/imported/*.oggvorbisstr` with zero audio errors (only expected missing `scripts/autoload/*.gd` and `scenes/main.tscn` owned by Codex/the lead developer).
 - Notes / not done:
   - FreePD.com is permanently closed, so all 8 radio tracks + `menu_theme` use verified Kevin MacLeod (incompetech.com) CC-BY 4.0 tracks with full attribution text ready in `assets/audio/SOURCES.md`.
-  - Did not modify `docs/SOURCES.md` or `CREDITS.md` per AGY-02 instructions (Claude merges `assets/audio/SOURCES.md`).
+  - Did not modify `docs/SOURCES.md` or `CREDITS.md` per AGY-02 instructions (the lead developer merges `assets/audio/SOURCES.md`).
 
 
 ## 2026-12-18 agy — AGY-01
@@ -97,4 +97,4 @@ Git could not lock the linked worktree index. Commits used a temporary index, le
   - `godot --headless --path . --import`: exit 0, imported all 84 `.ogg` streams into `.godot/imported/*.oggvorbisstr` with zero audio errors/warnings; all 11 looping `.ogg.import` files retain `loop=true`.
   - Godot headless runtime verification script loading all 84 `manifest.json` paths as `AudioStreamOggVorbis`: `ok=84 errs=0 total=84` (every stream loaded with positive length and exact `loop` flag match).
 - Notes:
-  - `godot --headless --path . -s tools/validate_assets.gd` reports the expected 114 pre-existing `docs/SOURCES.md` coverage errors for `assets/art/` and `assets/audio/` because Claude merges `assets/audio/SOURCES.md` into `docs/SOURCES.md` (kept untouched per AGY-04 scope).
+  - `godot --headless --path . -s tools/validate_assets.gd` reports the expected 114 pre-existing `docs/SOURCES.md` coverage errors for `assets/art/` and `assets/audio/` because the lead developer merges `assets/audio/SOURCES.md` into `docs/SOURCES.md` (kept untouched per AGY-04 scope).

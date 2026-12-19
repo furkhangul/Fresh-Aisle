@@ -23,7 +23,7 @@ If a source blocks automated download, pick another listed source; never use unl
 5. **Characters**: ≥ 6 visually distinct adults (different clothes/skin tones/hair, some elderly) sharing one skeleton, with idle, walk, pick (reach forward) and talk animations; `assets/characters/manifest.json` exactly as TECH §7. Test that Godot imports the animations (AnimationPlayer present with those names).
 6. **`tools/validate_assets.gd`** (`extends SceneTree`, headless): loads every GLB under `assets/`, checks dimensions (AABB) against TECH §6/§7 (±5%), triangle counts, required child nodes, presence of all 62 products, that every file under `assets/` is listed in `docs/SOURCES.md` or marked generated. Prints a report, exits 1 on failure.
 7. **`docs/SOURCES.md`** (table: asset, author, source URL, licence, licence URL, local paths) and **`CREDITS.md`** (human-readable credits for the in-game credits screen; CC-BY items need exact attribution text).
-8. **Preview renders**: `assets/_previews/products_grid.png` (all products), `props.png`, `characters.png` rendered with Blender (Eevee), so Claude can review the look.
+8. **Preview renders**: `assets/_previews/products_grid.png` (all products), `props.png`, `characters.png` rendered with Blender (Eevee), so the lead developer can review the look.
 
 ## Acceptance
 - `godot --headless --path . --import` produces no errors for `assets/`.

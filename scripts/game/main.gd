@@ -17,7 +17,7 @@ var _tut := 0          # 0 = off; 1..5 first-day hints
 func _ready() -> void:
 	InputSetup.setup()
 	var args := Array(OS.get_cmdline_user_args())
-	if args.has("--bot") or args.has("--itest") or args.any(func(a: String) -> bool: return a.begins_with("--shots")):
+	if args.has("--bot") or args.has("--itest") or args.any(func(a: String) -> bool: return a.begins_with("--shots") or a.begins_with("--cine")):
 		UIRoot.slot = 9
 	sfx = Sfx.new()
 	sfx.name = "Sfx"
@@ -67,6 +67,8 @@ func _ready() -> void:
 		if OS.get_cmdline_user_args().has("--itest"):
 			add_child(InteractionTest.new().setup(self))
 		for a in OS.get_cmdline_user_args():
+			if a.begins_with("--cine="):
+				add_child(CineTool.new().setup(self, a.substr(7)))
 			if a.begins_with("--shots="):
 				add_child(ShotTool.new().setup(self, a.substr(8)))
 	else:

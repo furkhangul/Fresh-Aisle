@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import os
 import argparse
 import json
 from pathlib import Path
@@ -30,9 +31,7 @@ from audio_utils import (
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = REPO_ROOT / "assets" / "audio" / "music"
-DEFAULT_MUSIC_DIR = Path(
-    "/Users/furkan/.gemini/antigravity-cli/brain/df719945-233c-44e9-81e6-7fd99e3d28c1/scratch/downloads/music"
-)
+DEFAULT_MUSIC_DIR = Path(os.environ.get("FA_DOWNLOADS", REPO_ROOT / ".downloads")) / "music"
 
 INCOMPETECH_TRACKS = [
     ("radio_01", "Local Forecast - Elevator", "Local Forecast - Elevator.mp3", "light jazz / vintage lounge"),

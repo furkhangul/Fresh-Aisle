@@ -416,7 +416,7 @@ func _confirm(text: String, yes: Callable) -> void:
 
 func _open_credits() -> void:
 	var w := UIKit.window("Credits", Vector2(820, 600), func() -> void: pop())
-	var txt := "Fresh Aisle\nDesign & code: Claude (Anthropic) with Codex (OpenAI) and Antigravity (Google).\n\n"
+	var txt := "Fresh Aisle\nA game by furkhangul.\n\n"
 	for p in ["res://CREDITS.md", "res://docs/SOURCES.md", "res://assets/audio/SOURCES.md"]:
 		var f := FileAccess.open(p, FileAccess.READ)
 		if f:

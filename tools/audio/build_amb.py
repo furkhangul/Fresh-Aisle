@@ -6,6 +6,7 @@ crossfade so the wrap-around seam is completely click-free and spectrally smooth
 
 from __future__ import annotations
 
+import os
 import argparse
 import json
 from pathlib import Path
@@ -32,9 +33,7 @@ from audio_utils import (
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = REPO_ROOT / "assets" / "audio" / "amb"
-DEFAULT_OGA_RAIN = Path(
-    "/Users/furkan/.gemini/antigravity-cli/brain/df719945-233c-44e9-81e6-7fd99e3d28c1/scratch/downloads/oga/rain"
-)
+DEFAULT_OGA_RAIN = Path(os.environ.get("FA_DOWNLOADS", REPO_ROOT / ".downloads")) / "oga" / "rain"
 
 
 def stereo_bed(n: int, rng: np.random.Generator, kind: str = "pink", width: float = 0.75) -> np.ndarray:

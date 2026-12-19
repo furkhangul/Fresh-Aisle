@@ -1,0 +1,40 @@
+Fresh Aisle
+Copyright (c) 2026 furkhangul. All rights reserved.
+
+The source code, game design, data files and original assets in this
+repository ("the Work") are the property of the copyright holder.
+
+You may view the Work on GitHub and build it for your own personal,
+non-commercial evaluation. You may not, without prior written permission
+from the copyright holder:
+
+  - copy, modify, merge, publish, distribute, sublicense or sell the Work
+    or any part of it;
+  - publish builds of the Work or derivative works based on it;
+  - use the Work, its name or its art in another product.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE WORK.
+
+------------------------------------------------------------------------
+Third-party assets
+------------------------------------------------------------------------
+
+Some files in this repository were made by others and are used under
+their own licences. Those licences, not the terms above, apply to them:
+
+  - CC0 1.0 (public domain): Quaternius, Kenney, Poly Haven, ambientCG,
+    OpenGameArt and Freesound contributors
+  - CC-BY 4.0: music by Kevin MacLeod (incompetech.com)
+  - SIL Open Font License 1.1: Poppins font
+  - Sonniss #GameAudioGDC Royalty-Free Commercial Licence: sound effects
+    and ambience from the Sonniss GDC bundles. These may be used only as
+    part of this game; they may not be extracted and redistributed as a
+    sound library.
+
+Every third-party file is listed with its author, source and licence in
+CREDITS.md, docs/SOURCES.md and assets/audio/SOURCES.md.
+
+The Godot Engine is (c) Juan Linietsky, Ariel Manzur and contributors,
+MIT licence: https://godotengine.org/license
