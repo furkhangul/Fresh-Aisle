@@ -2,6 +2,8 @@ class_name Ledger
 extends RefCounted
 ## Accrual ledger. Purchases move cash into inventory, expensed at sale or disposal.
 
+const Metrics := preload("res://scripts/sim/loss_metrics.gd")
+var metrics := Metrics.new()
 var revenue: int = 0
 var cogs: int = 0
 var waste: int = 0
@@ -49,6 +51,7 @@ func report(day: int, cash: int, delta: float) -> Dictionary:
 	return {
 		"day": day, "revenue": revenue, "cogs": cogs, "gross_profit": revenue - cogs,
 		"expenses": expenses.duplicate(), "net_profit": profit(), "customers": customers,
+		"losses": metrics.losses.duplicate(true), "picks": metrics.picks.duplicate(),
 		"items_sold": items, "lost_sales": lost.duplicate(), "waste_cents": waste,
 		"top_products": top, "reputation_delta": delta, "cash_end": cash,
 		"cash_start": cash_start, "other_income": other_income,
@@ -74,6 +77,11 @@ func restore(report_data: Dictionary) -> void:
 		for amount: int in expenses.values():
 			cash_start += amount
 	lost = report_data.lost_sales.duplicate()
+	metrics = Metrics.new()
+	if report_data.has("losses"):
+		metrics.losses = report_data.losses.duplicate(true)
+	if report_data.has("picks"):
+		metrics.picks = report_data.picks.duplicate()
 	products.clear()
 	for row: Dictionary in report_data.top_products:
 		products[row.id] = row.duplicate()

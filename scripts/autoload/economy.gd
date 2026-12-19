@@ -104,10 +104,26 @@ func record_customer() -> void:
 	_book.customers += 1
 
 
-@warning_ignore("unused_parameter")
-func record_lost_sale(product_id: String, reason: String) -> void:
-	if _book.lost.has(reason):
-		_book.lost[reason] += 1
+func record_pick(at_market: bool, refused: bool) -> void:
+	_book.metrics.pick(at_market, refused)
+
+
+## Preserve the four historical event counters separately from people and units.
+func record_lost_sale(product_id: String, reason: String, visit_id: String = "", qty: int = 1) -> void:
+	if qty <= 0 or reason not in Book.Metrics.REASONS:
+		return
+	if reason == "denied" and (visit_id.is_empty() or not product_id.is_empty()):
+		return
+	if (product_id.is_empty() and reason not in ["queue", "denied"]) or (
+			not product_id.is_empty() and Catalog.get_product(product_id).is_empty()):
+		return
+	var summary := reason
+	if reason in ["budget", "freshness"]:
+		summary = "price"
+	elif reason == "denied":
+		summary = "queue"
+	_book.lost[summary] += 1
+	_book.metrics.record(visit_id, product_id, reason, qty)
 
 
 @warning_ignore("unused_parameter")
