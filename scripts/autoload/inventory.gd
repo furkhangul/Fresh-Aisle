@@ -7,6 +7,7 @@ signal case_removed(case_id: String)
 signal price_changed(product_id: String, cents: int)
 
 const NEVER := 9999
+const StarterStock := preload("res://scripts/sim/starter_stock.gd")
 const LOCATIONS := ["dock", "backroom", "floor", "carried"]
 const DISPLAY_GAP := Vector3(0.006, 0.004, 0.006)
 const STACK_LIMITS := {"bar": 3, "tray": 3, "produce": 3, "produce_big": 1}
@@ -42,6 +43,12 @@ func register_slot(slot_id: String, shelf_type: String, space: Vector3) -> void:
 	if not _slots.has(slot_id):
 		var units: Array[int] = []
 		_slots[slot_id] = {"product_id": "", "units": units, "shelf_type": shelf_type, "space": space}
+
+
+## Pass registered slot IDs or {slot_id, category} rows before opening.
+## Result rows are {slot_id, product_id, units}. An empty slot_id means dock.
+func starter_plan(fixture_slots: Array) -> Array:
+	return StarterStock.plan(fixture_slots, Population.planned_quantities(), self, Catalog)
 
 
 func slot_capacity(slot_id: String, product_id: String) -> int:

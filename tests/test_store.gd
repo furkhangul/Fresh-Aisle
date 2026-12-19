@@ -256,3 +256,67 @@ func test_default_price_refresh_at_season_change() -> void:
 	assert_true(before != Market.reference_price(pid))
 	assert_eq(refreshes, {pid: Market.reference_price(pid)})
 	assert_eq(Inventory.get_price(PASTA), 201)
+
+
+func _opening_slots() -> Array[Dictionary]:
+	var slots: Array[Dictionary] = []
+	for name: String in StoreBuilder.FIXTURE_CATEGORY:
+		var category: String = StoreBuilder.FIXTURE_CATEGORY[name]
+		var kind := "fridge" if name.begins_with("F") else "shelf"
+		if category in ["produce", "bakery", "frozen"]:
+			continue  # No day-one products on these fixtures.
+		var fixture := Fixture.new()
+		fixture.def = Fixture.DEFS[kind]
+		fixture.fixture_name = name
+		for sid: String in fixture.slot_ids():
+			Inventory.register_slot(sid, kind, fixture.slot_rect(sid).size)
+			slots.append({"slot_id": sid, "category": category})
+		fixture.free()
+	return slots
+
+
+func test_starter_plan_budgets_by_product_including_pallet() -> void:
+	for seed_value: int in [13, 42, 620165212]:
+		Sim.new_game(seed_value)
+		var slots := _opening_slots()
+		var demand := Population.planned_quantities()
+		var before := Inventory.to_save()
+		var rng := Sim.to_save()
+		var rows := Inventory.starter_plan(slots)
+		assert_eq(rows, Inventory.starter_plan(slots))
+		assert_eq(Inventory.to_save(), before)
+		assert_eq(Sim.to_save(), rng)
+		var totals := {}
+		var used := {}
+		var room := {}
+		var dock := {}
+		for row: Dictionary in rows:
+			var sid: String = row.slot_id
+			var pid: String = row.product_id
+			assert_true(Catalog.is_unlocked(pid) and row.units > 0, pid)
+			totals[pid] = totals.get(pid, 0) + row.units
+			if sid == "":
+				assert_eq(row.units, Catalog.get_product(pid).case_units)
+				assert_true(not dock.has(pid))
+				dock[pid] = row.units
+			else:
+				assert_true(not used.has(sid), sid)
+				used[sid] = pid
+				var capacity := Inventory.slot_capacity(sid, pid)
+				assert_true(row.units <= capacity, sid)
+				room[pid] = maxi(room.get(pid, 0), capacity - row.units)
+		assert_eq(totals.size(), 33)
+		assert_true(dock.size() >= 4 and dock.size() <= 6 and dock.has("water_1_5l"))
+		for pid: String in dock:
+			assert_true(room[pid] >= dock[pid], pid)
+		for pid: String in totals:
+			assert_eq(totals[pid], maxi(1, ceili(1.5 * demand.get(pid, 0))), pid)
+		assert_true(used.size() > totals.size(), "Some products span several facings")
+
+
+func test_starter_plan_skips_duplicate_and_occupied_slots() -> void:
+	Inventory.register_slot("a", "shelf", Catalog.unit_size(PASTA))
+	Inventory.register_slot("b", "shelf", Catalog.unit_size(PASTA))
+	Inventory.place_from_case("b", Inventory.create_case(PASTA, 1, "floor"), 1)
+	assert_eq(Inventory.starter_plan(["a", "a", "b", "absent"]),
+		[{"slot_id": "a", "product_id": PASTA, "units": 1}])
