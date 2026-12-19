@@ -5,7 +5,10 @@ extends RefCounted
 static func probability(ratio: float, sensitivity: float, popularity_mod: float, cfg: Dictionary) -> float:
 	if ratio > cfg.price_ceiling:
 		return 0.0
-	return clampf(popularity_mod / (1.0 + exp(sensitivity * (ratio - cfg.midpoint))), 0.0, 1.0)
+	# Strengthen preference for good value below the midpoint. Retain the
+	# half-probability at 1.15 and the existing premium-price falloff.
+	var slope := sensitivity + float(cfg.value_sensitivity) if ratio < cfg.midpoint else sensitivity
+	return clampf(popularity_mod / (1.0 + exp(slope * (ratio - cfg.midpoint))), 0.0, 1.0)
 
 
 static func eligible(price: int, reference: int, days: int, cfg: Dictionary) -> bool:

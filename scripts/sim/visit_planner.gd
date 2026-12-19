@@ -3,12 +3,28 @@ extends RefCounted
 ## Build the day's arrival queue and sample lists from shared weighted tables.
 ## Each category's weight is divided among its unlocked products.
 
+## Spread just the first two hours of the sorted plan along a rising
+## arrival curve. The first shopper arrives at 08:20 even on quiet seeds.
+static func _ramp(queue: Array[Dictionary], opening: int) -> void:
+	var count := 0
+	for row: Dictionary in queue:
+		if row.time >= opening + 120:
+			break
+		count += 1
+	for i: int in count:
+		queue[i].time = opening + 20 + floori(100.0 * pow(float(i) / count, 0.65))
+
+
+static func price_factor(perception: float, cfg: Dictionary) -> float:
+	return maxf(cfg.min_retry, 1.0 - (perception - 1.0) * cfg.price_weight)
+
+
 static func plan(people: Array[Dictionary], homes: Array, profiles: Array, products: Array[Dictionary],
 		day: int, opening: int, closing: int, traffic: float, cfg: Dictionary,
 		rng: RandomNumberGenerator) -> Array[Dictionary]:
 	var payday := (day - 1) % int(cfg.payday_interval) == 0
 	traffic *= cfg.weekday[(day - 1) % 7] / 7.0
-	if payday:
+	if payday and day != 1:
 		traffic *= cfg.payday_traffic
 	var counts := {}
 	for item: Dictionary in products:
@@ -23,7 +39,7 @@ static func plan(people: Array[Dictionary], homes: Array, profiles: Array, produ
 	var queue: Array[Dictionary] = []
 	for person: Dictionary in people:
 		var chance: float = traffic * person.frequency * (cfg.loyalty_base + person.loyalty * cfg.loyalty_weight)
-		chance *= maxf(0.0, 1.0 - (person.price_perception - 1.0) * cfg.price_weight)
+		chance *= price_factor(person.price_perception, cfg)
 		if rng.randf() >= chance:
 			continue
 		var table: Dictionary = tables[person.archetype]
@@ -56,4 +72,6 @@ static func plan(people: Array[Dictionary], homes: Array, profiles: Array, produ
 		}
 		queue.append({"time": (day - 1) * 1440 + time, "visit": visit})
 	queue.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.time < b.time)
+	if day == 1:
+		_ramp(queue, opening)
 	return queue

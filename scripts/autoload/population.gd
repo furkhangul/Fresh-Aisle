@@ -69,6 +69,9 @@ func planned_quantities() -> Dictionary:
 func _plan(day: int) -> void:
 	if day > 1 and (day - 1) % int(_cfg.month_days) == 0:
 		_grow()
+	if day > 1:
+		for person: Dictionary in _people:
+			person.price_perception = lerpf(clampf(person.price_perception, 0.0, 2.0), 1.0, _cfg.price_decay)
 	var traffic := 1.0
 	for event: Dictionary in Market.active_events():
 		traffic *= event.get("traffic", 1.0)
@@ -109,11 +112,10 @@ func _tick(now: int) -> void:
 		for key: String in _offered.keys():
 			if now - _offered[key].time >= _cfg.delay_minutes:
 				_offered.erase(key)
-				Economy.record_lost_sale("", "queue")
+				Economy.record_lost_sale("", "denied", key)
 	while not _queue.is_empty() and _queue[0].time <= now:
 		if now - _queue[0].time >= _cfg.delay_minutes:
-			_queue.pop_front()
-			Economy.record_lost_sale("", "queue")
+			Economy.record_lost_sale("", "denied", _queue.pop_front().visit.visit_id)
 			continue
 		if in_store + _offered.size() >= max_in_store or not Clock.is_open():
 			return
@@ -127,8 +129,10 @@ func _tick(now: int) -> void:
 
 
 func _close() -> void:
-	for i: int in _queue.size() + _offered.size():
-		Economy.record_lost_sale("", "queue")
+	for entry: Dictionary in _queue:
+		Economy.record_lost_sale("", "denied", entry.visit.visit_id)
+	for key: String in _offered:
+		Economy.record_lost_sale("", "denied", key)
 	_queue.clear()
 	_offered.clear()
 
@@ -185,7 +189,9 @@ func report_visit(visit_id: String, outcome: Dictionary) -> void:
 		_homes[person.household].last_shop = Clock.day()
 	var ratio := 0.0
 	var samples := 0
+	var filled := 0
 	for line: Dictionary in outcome.bought:
+		filled += line.qty
 		ratio += float(line.price) / Market.reference_price(line.product_id)
 		samples += 1
 	for id: String in outcome.too_expensive:
@@ -198,10 +204,15 @@ func report_visit(visit_id: String, outcome: Dictionary) -> void:
 	Reputation.expired_seen(outcome.expired_seen)
 	var rng := Sim.rng("reviews")
 	if rng.randf() < _feedback.review_chance:
+		var requested := 0
+		for line: Dictionary in visit.list:
+			requested += line.qty
+		var review := outcome.duplicate()
+		review.partial = filled < requested
 		var ids: PackedStringArray = outcome.missing if not outcome.missing.is_empty() else outcome.too_expensive
 		var item: String = "" if ids.is_empty() else Catalog.get_product(ids[0]).get("name", ids[0])
 		Reputation.add_review({"day": Clock.day(), "minute": Clock.minutes, "name": visit.name,
-			"stars": maxi(1, roundi(score * 5.0)), "text": Writer.write(outcome, score, item, rng, _feedback)})
+			"stars": maxi(1, roundi(score * 5.0)), "text": Writer.write(review, score, item, rng, _feedback)})
 
 
 func to_save() -> Dictionary:
