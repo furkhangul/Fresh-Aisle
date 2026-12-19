@@ -9,6 +9,7 @@ signal quit_to_menu_requested
 
 ## Save slot; test runs use 9 so they never touch the player's save.
 static var slot := 0
+signal till_exit_requested
 var hud: HUD
 var player: Player
 var _stack: Array[Control] = []
@@ -91,6 +92,10 @@ func _apply() -> void:
 
 func set_till_mode(on: bool) -> void:
 	_till_open = on
+	if not on:
+		for w in _stack.duplicate():
+			if w is PaymentPanel:
+				pop(w)
 	hud.set_till_mode(on)
 	_apply()
 
@@ -100,9 +105,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
-		if _stack.is_empty():
-			if not _till_open:
-				open_pause()
+		if _till_open and (_stack.is_empty() or _stack.back() is PaymentPanel):
+			till_exit_requested.emit()
+		elif _stack.is_empty():
+			open_pause()
 		else:
 			pop()
 	elif event.is_action_pressed("open_phone") and not _till_open:
@@ -331,18 +337,18 @@ func show_main_menu() -> void:
 		_menu.queue_free()
 	_menu = Control.new()
 	_menu.theme = UIKit.theme()
-	_menu.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_menu)
 	var bg_path := "res://assets/art/menu/menu_bg.png"
 	if ResourceLoader.exists(bg_path):
 		var tr := TextureRect.new()
 		tr.texture = load(bg_path)
-		tr.set_anchors_preset(Control.PRESET_FULL_RECT)
+		tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		_menu.add_child(tr)
 	var shade := ColorRect.new()
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.color = Color(0.03, 0.06, 0.05, 0.25)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_menu.add_child(shade)

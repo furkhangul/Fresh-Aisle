@@ -242,7 +242,7 @@ func _tick(delta: float) -> void:
 		S.WAIT_SCAN:
 			_check_patience()
 		S.PAY:
-			pass
+			_check_patience()
 		S.LEAVE:
 			if _arrived():
 				state = S.DONE
@@ -363,7 +363,7 @@ func _check_patience() -> void:
 	if _queue_start_min < 0:
 		return
 	var co: CheckoutCounter = store["checkout"]
-	if co.is_serving(self) and (co.till_active or co.cashier != null or state == S.PAY):
+	if co.is_serving(self) and (co.till_active or co.cashier != null):
 		return
 	_waited_s += get_physics_process_delta_time() / maxf(Clock.seconds_per_minute, 0.01)
 	var waited := _waited_s / PATIENCE_SECONDS_PER_MIN

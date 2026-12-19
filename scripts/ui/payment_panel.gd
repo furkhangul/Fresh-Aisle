@@ -24,16 +24,18 @@ func setup(p_co: CheckoutCounter, p_total: int, p_cash: bool, p_given: int, p_ui
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var panel := PanelContainer.new()
+	# Right-hand side of the screen, vertically centred: the belt stays visible on the left.
 	panel.anchor_left = 1.0
 	panel.anchor_right = 1.0
 	panel.anchor_top = 0.5
 	panel.anchor_bottom = 0.5
 	panel.offset_left = -500
 	panel.offset_right = -30
-	panel.offset_top = -330
+	panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 	add_child(panel)
 	var v := UIKit.vbox(10)
 	panel.add_child(v)

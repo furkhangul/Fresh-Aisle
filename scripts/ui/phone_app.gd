@@ -7,7 +7,7 @@ var _tabs: TabContainer
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var w := UIKit.window("Phone", Vector2(900, 640), func() -> void: ui.pop(self))
 	add_child(w["root"])
 	var body: VBoxContainer = w["body"]
@@ -79,7 +79,7 @@ func _sleep() -> void:
 	ui.pop(self)
 	var fade := ColorRect.new()
 	fade.color = Color(0, 0, 0, 0)
-	fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ui.add_child(fade)
 	var tw := fade.create_tween()
 	tw.tween_property(fade, "color:a", 1.0, 0.8)

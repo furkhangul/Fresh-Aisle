@@ -60,8 +60,21 @@ func _apply(i: int) -> void:
 	_running = false
 
 
+var _await_belt := false
+
+
 func _process(delta: float) -> void:
 	_wait -= delta
+	if _await_belt:
+		var co: CheckoutCounter = main.store["checkout"]
+		if co._serving != null and co._belt_items.size() >= 2 and _wait > 1.0:
+			_await_belt = false
+			Engine.time_scale = 1.0
+			_wait = 0.6
+		elif _wait <= 0.0:
+			_await_belt = false
+			Engine.time_scale = 1.0
+		return
 	if _wait > 0.0:
 		return
 	var img := get_viewport().get_texture().get_image()
@@ -78,7 +91,7 @@ func _process(delta: float) -> void:
 	_apply(_i)
 
 
-const UI_SHOTS := ["12_phone", "13_supply_order", "14_price_editor", "15_day_report", "16_main_menu"]
+const UI_SHOTS := ["17_till", "18_till_payment", "12_phone", "13_supply_order", "14_price_editor", "15_day_report", "16_main_menu"]
 
 
 func _shot_name(i: int) -> String:
@@ -89,10 +102,27 @@ func _apply_ui(k: int) -> void:
 	var ui: UIRoot = main.ui
 	Engine.time_scale = 1.0
 	ui.close_all()
+	var co: CheckoutCounter = main.store["checkout"]
+	if k >= 2 and co.till_active:
+		co.exit_till()
 	match k:
-		0: ui.open_phone()
-		1: ui.open_computer()
-		2: ui.open_price_editor("pasta_500")
-		3: ui.open_day_report(Economy.today())
-		4: ui.show_main_menu()
+		0:
+			main.player.camera.position = Vector3(0, 1.62, 0)
+			main.player.camera.rotation = Vector3.ZERO
+			co.player = main.player
+			co.enter_till()
+			_await_belt = true
+			Engine.time_scale = 3.0
+			_wait = 40.0
+			return
+		1:
+			for i in 40:
+				if co._belt_items.is_empty():
+					break
+				co._scan(co._belt_items[0])
+		2: ui.open_phone()
+		3: ui.open_computer()
+		4: ui.open_price_editor("pasta_500")
+		5: ui.open_day_report(Economy.today())
+		6: ui.show_main_menu()
 	_wait = 1.0

@@ -71,6 +71,7 @@ func build() -> CheckoutCounter:
 	add_child(cust_disp)
 	station = Interactable.new().setup("till", "Work the till", Vector3(0.9, 1.6, 0.6))
 	station.position = Vector3(0.3, 0, -0.85)
+	station.collision_layer = 2  # interaction ray only: never a wall the player can get stuck in
 	station.used.connect(_on_station_used)
 	add_child(station)
 	return self
@@ -336,9 +337,13 @@ func _on_station_used(p: Node) -> void:
 func enter_till() -> void:
 	till_active = true
 	player.input_enabled = false
-	player.global_position = cashier_point()
-	player.rotation.y = global_rotation.y + PI
-	player.camera.rotation.x = -0.62
+	player.global_position = to_global(Vector3(0.1, 0, -0.95))
+	player.velocity = Vector3.ZERO
+	# Look at the middle of the belt so every item is on screen.
+	var eye := player.global_position + Vector3(0, player.camera.position.y, 0)
+	var aim := to_global(Vector3(-0.55, BELT_Y, 0.15)) - eye
+	player.rotation.y = atan2(-aim.x, -aim.z)
+	player.camera.rotation.x = atan2(aim.y, Vector2(aim.x, aim.z).length())
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	till_mode_changed.emit(true)
 	if _serving and _belt_items.is_empty():
@@ -355,5 +360,8 @@ func exit_till() -> void:
 	if player:
 		player.input_enabled = true
 		player.camera.rotation.x = 0.0
+		# Step back out from behind the counter so nothing overlaps the player capsule.
+		player.global_position = to_global(Vector3(0.1, 0, -1.6))
+		player.velocity = Vector3.ZERO
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	till_mode_changed.emit(false)

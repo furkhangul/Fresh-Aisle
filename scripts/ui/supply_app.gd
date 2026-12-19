@@ -19,7 +19,7 @@ const CATS := [["all", "All"], ["dry", "Pantry"], ["snacks", "Snacks"], ["drinks
 func _ready() -> void:
 	var w := UIKit.window("SupplyNet · Wholesale ordering", Vector2(1180, 720), func() -> void: ui.pop(self))
 	add_child(w["root"])
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var body: VBoxContainer = w["body"]
 	var cats := UIKit.hbox(6)
 	for c: Array in CATS:
