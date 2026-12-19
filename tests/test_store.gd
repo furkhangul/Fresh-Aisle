@@ -150,3 +150,45 @@ func test_credit_limit_level_and_tax() -> void:
 	Economy.day_report_ready.disconnect(track)
 	assert_eq(reports.size(), 7)
 	assert_eq(reports[6].expenses.tax, roundi((150000 - 7 * 12100) * 0.18))
+
+
+func test_returns_and_disposal_conserve_expiry() -> void:
+	Inventory.register_slot("full", "fridge", Catalog.unit_size(MILK))
+	Inventory.register_slot("spare", "fridge", Catalog.unit_size(MILK))
+	var initial := Inventory.create_case(MILK, 4, "floor")
+	Inventory.place_from_case("full", initial, 1)
+	var picked := Inventory.take_front_unit("full")
+	Clock.advance(2 * 1440)
+	assert_eq(Inventory.return_unit(MILK, picked.expiry_day), "full")
+	assert_eq(Inventory.get_slot("full").units, [7])
+	assert_eq(Inventory.return_unit(MILK, 7), "spare")
+	var overflow := Inventory.return_unit(MILK, 7)
+	assert_eq(Inventory.get_case(overflow).units, [7])
+	assert_eq(Inventory.return_unit(MILK, 9), overflow)
+	assert_eq(Inventory.get_case(overflow).units, [7, 9])
+	Inventory.set_case_location(overflow, "carried")
+	Clock.advance(5 * 1440)
+	assert_eq(Inventory.expired_count(overflow), 1)
+	assert_eq(Inventory.dispose_expired(overflow), 1)
+	assert_eq(Inventory.dispose_expired(overflow), 0)
+	assert_eq(Inventory.get_case(overflow).units, [9])
+	assert_eq(Inventory.dispose_expired("full"), 1)
+	assert_eq(Inventory.get_slot("full").product_id, "")
+	assert_eq(Inventory.dispose_expired("full"), 0)
+	assert_eq(Inventory.dispose_expired("missing"), 0)
+	assert_eq(Economy.today().waste_cents, 2 * Market.unit_cost(MILK))
+
+
+func test_baguette_full_price_then_markdown_then_waste() -> void:
+	var pid := "baguette"
+	var cid := Inventory.create_case(pid, 1, "dock")
+	var expiry: int = Inventory.get_case(cid).units[0]
+	assert_eq(expiry, 3)
+	var visit := {"price_sensitivity": 7.0, "popularity_mod": 2.0}
+	var price := Market.reference_price(pid)
+	for day: int in range(1, 5):
+		var left := expiry - Clock.day()
+		assert_eq(Market.will_buy(visit, pid, price, left), day == 1)
+		assert_eq(Market.will_buy(visit, pid, roundi(price * 0.7), left), day < 4)
+		assert_eq(Inventory.dispose_expired(cid), int(day == 4))
+		Clock.advance(1440)

@@ -97,6 +97,32 @@ func take_front_unit(slot_id: String) -> Dictionary:
 	return unit
 
 
+## The basket already owns this dated unit. Return its destination so the scene
+## can give a new overflow case a body, even when every facing is occupied.
+func return_unit(product_id: String, expiry_day: int) -> String:
+	var product := Catalog.get_product(product_id)
+	if product.is_empty() or expiry_day < 1:
+		return ""
+	for target: String in [product_id, ""]:
+		for sid: String in slots_with(target):
+			var slot: Dictionary = _slots[sid]
+			if slot.units.size() < slot_capacity(sid, product_id):
+				slot.product_id = product_id
+				slot.units.push_front(expiry_day)
+				slot_changed.emit(sid)
+				return sid
+	for cid: String in _cases:
+		var box: Dictionary = _cases[cid]
+		if box.location == "backroom" and box.product_id == product_id and box.units.size() < product.case_units:
+			box.units.append(expiry_day)
+			case_changed.emit(cid)
+			return cid
+	var contents: Array[int] = [expiry_day]
+	var id := _store_case(product_id, contents, "backroom")
+	case_created.emit(id)
+	return id
+
+
 func slots_with(product_id: String) -> PackedStringArray:
 	var result := PackedStringArray()
 	for key: String in _slots:
@@ -131,10 +157,15 @@ func create_case(product_id: String, units: int, location: String) -> String:
 	var contents: Array[int] = []
 	contents.resize(units)
 	contents.fill(expiry)
+	var id := _store_case(product_id, contents, location)
+	case_created.emit(id)
+	return id
+
+
+func _store_case(product_id: String, contents: Array[int], location: String) -> String:
 	var id := "case_%d" % _next_id
 	_next_id += 1
 	_cases[id] = {"product_id": product_id, "units": contents, "location": location}
-	case_created.emit(id)
 	return id
 
 
@@ -166,26 +197,34 @@ func set_price(product_id: String, cents: int) -> void:
 
 
 func remove_expired(slot_id: String) -> int:
-	if not _slots.has(slot_id):
+	return dispose_expired(slot_id) if _slots.has(slot_id) else 0
+
+
+## Accept a facing or a case ID, including a carried case at the bin.
+func dispose_expired(sid: String) -> int:
+	var container: Dictionary = _slots.get(sid, _cases.get(sid, {}))
+	if container.is_empty():
 		return 0
-	var slot: Dictionary = _slots[slot_id]
 	var removed := 0
-	for i: int in range(slot.units.size() - 1, -1, -1):
-		if slot.units[i] != NEVER and slot.units[i] < Clock.day():
-			slot.units.remove_at(i)
+	for i: int in range(container.units.size() - 1, -1, -1):
+		if container.units[i] != NEVER and container.units[i] < Clock.day():
+			container.units.remove_at(i)
 			removed += 1
 	if removed > 0:
-		Economy.record_waste(slot.product_id, removed, Market.unit_cost(slot.product_id))
-		_refresh(slot_id)
+		Economy.record_waste(container.product_id, removed, Market.unit_cost(container.product_id))
+		if _slots.has(sid):
+			_refresh(sid)
+		else:
+			case_changed.emit(sid)
 	return removed
 
 
 func expired_count(slot_id: String) -> int:
 	var total := 0
-	if _slots.has(slot_id):
-		for expiry: int in _slots[slot_id].units:
-			if expiry != NEVER and expiry < Clock.day():
-				total += 1
+	var container: Dictionary = _slots.get(slot_id, _cases.get(slot_id, {}))
+	for expiry: int in container.get("units", []):
+		if expiry != NEVER and expiry < Clock.day():
+			total += 1
 	return total
 
 
