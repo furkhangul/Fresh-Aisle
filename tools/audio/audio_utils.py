@@ -3,16 +3,16 @@
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import tempfile
 from pathlib import Path
-from typing import Iterable, Tuple
+from typing import Any, Dict, Iterable, Tuple
 
 import imageio_ffmpeg
 import numpy as np
-import pyloudnorm as pyln
-import soundfile as sf
 from scipy import signal
+from scipy.io import wavfile
 
 SR = 44100
 FFMPEG_EXE = imageio_ffmpeg.get_ffmpeg_exe()
@@ -28,25 +28,87 @@ def lin_to_db(lin: float, floor_db: float = -120.0) -> float:
     return float(max(floor_db, 20.0 * np.log10(lin)))
 
 
-def read_audio(path: str | Path, target_sr: int = SR) -> np.ndarray:
-    """Read WAV/OGG/FLAC/MP3 to float64 numpy array at target_sr."""
+def probe_audio(path: str | Path) -> Dict[str, Any]:
+    """Probe audio stream metadata using bundled ffmpeg -i stderr output."""
     path = Path(path)
-    if path.suffix.lower() == ".mp3":
-        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
-            tmp_wav = tmp.name
-        try:
-            subprocess.run(
-                [FFMPEG_EXE, "-y", "-v", "error", "-i", str(path), "-ar", str(target_sr), "-f", "wav", tmp_wav],
-                check=True,
-            )
-            y, sr = sf.read(tmp_wav, dtype="float64", always_2d=False)
-        finally:
-            if os.path.exists(tmp_wav):
-                os.remove(tmp_wav)
-        return y
-    y, sr = sf.read(str(path), dtype="float64", always_2d=False)
-    if sr != target_sr:
-        y = resample_audio(y, sr, target_sr)
+    proc = subprocess.run(
+        [FFMPEG_EXE, "-hide_banner", "-i", str(path)],
+        capture_output=True,
+        text=True,
+    )
+    info = proc.stderr
+    sr = 0
+    channels = 0
+    codec = ""
+    container = ""
+    duration_s = 0.0
+    bitrate_kbps = 0.0
+
+    m_dur = re.search(r"Duration:\s*(\d+):(\d+):([\d.]+)", info)
+    if m_dur:
+        h, m, s = int(m_dur.group(1)), int(m_dur.group(2)), float(m_dur.group(3))
+        duration_s = h * 3600.0 + m * 60.0 + s
+
+    m_br = re.search(r"bitrate:\s*(\d+)\s*kb/s", info)
+    if m_br:
+        bitrate_kbps = float(m_br.group(1))
+
+    m_in = re.search(r"Input #0,\s*([^,\s]+)", info)
+    if m_in:
+        container = m_in.group(1).lower()
+
+    m_stream = re.search(r"Audio:\s*([a-zA-Z0-9_]+).*?,\s*(\d+)\s*Hz,\s*([^,\s]+)", info)
+    if m_stream:
+        codec = m_stream.group(1).lower()
+        sr = int(m_stream.group(2))
+        ch_str = m_stream.group(3).lower()
+        if ch_str == "mono" or ch_str == "1 channels":
+            channels = 1
+        elif ch_str == "stereo" or ch_str == "2 channels":
+            channels = 2
+        else:
+            m_ch = re.search(r"(\d+)\s*channels", ch_str)
+            channels = int(m_ch.group(1)) if m_ch else 2
+
+    return {
+        "container": container,
+        "codec": codec,
+        "sr": sr,
+        "channels": channels,
+        "duration_s": duration_s,
+        "bitrate_kbps": bitrate_kbps,
+        "size_bytes": path.stat().st_size if path.exists() else 0,
+    }
+
+
+def read_audio(path: str | Path, target_sr: int = SR, always_2d: bool = False) -> np.ndarray:
+    """Read WAV/OGG/FLAC/MP3 to float64 numpy array at target_sr using bundled ffmpeg."""
+    path = Path(path)
+    meta = probe_audio(path)
+    channels = meta["channels"] if meta["channels"] > 0 else 1
+    cmd = [
+        FFMPEG_EXE,
+        "-v",
+        "error",
+        "-i",
+        str(path),
+        "-ar",
+        str(target_sr),
+        "-ac",
+        str(channels),
+        "-f",
+        "f32le",
+        "-acodec",
+        "pcm_f32le",
+        "pipe:1",
+    ]
+    proc = subprocess.run(cmd, capture_output=True, check=True)
+    y = np.frombuffer(proc.stdout, dtype=np.float32).astype(np.float64)
+    if channels > 1:
+        usable = (y.size // channels) * channels
+        y = y[:usable].reshape(-1, channels)
+    elif always_2d:
+        y = y[:, None]
     return y
 
 
@@ -188,6 +250,65 @@ def normalize_peak(y: np.ndarray, target_dbfs: float = -3.0) -> np.ndarray:
     return y * (db_to_lin(target_dbfs) / peak)
 
 
+def measure_lufs_file(path: str | Path) -> float:
+    """Measure ITU-R BS.1770 integrated loudness (LUFS) of an audio file via ffmpeg ebur128."""
+    proc = subprocess.run(
+        [
+            FFMPEG_EXE,
+            "-hide_banner",
+            "-nostats",
+            "-i",
+            str(path),
+            "-af",
+            "ebur128=peak=true",
+            "-f",
+            "null",
+            "-",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    matches = re.findall(r"I:\s*([-\d.]+)\s*LUFS", proc.stderr)
+    if matches:
+        return float(matches[-1])
+    return float("-inf")
+
+
+def measure_lufs(y: np.ndarray, sr: int = SR) -> float:
+    """Measure ITU-R BS.1770 integrated loudness (LUFS) of a numpy audio buffer via ffmpeg ebur128."""
+    min_len = int(sr * 0.45)
+    buf = y if y.shape[0] >= min_len else np.pad(y, ((0, min_len - y.shape[0]),) + ((0, 0),) * (y.ndim - 1))
+    buf = np.ascontiguousarray(np.clip(buf, -0.9999, 0.9999), dtype=np.float32)
+    channels = 1 if buf.ndim == 1 else buf.shape[1]
+    proc = subprocess.run(
+        [
+            FFMPEG_EXE,
+            "-hide_banner",
+            "-nostats",
+            "-f",
+            "f32le",
+            "-ar",
+            str(sr),
+            "-ac",
+            str(channels),
+            "-i",
+            "pipe:0",
+            "-af",
+            "ebur128=peak=true",
+            "-f",
+            "null",
+            "-",
+        ],
+        input=buf.tobytes(),
+        capture_output=True,
+    )
+    text = proc.stderr.decode("utf-8", errors="replace")
+    matches = re.findall(r"I:\s*([-\d.]+)\s*LUFS", text)
+    if matches:
+        return float(matches[-1])
+    return float("-inf")
+
+
 def normalize_lufs(
     y: np.ndarray,
     sr: int = SR,
@@ -195,20 +316,15 @@ def normalize_lufs(
     true_peak_db: float = -1.0,
 ) -> np.ndarray:
     """Normalize stereo/mono audio to ITU-R BS.1770-4 integrated LUFS with peak protection."""
-    meter = pyln.Meter(sr)
-    # pyloudnorm requires >= 0.4 s
-    min_len = int(sr * 0.45)
-    measure_buf = y if y.shape[0] >= min_len else np.pad(y, ((0, min_len - y.shape[0]),) + ((0, 0),) * (y.ndim - 1))
-    loudness = meter.integrated_loudness(measure_buf)
-    if not np.isfinite(loudness):
+    loudness = measure_lufs(y, sr=sr)
+    if not np.isfinite(loudness) or loudness <= -70.0:
         return normalize_peak(y, true_peak_db)
     gain_db = target_lufs - loudness
     out = y * db_to_lin(gain_db)
     out = soft_limit(out, ceiling_db=true_peak_db)
     # Fine second pass if soft limiting reduced loudness slightly
-    measure_buf2 = out if out.shape[0] >= min_len else np.pad(out, ((0, min_len - out.shape[0]),) + ((0, 0),) * (out.ndim - 1))
-    loud2 = meter.integrated_loudness(measure_buf2)
-    if np.isfinite(loud2) and abs(loud2 - target_lufs) > 0.15:
+    loud2 = measure_lufs(out, sr=sr)
+    if np.isfinite(loud2) and loud2 > -70.0 and abs(loud2 - target_lufs) > 0.12:
         out = soft_limit(out * db_to_lin(target_lufs - loud2), ceiling_db=true_peak_db)
     return out
 
@@ -349,10 +465,11 @@ def write_ogg(
     y: np.ndarray,
     path: str | Path,
     sr: int = SR,
-    quality: float = 6.0,
+    quality: float | None = 6.0,
     mono: bool | None = None,
+    bitrate: str | None = None,
 ) -> Path:
-    """Encode float audio array to .ogg Vorbis q6 at 44.1 kHz."""
+    """Encode float audio array to .ogg Vorbis (q6 or explicit bitrate) at 44.1 kHz."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     if mono is True:
@@ -364,30 +481,29 @@ def write_ogg(
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
         tmp_wav = tmp.name
     try:
-        sf.write(tmp_wav, y, sr, subtype="PCM_24")
+        wavfile.write(tmp_wav, sr, np.ascontiguousarray(y, dtype=np.float32))
         channels = "1" if y.ndim == 1 else str(y.shape[1])
-        subprocess.run(
-            [
-                FFMPEG_EXE,
-                "-y",
-                "-v",
-                "error",
-                "-i",
-                tmp_wav,
-                "-ar",
-                str(sr),
-                "-ac",
-                channels,
-                "-c:a",
-                "libvorbis",
-                "-q:a",
-                str(quality),
-                "-map_metadata",
-                "-1",
-                str(path),
-            ],
-            check=True,
-        )
+        cmd = [
+            FFMPEG_EXE,
+            "-y",
+            "-v",
+            "error",
+            "-i",
+            tmp_wav,
+            "-ar",
+            str(sr),
+            "-ac",
+            channels,
+            "-c:a",
+            "libvorbis",
+        ]
+        if bitrate is not None:
+            cmd.extend(["-b:a", str(bitrate)])
+        else:
+            q = 6.0 if quality is None else quality
+            cmd.extend(["-q:a", str(q)])
+        cmd.extend(["-map_metadata", "-1", str(path)])
+        subprocess.run(cmd, check=True)
     finally:
         if os.path.exists(tmp_wav):
             os.remove(tmp_wav)
