@@ -143,6 +143,11 @@ func _run() -> void:
 		if fails > 0:
 			_finish()
 			return
+	p.camera.fov = 60.0
+	await _checkout(co, p, ui, false, true)
+	if fails > 0:
+		_finish()
+		return
 	p.camera.fov = original_fov
 	await _walk_away(co, p, ui, target_sid)
 	if fails > 0:
@@ -226,10 +231,19 @@ func _click_belt(co: CheckoutCounter, camera: Camera3D) -> void:
 			_ok(false, "belt item needs one clickable shape")
 			return
 		_click(camera.unproject_position((shapes[0] as CollisionShape3D).global_position))
-		await _frames(3)
-		_ok(co._belt_items.size() == before - i - 1, "belt click scanned one item at %.0f°" % camera.fov)
-		if co._belt_items.size() != before - i - 1:
+		var picked := not co._belt_items.has(item) and co._belt_items.size() == before - i - 1
+		_ok(picked, "belt click scanned the targeted item at %.0f°" % camera.fov)
+		if not picked:
 			return
+		# Let the moving collider clear the next ray.
+		await _frames(17)
+		if before == 12 and i == 0:
+			var subtotal := co._total
+			_key(KEY_ESCAPE)
+			await _frames(3)
+			_ok(not co.till_active and main.player.input_enabled, "Esc exits during scanning")
+			await _enter(co, main.player)
+			_ok(co._belt_items.size() == 11 and co._total == subtotal, "re-entry preserves belt and subtotal")
 
 
 func _payment(ui: UIRoot) -> PaymentPanel:
@@ -238,17 +252,21 @@ func _payment(ui: UIRoot) -> PaymentPanel:
 	return panels[0] if panels.size() == 1 else null
 
 
-func _checkout(co: CheckoutCounter, p: Player, ui: UIRoot, cash: bool) -> void:
+func _checkout(co: CheckoutCounter, p: Player, ui: UIRoot, cash: bool, full_belt: bool = false) -> void:
 	await _enter(co, p)
 	var cash0 := Economy.cash_cents
 	var shopper := FakeShopper.new()
 	shopper.cash = cash
 	add_child(shopper)
 	shopper.basket = [{"product_id": "pasta_500", "price": 249}, {"product_id": "milk_1l", "price": 129}]
+	if full_belt:
+		shopper.basket.clear()
+		for i: int in 12:
+			shopper.basket.append({"product_id": "beans_can", "price": 31 + i % 2})
 	co.join_queue(shopper)
 	co.start_unload(shopper, shopper.basket)
 	await _frames(3)
-	_ok(co._belt_items.size() == 2, "both items on belt")
+	_ok(co._belt_items.size() == (12 if full_belt else 2), "all items on belt")
 	await _click_belt(co, p.camera)
 	var panel := _payment(ui)
 	if panel == null:
