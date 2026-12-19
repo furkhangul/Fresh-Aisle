@@ -14,6 +14,7 @@ var _people: Array[Dictionary] = []
 var _homes: Array = []
 var _queue: Array[Dictionary] = []
 var _active := {}
+var _progress := {}
 var _offered := {}
 var _profiles: Array
 var _names: Dictionary
@@ -41,6 +42,7 @@ func reset_new_game() -> void:
 	_month_days = 0
 	_homes.clear()
 	_active.clear()
+	_progress.clear()
 	_offered.clear()
 	_people = Generator.generate(_cfg.residents, 0, _names, _profiles, _cfg, Sim.rng("residents"), _homes)
 	_plan(Clock.day())
@@ -52,6 +54,16 @@ func residents() -> Array[Dictionary]:
 
 func resident(id: int) -> Dictionary:
 	return _people[id].duplicate(true) if id >= 0 and id < _people.size() else {}
+
+
+## Demand still scheduled for this day. Opening stock uses the original plan
+## without drawing a second schedule or advancing any random stream.
+func planned_quantities() -> Dictionary:
+	var counts := {}
+	for entry: Dictionary in _queue:
+		for line: Dictionary in entry.visit.list:
+			counts[line.product_id] = counts.get(line.product_id, 0) + line.qty
+	return counts
 
 
 func _plan(day: int) -> void:
@@ -128,6 +140,29 @@ func spawned(visit_id: String) -> void:
 		in_store += 1
 
 
+func is_active(visit_id: String) -> bool:
+	return _active.has(visit_id)
+
+
+## The scene records picked units, unfinished lines and any checkout state
+## before saving. Keep these separate from the immutable original request.
+func set_visit_progress(visit_id: String, progress: Dictionary) -> bool:
+	if not is_active(visit_id) or not progress.get("basket") is Array or not progress.get("remaining") is Array:
+		return false
+	_progress[visit_id] = progress.duplicate(true)
+	return true
+
+
+func active_visits_for_restore() -> Array[Dictionary]:
+	var visits: Array[Dictionary] = []
+	for id: String in _active:
+		if _progress.has(id):
+			var visit: Dictionary = _active[id].duplicate(true)
+			visit.progress = _progress[id].duplicate(true)
+			visits.append(visit)
+	return visits
+
+
 func resolve_virtual(visit: Dictionary) -> void:
 	if not _offered.has(visit.visit_id):
 		return
@@ -142,6 +177,7 @@ func report_visit(visit_id: String, outcome: Dictionary) -> void:
 		return
 	var visit: Dictionary = _active[visit_id]
 	_active.erase(visit_id)
+	_progress.erase(visit_id)
 	in_store -= 1
 	var person: Dictionary = _people[visit.resident_id]
 	if outcome.paid > 0:
@@ -170,7 +206,7 @@ func report_visit(visit_id: String, outcome: Dictionary) -> void:
 
 func to_save() -> Dictionary:
 	return {"people": _people, "homes": _homes, "queue": _queue, "active": _active,
-		"offered": _offered, "limit": max_in_store, "month_stars": _month_stars,
+		"progress": _progress, "offered": _offered, "limit": max_in_store, "month_stars": _month_stars,
 		"month_days": _month_days}.duplicate(true)
 
 
@@ -179,6 +215,11 @@ func from_save(d: Dictionary) -> void:
 	_homes = d.homes.duplicate(true)
 	_queue.assign(d.queue.duplicate(true))
 	_active = d.active.duplicate(true)
+	_progress = d.get("progress", {}).duplicate(true)
+	for id: String in _active.keys():
+		if not _progress.has(id):
+			push_warning("Releasing visit %s without saved shopper progress" % id)
+			_active.erase(id)
 	_offered = d.offered.duplicate(true)
 	in_store = _active.size()
 	_month_days = d.month_days
