@@ -19,9 +19,11 @@ def clear_scene():
 
 
 def make_mat(name, color=(0.8, 0.8, 0.8, 1.0), metallic=0.0, roughness=0.5,
-             alpha=1.0, emission=None, emission_strength=0.0, tex_folder=None, uv_scale=1.0):
+             alpha=1.0, emission=None, emission_strength=0.0, tex_folder=None, uv_scale=1.0,
+             double_sided=False, image_path=None, emit_image_strength=0.0, packed_image=None):
     mat = bpy.data.materials.new(name=name)
     mat.use_nodes = True
+    mat.use_backface_culling = not double_sided
     nt = mat.node_tree
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
@@ -34,8 +36,23 @@ def make_mat(name, color=(0.8, 0.8, 0.8, 1.0), metallic=0.0, roughness=0.5,
         bsdf.inputs["Emission Color"].default_value = emission
         bsdf.inputs["Emission Strength"].default_value = emission_strength
     if alpha < 0.99:
-        mat.blend_method = "BLEND" if hasattr(mat, "blend_method") else "HASHED"
+        if hasattr(mat, "blend_method"):
+            mat.blend_method = "BLEND"
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    direct_img = packed_image
+    if direct_img is None and image_path and os.path.exists(image_path):
+        direct_img = bpy.data.images.load(image_path, check_existing=True)
+        direct_img.pack()
+    if direct_img is not None:
+        ti = nt.nodes.new("ShaderNodeTexImage")
+        ti.image = direct_img
+        if packed_image is not None:
+            ti.interpolation = "Closest"
+        nt.links.new(ti.outputs["Color"], bsdf.inputs["Base Color"])
+        if emit_image_strength > 0.0:
+            nt.links.new(ti.outputs["Color"], bsdf.inputs["Emission Color"])
+            bsdf.inputs["Emission Strength"].default_value = emit_image_strength
 
     if tex_folder:
         folder = os.path.join(TEX_ROOT, tex_folder)
@@ -259,9 +276,10 @@ def make_fridge_upright():
     clear_scene()
     m_body = make_mat("fridge_body", (0.94, 0.95, 0.96, 1.0), metallic=0.2, roughness=0.32)
     m_metal = make_mat("fridge_metal", (0.75, 0.78, 0.80, 1.0), metallic=0.82, roughness=0.28)
-    m_glass = make_mat("fridge_glass", (0.82, 0.93, 0.98, 1.0), metallic=0.05, roughness=0.08, alpha=0.26)
-    m_led = make_mat("fridge_led", (1.0, 0.98, 0.92, 1.0), roughness=0.2,
-                     emission=(1.0, 0.97, 0.90, 1.0), emission_strength=4.5)
+    m_glass = make_mat("fridge_glass", (0.86, 0.94, 0.99, 1.0), metallic=0.02, roughness=0.04,
+                       alpha=0.06, double_sided=True)
+    m_led = make_mat("fridge_led", (0.86, 0.95, 1.0, 1.0), roughness=0.2,
+                     emission=(0.86, 0.95, 1.0, 1.0), emission_strength=1.5)
 
     bm = bmesh.new()
     # Base compressor housing (z: 0..0.28)
@@ -271,19 +289,23 @@ def make_fridge_upright():
         add_box(bm, 0.0, -0.398, 0.06 + i * 0.045, 1.24, 0.012, 0.018, mat_idx=1)
     # Back wall (y: +0.34..+0.40)
     add_box(bm, 0.0, 0.37, 1.19, 1.4, 0.06, 1.82, mat_idx=0)
-    # Left & right insulated side walls (thickness 0.06)
+    # Left & right insulated side walls (z: 0.28..1.96, y: -0.38..+0.34 — zero coplanar overlap with back or canopy!)
     for sx in (-0.67, 0.67):
-        add_box(bm, sx, 0.01, 1.19, 0.06, 0.78, 1.82, mat_idx=0, bevel=0.004)
+        add_box(bm, sx, -0.02, 1.12, 0.06, 0.72, 1.68, mat_idx=0, bevel=0.004)
     # Top header canopy (z: 1.96..2.10)
     add_box(bm, 0.0, 0.0, 2.03, 1.4, 0.8, 0.14, mat_idx=0, bevel=0.006)
     # Center mullion post between doors
     add_box(bm, 0.0, -0.37, 1.12, 0.04, 0.05, 1.68, mat_idx=1)
-    # Internal LED strip along top interior front
-    add_box(bm, 0.0, -0.26, 1.945, 1.22, 0.06, 0.025, mat_idx=3)
-    # 5 interior wire/metal shelves
+    # Subtle cool-white interior LED strips (top front + vertical side mullions)
+    add_box(bm, 0.0, -0.26, 1.948, 1.22, 0.045, 0.018, mat_idx=3)
+    for sx in (-0.625, 0.625):
+        add_box(bm, sx, -0.32, 1.12, 0.016, 0.022, 1.60, mat_idx=3)
+    # 5 interior wire/metal shelves (EXACT top heights: 0.34, 0.66, 0.98, 1.30, 1.62)
     levels = [0.34, 0.66, 0.98, 1.30, 1.62]
     for ly in levels:
         add_box(bm, 0.0, 0.02, ly - 0.012, 1.26, 0.62, 0.024, mat_idx=1)
+        # Front price-rail lip under shelf front edge
+        add_box(bm, 0.0, -0.295, ly - 0.018, 1.26, 0.012, 0.026, mat_idx=0)
 
     root = finish_mesh("fridge_upright", bm, [m_body, m_metal, m_glass, m_led])
 
@@ -295,13 +317,13 @@ def make_fridge_upright():
         # Local X runs from 0 (hinge) to side * dw
         cx = side * (dw * 0.5)
         cz = dh * 0.5
-        # Frame top/bottom/left/right
-        add_box(dbm, cx, 0.0, 0.025, dw, dt, 0.05, mat_idx=1, bevel=0.003)
-        add_box(dbm, cx, 0.0, dh - 0.025, dw, dt, 0.05, mat_idx=1, bevel=0.003)
+        # Frame: vertical stiles full height; horizontal rails fit cleanly between them (zero corner z-fighting!)
+        add_box(dbm, cx, 0.0, 0.025, dw - 0.10, dt, 0.05, mat_idx=1, bevel=0.003)
+        add_box(dbm, cx, 0.0, dh - 0.025, dw - 0.10, dt, 0.05, mat_idx=1, bevel=0.003)
         add_box(dbm, side * 0.025, 0.0, cz, 0.05, dt, dh, mat_idx=1, bevel=0.003)
         add_box(dbm, side * (dw - 0.025), 0.0, cz, 0.05, dt, dh, mat_idx=1, bevel=0.003)
-        # Translucent glass pane
-        add_box(dbm, cx, 0.0, cz, dw - 0.10, 0.012, dh - 0.10, mat_idx=2)
+        # Clear crisp translucent glass pane
+        add_box(dbm, cx, 0.0, cz, dw - 0.10, 0.010, dh - 0.10, mat_idx=2)
         # Vertical handle on inner edge
         hx = side * (dw - 0.06)
         add_box(dbm, hx, -0.042, cz, 0.018, 0.02, 0.34, mat_idx=1, bevel=0.003)
@@ -323,7 +345,8 @@ def make_freezer_chest():
     m_white = make_mat("freezer_white", (0.94, 0.96, 0.98, 1.0), metallic=0.15, roughness=0.35)
     m_accent = make_mat("freezer_blue", (0.16, 0.48, 0.72, 1.0), metallic=0.1, roughness=0.38)
     m_metal = make_mat("freezer_metal", (0.76, 0.79, 0.82, 1.0), metallic=0.8, roughness=0.28)
-    m_glass = make_mat("freezer_glass", (0.84, 0.94, 0.99, 1.0), metallic=0.05, roughness=0.08, alpha=0.28)
+    m_glass = make_mat("freezer_glass", (0.84, 0.94, 0.99, 1.0), metallic=0.05, roughness=0.06,
+                       alpha=0.20, double_sided=True)
 
     bm = bmesh.new()
     # Bottom tub floor (z: 0..0.22)
@@ -452,44 +475,106 @@ def make_bread_rack():
 # =====================================================================
 # 7. checkout_counter.glb (2.6 x 1.0 x 0.9)
 # =====================================================================
+def _make_checkout_glow_img():
+    """Create a tiny 32x16 2-zone packed emissive atlas: left=cyan screen glow, right=laser red."""
+    img = bpy.data.images.new("checkout_glow_atlas", width=32, height=16)
+    px = []
+    for _y in range(16):
+        for x in range(32):
+            if x < 16:
+                px.extend([0.16, 0.48, 0.68, 1.0])
+            else:
+                px.extend([0.96, 0.12, 0.10, 1.0])
+    img.pixels.foreach_set(px)
+    img.pack()
+    return img
+
+
+def _remap_mat_uv(bm, mat_idx, u_range):
+    uv_layer = bm.loops.layers.uv.verify()
+    u0, u1 = u_range
+    for f in bm.faces:
+        if f.material_index == mat_idx:
+            for loop in f.loops:
+                loop[uv_layer].uv = ((u0 + u1) * 0.5, 0.5)
+
+
 def make_checkout_counter():
     clear_scene()
     m_body = make_mat("checkout_body", (0.20, 0.44, 0.30, 1.0), metallic=0.1, roughness=0.42)
     m_steel = make_mat("checkout_steel", (0.78, 0.80, 0.82, 1.0), metallic=0.82, roughness=0.28,
                        tex_folder="metal_brushed", uv_scale=1.5)
     m_dark = make_mat("checkout_dark", (0.12, 0.13, 0.15, 1.0), metallic=0.1, roughness=0.65)
-    m_screen = make_mat("checkout_glow", (0.14, 0.28, 0.36, 1.0), roughness=0.18,
-                        emission=(0.18, 0.52, 0.72, 1.0), emission_strength=1.2)
+    m_screen = make_mat("checkout_glow", (1.0, 1.0, 1.0, 1.0), roughness=0.16,
+                        packed_image=_make_checkout_glow_img(), emit_image_strength=1.35)
 
     # Main counter cabinet (2.6 x 0.86 x 0.9)
     bm = bmesh.new()
-    # Base plinth
-    add_box(bm, 0.0, 0.0, 0.42, 2.58, 0.88, 0.84, mat_idx=0, bevel=0.01)
+    # Base plinth kickplate (z: 0..0.08) + main green body (z: 0.08..0.84)
+    add_box(bm, 0.0, 0.0, 0.04, 2.52, 0.82, 0.08, mat_idx=2)
+    add_box(bm, 0.0, 0.0, 0.46, 2.58, 0.88, 0.76, mat_idx=0, bevel=0.01)
     # Brushed steel top deck around belt & bagging area (z: 0.84..0.88)
     add_box(bm, 0.0, 0.0, 0.86, 2.60, 0.90, 0.04, mat_idx=1, bevel=0.005)
-    # Protective steel trim bumpers front & back
-    add_box(bm, 0.0, -0.445, 0.82, 2.60, 0.012, 0.04, mat_idx=1)
-    # Bagging divider rim at +X end (x: +0.55..+1.28)
+    # Stainless-steel trim bumpers front, back & vertical corner guards
+    add_box(bm, 0.0, -0.446, 0.82, 2.60, 0.012, 0.04, mat_idx=1)
+    add_box(bm, 0.0, 0.446, 0.82, 2.60, 0.012, 0.04, mat_idx=1)
+    add_box(bm, 0.0, -0.446, 0.46, 2.58, 0.008, 0.028, mat_idx=1)
+    for sx in (-1.285, 1.285):
+        for sy in (-0.435, 0.435):
+            add_box(bm, sx, sy, 0.46, 0.022, 0.022, 0.76, mat_idx=1)
+    # Bagging divider rim at +X end (side rims butt cleanly against end rim, zero corner z-fighting!)
     add_box(bm, 1.28, 0.0, 0.91, 0.04, 0.86, 0.06, mat_idx=1)
-    add_box(bm, 0.92, -0.43, 0.91, 0.74, 0.04, 0.06, mat_idx=1)
-    add_box(bm, 0.92, 0.43, 0.91, 0.74, 0.04, 0.06, mat_idx=1)
-    # Register pedestal on cashier (+X/+Y) corner (register body sits on counter)
+    add_box(bm, 0.91, -0.43, 0.91, 0.70, 0.04, 0.06, mat_idx=1)
+    add_box(bm, 0.91, 0.43, 0.91, 0.70, 0.04, 0.06, mat_idx=1)
+    # Stainless divider bar separating scanner from bagging area
+    add_box(bm, 0.56, -0.06, 0.896, 0.024, 0.70, 0.032, mat_idx=1, bevel=0.004)
+    # Bag-rack stainless steel frame inside bag_area (+X end)
+    for bx in (0.76, 1.08):
+        add_cyl(bm, bx, 0.24, 0.935, 0.008, 0.11, segs=8, mat_idx=1)
+    add_cyl(bm, 0.92, 0.24, 0.99, 0.008, 0.34, segs=8, mat_idx=1, rot_euler=(0.0, math.pi * 0.5, 0.0))
+    for bx in (0.80, 1.04):
+        add_cyl(bm, bx, 0.14, 0.985, 0.006, 0.20, segs=8, mat_idx=1, rot_euler=(math.pi * 0.5, 0.0, 0.0))
+    # Register pedestal on cashier (+X/+Y) corner (max z = 1.00!)
     add_box(bm, 0.44, 0.24, 0.935, 0.36, 0.30, 0.11, mat_idx=2, bevel=0.005)
-    # POS monitor mast & angled display (top reaches z = 1.00? Wait: TECH says height 1.0! Keep total height <= 1.0!)
-    add_box(bm, 0.44, 0.30, 0.985, 0.26, 0.04, 0.03, mat_idx=3, bevel=0.003)
+    # POS monitor bezel & display (blue zone)
+    add_box(bm, 0.44, 0.30, 0.985, 0.28, 0.045, 0.03, mat_idx=2, bevel=0.003)
+    add_box(bm, 0.44, 0.29, 0.986, 0.24, 0.035, 0.022, mat_idx=3)
+    # Next-customer divider bar resting on front trim rail
+    add_box(bm, -0.05, 0.28, 0.896, 0.26, 0.028, 0.032, mat_idx=1, bevel=0.004)
+    box_project_uv(bm, scale=1.0)
+    _remap_mat_uv(bm, 3, (0.0, 0.5))
+    root = finish_mesh("checkout_counter", bm, [m_body, m_steel, m_dark, m_screen], auto_uv=False)
 
-    root = finish_mesh("checkout_counter", bm, [m_body, m_steel, m_dark, m_screen])
-
-    # Child: belt (conveyor belt surface at x: -1.24..+0.06, z: 0.88..0.895)
+    # Child: belt (conveyor belt surface at x: -1.24..+0.06; top EXACTLY Y = 0.894 m!)
+    # loc z = 0.885 -> bed top at +0.006 (0.891), ribbed strips top at +0.009 (0.894)!
     bbm = bmesh.new()
-    add_box(bbm, 0.0, 0.0, 0.0, 1.30, 0.56, 0.018, mat_idx=2, bevel=0.003)
+    add_box(bbm, 0.0, 0.0, -0.0015, 1.30, 0.56, 0.015, mat_idx=2, bevel=0.002)
+    # Ribbed conveyor belt cleats along length
+    for i in range(18):
+        rx = -0.60 + i * 0.0705
+        add_box(bbm, rx, 0.0, 0.0075, 0.016, 0.52, 0.003, mat_idx=2)
+    # Side stainless belt guide rails (top EXACTLY at 0.009 => Y = 0.894 m)
+    add_box(bbm, 0.0, -0.286, 0.000, 1.30, 0.014, 0.018, mat_idx=1)
+    add_box(bbm, 0.0, 0.286, 0.000, 1.30, 0.014, 0.018, mat_idx=1)
     finish_mesh("belt", bbm, [m_body, m_steel, m_dark, m_screen], parent=root, loc=(-0.59, -0.06, 0.885))
 
-    # Child: scanner (recessed glass barcode scanner bed at x: +0.22, y: -0.06)
+    # Child: scanner (recessed barcode scanner bed with dark glass & crisp red laser line accent)
     sbm = bmesh.new()
-    add_box(sbm, 0.0, 0.0, 0.0, 0.24, 0.28, 0.02, mat_idx=1)
-    add_box(sbm, 0.0, 0.0, 0.012, 0.18, 0.20, 0.006, mat_idx=3)
-    finish_mesh("scanner", sbm, [m_body, m_steel, m_dark, m_screen], parent=root, loc=(0.22, -0.06, 0.882))
+    # Recessed outer stainless bezel frame
+    add_box(sbm, 0.0, -0.12, 0.002, 0.26, 0.032, 0.018, mat_idx=1)
+    add_box(sbm, 0.0, 0.12, 0.002, 0.26, 0.032, 0.018, mat_idx=1)
+    add_box(sbm, -0.114, 0.0, 0.002, 0.032, 0.208, 0.018, mat_idx=1)
+    add_box(sbm, 0.114, 0.0, 0.002, 0.032, 0.208, 0.018, mat_idx=1)
+    # Recessed dark scanner glass floor
+    add_box(sbm, 0.0, 0.0, -0.003, 0.196, 0.208, 0.010, mat_idx=2)
+    # Crisp red laser scan line accents (red zone UV)
+    add_box(sbm, 0.0, -0.018, 0.0035, 0.165, 0.006, 0.0025, mat_idx=3)
+    add_box(sbm, 0.0, 0.018, 0.0035, 0.165, 0.006, 0.0025, mat_idx=3)
+    add_box(sbm, 0.0, 0.0, 0.0035, 0.005, 0.145, 0.0025, mat_idx=3)
+    box_project_uv(sbm, scale=1.0)
+    _remap_mat_uv(sbm, 3, (0.5, 1.0))
+    finish_mesh("scanner", sbm, [m_body, m_steel, m_dark, m_screen],
+                parent=root, loc=(0.22, -0.06, 0.882), auto_uv=False)
 
     # Child: drawer (sliding cash till drawer under register facing cashier +X/+Y)
     dbm = bmesh.new()
@@ -497,12 +582,27 @@ def make_checkout_counter():
     add_box(dbm, 0.0, 0.145, 0.0, 0.14, 0.014, 0.02, mat_idx=1)
     finish_mesh("drawer", dbm, [m_body, m_steel, m_dark, m_screen], parent=root, loc=(0.44, 0.24, 0.92))
 
-    # Child: card_terminal (angled keypad terminal facing customer -Y/+Z at x: +0.34, y: -0.32)
+    # Child: card_terminal (angled screen + tactile keypad buttons facing customer)
     cbm = bmesh.new()
-    add_box(cbm, 0.0, 0.0, 0.03, 0.08, 0.08, 0.06, mat_idx=2)
-    add_box(cbm, 0.0, -0.01, 0.075, 0.10, 0.15, 0.035, mat_idx=2, bevel=0.004, rot_euler=(0.55, 0.0, 0.0))
-    add_box(cbm, 0.0, -0.018, 0.092, 0.07, 0.055, 0.008, mat_idx=3, rot_euler=(0.55, 0.0, 0.0))
-    finish_mesh("card_terminal", cbm, [m_body, m_steel, m_dark, m_screen], parent=root, loc=(0.34, -0.32, 0.88))
+    add_box(cbm, 0.0, 0.0, 0.025, 0.075, 0.075, 0.05, mat_idx=2)
+    tilt = 0.55
+    rm = Euler((tilt, 0.0, 0.0), "XYZ").to_matrix()
+    base_c = Vector((0.0, -0.01, 0.072))
+    add_box(cbm, base_c.x, base_c.y, base_c.z, 0.105, 0.16, 0.028, mat_idx=2, bevel=0.004, rot_euler=(tilt, 0.0, 0.0))
+    # Tilted screen (upper portion, blue zone)
+    sp = base_c + rm @ Vector((0.0, 0.036, 0.0155))
+    add_box(cbm, sp.x, sp.y, sp.z, 0.078, 0.056, 0.005, mat_idx=3, rot_euler=(tilt, 0.0, 0.0))
+    # Tactile 4x3 keypad button grid (lower portion)
+    for r in range(4):
+        for c in range(3):
+            kx = -0.024 + c * 0.024
+            ky = -0.010 - r * 0.017
+            kp = base_c + rm @ Vector((kx, ky, 0.016))
+            add_box(cbm, kp.x, kp.y, kp.z, 0.017, 0.012, 0.006, mat_idx=1, rot_euler=(tilt, 0.0, 0.0))
+    box_project_uv(cbm, scale=1.0)
+    _remap_mat_uv(cbm, 3, (0.0, 0.5))
+    finish_mesh("card_terminal", cbm, [m_body, m_steel, m_dark, m_screen],
+                parent=root, loc=(0.34, -0.32, 0.88), auto_uv=False)
 
     # Empty: bag_area (bagging area on +X end)
     add_empty("bag_area", (0.92, 0.0, 0.88), parent=root)
@@ -537,13 +637,14 @@ def make_case_boxes():
 
         # 4 separate flap children (flap_0..3), pivot on top box rim
         # For closed case_box: folded flat across top (AABB exact 0.40 x 0.30 x 0.30)
-        # For case_box_open: folded cleanly outward & down along outer wall (AABB ~0.415 x 0.305 x 0.315, within ±5%!)
+        # For case_box_open: folded cleanly outward & down along outer wall within ±5%
+        ft = 0.005
         flap_specs = [
             # (name, hinge_loc, local_center, size, open_rot)
-            ("flap_0", (0.0, -d * 0.5, bh), (0.0, d * 0.245, t * 0.5), (w - 0.006, d * 0.49, t), (math.radians(266), 0.0, 0.0)),
-            ("flap_1", (0.0, d * 0.5, bh), (0.0, -d * 0.245, t * 0.5), (w - 0.006, d * 0.49, t), (math.radians(-266), 0.0, 0.0)),
-            ("flap_2", (-w * 0.5, 0.0, bh - 0.004), (w * 0.20, 0.0, 0.0), (w * 0.40, d - 0.016, t * 0.8), (0.0, math.radians(-266), 0.0)),
-            ("flap_3", (w * 0.5, 0.0, bh - 0.004), (-w * 0.20, 0.0, 0.0), (w * 0.40, d - 0.016, t * 0.8), (0.0, math.radians(266), 0.0)),
+            ("flap_0", (0.0, -d * 0.5 + 0.001, bh), (0.0, d * 0.245, ft * 0.5), (w - 0.008, d * 0.49, ft), (math.radians(269), 0.0, 0.0)),
+            ("flap_1", (0.0, d * 0.5 - 0.001, bh), (0.0, -d * 0.245, ft * 0.5), (w - 0.008, d * 0.49, ft), (math.radians(-269), 0.0, 0.0)),
+            ("flap_2", (-w * 0.5 + 0.001, 0.0, bh - 0.003), (w * 0.20, 0.0, 0.0), (w * 0.40, d - 0.018, ft), (0.0, math.radians(-269), 0.0)),
+            ("flap_3", (w * 0.5 - 0.001, 0.0, bh - 0.003), (-w * 0.20, 0.0, 0.0), (w * 0.40, d - 0.018, ft), (0.0, math.radians(269), 0.0)),
         ]
         for fname, hloc, lcen, fsz, orot in flap_specs:
             fbm = bmesh.new()
@@ -692,27 +793,66 @@ def make_computer_desk():
     m_wood = make_mat("desk_wood", (0.68, 0.52, 0.34, 1.0), roughness=0.55, tex_folder="wood", uv_scale=1.2)
     m_steel = make_mat("desk_steel", (0.20, 0.22, 0.24, 1.0), metallic=0.65, roughness=0.38)
     m_plastic = make_mat("pc_plastic", (0.14, 0.15, 0.17, 1.0), roughness=0.45)
-    m_screen = make_mat("screen_mat", (0.08, 0.14, 0.18, 1.0), roughness=0.15,
-                        emission=(0.12, 0.28, 0.36, 1.0), emission_strength=0.6)
+    screen_png = os.path.join(TEX_ROOT, "ui_screens", "supplynet_screen.png")
+    m_screen = make_mat("screen_mat", (1.0, 1.0, 1.0, 1.0), roughness=0.18,
+                        image_path=screen_png, emit_image_strength=0.65, double_sided=True)
 
     bm = bmesh.new()
-    # Desk tabletop (z: 0.71..0.75)
-    add_box(bm, 0.0, 0.0, 0.73, 1.40, 0.75, 0.04, mat_idx=0, bevel=0.005)
-    # 4 steel legs
+    # Desk tabletop (y_bl: -0.245..+0.375, depth 0.62 — leaves room for full-height chair inside exact Z=0.75!)
+    add_box(bm, 0.0, 0.065, 0.73, 1.40, 0.62, 0.04, mat_idx=0, bevel=0.005)
+    # 4 steel legs + leveling feet
     for sx in (-0.66, 0.66):
-        for sy in (-0.33, 0.33):
-            add_box(bm, sx, sy, 0.355, 0.05, 0.05, 0.71, mat_idx=1)
+        for sy in (-0.205, 0.335):
+            add_box(bm, sx, sy, 0.355, 0.045, 0.045, 0.71, mat_idx=1)
+            add_cyl(bm, sx, sy, 0.01, 0.026, 0.02, segs=10, mat_idx=2)
     # Modesty panel at rear
-    add_box(bm, 0.0, 0.32, 0.50, 1.28, 0.02, 0.38, mat_idx=0)
-    # PC tower under right side
-    add_box(bm, 0.48, 0.05, 0.24, 0.22, 0.44, 0.48, mat_idx=2, bevel=0.005)
-    # Keyboard & mouse on desk
-    add_box(bm, -0.04, -0.16, 0.762, 0.44, 0.15, 0.024, mat_idx=2, bevel=0.003)
-    add_box(bm, 0.28, -0.15, 0.764, 0.07, 0.11, 0.028, mat_idx=2, bevel=0.005)
-    # Monitor stand & bezel (monitor center x=0, y=+0.15, top z=1.25)
-    add_box(bm, 0.0, 0.16, 0.76, 0.26, 0.18, 0.02, mat_idx=2)
-    add_box(bm, 0.0, 0.19, 0.89, 0.06, 0.04, 0.26, mat_idx=2)
-    add_box(bm, 0.0, 0.16, 1.055, 0.64, 0.045, 0.39, mat_idx=2, bevel=0.005)
+    add_box(bm, 0.0, 0.33, 0.50, 1.28, 0.02, 0.38, mat_idx=0)
+    # PC tower under right side with front vent grille & power button
+    add_box(bm, 0.48, 0.10, 0.24, 0.22, 0.44, 0.48, mat_idx=2, bevel=0.005)
+    for i in range(6):
+        add_box(bm, 0.48, -0.122, 0.08 + i * 0.04, 0.16, 0.008, 0.012, mat_idx=1)
+    add_box(bm, 0.48, -0.122, 0.40, 0.14, 0.008, 0.024, mat_idx=1)
+    add_cyl(bm, 0.42, -0.123, 0.445, 0.012, 0.008, segs=10, mat_idx=1, rot_euler=(math.pi * 0.5, 0.0, 0.0))
+
+    # Keyboard body + sculpted keybank rows
+    add_box(bm, -0.06, -0.06, 0.758, 0.44, 0.145, 0.016, mat_idx=2, bevel=0.003)
+    for kr in range(4):
+        ky = -0.11 + kr * 0.030
+        add_box(bm, -0.06, ky, 0.770, 0.40, 0.022, 0.009, mat_idx=1, bevel=0.002)
+    # Spacebar accent
+    add_box(bm, -0.08, -0.11, 0.771, 0.16, 0.020, 0.010, mat_idx=1, bevel=0.002)
+    # Mouse + scroll wheel
+    add_box(bm, 0.26, -0.06, 0.763, 0.068, 0.108, 0.026, mat_idx=2, bevel=0.008)
+    add_box(bm, 0.26, -0.085, 0.776, 0.008, 0.024, 0.008, mat_idx=1)
+
+    # Monitor stand & sleek beveled bezel (top z=1.25)
+    add_box(bm, 0.0, 0.23, 0.758, 0.26, 0.16, 0.016, mat_idx=1, bevel=0.003)
+    add_box(bm, 0.0, 0.26, 0.89, 0.055, 0.032, 0.26, mat_idx=1, bevel=0.004)
+    # Outer monitor casing (depth 0.04, front at y=+0.195)
+    add_box(bm, 0.0, 0.215, 1.055, 0.64, 0.04, 0.39, mat_idx=2, bevel=0.005)
+    # Inner bezel lip frame (horizontal strips fit cleanly BETWEEN vertical bezels — zero corner z-fighting!)
+    add_box(bm, 0.0, 0.192, 0.875, 0.596, 0.012, 0.03, mat_idx=2)
+    add_box(bm, 0.0, 0.192, 1.240, 0.596, 0.012, 0.02, mat_idx=2)
+    add_box(bm, -0.309, 0.192, 1.055, 0.022, 0.012, 0.39, mat_idx=2)
+    add_box(bm, 0.309, 0.192, 1.055, 0.022, 0.012, 0.39, mat_idx=2)
+
+    # Sleek compact office chair tucked neatly right in front of desk (zero clipping, exact Z=0.75!)
+    cx, cy = -0.06, -0.145
+    # 5-star caster base
+    add_cyl(bm, cx, cy, 0.24, 0.024, 0.32, segs=10, mat_idx=1)
+    for i in range(5):
+        ang = i * (2.0 * math.pi / 5.0)
+        rx = cx + math.cos(ang) * 0.105
+        ry = cy + math.sin(ang) * 0.105
+        add_box(bm, rx, ry, 0.075, 0.21, 0.028, 0.026, mat_idx=1, rot_euler=(0.0, 0.0, ang))
+        wx = cx + math.cos(ang) * 0.195
+        wy = cy + math.sin(ang) * 0.195
+        add_cyl(bm, wx, wy, 0.028, 0.028, 0.024, segs=8, mat_idx=2, rot_euler=(0.0, math.pi * 0.5, ang))
+    # Cushioned seat pan (z: 0.40..0.46)
+    add_box(bm, cx, cy, 0.43, 0.42, 0.38, 0.06, mat_idx=2, bevel=0.015)
+    # Curved lumbar backrest spine & sculpted back pad (y_bl: -0.375..-0.315, completely clear of desk edge -0.245!)
+    add_box(bm, cx, cy - 0.185, 0.57, 0.06, 0.026, 0.28, mat_idx=1)
+    add_box(bm, cx, cy - 0.205, 0.74, 0.39, 0.048, 0.34, mat_idx=2, bevel=0.015)
 
     root = finish_mesh("computer_desk", bm, [m_wood, m_steel, m_plastic, m_screen])
 
@@ -730,7 +870,7 @@ def make_computer_desk():
     for loop, uv in zip(f.loops, uvs):
         loop[uv_layer].uv = uv
     finish_mesh("screen", sbm, [m_wood, m_steel, m_plastic, m_screen],
-                parent=root, loc=(0.0, 0.135, 1.055), auto_uv=False)
+                parent=root, loc=(0.0, 0.191, 1.055), auto_uv=False)
 
     export_glb("computer_desk.glb")
 
@@ -746,21 +886,32 @@ def make_wall_clock():
     m_sec = make_mat("clock_red", (0.78, 0.16, 0.14, 1.0), roughness=0.35)
 
     bm = bmesh.new()
-    # Cylinder oriented along Y axis so face points to -Y (Godot +Z), bottom at z=0
-    add_cyl(bm, 0.0, 0.0, 0.18, 0.18, 0.06, segs=24, mat_idx=0, rot_euler=(math.pi * 0.5, 0.0, 0.0))
-    add_cyl(bm, 0.0, -0.025, 0.18, 0.162, 0.012, segs=24, mat_idx=1, rot_euler=(math.pi * 0.5, 0.0, 0.0))
-    # 12 hour markers
+    # Backing drum recessed from -0.020 to +0.030 (so total depth with rim & hands = EXACT 0.060!)
+    add_cyl(bm, 0.0, 0.005, 0.18, 0.18, 0.050, segs=24, mat_idx=0, rot_euler=(math.pi * 0.5, 0.0, 0.0))
+    # Outer bezel ring segments (from y=-0.030 to -0.018)
+    segs = 24
+    r_out = 0.180
+    r_in = 0.164
+    for i in range(segs):
+        ang = i * (2.0 * math.pi / segs)
+        rx = math.sin(ang) * ((r_out + r_in) * 0.5)
+        rz = 0.18 + math.cos(ang) * ((r_out + r_in) * 0.5)
+        seg_w = 2.0 * math.pi * r_out / segs * 1.05
+        add_box(bm, rx, -0.024, rz, seg_w, 0.012, r_out - r_in, mat_idx=0, rot_euler=(0.0, ang, 0.0))
+    # Recessed dial face (front at y=-0.022)
+    add_cyl(bm, 0.0, -0.020, 0.18, 0.165, 0.004, segs=24, mat_idx=1, rot_euler=(math.pi * 0.5, 0.0, 0.0))
+    # 12 hour markers recessed inside bezel
     for i in range(12):
         ang = i * (2.0 * math.pi / 12.0)
-        r = 0.135
+        r = 0.138
         mx = math.sin(ang) * r
         mz = 0.18 + math.cos(ang) * r
-        s = 0.018 if i % 3 == 0 else 0.011
-        add_box(bm, mx, -0.031, mz, 0.008, 0.004, s, mat_idx=2, rot_euler=(0.0, ang, 0.0))
-    # Hands (10:10 classic display)
-    add_box(bm, -0.035, -0.032, 0.20, 0.08, 0.004, 0.012, mat_idx=2, rot_euler=(0.0, -0.5, 0.0))
-    add_box(bm, 0.045, -0.033, 0.21, 0.12, 0.004, 0.009, mat_idx=2, rot_euler=(0.0, 0.5, 0.0))
-    add_cyl(bm, 0.0, -0.034, 0.18, 0.012, 0.008, segs=12, mat_idx=3, rot_euler=(math.pi * 0.5, 0.0, 0.0))
+        s = 0.020 if i % 3 == 0 else 0.012
+        add_box(bm, mx, -0.023, mz, 0.009, 0.002, s, mat_idx=2, rot_euler=(0.0, ang, 0.0))
+    # Recessed clock hands (10:10 classic display) & center pin (front at y=-0.029, inside -0.030 rim!)
+    add_box(bm, -0.035, -0.025, 0.20, 0.08, 0.003, 0.012, mat_idx=2, rot_euler=(0.0, -0.5, 0.0))
+    add_box(bm, 0.045, -0.0265, 0.21, 0.12, 0.003, 0.009, mat_idx=2, rot_euler=(0.0, 0.5, 0.0))
+    add_cyl(bm, 0.0, -0.027, 0.18, 0.011, 0.005, segs=12, mat_idx=3, rot_euler=(math.pi * 0.5, 0.0, 0.0))
     finish_mesh("wall_clock", bm, [m_rim, m_face, m_hand, m_sec])
     export_glb("wall_clock.glb")
 
@@ -770,17 +921,31 @@ def make_wall_clock():
 # =====================================================================
 def make_trash_bin():
     clear_scene()
-    m_metal = make_mat("bin_metal", (0.72, 0.74, 0.76, 1.0), metallic=0.78, roughness=0.32,
+    m_metal = make_mat("bin_metal", (0.74, 0.76, 0.78, 1.0), metallic=0.80, roughness=0.30,
                        tex_folder="metal_brushed", uv_scale=2.0)
     m_lid = make_mat("bin_lid", (0.14, 0.15, 0.17, 1.0), roughness=0.45)
+    m_recycle = make_mat("bin_recycle", (0.14, 0.58, 0.30, 1.0), roughness=0.40)
 
     bm = bmesh.new()
-    add_box(bm, 0.0, 0.0, 0.28, 0.38, 0.38, 0.56, mat_idx=0, bevel=0.018)
-    # Hooded lid top (z: 0.56..0.70)
-    add_box(bm, 0.0, 0.0, 0.63, 0.40, 0.40, 0.14, mat_idx=1, bevel=0.015)
-    # Front waste chute recess
-    add_box(bm, 0.0, -0.195, 0.62, 0.26, 0.02, 0.08, mat_idx=0)
-    finish_mesh("trash_bin", bm, [m_metal, m_lid])
+    # Dark rubber base trim plinth (z: 0..0.04)
+    add_box(bm, 0.0, 0.0, 0.02, 0.39, 0.39, 0.04, mat_idx=1, bevel=0.008)
+    # Brushed-steel body (z: 0.04..0.54)
+    add_box(bm, 0.0, 0.0, 0.29, 0.375, 0.375, 0.50, mat_idx=0, bevel=0.022)
+    # Collar trim band separating body & swinging hood
+    add_box(bm, 0.0, 0.0, 0.545, 0.40, 0.40, 0.032, mat_idx=1, bevel=0.008)
+    # Sculpted domed swinging-lid hood (z: 0.55..0.70)
+    add_box(bm, 0.0, 0.0, 0.625, 0.39, 0.39, 0.14, mat_idx=1, bevel=0.035)
+    # Recessed brushed-steel swing flap on front chute
+    add_box(bm, 0.0, -0.188, 0.618, 0.25, 0.024, 0.082, mat_idx=0, bevel=0.006, rot_euler=(0.14, 0.0, 0.0))
+    # Front recycling emblem accent (green backing badge + triangular recycling arrows)
+    add_box(bm, 0.0, -0.189, 0.33, 0.14, 0.006, 0.14, mat_idx=2, bevel=0.012)
+    # Subtle stylized triangle-arrow bars in brushed steel contrast inside green emblem
+    for i in range(3):
+        ang = i * (2.0 * math.pi / 3.0)
+        ex = math.sin(ang) * 0.028
+        ez = 0.33 + math.cos(ang) * 0.028
+        add_box(bm, ex, -0.193, ez, 0.044, 0.004, 0.011, mat_idx=0, rot_euler=(0.0, ang, 0.0))
+    finish_mesh("trash_bin", bm, [m_metal, m_lid, m_recycle])
     export_glb("trash_bin.glb")
 
 
@@ -791,7 +956,7 @@ def make_plant_pot():
     clear_scene()
     m_pot = make_mat("pot_ceramic", (0.76, 0.46, 0.32, 1.0), roughness=0.58)
     m_soil = make_mat("pot_soil", (0.22, 0.16, 0.11, 1.0), roughness=0.92)
-    m_leaf = make_mat("plant_leaf", (0.16, 0.46, 0.20, 1.0), roughness=0.48)
+    m_leaf = make_mat("plant_leaf", (0.16, 0.46, 0.20, 1.0), roughness=0.48, double_sided=True)
     m_stem = make_mat("plant_stem", (0.26, 0.22, 0.14, 1.0), roughness=0.78)
 
     bm = bmesh.new()
@@ -805,17 +970,17 @@ def make_plant_pot():
     add_cyl(bm, 0.0, 0.0, 0.35, 0.18, 0.03, segs=14, mat_idx=1)
     # Woody stem
     add_cyl(bm, 0.0, 0.0, 0.56, 0.022, 0.42, segs=8, mat_idx=3)
-    # Layered leafy fronds reaching height 0.95, diameter ~0.45
-    for layer, (lz, r_out, count, tilt) in enumerate([
-        (0.55, 0.15, 6, 0.85),
-        (0.72, 0.13, 6, 0.55),
-        (0.86, 0.08, 4, 0.30),
+    # Layered leafy fronds widened so X & Z fit 0.45 m ±5%, height 0.95 m
+    for layer, (lz, r_out, count, tilt, lw) in enumerate([
+        (0.55, 0.168, 6, 0.85, 0.170),
+        (0.72, 0.148, 6, 0.55, 0.155),
+        (0.86, 0.092, 4, 0.30, 0.125),
     ]):
         for i in range(count):
             ang = (i + layer * 0.5) * (2.0 * math.pi / count)
             lx = math.cos(ang) * r_out
             ly = math.sin(ang) * r_out
-            add_box(bm, lx, ly, lz, 0.14, 0.075, 0.012, mat_idx=2, bevel=0.004,
+            add_box(bm, lx, ly, lz, lw, 0.088, 0.012, mat_idx=2, bevel=0.004,
                     rot_euler=(0.0, -tilt, ang))
     # Top crown bud at 0.95
     add_box(bm, 0.0, 0.0, 0.91, 0.06, 0.06, 0.08, mat_idx=2, bevel=0.01)
@@ -847,7 +1012,8 @@ def make_ceiling_light():
 def make_door_sliding():
     clear_scene()
     m_alum = make_mat("door_aluminium", (0.22, 0.24, 0.26, 1.0), metallic=0.78, roughness=0.30)
-    m_glass = make_mat("door_glass", (0.82, 0.93, 0.98, 1.0), metallic=0.05, roughness=0.08, alpha=0.24)
+    m_glass = make_mat("door_glass", (0.82, 0.93, 0.98, 1.0), metallic=0.05, roughness=0.06,
+                       alpha=0.20, double_sided=True)
     m_sensor = make_mat("door_sensor", (0.08, 0.09, 0.10, 1.0), roughness=0.30)
 
     bm = bmesh.new()
@@ -884,11 +1050,12 @@ def make_door_sliding():
 # =====================================================================
 def make_price_tag():
     clear_scene()
-    m_tag = make_mat("tag_white", (0.98, 0.97, 0.92, 1.0), roughness=0.55)
-    m_strip = make_mat("tag_accent", (0.16, 0.46, 0.28, 1.0), roughness=0.45)
+    m_tag = make_mat("tag_white", (0.98, 0.97, 0.92, 1.0), roughness=0.55, double_sided=True)
+    m_strip = make_mat("tag_accent", (0.16, 0.46, 0.28, 1.0), roughness=0.45, double_sided=True)
     bm = bmesh.new()
-    add_box(bm, 0.0, 0.0, 0.015, 0.08, 0.005, 0.03, mat_idx=0)
-    add_box(bm, 0.0, -0.0026, 0.026, 0.08, 0.001, 0.007, mat_idx=1)
+    # Total Z tucked flush to EXACT 0.005 m
+    add_box(bm, 0.0, 0.0002, 0.015, 0.08, 0.0046, 0.03, mat_idx=0)
+    add_box(bm, 0.0, -0.0023, 0.026, 0.08, 0.0004, 0.007, mat_idx=1)
     finish_mesh("price_tag", bm, [m_tag, m_strip])
     export_glb("price_tag.glb")
 
@@ -902,13 +1069,16 @@ def make_wet_floor_sign():
     m_black = make_mat("caution_black", (0.10, 0.10, 0.12, 1.0), roughness=0.50)
 
     bm = bmesh.new()
-    # Two angled A-frame boards meeting at z=0.62
-    ang = 0.25
-    add_box(bm, 0.0, -0.082, 0.31, 0.30, 0.018, 0.635, mat_idx=0, bevel=0.004, rot_euler=(ang, 0.0, 0.0))
-    add_box(bm, 0.0, 0.082, 0.31, 0.30, 0.018, 0.635, mat_idx=0, bevel=0.004, rot_euler=(-ang, 0.0, 0.0))
+    # Tightened A-frame angle so Z fits 0.32 m ±5% and exact minY = 0.0
+    ang = 0.238
+    add_box(bm, 0.0, -0.078, 0.31, 0.30, 0.018, 0.634, mat_idx=0, bevel=0.004, rot_euler=(ang, 0.0, 0.0))
+    add_box(bm, 0.0, 0.078, 0.31, 0.30, 0.018, 0.634, mat_idx=0, bevel=0.004, rot_euler=(-ang, 0.0, 0.0))
     # Dark caution icon diamond on both faces
-    add_box(bm, 0.0, -0.092, 0.36, 0.12, 0.006, 0.12, mat_idx=1, rot_euler=(ang, math.pi * 0.25, 0.0))
-    add_box(bm, 0.0, 0.092, 0.36, 0.12, 0.006, 0.12, mat_idx=1, rot_euler=(-ang, math.pi * 0.25, 0.0))
+    add_box(bm, 0.0, -0.088, 0.36, 0.12, 0.005, 0.12, mat_idx=1, rot_euler=(ang, math.pi * 0.25, 0.0))
+    add_box(bm, 0.0, 0.088, 0.36, 0.12, 0.005, 0.12, mat_idx=1, rot_euler=(-ang, math.pi * 0.25, 0.0))
+    # Ground exact min Z_bl (= min Y Godot) to 0.0
+    min_z = min(v.co.z for v in bm.verts)
+    bmesh.ops.translate(bm, vec=(0.0, 0.0, -min_z), verts=bm.verts)
     finish_mesh("wet_floor_sign", bm, [m_yellow, m_black])
     export_glb("wet_floor_sign.glb")
 
@@ -921,20 +1091,46 @@ def make_mop_bucket():
     m_yellow = make_mat("bucket_yellow", (0.94, 0.72, 0.08, 1.0), roughness=0.36)
     m_metal = make_mat("bucket_metal", (0.72, 0.74, 0.76, 1.0), metallic=0.82, roughness=0.28)
     m_dark = make_mat("bucket_dark", (0.14, 0.14, 0.16, 1.0), roughness=0.65)
+    m_cotton = make_mat("mop_cotton", (0.92, 0.90, 0.84, 1.0), roughness=0.92)
 
     bm = bmesh.new()
-    # 4 caster wheels
-    for sx in (-0.15, 0.15):
-        for sy in (-0.11, 0.11):
-            add_cyl(bm, sx, sy, 0.03, 0.03, 0.022, segs=10, mat_idx=2, rot_euler=(0.0, math.pi * 0.5, 0.0))
-    # Bucket tub (z: 0.05..0.38)
-    add_box(bm, 0.0, 0.0, 0.215, 0.40, 0.32, 0.33, mat_idx=0, bevel=0.015)
-    # Wringer press perched on +X end (z: 0.36..0.52)
-    add_box(bm, 0.11, 0.0, 0.44, 0.18, 0.24, 0.16, mat_idx=0, bevel=0.01)
-    # Wringer lever arm (top z = 0.55)
-    add_cyl(bm, 0.18, -0.13, 0.48, 0.012, 0.14, segs=10, mat_idx=1, rot_euler=(0.25, 0.0, 0.0))
-    add_cyl(bm, 0.18, -0.15, 0.54, 0.018, 0.06, segs=10, mat_idx=2, rot_euler=(0.25, 0.0, 0.0))
-    finish_mesh("mop_bucket", bm, [m_yellow, m_metal, m_dark])
+    # 4 caster wheels + steel forks (minY = 0.0)
+    for sx in (-0.135, 0.135):
+        for sy in (-0.105, 0.105):
+            add_cyl(bm, sx, sy, 0.028, 0.028, 0.020, segs=12, mat_idx=2, rot_euler=(0.0, math.pi * 0.5, 0.0))
+            add_box(bm, sx, sy, 0.056, 0.024, 0.028, 0.036, mat_idx=1)
+    # Sculpted tapered bucket tub (z: 0.065..0.345)
+    res = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=4,
+                                radius1=0.195, radius2=0.245, depth=0.28)
+    verts = res["verts"]
+    bmesh.ops.rotate(bm, cent=(0.0, 0.0, 0.0), matrix=Euler((0.0, 0.0, math.pi * 0.25), "XYZ").to_matrix(), verts=verts)
+    bmesh.ops.scale(bm, vec=(1.12, 0.92, 1.0), verts=verts)
+    bmesh.ops.translate(bm, vec=(-0.01, 0.0, 0.205), verts=verts)
+    vset = set(verts)
+    for f in bm.faces:
+        if all(v in vset for v in f.verts):
+            f.material_index = 0
+    # Flared rolled rim around bucket top (z: 0.34..0.365)
+    add_box(bm, -0.01, 0.0, 0.352, 0.39, 0.32, 0.024, mat_idx=0, bevel=0.008)
+    # Dark interior water recess / inner lip illusion
+    add_box(bm, -0.065, 0.0, 0.362, 0.22, 0.26, 0.008, mat_idx=2)
+    # Wringer press basket perched on +X end (z: 0.355..0.485)
+    add_box(bm, 0.115, 0.0, 0.42, 0.165, 0.24, 0.13, mat_idx=0, bevel=0.010)
+    # Slotted wringer squeeze ribs inside press
+    for ry in (-0.065, 0.0, 0.065):
+        add_box(bm, 0.115, ry, 0.486, 0.12, 0.014, 0.012, mat_idx=2)
+    # Side steel wringer lever arm & ergonomic grip
+    add_cyl(bm, 0.18, -0.135, 0.44, 0.010, 0.16, segs=10, mat_idx=1, rot_euler=(0.28, 0.0, 0.0))
+    add_cyl(bm, 0.18, -0.155, 0.515, 0.016, 0.065, segs=10, mat_idx=2, rot_euler=(0.28, 0.0, 0.0))
+    # Cotton mop head resting inside bucket + angled steel mop handle (top z <= 0.555)
+    add_cyl(bm, -0.085, 0.0, 0.375, 0.055, 0.055, segs=10, mat_idx=3)
+    add_cyl(bm, -0.085, 0.0, 0.398, 0.032, 0.03, segs=8, mat_idx=2)
+    add_cyl(bm, -0.13, 0.0, 0.47, 0.011, 0.17, segs=10, mat_idx=1, rot_euler=(0.0, -0.45, 0.0))
+    add_cyl(bm, -0.165, 0.0, 0.538, 0.015, 0.036, segs=10, mat_idx=2, rot_euler=(0.0, -0.45, 0.0))
+
+    min_z = min(v.co.z for v in bm.verts)
+    bmesh.ops.translate(bm, vec=(0.0, 0.0, -min_z), verts=bm.verts)
+    finish_mesh("mop_bucket", bm, [m_yellow, m_metal, m_dark, m_cotton])
     export_glb("mop_bucket.glb")
 
 
@@ -946,23 +1142,44 @@ def make_atm():
     m_body = make_mat("atm_navy", (0.14, 0.22, 0.34, 1.0), metallic=0.25, roughness=0.38)
     m_silver = make_mat("atm_silver", (0.76, 0.78, 0.80, 1.0), metallic=0.80, roughness=0.26)
     m_screen = make_mat("atm_screen", (0.12, 0.46, 0.72, 1.0), roughness=0.15,
-                        emission=(0.18, 0.58, 0.88, 1.0), emission_strength=1.4)
+                        emission=(0.18, 0.58, 0.88, 1.0), emission_strength=1.3)
     m_dark = make_mat("atm_dark", (0.10, 0.11, 0.13, 1.0), roughness=0.50)
 
     bm = bmesh.new()
-    # Main cabinet
-    add_box(bm, 0.0, 0.0, 0.775, 0.70, 0.65, 1.55, mat_idx=0, bevel=0.012)
-    # Recessed silver face fascia
-    add_box(bm, 0.0, -0.32, 1.02, 0.58, 0.03, 0.68, mat_idx=1, bevel=0.006)
+    # Main cabinet recessed slightly in Y so front keypad + rear vents fit EXACT Z = 0.65 m!
+    add_box(bm, 0.0, 0.0, 0.775, 0.70, 0.59, 1.55, mat_idx=0, bevel=0.012)
+    # Recessed silver face fascia (front edge at -0.305)
+    add_box(bm, 0.0, -0.292, 1.02, 0.58, 0.026, 0.68, mat_idx=1, bevel=0.006)
     # Screen
-    add_box(bm, -0.05, -0.335, 1.15, 0.34, 0.01, 0.26, mat_idx=2)
-    # Angled keypad shelf
-    add_box(bm, 0.0, -0.34, 0.88, 0.50, 0.12, 0.04, mat_idx=3, rot_euler=(0.25, 0.0, 0.0))
-    # Card slot & cash dispenser
-    add_box(bm, 0.20, -0.335, 1.12, 0.08, 0.015, 0.02, mat_idx=3)
-    add_box(bm, 0.0, -0.33, 0.74, 0.28, 0.02, 0.05, mat_idx=3)
+    add_box(bm, -0.05, -0.307, 1.15, 0.34, 0.008, 0.26, mat_idx=2)
+    # Recessed angled keypad shelf (frontmost edge <= -0.325)
+    tilt = 0.22
+    rm = Euler((tilt, 0.0, 0.0), "XYZ").to_matrix()
+    kc = Vector((0.0, -0.29, 0.88))
+    add_box(bm, kc.x, kc.y, kc.z, 0.50, 0.072, 0.036, mat_idx=3, rot_euler=(tilt, 0.0, 0.0))
+    # Keypad tactile button bank
+    for r in range(3):
+        for c in range(4):
+            kp = kc + rm @ Vector((-0.075 + c * 0.032, -0.010 + r * 0.018, 0.020))
+            add_box(bm, kp.x, kp.y, kp.z, 0.022, 0.013, 0.006, mat_idx=1, rot_euler=(tilt, 0.0, 0.0))
+    # Card slot, receipt slot & cash dispenser
+    add_box(bm, 0.20, -0.308, 1.12, 0.08, 0.014, 0.02, mat_idx=3)
+    add_box(bm, 0.20, -0.306, 1.04, 0.08, 0.010, 0.014, mat_idx=3)
+    add_box(bm, 0.0, -0.306, 0.74, 0.28, 0.016, 0.05, mat_idx=3)
     # Illuminated top ATM banner
-    add_box(bm, 0.0, -0.32, 1.44, 0.56, 0.02, 0.12, mat_idx=2)
+    add_box(bm, 0.0, -0.296, 1.44, 0.56, 0.018, 0.12, mat_idx=2)
+
+    # Rear sheet-metal casing with louvered vents & recessed maintenance panel (rear edge <= +0.325)
+    add_box(bm, 0.0, 0.298, 0.78, 0.62, 0.014, 1.42, mat_idx=1, bevel=0.005)
+    # Upper louvered ventilation grille on rear
+    for i in range(6):
+        add_box(bm, 0.0, 0.310, 1.18 + i * 0.038, 0.44, 0.012, 0.014, mat_idx=3, rot_euler=(-0.35, 0.0, 0.0))
+    # Lower recessed maintenance door panel with hinges & key lock
+    add_box(bm, 0.0, 0.307, 0.52, 0.48, 0.010, 0.72, mat_idx=0, bevel=0.004)
+    for hz in (0.28, 0.76):
+        add_cyl(bm, -0.24, 0.313, hz, 0.008, 0.055, segs=8, mat_idx=3)
+    add_cyl(bm, 0.19, 0.314, 0.52, 0.016, 0.008, segs=10, mat_idx=1, rot_euler=(math.pi * 0.5, 0.0, 0.0))
+
     finish_mesh("atm", bm, [m_body, m_silver, m_screen, m_dark])
     export_glb("atm.glb")
 
