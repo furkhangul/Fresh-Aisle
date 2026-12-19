@@ -524,7 +524,7 @@ def resize_np_box(arr, new_h, new_w):
     ).astype(np.float32)
 
 
-def height_to_normal(height_map, strength=2.2):
+def height_to_normal(height_map, strength=1.35):
     gy = np.roll(height_map, -1, axis=0) - np.roll(height_map, 1, axis=0)
     gx = np.roll(height_map, -1, axis=1) - np.roll(height_map, 1, axis=1)
     nx = -gx * strength
@@ -594,10 +594,22 @@ def tint_hair_tex(hair_rgba, color, salt_pepper=False, seed=0):
     if salt_pepper:
         rng = np.random.default_rng(seed)
         h, w, _ = out.shape
-        streaks = rng.uniform(0.0, 1.0, (h // 4, w // 4)).astype(np.float32)
-        streaks = np.repeat(np.repeat(streaks, 4, axis=0), 4, axis=1)[:h, :w]
-        silver_mix = np.clip((streaks - 0.68) / 0.18, 0.0, 0.65)
-        silver = np.array([0.80, 0.81, 0.83], dtype=np.float32)
+        # Smooth strand-aligned anisotropic noise: fine across U (strands),
+        # elongated along V (strand length), bilinearly resized to eliminate blocks.
+        low_h = max(4, h // 48)
+        low_w = max(8, w // 3)
+        med_h = max(8, h // 18)
+        med_w = max(12, w // 6)
+        raw_v = rng.normal(0.0, 1.0, (low_h, low_w)).astype(np.float32)
+        raw_m = rng.normal(0.0, 1.0, (med_h, med_w)).astype(np.float32)
+        streaks = (
+            0.65 * resize_np_box(raw_v[:, :, None], h, w)[:, :, 0]
+            + 0.35 * resize_np_box(raw_m[:, :, None], h, w)[:, :, 0]
+        )
+        streaks = np.clip(0.5 + 0.28 * streaks, 0.0, 1.0)
+        lum_mod = np.clip((lum - 0.12) / 0.68, 0.25, 1.0)
+        silver_mix = np.clip((streaks - 0.46) / 0.34, 0.0, 1.0) * 0.42 * lum_mod
+        silver = np.array([0.82, 0.83, 0.85], dtype=np.float32)
         for c in range(3):
             base_c = col[c] * (1.0 - silver_mix) + silver[c] * silver_mix
             out[:, :, c] = np.clip(base_c * shade, 0.0, 1.0)
@@ -699,47 +711,49 @@ def make_fabric_tile(size, pattern, c1, c2, seed=0):
 
     alb = np.ones((h, w, 4), dtype=np.float32)
     alb[:, :, :3] = col1[None, None, :]
-    noise = rng.normal(0.0, 1.0, (h, w)).astype(np.float32)
-    coarse = rng.normal(0.0, 1.0, (h // 16, w // 16)).astype(np.float32)
-    coarse = resize_np_box(coarse[:, :, None], h, w)[:, :, 0]
+    # Smooth low-frequency variation only (no high-entropy per-pixel white noise)
+    coarse_lo = rng.normal(0.0, 1.0, (max(4, h // 32), max(4, w // 32))).astype(np.float32)
+    coarse = resize_np_box(coarse_lo[:, :, None], h, w)[:, :, 0]
+    med_lo = rng.normal(0.0, 1.0, (max(8, h // 12), max(8, w // 12))).astype(np.float32)
+    soft_grain = resize_np_box(med_lo[:, :, None], h, w)[:, :, 0]
     hmap = np.full((h, w), 0.5, dtype=np.float32)
     rgh = np.full((h, w), 0.80, dtype=np.float32)
 
     if pattern == "woven_cotton":
-        warp = np.sin(xx * (2 * math.pi / 4.0))
-        weft = np.sin(yy * (2 * math.pi / 4.0))
+        warp = np.sin(u * 2.0 * math.pi * 24.0)
+        weft = np.sin(v * 2.0 * math.pi * 24.0)
         weave = 0.5 * (warp * weft)
-        alb[:, :, :3] = np.clip(col1 * (1.0 + 0.04 * weave[:, :, None] + 0.025 * coarse[:, :, None]), 0, 1)
-        hmap = 0.5 + 0.18 * weave + 0.04 * noise
+        alb[:, :, :3] = np.clip(col1 * (1.0 + 0.025 * weave[:, :, None] + 0.020 * coarse[:, :, None]), 0, 1)
+        hmap = 0.5 + 0.14 * weave + 0.03 * soft_grain
         rgh[:] = 0.82
     elif pattern == "heather_fleece":
-        fine = np.sin(xx * 1.4) * np.sin(yy * 1.1)
-        fleck = (noise > 0.7).astype(np.float32) * 0.08 - (noise < -0.7).astype(np.float32) * 0.06
-        mix = np.clip(0.5 + 0.35 * coarse + fleck, 0.0, 1.0)[:, :, None]
-        alb[:, :, :3] = np.clip(col1 * (1 - 0.25 * mix) + col2 * (0.25 * mix) + 0.025 * fine[:, :, None], 0, 1)
-        hmap = 0.5 + 0.15 * fine + 0.07 * noise
+        fine = np.sin(u * 2.0 * math.pi * 16.0) * np.sin(v * 2.0 * math.pi * 14.0)
+        fleck = np.clip(soft_grain * 0.14, -0.06, 0.06)
+        mix = np.clip(0.5 + 0.30 * coarse + fleck, 0.0, 1.0)[:, :, None]
+        alb[:, :, :3] = np.clip(col1 * (1 - 0.24 * mix) + col2 * (0.24 * mix) + 0.015 * fine[:, :, None], 0, 1)
+        hmap = 0.5 + 0.12 * fine + 0.05 * soft_grain
         rgh[:] = 0.88
     elif pattern == "cable_knit":
-        rib = np.sin(xx * (2 * math.pi / 12.0))
-        stitch = np.sin(yy * (2 * math.pi / 8.0) + rib * 1.0)
+        rib = np.sin(u * 2.0 * math.pi * 10.0)
+        stitch = np.sin(v * 2.0 * math.pi * 16.0 + rib * 0.8)
         knit = 0.65 * rib + 0.35 * stitch
-        m = np.clip(0.5 + 0.32 * knit, 0, 1)[:, :, None]
-        alb[:, :, :3] = np.clip(col2 * (1 - m) + col1 * m + 0.02 * coarse[:, :, None], 0, 1)
-        hmap = 0.5 + 0.34 * knit + 0.04 * noise
+        m = np.clip(0.5 + 0.22 * knit, 0, 1)[:, :, None]
+        alb[:, :, :3] = np.clip(col2 * (1 - m) + col1 * m + 0.018 * coarse[:, :, None], 0, 1)
+        hmap = 0.5 + 0.24 * knit + 0.03 * soft_grain
         rgh[:] = 0.90
     elif pattern == "denim":
-        twill = np.sin((xx + yy) * (2 * math.pi / 5.0))
-        slub = np.sin(yy * (2 * math.pi / 18.0)) * 0.35 + coarse * 0.5
-        mix = np.clip(0.28 + 0.16 * twill + 0.12 * slub, 0.0, 1.0)[:, :, None]
-        alb[:, :, :3] = np.clip(col1 * (1 - mix) + col2 * mix + 0.02 * noise[:, :, None], 0, 1)
-        hmap = 0.5 + 0.26 * twill + 0.05 * noise
+        twill = np.sin((u + v) * 2.0 * math.pi * 18.0)
+        slub = np.sin(v * 2.0 * math.pi * 10.0) * 0.25 + coarse * 0.42
+        mix = np.clip(0.28 + 0.10 * twill + 0.10 * slub, 0.0, 1.0)[:, :, None]
+        alb[:, :, :3] = np.clip(col1 * (1 - mix) + col2 * mix + 0.012 * soft_grain[:, :, None], 0, 1)
+        hmap = 0.5 + 0.18 * twill + 0.03 * soft_grain
         rgh[:] = 0.84
     elif pattern == "corduroy_chino":
-        wale = np.sin(xx * (2 * math.pi / 6.0))
-        weft = np.sin(yy * (2 * math.pi / 4.0)) * 0.3
-        m = np.clip(0.5 + 0.22 * wale, 0, 1)[:, :, None]
-        alb[:, :, :3] = np.clip(col2 * (1 - m) + col1 * m + 0.02 * coarse[:, :, None], 0, 1)
-        hmap = 0.5 + 0.22 * wale + 0.07 * weft + 0.03 * noise
+        wale = np.sin(u * 2.0 * math.pi * 12.0)
+        weft = np.sin(v * 2.0 * math.pi * 20.0) * 0.22
+        m = np.clip(0.5 + 0.15 * wale, 0, 1)[:, :, None]
+        alb[:, :, :3] = np.clip(col2 * (1 - m) + col1 * m + 0.018 * coarse[:, :, None], 0, 1)
+        hmap = 0.5 + 0.18 * wale + 0.05 * weft + 0.02 * soft_grain
         rgh[:] = 0.84
     elif pattern == "plaid_flannel":
         sx = (np.sin(u * 2 * math.pi * 6.0) > 0.15).astype(np.float32)
@@ -751,54 +765,55 @@ def make_fabric_tile(size, pattern, c1, c2, seed=0):
         cream = np.array([0.86, 0.81, 0.72], dtype=np.float32)
         base = col1 * (1 - blend[:, :, None]) + col2 * blend[:, :, None]
         base = base * (1 - 0.55 * accent[:, :, None]) + cream * (0.55 * accent[:, :, None])
-        weave = np.sin(xx * 1.5) * np.sin(yy * 1.5)
-        alb[:, :, :3] = np.clip(base * (1.0 + 0.03 * weave[:, :, None] + 0.02 * coarse[:, :, None]), 0, 1)
-        hmap = 0.5 + 0.16 * weave + 0.05 * noise
+        weave = np.sin(u * 2.0 * math.pi * 20.0) * np.sin(v * 2.0 * math.pi * 20.0)
+        alb[:, :, :3] = np.clip(base * (1.0 + 0.02 * weave[:, :, None] + 0.018 * coarse[:, :, None]), 0, 1)
+        hmap = 0.5 + 0.12 * weave + 0.03 * soft_grain
         rgh[:] = 0.87
     elif pattern == "breton_stripe":
-        stripe = (np.sin(v * 2 * math.pi * 12.0) > 0.30).astype(np.float32)[:, :, None]
-        weave = np.sin(xx * 1.5) * np.sin(yy * 1.5)
+        stripe = np.clip(0.5 + 0.5 * np.tanh((np.sin(v * 2 * math.pi * 10.0) - 0.30) * 14.0), 0.0, 1.0)[:, :, None]
+        weave = np.sin(u * 2.0 * math.pi * 20.0) * np.sin(v * 2.0 * math.pi * 20.0)
         base = col1 * (1 - stripe) + col2 * stripe
-        alb[:, :, :3] = np.clip(base * (1.0 + 0.03 * weave[:, :, None]), 0, 1)
-        hmap = 0.5 + 0.15 * weave + 0.03 * noise
+        alb[:, :, :3] = np.clip(base * (1.0 + 0.02 * weave[:, :, None]), 0, 1)
+        hmap = 0.5 + 0.11 * weave + 0.02 * soft_grain
         rgh[:] = 0.81
     elif pattern == "floral_blouse":
-        gx = (u * 14.0) % 1.0 - 0.5
-        gy = (v * 14.0) % 1.0 - 0.5
-        dot = (gx * gx + gy * gy < 0.030).astype(np.float32)[:, :, None]
-        weave = np.sin(xx * 1.8) * np.sin(yy * 1.8)
+        gx = (u * 12.0) % 1.0 - 0.5
+        gy = (v * 12.0) % 1.0 - 0.5
+        r2 = gx * gx + gy * gy
+        dot = np.clip((0.034 - r2) / 0.012, 0.0, 1.0)[:, :, None]
+        weave = np.sin(u * 2.0 * math.pi * 18.0) * np.sin(v * 2.0 * math.pi * 18.0)
         base = col1 * (1 - 0.65 * dot) + col2 * (0.65 * dot)
-        alb[:, :, :3] = np.clip(base * (1.0 + 0.025 * weave[:, :, None]), 0, 1)
-        hmap = 0.5 + 0.12 * weave + 0.03 * noise
+        alb[:, :, :3] = np.clip(base * (1.0 + 0.018 * weave[:, :, None]), 0, 1)
+        hmap = 0.5 + 0.09 * weave + 0.02 * soft_grain
         rgh[:] = 0.76
     elif pattern == "quilted":
-        baffle = np.abs(np.sin(v * math.pi * 8.0))
-        seam = np.exp(-((baffle) / 0.08) ** 2)
-        alb[:, :, :3] = np.clip(col1 * (0.85 + 0.18 * baffle[:, :, None]) * (1 - 0.22 * seam[:, :, None]), 0, 1)
-        hmap = 0.2 + 0.75 * baffle
-        rgh[:] = 0.50 + 0.22 * seam
+        baffle = 0.5 - 0.5 * np.cos(v * 2.0 * math.pi * 6.0)
+        seam = np.exp(-((baffle) / 0.09) ** 2)
+        alb[:, :, :3] = np.clip(col1 * (0.88 + 0.14 * baffle[:, :, None]) * (1 - 0.18 * seam[:, :, None]), 0, 1)
+        hmap = 0.25 + 0.68 * baffle
+        rgh[:] = 0.52 + 0.18 * seam
     elif pattern == "trench_gabardine":
-        twill = np.sin((xx + 0.7 * yy) * (2 * math.pi / 4.0))
-        alb[:, :, :3] = np.clip(col1 * (1.0 + 0.03 * twill[:, :, None] + 0.02 * coarse[:, :, None]), 0, 1)
-        hmap = 0.5 + 0.14 * twill + 0.03 * noise
+        twill = np.sin((u + 0.7 * v) * 2.0 * math.pi * 16.0)
+        alb[:, :, :3] = np.clip(col1 * (1.0 + 0.02 * twill[:, :, None] + 0.018 * coarse[:, :, None]), 0, 1)
+        hmap = 0.5 + 0.11 * twill + 0.02 * soft_grain
         rgh[:] = 0.68
     elif pattern == "leather":
-        grain = coarse * 0.6 + noise * 0.25
-        alb[:, :, :3] = np.clip(col1 * (1.0 + 0.05 * grain[:, :, None]), 0, 1)
-        hmap = 0.5 + 0.16 * grain
-        rgh[:] = 0.40 + 0.08 * np.clip(grain, -0.5, 0.5)
+        grain = coarse * 0.55 + soft_grain * 0.25
+        alb[:, :, :3] = np.clip(col1 * (1.0 + 0.04 * grain[:, :, None]), 0, 1)
+        hmap = 0.5 + 0.12 * grain
+        rgh[:] = 0.40 + 0.07 * np.clip(grain, -0.5, 0.5)
     elif pattern == "canvas":
-        weave = np.sin(xx * (2 * math.pi / 4.5)) + np.sin(yy * (2 * math.pi / 4.5))
-        alb[:, :, :3] = np.clip(col1 * (1.0 + 0.04 * weave[:, :, None] + 0.025 * coarse[:, :, None]), 0, 1)
-        hmap = 0.5 + 0.20 * weave + 0.04 * noise
-        rgh[:] = 0.85
+        weave = np.sin(u * 2.0 * math.pi * 14.0) * np.sin(v * 2.0 * math.pi * 14.0)
+        alb[:, :, :3] = np.clip(col1 * (1.0 + 0.008 * weave[:, :, None] + 0.012 * coarse[:, :, None]), 0, 1)
+        hmap = 0.5 + 0.04 * weave + 0.02 * soft_grain
+        rgh[:] = 0.86
     elif pattern == "rubber":
-        alb[:, :, :3] = np.clip(col1 * (1.0 + 0.025 * noise[:, :, None]), 0, 1)
-        hmap = 0.5 + 0.08 * noise
+        alb[:, :, :3] = np.clip(col1 * (1.0 + 0.020 * soft_grain[:, :, None]), 0, 1)
+        hmap = 0.5 + 0.06 * soft_grain
         rgh[:] = 0.72
     elif pattern == "metal_frame":
-        alb[:, :, :3] = np.clip(col1 * (1.0 + 0.04 * coarse[:, :, None]), 0, 1)
-        hmap = 0.5 + 0.04 * coarse
+        alb[:, :, :3] = np.clip(col1 * (1.0 + 0.03 * coarse[:, :, None]), 0, 1)
+        hmap = 0.5 + 0.03 * coarse
         rgh[:] = 0.22
 
     return alb, hmap, rgh
@@ -859,7 +874,7 @@ def build_outfit_atlas(spec):
     trim_c = tuple(max(0.0, v * 0.84) for v in spec["top_color"])
     place(0, 768, 256, "cable_knit", trim_c, tuple(v * 0.85 for v in trim_c), 10)
 
-    nrm = height_to_normal(hmap, strength=2.3)
+    nrm = height_to_normal(hmap, strength=1.35)
     cid = spec["id"]
     return (
         np_to_blender_image(f"{cid}_out_alb", alb, "sRGB"),
@@ -870,6 +885,7 @@ def build_outfit_atlas(spec):
 
 def make_pbr_material(name, img_alb, img_nrm, img_rgh):
     mat = bpy.data.materials.new(name=name)
+    mat.use_backface_culling = True
     nt = mat.node_tree
     bsdf = nt.nodes.get("Principled BSDF")
     bsdf.inputs["Metallic"].default_value = 0.0
@@ -914,24 +930,34 @@ def remap_uv_box(mesh, u0, v0, u1, v1):
         d.uv.y = v0 + v * dv
 
 
-def project_garment_uvs(bm, tile_key, scale=2.4):
-    uv_layer = bm.loops.layers.uv.verify()
+def _assign_face_uv_in_tile(uv_layer, face, coords_uv, tile_key):
     u0, v0, u1, v1 = OUTFIT_TILES[tile_key]
     du, dv = u1 - u0, v1 - v0
+    us = [c[0] for c in coords_uv]
+    vs = [c[1] for c in coords_uv]
+    off_u = math.floor(min(us))
+    off_v = math.floor(min(vs))
+    for loop, (tu, tv) in zip(face.loops, coords_uv):
+        fu = max(0.005, min(0.995, tu - off_u))
+        fv = max(0.005, min(0.995, tv - off_v))
+        loop[uv_layer].uv = (u0 + fu * du, v0 + fv * dv)
+
+
+def project_garment_uvs(bm, tile_key, scale=2.4):
+    uv_layer = bm.loops.layers.uv.verify()
     for f in bm.faces:
         n = f.normal
         ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
+        coords = []
         for loop in f.loops:
             p = loop.vert.co
             if az >= ax and az >= ay:
-                tu, tv = p.x * scale, p.y * scale
+                coords.append((p.x * scale, p.y * scale))
             elif ay >= ax:
-                tu, tv = p.x * scale, p.z * scale
+                coords.append((p.x * scale, p.z * scale))
             else:
-                tu, tv = p.y * scale, p.z * scale
-            fu = tu % 1.0
-            fv = tv % 1.0
-            loop[uv_layer].uv = (u0 + fu * du, v0 + fv * dv)
+                coords.append((p.y * scale, p.z * scale))
+        _assign_face_uv_in_tile(uv_layer, f, coords, tile_key)
 
 
 # ---------------------------------------------------------------------------
@@ -1159,7 +1185,7 @@ def build_garment_shell(name, body_obj, body_bvh, mat, arm, planes, tile_key, is
             extra += waist_ease * smooth_gauss(p.z, z_waist, 0.16)
             extra += flare_bottom * (t_low ** 1.25)
             if quilt_amp > 0.0:
-                extra += quilt_amp * abs(math.sin((p.z - z_bottom) * 48.0))
+                extra += quilt_amp * (0.5 - 0.5 * math.cos((p.z - z_bottom) * 2.0 * math.pi * 6.0 / max(0.05, 1.44 - z_bottom)))
         elif is_pants:
             t_leg = max(0.0, min(1.0, (0.94 - p.z) / 0.80))
             extra += flare_bottom * t_leg
@@ -1337,20 +1363,42 @@ def build_pleated_skirt(name, body_obj, body_bvh, mat, arm, z_top, z_bot,
     vg_pelvis = obj.vertex_groups["pelvis"]
     vg_tl = obj.vertex_groups["thigh_l"]
     vg_tr = obj.vertex_groups["thigh_r"]
+    vg_cl = obj.vertex_groups["calf_l"]
+    vg_cr = obj.vertex_groups["calf_r"]
+
+    def _smoothstep01(t):
+        t = max(0.0, min(1.0, t))
+        return t * t * (3.0 - 2.0 * t)
 
     for v in obj.data.vertices:
         z, x = v.co.z, v.co.x
         t_leg = max(0.0, min(1.0, (0.95 - z) / 0.28))
-        s_lr = max(0.0, min(1.0, (x + 0.11) / 0.22))
-        s_lr = s_lr * s_lr * (3.0 - 2.0 * s_lr)
+        s_lr = _smoothstep01((x + 0.11) / 0.22)
         w_p = 1.0 - 0.72 * t_leg
         w_l = 0.72 * t_leg * s_lr
         w_r = 0.72 * t_leg * (1.0 - s_lr)
+        w_cl = 0.0
+        w_cr = 0.0
+        if z < 0.60:
+            t_calf = _smoothstep01((0.60 - z) / (0.60 - 0.43))
+            c_blend = 0.35 * t_calf
+            w_cl = c_blend * s_lr
+            w_cr = c_blend * (1.0 - s_lr)
+            rem = 1.0 - c_blend
+            w_p *= rem
+            w_l *= rem
+            w_r *= rem
+        tot = w_p + w_l + w_r + w_cl + w_cr
+        w_p, w_l, w_r, w_cl, w_cr = (w / tot for w in (w_p, w_l, w_r, w_cl, w_cr))
         vg_pelvis.add([v.index], w_p, "REPLACE")
         if w_l > 0.001:
             vg_tl.add([v.index], w_l, "REPLACE")
         if w_r > 0.001:
             vg_tr.add([v.index], w_r, "REPLACE")
+        if w_cl > 0.001:
+            vg_cl.add([v.index], w_cl, "REPLACE")
+        if w_cr > 0.001:
+            vg_cr.add([v.index], w_cr, "REPLACE")
 
     return obj
 
@@ -1366,15 +1414,10 @@ def add_bm_ellipsoid(bm, center, radii, tile_key, segs=12, rings=8, rot_euler=No
     bmesh.ops.translate(bm, vec=center, verts=verts)
     new_faces = [f for f in bm.faces if f not in prev_faces]
     uv_layer = bm.loops.layers.uv.verify()
-    u0, v0, u1, v1 = OUTFIT_TILES[tile_key]
     for f in new_faces:
         f.smooth = True
-        for loop in f.loops:
-            p = loop.vert.co
-            loop[uv_layer].uv = (
-                u0 + ((p.x * 3.0) % 1.0) * (u1 - u0),
-                v0 + ((p.z * 3.0) % 1.0) * (v1 - v0),
-            )
+        coords = [(lp.vert.co.x * 3.0, lp.vert.co.z * 3.0) for lp in f.loops]
+        _assign_face_uv_in_tile(uv_layer, f, coords, tile_key)
     return [v for v in bm.verts if v not in prev_verts]
 
 
@@ -1394,15 +1437,10 @@ def add_bm_box(bm, center, size, tile_key, bevel=0.0, rot_euler=None):
     bmesh.ops.translate(bm, vec=center, verts=new_verts)
     new_faces = [f for f in bm.faces if f not in prev_faces]
     uv_layer = bm.loops.layers.uv.verify()
-    u0, v0, u1, v1 = OUTFIT_TILES[tile_key]
     for f in new_faces:
         f.smooth = True
-        for loop in f.loops:
-            p = loop.vert.co
-            loop[uv_layer].uv = (
-                u0 + ((p.x * 2.8 + p.y * 1.4) % 1.0) * (u1 - u0),
-                v0 + ((p.z * 2.8) % 1.0) * (v1 - v0),
-            )
+        coords = [(lp.vert.co.x * 2.8 + lp.vert.co.y * 1.4, lp.vert.co.z * 2.8) for lp in f.loops]
+        _assign_face_uv_in_tile(uv_layer, f, coords, tile_key)
     return new_verts
 
 
@@ -1434,16 +1472,110 @@ def add_bm_torus_ring(bm, center, rx, ry, tube_r, tile_key, segs=24, tube_segs=8
     new_faces = [f for f in bm.faces if f not in prev_faces]
     bmesh.ops.recalc_face_normals(bm, faces=new_faces)
     uv_layer = bm.loops.layers.uv.verify()
-    u0, v0, u1, v1 = OUTFIT_TILES[tile_key]
     for f in new_faces:
         f.smooth = True
-        for loop in f.loops:
-            p = loop.vert.co
-            loop[uv_layer].uv = (
-                u0 + ((p.x * 4.0 + p.y * 2.0) % 1.0) * (u1 - u0),
-                v0 + ((p.z * 4.0) % 1.0) * (v1 - v0),
-            )
+        coords = [(lp.vert.co.x * 4.0 + lp.vert.co.y * 2.0, lp.vert.co.z * 4.0) for lp in f.loops]
+        _assign_face_uv_in_tile(uv_layer, f, coords, tile_key)
     return new_verts
+
+
+def add_bm_projected_ribbon_strap(bm, waypoints, target_bvh, tile_key,
+                                  half_width=0.016, thickness=0.006, offset=0.007,
+                                  samples=28):
+    """Build a body-hugging flat ribbon strap projected onto target_bvh (+offset)."""
+    prev_verts = set(bm.verts)
+    prev_faces = set(bm.faces)
+    pts = [Vector(p) for p in waypoints]
+    if len(pts) < 2:
+        return []
+    # Resample smooth Catmull-Rom-like spline along waypoints
+    def _sample_poly(t):
+        seg_f = t * (len(pts) - 1)
+        i = min(len(pts) - 2, int(seg_f))
+        f = seg_f - i
+        p0 = pts[max(0, i - 1)]
+        p1 = pts[i]
+        p2 = pts[i + 1]
+        p3 = pts[min(len(pts) - 1, i + 2)]
+        f2 = f * f
+        f3 = f2 * f
+        return 0.5 * (
+            (2.0 * p1)
+            + (-p0 + p2) * f
+            + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * f2
+            + (-p0 + 3.0 * p1 - 3.0 * p2 + p3) * f3
+        )
+
+    centers = []
+    normals = []
+    for k in range(samples):
+        p = _sample_poly(k / float(samples - 1))
+        # Cast ray inward from outside toward torso axis (0, 0.03, p.z) so we
+        # always hit the OUTER garment shell (never turned-in hems or inner folds).
+        axis_pt = Vector((0.0, 0.03, p.z))
+        out_dir = p - axis_pt
+        hit = None
+        if out_dir.length > 1e-4:
+            out_dir.normalize()
+            ray_orig = axis_pt + out_dir * 0.55
+            loc, nrm, _, _ = target_bvh.ray_cast(ray_orig, -out_dir, 0.60)
+            if loc is not None and nrm.length > 1e-5:
+                n = nrm.normalized()
+                if n.dot(out_dir) < 0.0:
+                    n = -n
+                hit = (loc, n)
+        if hit is None:
+            loc, nrm, _, _ = target_bvh.find_nearest(p)
+            if loc is not None and nrm.length > 1e-5:
+                n = nrm.normalized()
+                fallback_out = loc - axis_pt
+                if fallback_out.length > 1e-4 and n.dot(fallback_out) < 0.0:
+                    n = -n
+                hit = (loc, n)
+        if hit is not None:
+            loc, n = hit
+            centers.append(loc + n * (offset + thickness * 0.5))
+            normals.append(n)
+        else:
+            centers.append(p)
+            normals.append(Vector((0.0, -1.0, 0.0)))
+
+    rings = []
+    half_t = thickness * 0.5
+    for k, (c, n) in enumerate(zip(centers, normals)):
+        if k == 0:
+            tan = (centers[1] - c).normalized()
+        elif k == len(centers) - 1:
+            tan = (c - centers[-2]).normalized()
+        else:
+            tan = (centers[k + 1] - centers[k - 1]).normalized()
+        side = tan.cross(n)
+        if side.length < 1e-5:
+            side = tan.cross(Vector((0.0, 0.0, 1.0)))
+        side.normalize()
+        # Flat rectangular ribbon cross-section (4 verts)
+        v0 = bm.verts.new(c - side * half_width - n * half_t)
+        v1 = bm.verts.new(c + side * half_width - n * half_t)
+        v2 = bm.verts.new(c + side * half_width + n * half_t)
+        v3 = bm.verts.new(c - side * half_width + n * half_t)
+        rings.append((v0, v1, v2, v3))
+
+    for k in range(len(rings) - 1):
+        r0, r1 = rings[k], rings[k + 1]
+        for j in range(4):
+            jn = (j + 1) % 4
+            bm.faces.new((r0[j], r0[jn], r1[jn], r1[j]))
+    bm.faces.new((rings[0][3], rings[0][2], rings[0][1], rings[0][0]))
+    bm.faces.new((rings[-1][0], rings[-1][1], rings[-1][2], rings[-1][3]))
+
+    new_faces = [f for f in bm.faces if f not in prev_faces]
+    bmesh.ops.recalc_face_normals(bm, faces=new_faces)
+    uv_layer = bm.loops.layers.uv.verify()
+    for f in new_faces:
+        f.smooth = True
+        coords = [(lp.vert.co.x * 4.0 + lp.vert.co.y * 2.0, lp.vert.co.z * 4.0) for lp in f.loops]
+        _assign_face_uv_in_tile(uv_layer, f, coords, tile_key)
+    return [v for v in bm.verts if v not in prev_verts]
 
 
 def build_sculpted_shoes(name, body_obj, mat, arm, shoe_style):
@@ -1493,12 +1625,10 @@ def build_sculpted_shoes(name, body_obj, mat, arm, shoe_style):
                 bm.faces.new((r0[i], r0[inext], r1[inext], r1[i]))
         sole_faces = [f for f in bm.faces if all(v not in s_verts_start for v in f.verts)]
         uv_layer = bm.loops.layers.uv.verify()
-        u0, v0, u1, v1 = OUTFIT_TILES["sole"]
         for f in sole_faces:
             f.smooth = True
-            for lp in f.loops:
-                lp[uv_layer].uv = (u0 + ((lp.vert.co.x * 3) % 1) * (u1 - u0),
-                                   v0 + ((lp.vert.co.y * 3) % 1) * (v1 - v0))
+            coords = [(lp.vert.co.x * 3.0, lp.vert.co.y * 3.0) for lp in f.loops]
+            _assign_face_uv_in_tile(uv_layer, f, coords, "sole")
 
         u_start_faces = set(bm.faces)
         upper_specs = [
@@ -1538,12 +1668,10 @@ def build_sculpted_shoes(name, body_obj, mat, arm, shoe_style):
             )
 
         upper_faces = [f for f in bm.faces if f not in u_start_faces]
-        u0, v0, u1, v1 = OUTFIT_TILES["shoe"]
         for f in upper_faces:
             f.smooth = True
-            for lp in f.loops:
-                lp[uv_layer].uv = (u0 + ((lp.vert.co.x * 3.5 + lp.vert.co.y * 2.5) % 1) * (u1 - u0),
-                                   v0 + ((lp.vert.co.z * 3.5) % 1) * (v1 - v0))
+            coords = [(lp.vert.co.x * 3.5 + lp.vert.co.y * 2.5, lp.vert.co.z * 3.5) for lp in f.loops]
+            _assign_face_uv_in_tile(uv_layer, f, coords, "shoe")
 
         side_groups.append((side, [v for v in bm.verts if v not in s_verts_start]))
 
@@ -1572,7 +1700,7 @@ def build_sculpted_shoes(name, body_obj, mat, arm, shoe_style):
     return obj
 
 
-def build_tailored_details(name, spec, body_obj, mat, arm):
+def build_tailored_details(name, spec, body_obj, mat, arm, outer_objs=None):
     bm = bmesh.new()
     is_m = spec["gender"] == "male"
     z_neck = 1.500 if is_m else 1.460
@@ -1706,23 +1834,51 @@ def build_tailored_details(name, spec, body_obj, mat, arm):
                          (ex * 2.0 - rx * 1.9, 0.0028, 0.0030), "frame", bevel=0.0008)
         groups.append(("Head", gv))
 
+    # Build BVH of outer garment surface (for flush backpacks & body-hugging straps)
+    outer_src_objs = [o for o in (outer_objs or []) if o is not None] or [body_obj]
+    bm_outer = bmesh.new()
+    for oo in outer_src_objs:
+        if any(tag in oo.name for tag in ("_top", "_inner", "_coat_skirt")):
+            bm_outer.from_mesh(oo.data)
+    if len(bm_outer.faces) == 0:
+        bm_outer.from_mesh(body_obj.data)
+    outer_bvh = BVHTree.FromBMesh(bm_outer)
+    bm_outer.free()
+
     # Clean, well-proportioned everyday bags
     bag = spec["bag"]
     if bag in ("backpack", "backpack_small"):
         bv = []
         sc = 0.74 if bag == "backpack_small" else 0.96
-        by = (0.220 if is_m else 0.190) + 0.02 * sc
+        depth = 0.12 * sc
         bz = 1.24 if is_m else 1.21
-        bv += add_bm_box(bm, (0.0, by, bz), (0.27 * sc, 0.12 * sc, 0.35 * sc), "bag", bevel=0.030)
+        # Measure actual outer back surface around backpack height/width
+        back_ys = []
+        for oo in outer_src_objs:
+            if any(tag in oo.name for tag in ("_top", "_inner")):
+                for v in oo.data.vertices:
+                    if abs(v.co.z - bz) < 0.12 and abs(v.co.x) < 0.10 and v.co.y > 0.0:
+                        back_ys.append(v.co.y)
+        if not back_ys:
+            back_ys = [v.co.y for v in body_obj.data.vertices if abs(v.co.z - bz) < 0.12 and abs(v.co.x) < 0.10 and v.co.y > 0.0]
+        y_back = sorted(back_ys)[int(len(back_ys) * 0.85)] if back_ys else (0.16 if is_m else 0.13)
+        by = y_back + 0.5 * depth - 0.018
+        bv += add_bm_box(bm, (0.0, by, bz), (0.27 * sc, depth, 0.35 * sc), "bag", bevel=0.030)
         bv += add_bm_box(bm, (0.0, by + 0.060 * sc, bz - 0.055 * sc),
                          (0.20 * sc, 0.038 * sc, 0.14 * sc), "bag", bevel=0.012)
-        # Clean shoulder straps hugging outside the hoodie/jacket chest without clipping!
-        sx_off = 0.135 if is_m else 0.112
+        # Body-hugging projected flat ribbon shoulder straps
+        sx_off = 0.125 if is_m else 0.105
         for side in (-1.0, 1.0):
-            bv += add_bm_torus_ring(
-                bm, (side * sx_off, 0.020, bz + 0.075), 0.145, 0.185, 0.011, "bag",
-                segs=20, tube_segs=6, rot_euler=(0.0, math.pi * 0.5, 0.0),
-            )
+            wps = [
+                (side * sx_off * 0.78, y_back - 0.01, bz + 0.15 * sc),
+                (side * sx_off, 0.04, bz + 0.22),
+                (side * (sx_off + 0.015), -0.14, bz + 0.11),
+                (side * (sx_off + 0.030), -0.13, bz - 0.06),
+                (side * (sx_off + 0.025), 0.03, bz - 0.15 * sc),
+                (side * sx_off * 0.90, y_back - 0.01, bz - 0.14 * sc),
+            ]
+            bv += add_bm_projected_ribbon_strap(bm, wps, outer_bvh, "bag",
+                                                half_width=0.018 * sc, thickness=0.006, offset=0.007, samples=30)
         groups.append(("spine_03", bv))
     elif bag == "crossbody":
         bv = []
@@ -1730,20 +1886,32 @@ def build_tailored_details(name, spec, body_obj, mat, arm):
         bv += add_bm_box(bm, (-0.212, 0.055, 0.98), (0.036, 0.160, 0.065), "bag", bevel=0.010)
         bv += add_bm_box(bm, (-0.232, 0.055, 0.955), (0.010, 0.024, 0.020), "frame", bevel=0.002)
         groups.append(("pelvis", bv))
-        sv = add_bm_torus_ring(
-            bm, (-0.02, 0.02, 1.22), 0.175, 0.145, 0.008, "bag",
-            segs=24, tube_segs=6, rot_euler=(0.0, 0.72, 0.0),
-        )
+        wps = [
+            (-0.19, 0.05, 1.01),
+            (-0.14, -0.10, 1.14),
+            (0.01, -0.13, 1.30),
+            (0.11, -0.02, 1.43),
+            (0.09, 0.11, 1.38),
+            (-0.04, 0.14, 1.21),
+            (-0.16, 0.12, 1.04),
+        ]
+        sv = add_bm_projected_ribbon_strap(bm, wps, outer_bvh, "bag",
+                                           half_width=0.011, thickness=0.005, offset=0.007, samples=32)
         groups.append(("spine_02", sv))
     elif bag == "tote_shoulder":
         # Sleek structured everyday tote/sling pack resting cleanly on upper back (moves cleanly with spine_03!)
         bv = []
         bv += add_bm_box(bm, (0.055, 0.175, 1.14), (0.20, 0.085, 0.24), "bag", bevel=0.020,
                          rot_euler=(0.0, 0.0, -0.12))
-        bv += add_bm_torus_ring(
-            bm, (0.055, 0.075, 1.29), 0.125, 0.135, 0.008, "bag",
-            segs=20, tube_segs=5, rot_euler=(0.0, 0.55, 0.0),
-        )
+        wps = [
+            (0.02, 0.16, 1.25),
+            (0.10, 0.08, 1.41),
+            (0.13, -0.06, 1.39),
+            (0.15, -0.10, 1.24),
+            (0.12, 0.12, 1.22),
+        ]
+        bv += add_bm_projected_ribbon_strap(bm, wps, outer_bvh, "bag",
+                                            half_width=0.012, thickness=0.005, offset=0.007, samples=26)
         groups.append(("spine_03", bv))
     elif bag == "handbag":
         bv = []
@@ -1847,20 +2015,28 @@ def build_fitted_scalp_mesh(body_obj, mat_body, arm, is_m, mode, spec):
                 g.co -= g.normal * 0.008
 
     # Add hairstyle-specific sculpted shapes directly onto the fitted scalp!
+    scalp_faces = set(bm.faces)
+    bun_faces = set()
+    strip_faces = set()
+
     def add_hair_blob(center, radii, segs=14, rings=10, rot=None):
+        prev_f = set(bm.faces)
         res = bmesh.ops.create_uvsphere(bm, u_segments=segs, v_segments=rings, radius=1.0)
         vs = res["verts"]
         bmesh.ops.scale(bm, vec=radii, verts=vs)
         if rot:
             bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=Euler(rot, "XYZ").to_matrix(), verts=vs)
         bmesh.ops.translate(bm, vec=center, verts=vs)
+        return [f for f in bm.faces if f not in prev_f]
 
     if mode == "grandma_bun":
         # Classic neat bun tucked cleanly at the back crown of the head
-        add_hair_blob((0.0, 0.118, hz_eye + 0.038), (0.048, 0.042, 0.046), segs=16, rings=10)
+        bun_center = Vector((0.0, 0.118, hz_eye + 0.038))
+        bun_faces.update(add_hair_blob(bun_center, (0.048, 0.042, 0.046), segs=16, rings=10))
     elif mode == "afro_puff":
         # Sculpted rounded high natural afro puff crowning the back/top
-        add_hair_blob((0.0, 0.045, hz_top + 0.025), (0.095, 0.092, 0.082), segs=16, rings=10)
+        bun_center = Vector((0.0, 0.045, hz_top + 0.025))
+        bun_faces.update(add_hair_blob(bun_center, (0.095, 0.092, 0.082), segs=16, rings=10))
         rng = np.random.default_rng(707)
         for _ in range(28):
             th = rng.uniform(0.0, 2 * math.pi)
@@ -1870,9 +2046,10 @@ def build_fitted_scalp_mesh(body_obj, mat_body, arm, is_m, mode, spec):
             cy = 0.045 + math.sin(th) * math.cos(ph) * r * 0.95
             cz = hz_top + 0.025 + math.sin(ph) * 0.072
             rad = rng.uniform(0.028, 0.042)
-            add_hair_blob((cx, cy, cz), (rad, rad * 0.95, rad * 0.92), segs=8, rings=6)
+            bun_faces.update(add_hair_blob((cx, cy, cz), (rad, rad * 0.95, rad * 0.92), segs=8, rings=6))
     elif mode == "high_ponytail":
         # Swept face-framing blonde bangs + flowing side-swept ponytail clearly visible from 3/4 view!
+        prev_s = set(bm.faces)
         for side in (-1.0, 1.0):
             pts_f = [
                 (side * 0.016, -0.070, hz_eye + 0.088),
@@ -1888,16 +2065,36 @@ def build_fitted_scalp_mesh(body_obj, mat_body, arm, is_m, mode, spec):
                 (0.115 + dx * 0.7, 0.115, hz_eye - 0.145 + dz),
             ]
             add_hair_lock_strip(bm, pts, [w * 0.65, w, w * 0.85, w * 0.25], [w * 0.5, w * 0.78, w * 0.62, w * 0.2])
+        strip_faces.update(f for f in bm.faces if f not in prev_s)
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    # Map UVs cleanly to Hair_1 tile [0.008..0.368, 0.008..0.368]
+    # Map UVs cleanly to Hair_1 tile [0.008..0.368, 0.008..0.368] with per-face branch-cut fix,
+    # preserving add_hair_lock_strip UVs!
     uv_layer = bm.loops.layers.uv.verify()
+    scalp_center = Vector((0.0, 0.0, hz_eye + 0.02))
     for f in bm.faces:
         f.smooth = True
+        if f in strip_faces:
+            continue
+        is_bun = f in bun_faces
+        center = bun_center if is_bun else scalp_center
+        v_span = 0.10 if (is_bun and mode == "grandma_bun") else 0.20 if is_bun else 0.26
+        v_base = (center.z - v_span * 0.5) if is_bun else (hz_eye - 0.08)
+        raw_u = []
+        raw_v = []
         for lp in f.loops:
-            p = lp.vert.co
-            u = ((math.atan2(p.y, p.x) / (2 * math.pi)) + 0.5) % 1.0
-            v = ((p.z - (hz_eye - 0.08)) / 0.26) % 1.0
+            p = lp.vert.co - center
+            raw_u.append((math.atan2(p.y, p.x) / (2.0 * math.pi)) + 0.5)
+            raw_v.append(max(0.02, min(0.98, (lp.vert.co.z - v_base) / v_span)))
+        # Per-face atan2 branch-cut fix: eliminate wrap-around streaks across the 0/1 seam
+        if max(raw_u) - min(raw_u) > 0.5:
+            raw_u = [u + 1.0 if u < 0.5 else u for u in raw_u]
+            shift = max(raw_u) - 0.98
+            if shift > 0.0:
+                raw_u = [u - shift for u in raw_u]
+        for lp, u, v in zip(f.loops, raw_u, raw_v):
+            u = max(0.02, min(0.98, u))
+            v = max(0.02, min(0.98, v))
             lp[uv_layer].uv = (0.008 + u * 0.360, 0.008 + v * 0.360)
 
     obj = bmesh_to_obj(f"{spec['id']}_hair", bm, mat_body, arm)
@@ -2494,7 +2691,7 @@ def build_character(spec, ubc_dir, ual_cache):
     outfit_objs.append(shoes_obj)
 
     # 5. Tailored Collars, Lapels, Hood, Scarf, Eyeglasses & Bags
-    det_obj = build_tailored_details(f"{spec['id']}_details", spec, body_obj, mat_outfit, arm)
+    det_obj = build_tailored_details(f"{spec['id']}_details", spec, body_obj, mat_outfit, arm, outer_objs=outfit_objs)
     if det_obj:
         outfit_objs.append(det_obj)
 
