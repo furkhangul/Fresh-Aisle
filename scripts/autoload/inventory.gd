@@ -8,11 +8,27 @@ signal price_changed(product_id: String, cents: int)
 
 const NEVER := 9999
 const LOCATIONS := ["dock", "backroom", "floor", "carried"]
+const DISPLAY_GAP := Vector3(0.006, 0.004, 0.006)
+const STACK_LIMITS := {"bar": 3, "tray": 3, "produce": 3, "produce_big": 1}
 
 var _slots := {}
 var _cases := {}
 var _prices := {}
 var _next_id: int
+
+
+func _ready() -> void:
+	Clock.hour_changed.connect(_refresh_reference_prices)
+
+
+func _refresh_reference_prices(hour: int) -> void:
+	# Market updates first. Refresh each affected facing once, leaving printed
+	# overrides alone (price_changed currently rebuilds the entire fixture).
+	if hour == 0 and (Clock.weekday() == 0 or Clock.day_of_season() == 1):
+		for sid: String in _slots:
+			var pid: String = _slots[sid].product_id
+			if pid != "" and not _prices.has(pid):
+				slot_changed.emit(sid)
 
 
 func reset_new_game() -> void:
@@ -29,12 +45,31 @@ func register_slot(slot_id: String, shelf_type: String, space: Vector3) -> void:
 
 
 func slot_capacity(slot_id: String, product_id: String) -> int:
+	var grid := slot_layout(slot_id, product_id)
+	return grid.x * grid.y * grid.z
+
+
+## Column, stack and depth counts in the renderer's X/Y/Z order.
+func slot_layout(slot_id: String, product_id: String) -> Vector3i:
 	var slot: Dictionary = _slots.get(slot_id, {})
-	if slot.is_empty() or slot.shelf_type != Catalog.get_product(product_id).get("shelf_type"):
-		return 0
-	# Allow for single-precision error at an exact fit.
-	var fit: Vector3 = slot.space / Catalog.unit_size(product_id) + Vector3.ONE * 0.00001
-	return maxi(0, floori(fit.x)) * maxi(0, floori(fit.y)) * maxi(0, floori(fit.z))
+	var product := Catalog.get_product(product_id)
+	if slot.is_empty() or slot.shelf_type != product.get("shelf_type"):
+		return Vector3i.ZERO
+	var size := Catalog.unit_size(product_id)
+	var space: Vector3 = slot.space
+	if slot.shelf_type == "produce" and space.y > 0.0:
+		# Open-topped crates can take one layer of large produce above the rim.
+		space.y = maxf(space.y, size.y)
+	var fit := space / size
+	if fit.x < 0.99999 or fit.y < 0.99999 or fit.z < 0.99999:
+		return Vector3i.ZERO
+	# A snug insert sized to an exact grid needs no display gaps. Otherwise
+	# leave the same clearance as Fixture, with a minimum of one fitting unit.
+	var grid := Vector3i((space / (size + DISPLAY_GAP)).floor()).max(Vector3i.ONE)
+	if fit.is_equal_approx(fit.round()):
+		grid = Vector3i(fit.round())
+	grid.y = mini(grid.y, STACK_LIMITS.get(product.visual.kind, grid.y))
+	return grid
 
 
 func get_slot(slot_id: String) -> Dictionary:
@@ -237,3 +272,20 @@ func from_save(d: Dictionary) -> void:
 	_cases = d.cases.duplicate(true)
 	_prices = d.prices.duplicate()
 	_next_id = d.next
+	# Older saves could hold more stock than the fixture could draw. Keep
+	# the FIFO front on display and let the scene sync dated overflow cases.
+	for sid: String in _slots:
+		var slot: Dictionary = _slots[sid]
+		if slot.units.is_empty():
+			continue
+		var pid: String = slot.product_id
+		var capacity := slot_capacity(sid, pid)
+		var pack: int = Catalog.get_product(pid).case_units
+		for start: int in range(capacity, slot.units.size(), pack):
+			var contents: Array[int] = []
+			contents.assign(slot.units.slice(start, start + pack))
+			_store_case(pid, contents, "backroom")
+		if slot.units.size() > capacity:
+			slot.units.resize(capacity)
+			if capacity == 0:
+				slot.product_id = ""

@@ -192,3 +192,67 @@ func test_baguette_full_price_then_markdown_then_waste() -> void:
 		assert_eq(Market.will_buy(visit, pid, roundi(price * 0.7), left), day < 4)
 		assert_eq(Inventory.dispose_expired(cid), int(day == 4))
 		Clock.advance(1440)
+
+
+func test_all_products_fit_their_rendered_slots() -> void:
+	var checked := 0
+	for kind: String in Fixture.DEFS:
+		var fixture := Fixture.new().setup(kind, kind)
+		fixture.register_slots()
+		for pid: String in Catalog.all_ids():
+			if Catalog.get_product(pid).shelf_type != kind:
+				continue
+			checked += 1
+			var sid: String = fixture.slot_ids()[0]
+			var capacity := Inventory.slot_capacity(sid, pid)
+			assert_true(capacity > 0, pid)
+			var cid := Inventory.create_case(pid, capacity + 1, "dock")
+			assert_eq(Inventory.place_from_case(sid, cid, capacity + 1), capacity, pid)
+			var display: MultiMeshInstance3D = fixture._mm[sid]
+			assert_eq(display.multimesh.instance_count, capacity, pid)
+			Inventory.reset_new_game()
+			fixture.register_slots()
+		if kind == "shelf":
+			assert_eq(Inventory.slot_capacity("shelf:0:0", PASTA), 32)
+			assert_eq(Inventory.slot_layout("shelf:0:0", "chocolate_bar"), Vector3i(3, 3, 7))
+			assert_eq(Inventory.slot_layout("shelf:0:0", "missing"), Vector3i.ZERO)
+		fixture.free()
+	assert_eq(checked, 62)
+
+
+func test_overfull_save_becomes_dated_cases_once() -> void:
+	Inventory.register_slot("cold", "fridge", Catalog.unit_size(MILK))
+	var saved := Inventory.to_save()
+	var units: Array[int] = [7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+	saved.slots.cold.product_id = MILK
+	saved.slots.cold.units = units.duplicate()
+	Inventory.from_save(saved)
+	assert_eq(Inventory.cases().size(), 2)
+	var restored: Array = Inventory.get_slot("cold").units
+	assert_eq(restored, [7])
+	for key: String in Inventory.cases():
+		var box := Inventory.get_case(key)
+		assert_true(box.units.size() <= Catalog.get_product(MILK).case_units)
+		restored.append_array(box.units)
+	assert_eq(restored, units)
+	var migrated := Inventory.to_save()
+	Inventory.from_save(migrated)
+	assert_eq(Inventory.to_save(), migrated)
+
+
+func test_default_price_refresh_at_season_change() -> void:
+	var pid := "water_1_5l"
+	for id: String in [pid, PASTA]:
+		Inventory.register_slot(id, "shelf", Vector3.ONE)
+		Inventory.place_from_case(id, Inventory.create_case(id, 1, "dock"), 1)
+	Inventory.set_price(PASTA, 201)
+	Clock.advance(14 * 1440 - Clock.minutes - 1)
+	var before := Inventory.get_price(pid)
+	var refreshes := {}
+	var on_refresh := func(sid: String) -> void: refreshes[sid] = Inventory.get_price(sid)
+	Inventory.slot_changed.connect(on_refresh)
+	Clock.advance(1)
+	Inventory.slot_changed.disconnect(on_refresh)
+	assert_true(before != Market.reference_price(pid))
+	assert_eq(refreshes, {pid: Market.reference_price(pid)})
+	assert_eq(Inventory.get_price(PASTA), 201)
