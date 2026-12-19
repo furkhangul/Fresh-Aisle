@@ -9,15 +9,15 @@ const DEFS := {
 		"levels": [{"y": 0.12, "h": 0.40, "slots": 3}, {"y": 0.55, "h": 0.40, "slots": 3}, {"y": 0.98, "h": 0.40, "slots": 3}, {"y": 1.41, "h": 0.42, "slots": 3}],
 		"depth": 0.5, "z_front": 0.28},
 	"fridge": {"size": Vector3(1.4, 2.1, 0.8), "shelf_type": "fridge", "glb": "fridge_upright",
-		"levels": [{"y": 0.15, "h": 0.33, "slots": 2}, {"y": 0.52, "h": 0.33, "slots": 2}, {"y": 0.89, "h": 0.33, "slots": 2}, {"y": 1.26, "h": 0.33, "slots": 2}, {"y": 1.63, "h": 0.33, "slots": 2}],
+		"levels": [{"y": 0.34, "h": 0.28, "slots": 2}, {"y": 0.66, "h": 0.28, "slots": 2}, {"y": 0.98, "h": 0.28, "slots": 2}, {"y": 1.30, "h": 0.28, "slots": 2}, {"y": 1.62, "h": 0.28, "slots": 2}],
 		"depth": 0.6, "z_front": 0.3},
 	"freezer": {"size": Vector3(1.8, 0.9, 0.9), "shelf_type": "freezer", "glb": "freezer_chest",
-		"levels": [{"y": 0.25, "h": 0.55, "slots": 2}], "depth": 0.7, "z_front": 0.36},
+		"levels": [{"y": 0.22, "h": 0.55, "slots": 2}], "depth": 0.7, "z_front": 0.36},
 	"produce": {"size": Vector3(2.0, 1.0, 1.0), "shelf_type": "produce", "glb": "produce_stand",
-		"levels": [{"y": 0.48, "h": 0.25, "slots": 3, "z_front": 0.48, "depth": 0.44}, {"y": 0.78, "h": 0.25, "slots": 3, "z_front": 0.0, "depth": 0.44}],
+		"levels": [{"y": 0.64, "h": 0.22, "slots": 3, "z_front": 0.46, "depth": 0.44}, {"y": 0.81, "h": 0.22, "slots": 3, "z_front": 0.04, "depth": 0.44}],
 		"depth": 0.44, "z_front": 0.48},
 	"bakery": {"size": Vector3(1.2, 1.6, 0.5), "shelf_type": "bakery", "glb": "bread_rack",
-		"levels": [{"y": 0.2, "h": 0.3, "slots": 2}, {"y": 0.55, "h": 0.3, "slots": 2}, {"y": 0.9, "h": 0.3, "slots": 2}, {"y": 1.25, "h": 0.3, "slots": 2}],
+		"levels": [{"y": 0.22, "h": 0.3, "slots": 2}, {"y": 0.56, "h": 0.3, "slots": 2}, {"y": 0.9, "h": 0.3, "slots": 2}, {"y": 1.24, "h": 0.3, "slots": 2}],
 		"depth": 0.42, "z_front": 0.23},
 }
 const MARGIN := 0.03
@@ -52,23 +52,26 @@ func setup(p_kind: String, p_name: String) -> Fixture:
 		_mm[sid] = mmi
 		var tag := Label3D.new()
 		tag.pixel_size = 0.0007
-		tag.font_size = 32
+		tag.font_size = 30
+		tag.line_spacing = -4.0
+		tag.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 		tag.outline_size = 0
 		tag.modulate = Color(0.08, 0.08, 0.1)
 		tag.double_sided = false
 		var r := slot_rect(sid)
-		tag.position = Vector3(r.position.x + r.size.x * 0.5, r.position.y - 0.025, r.position.z + r.size.z + 0.012)
+		# Shelf-edge label hanging just below the board, in front of the rail (GLB level empties = board tops).
+		tag.position = Vector3(r.position.x + r.size.x * 0.5, r.position.y - 0.006, r.position.z + r.size.z + 0.034)
 		add_child(tag)
 		_tags[sid] = tag
 		var bg := MeshInstance3D.new()
 		var q := QuadMesh.new()
-		q.size = Vector2(0.13, 0.045)
+		q.size = Vector2(0.15, 0.05)
 		bg.mesh = q
 		var m := StandardMaterial3D.new()
 		m.albedo_color = Color(1, 0.97, 0.82) if kind != "fridge" else Color(0.93, 0.97, 1)
 		m.roughness = 0.6
 		bg.material_override = m
-		bg.position = tag.position - Vector3(0, 0, 0.002)
+		bg.position = tag.position - Vector3(0, 0.026, 0.002)
 		add_child(bg)
 	Inventory.slot_changed.connect(_on_slot_changed)
 	Inventory.price_changed.connect(func(_id: String, _c: int) -> void: refresh_all())
