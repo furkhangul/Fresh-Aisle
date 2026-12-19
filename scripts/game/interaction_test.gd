@@ -95,7 +95,7 @@ func _run() -> void:
 			continue
 		for sid in f.slot_ids():
 			var s := Inventory.get_slot(sid)
-			if s.get("product_id", "") in ["", pid] and Inventory.slot_capacity(sid, pid) > (s.get("units", []) as Array).size():
+			if s.get("product_id", "") in ["", pid] and Inventory.slot_capacity(sid, pid) >= s.units.size() + 3:
 				target_sid = sid
 				target_f = f
 				break
@@ -134,43 +134,22 @@ func _run() -> void:
 	await _frames(2)
 	_ok(ui.is_modal_open(), "day report")
 	ui.close_all()
-	# --- the till: card then cash
+	# --- station ray, belt, Esc, re-entry, payment and an abandoned basket
 	var co: CheckoutCounter = main.store["checkout"]
-	co.player = p
-	co.enter_till()
-	await _frames(2)
-	_ok(co.till_active and not p.input_enabled, "till mode on")
-	for cash in [false, true]:
-		var cash0 := Economy.cash_cents
-		var fake := FakeShopper.new()
-		fake.cash = cash
-		add_child(fake)
-		fake.basket = [{"product_id": "pasta_500", "price": 249}, {"product_id": "milk_1l", "price": 129}]
-		co.join_queue(fake)
-		co.start_unload(fake, fake.basket)
-		await _frames(2)
-		_ok(co._belt_items.size() == 2, "items on the belt")
-		while not co._belt_items.is_empty():
-			co._scan(co._belt_items[0])
-		await _frames(3)
-		var panels := ui.find_children("*", "PaymentPanel", true, false)
-		_ok(panels.size() == 1, "payment panel open (%s)" % ("cash" if cash else "card"))
-		if panels.size() == 1:
-			var pp: PaymentPanel = panels[0]
-			if cash:
-				pp._change = pp.given - pp.total
-				pp._finish_cash()
-			else:
-				for ch in str(pp.total):
-					pp._key(ch)
-				pp._key("OK")
-			await _frames(3)
-			_ok(fake.done_total == 378 and fake.change_error == 0, "customer paid 378, no change error")
-			_ok(Economy.cash_cents - cash0 == 378, "cash rose by exactly the sale (%d)" % (Economy.cash_cents - cash0))
-	co.exit_till()
-	await _frames(2)
-	_ok(p.input_enabled, "till mode off")
+	var original_fov := p.camera.fov
+	for cash: bool in [false, true]:
+		p.camera.fov = 95.0 if cash else 60.0
+		await _checkout(co, p, ui, cash)
+		if fails > 0:
+			_finish()
+			return
+	p.camera.fov = original_fov
+	await _walk_away(co, p, ui, target_sid)
+	if fails > 0:
+		_finish()
+		return
 	# --- hired cashier serves a queue on their own
+	_ok(Economy.pay_cashier(CheckoutCounter.CASHIER_WAGE), "cashier wage paid before starting")
 	co.set_cashier(true)
 	var cash1 := Economy.cash_cents
 	var fake2 := FakeShopper.new()
@@ -194,6 +173,145 @@ func _run() -> void:
 	_ok(get_tree().current_scene.find_children("*", "CaseBox", true, false).size() >= 1, "cases respawned after load")
 	_ok(co.cashier != null, "cashier still hired after load")
 	_finish()
+
+
+func _key(code: Key) -> void:
+	for down: bool in [true, false]:
+		var event := InputEventKey.new()
+		event.physical_keycode = code
+		event.keycode = code
+		event.pressed = down
+		get_viewport().push_input(event, true)
+
+
+func _click(pos: Vector2) -> void:
+	if not get_viewport().get_visible_rect().has_point(pos):
+		_ok(false, "click target outside viewport at %s" % pos)
+		return
+	var move := InputEventMouseMotion.new()
+	move.position = pos
+	move.global_position = pos
+	get_viewport().push_input(move, true)
+	for down: bool in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.position = pos
+		event.global_position = pos
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = down
+		get_viewport().push_input(event, true)
+
+
+func _button(panel: Control, label: String) -> void:
+	for button: Button in panel.find_children("*", "Button", true, false):
+		if button.text == label and button.is_visible_in_tree() and not button.disabled:
+			_click(button.get_global_rect().get_center())
+			return
+	_ok(false, "missing payment button '%s'" % label)
+
+
+func _enter(co: CheckoutCounter, p: Player) -> void:
+	await _look_at(p, co.to_global(Vector3(0.1, 0, -1.6)), co.station.global_position + Vector3.UP * 0.8)
+	_ok(p._target == co.station, "ray hits the till station")
+	_key(KEY_E)
+	await _frames(3)
+	_ok(co.till_active and not p.input_enabled, "E enters till mode")
+
+
+func _click_belt(co: CheckoutCounter, camera: Camera3D) -> void:
+	var before := co._belt_items.size()
+	for i: int in before:
+		var item: StaticBody3D = co._belt_items.back()
+		var shapes := item.find_children("*", "CollisionShape3D", false, false)
+		if shapes.size() != 1:
+			_ok(false, "belt item needs one clickable shape")
+			return
+		_click(camera.unproject_position((shapes[0] as CollisionShape3D).global_position))
+		await _frames(3)
+		_ok(co._belt_items.size() == before - i - 1, "belt click scanned one item at %.0f°" % camera.fov)
+		if co._belt_items.size() != before - i - 1:
+			return
+
+
+func _payment(ui: UIRoot) -> PaymentPanel:
+	var panels := ui.find_children("*", "PaymentPanel", true, false)
+	_ok(panels.size() == 1, "exactly one payment panel")
+	return panels[0] if panels.size() == 1 else null
+
+
+func _checkout(co: CheckoutCounter, p: Player, ui: UIRoot, cash: bool) -> void:
+	await _enter(co, p)
+	var cash0 := Economy.cash_cents
+	var shopper := FakeShopper.new()
+	shopper.cash = cash
+	add_child(shopper)
+	shopper.basket = [{"product_id": "pasta_500", "price": 249}, {"product_id": "milk_1l", "price": 129}]
+	co.join_queue(shopper)
+	co.start_unload(shopper, shopper.basket)
+	await _frames(3)
+	_ok(co._belt_items.size() == 2, "both items on belt")
+	await _click_belt(co, p.camera)
+	var panel := _payment(ui)
+	if panel == null:
+		return
+	var given := panel.given
+	_key(KEY_ESCAPE)
+	await _frames(3)
+	_ok(not co.till_active and p.input_enabled and not ui.is_modal_open(), "Esc leaves payment and restores movement")
+	_ok(co.is_serving(shopper) and shopper.done_total == -1 and Economy.cash_cents == cash0, "unpaid basket retained")
+	await _enter(co, p)
+	panel = _payment(ui)
+	if panel == null:
+		return
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_ok(panel.pays_cash == cash and panel.total == 378 and panel.given == given, "re-entry preserves total and tender")
+	if cash:
+		var due := given - 378
+		for denomination: int in PaymentPanel.DENOMS:
+			while due >= denomination:
+				_button(panel, Money.fmt(denomination).replace(".00", ""))
+				due -= denomination
+		_button(panel, "Give change  ✓")
+	else:
+		for digit: String in "378":
+			_button(panel, digit)
+		_button(panel, "OK")
+	await _frames(3)
+	_ok(shopper.done_total == 378 and shopper.change_error == 0, "%s payment by click, exact change" % ("cash" if cash else "card"))
+	_ok(Economy.cash_cents == cash0 + 378 and co.queue.is_empty() and not ui.is_modal_open(), "single settlement and empty queue")
+	_key(KEY_ESCAPE)
+	await _frames(3)
+	_ok(not co.till_active and p.input_enabled, "Esc exits empty till")
+
+
+func _walk_away(co: CheckoutCounter, p: Player, ui: UIRoot, sid: String) -> void:
+	await _enter(co, p)
+	var cash0 := Economy.cash_cents
+	var shopper := Customer.new().setup({"visit_id": "itest", "patience_min": 0.05}, main.store)
+	add_child(shopper)
+	shopper.global_position = co.unload_point()
+	var pid: String = Inventory.get_slot(sid).product_id
+	var units := Inventory.units_on_shelves(pid)
+	var unit := Inventory.take_front_unit(sid)
+	shopper.basket = [{"product_id": pid, "price": Inventory.get_price(pid), "expiry": unit.expiry_day}]
+	shopper._finish_shopping()
+	for i: int in 120:
+		await _frames(1)
+		if co.is_serving(shopper):
+			break
+	_ok(co.is_serving(shopper), "customer reached checkout")
+	await _frames(2)
+	await _click_belt(co, p.camera)
+	if _payment(ui) == null:
+		return
+	_key(KEY_ESCAPE)
+	for i: int in 120:
+		await _frames(1)
+		if co.queue.is_empty():
+			break
+	_ok(co.queue.is_empty() and co._serving == null and not co._paying, "unattended shopper ran out of patience and released the till")
+	_ok(not ui.is_modal_open() and Economy.cash_cents == cash0 and shopper._left_angry, "walk-away left no charge or payment panel")
+	_ok(Inventory.units_on_shelves(pid) == units, "abandoned unit returned once")
 
 
 func _finish() -> void:
