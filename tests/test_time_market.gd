@@ -59,6 +59,30 @@ func test_sleep_signal_order() -> void:
 	assert_eq(Clock.format_time(), "07:00")
 
 
+func test_sleep_after_close_never_crosses_store_hours() -> void:
+	var openings: Array[int] = []
+	var capture := func() -> void: openings.append(Clock.minutes)
+	Clock.store_opened.connect(capture)
+	var sunday := 6 * 1440
+	Clock.minutes = sunday + 18 * 60 - 1
+	assert_true(not Clock.try_sleep_until_morning())
+	assert_eq(Clock.minutes, sunday + 1079)
+	for t: int in [1080, 1439, 1440, 1441, 1440 + 419]:
+		Clock.minutes = sunday + t
+		assert_true(Clock.can_sleep())
+		assert_true(Clock.try_sleep_until_morning())
+		assert_eq(Clock.minutes, sunday + 1440 + 420)
+		assert_true(not Clock.can_sleep())
+	Clock.store_opened.disconnect(capture)
+	assert_eq(openings, [])
+	Clock.minutes = 7 * 1440 + 1320
+	assert_true(Clock.can_sleep())
+	Population.in_store = 1
+	assert_true(not Clock.try_sleep_until_morning())
+	assert_eq(Clock.minutes, 7 * 1440 + 1320)
+	Population.in_store = 0
+
+
 func test_process_pause_and_rate() -> void:
 	Clock._process(2.0)
 	assert_eq(Clock.minutes, 420)
