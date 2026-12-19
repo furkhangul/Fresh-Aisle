@@ -10,6 +10,8 @@ var _streams: Dictionary = {}
 var _pool3d: Array[AudioStreamPlayer3D] = []
 var _pool2d: Array[AudioStreamPlayer] = []
 var _amb: Dictionary = {}          # name -> AudioStreamPlayer (or 3D)
+var _amb_target: Dictionary = {}   # name -> last requested volume_db
+var _amb_tween: Dictionary = {}    # name -> running fade
 var radio: AudioStreamPlayer3D
 var _radio_tracks: PackedStringArray = []
 var _radio_i := 0
@@ -115,7 +117,12 @@ static func ambience(sname: String, db: float, pos: Vector3 = Vector3.INF) -> vo
 	if db <= -60.0:
 		if p:
 			p.set("playing", false)
+		inst._amb_target.erase(sname)
 		return
+	# Callers may ask every frame: only start a fade when the target really changes.
+	if p and p.get("playing") and absf(float(inst._amb_target.get(sname, 999.0)) - db) < 0.5:
+		return
+	inst._amb_target[sname] = db
 	if p == null:
 		var s := inst._stream(sname)
 		if s == null:
@@ -144,8 +151,20 @@ static func ambience(sname: String, db: float, pos: Vector3 = Vector3.INF) -> vo
 		p.set("volume_db", -40.0)
 		p.call("play")
 		cur = -40.0
+	var old: Tween = inst._amb_tween.get(sname)
+	if old and old.is_valid():
+		old.kill()
 	var tw := inst.create_tween()
 	tw.tween_property(p, "volume_db", target, 1.5).from(cur)
+	inst._amb_tween[sname] = tw
+
+
+## Silence every ambience loop (main menu, loading).
+static func stop_all_ambience() -> void:
+	if inst == null:
+		return
+	for k: String in inst._amb.keys():
+		ambience(k, -80.0)
 
 
 func start_radio(at: Vector3) -> void:

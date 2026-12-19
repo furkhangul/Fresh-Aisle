@@ -91,6 +91,7 @@ func _to_menu() -> void:
 	director.clear_all()
 	if Sfx.inst:
 		Sfx.inst.stop_radio()
+	Sfx.stop_all_ambience()
 	Clock.minutes = 18 * 60 + 40          # golden hour for the fly-by
 	menu_cam.current = true
 	ui.show_main_menu()

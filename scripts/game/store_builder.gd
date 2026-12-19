@@ -168,6 +168,18 @@ func _street() -> void:
 	var deco := Node3D.new()
 	deco.name = "Street"
 	root.add_child(deco)
+	# Invisible kerb and street-end walls: the road is decoration, never walkable.
+	for wall: Array in [[Vector3(32, 2.5, 0.3), Vector3(0, 1.25, 8.95)],
+			[Vector3(0.3, 2.5, 4.2), Vector3(-15.2, 1.25, 6.9)], [Vector3(0.3, 2.5, 4.2), Vector3(15.2, 1.25, 6.9)]]:
+		var wb := StaticBody3D.new()
+		wb.collision_layer = 1
+		var wc := CollisionShape3D.new()
+		var wsh := BoxShape3D.new()
+		wsh.size = wall[0]
+		wc.shape = wsh
+		wb.position = wall[1]
+		wb.add_child(wc)
+		root.add_child(wb)
 	_solid(Vector3(80, 0.1, 9), Vector3(0, -0.05, 13.3), Mats.get_mat("asphalt"), deco, false)
 	_solid(Vector3(80, 0.12, 4), Vector3(0, 0.0, 19.8), Mats.get_mat("sidewalk"), deco, false)
 	_solid(Vector3(80, 0.1, 80), Vector3(0, -0.12, -20), Mats.get_mat("floor_concrete"), deco, false)

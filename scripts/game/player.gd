@@ -104,6 +104,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y -= _gravity * delta
 	move_and_slide()
+	if global_position.y < -3.0:
+		# Safety net: never fall out of the world (and never save a fallen position).
+		global_position = Vector3(0.0, 0.3, 6.6)
+		velocity = Vector3.ZERO
 	var hspeed := Vector2(velocity.x, velocity.z).length()
 	if is_on_floor() and hspeed > 0.5:
 		_step_dist += hspeed * delta

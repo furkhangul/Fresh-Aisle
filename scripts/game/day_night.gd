@@ -15,6 +15,7 @@ var _pano: PanoramaSkyMaterial
 func setup(p_store: Dictionary) -> DayNight:
 	store = p_store
 	var we := WorldEnvironment.new()
+	we.name = "WorldEnvironment"  # Settings finds it by name to apply quality
 	env = Environment.new()
 	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
@@ -77,7 +78,18 @@ func setup(p_store: Dictionary) -> DayNight:
 	return self
 
 
+var _weather_kind := ""
+func _sync_weather() -> void:
+	# New game / load can change today's weather without a signal: keep visuals in step.
+	var w := Weather.today()
+	var k := str(w.get("kind", "sunny"))
+	if k != _weather_kind:
+		_weather_kind = k
+		_on_weather(w)
+
+
 func _process(_delta: float) -> void:
+	_sync_weather()
 	var p := Clock.day_progress()          # 0..1 across 24 h
 	var elev := sin((p - 0.25) * TAU)       # -1 midnight .. +1 noon
 	var day_k := clampf(elev * 3.0 + 0.25, 0.0, 1.0)
