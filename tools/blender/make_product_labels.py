@@ -8,7 +8,9 @@ import math
 import os
 import re
 import sys
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from scipy.ndimage import gaussian_filter
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 FONT_DIR = os.path.join(os.path.dirname(__file__), "fonts")
@@ -385,18 +387,226 @@ def generate_watermelon_texture(out_dir: str):
     img.save(os.path.join(out_dir, "watermelon_albedo.png"), "PNG", optimize=True)
 
 
+def _seed_from_str(s: str) -> int:
+    val = 2166136261
+    for ch in s:
+        val = ((val ^ ord(ch)) * 16777619) & 0xFFFFFFFF
+    return val
+
+
+def _height_to_normal_rgb(h: np.ndarray, strength: float = 2.0) -> np.ndarray:
+    """Convert 2D heightfield [0..1] to tangent-space OpenGL normal map uint8 RGB."""
+    dx = (np.roll(h, -1, axis=1) - np.roll(h, 1, axis=1)) * 0.5 * strength
+    dy = (np.roll(h, -1, axis=0) - np.roll(h, 1, axis=0)) * 0.5 * strength
+    # Image Y increases downward; OpenGL tangent +Y points up
+    nx = -dx
+    ny = dy
+    nz = np.ones_like(h, dtype=np.float32)
+    inv_len = 1.0 / np.sqrt(nx * nx + ny * ny + nz * nz + 1e-8)
+    rgb = np.stack([
+        (nx * inv_len) * 0.5 + 0.5,
+        (ny * inv_len) * 0.5 + 0.5,
+        (nz * inv_len) * 0.5 + 0.5,
+    ], axis=-1)
+    return np.clip(rgb * 255.0 + 0.5, 0, 255).astype(np.uint8)
+
+
+def _fbm_periodic(size: int, sigmas, weights, rng: np.random.Generator) -> np.ndarray:
+    acc = np.zeros((size, size), dtype=np.float32)
+    for sig, w in zip(sigmas, weights):
+        n = rng.standard_normal((size, size)).astype(np.float32)
+        n = gaussian_filter(n, sigma=sig, mode="wrap")
+        std = float(n.std())
+        if std > 1e-6:
+            n = (n - float(n.mean())) / std
+        acc += n * w
+    return acc
+
+
+def generate_product_normal(pid: str, kind: str, out_dir: str, size: int = 512):
+    """Generate a 512x512 tangent-space OpenGL normal map tailored to visual.kind."""
+    rng = np.random.default_rng(_seed_from_str(pid))
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+    u = xx / size
+    v = yy / size  # 0 top -> 1 bottom
+
+    # Keep swatch strip (y >= 448) mostly neutral/subtle so rim/cap swatches stay clean
+    label_mask = np.clip((444.0 - yy) / 8.0, 0.0, 1.0)
+    h = np.zeros((size, size), dtype=np.float32)
+    strength = 2.0
+
+    if kind in ("box_small", "box_tall", "pack_big", "carton"):
+        # Paperboard micro-grain + crisp seam/crease/fold edge normals
+        grain = _fbm_periodic(size, (1.2, 4.0, 14.0), (0.35, 0.35, 0.30), rng)
+        h += 0.06 * grain
+        # Vertical fold seams at panel borders (x=0, 256, 511) and top/bottom tuck flaps
+        px_front = np.minimum(xx, np.abs(255.0 - xx))
+        px_back = np.minimum(np.abs(xx - 256.0), 511.0 - xx)
+        edge_x = np.minimum(px_front, px_back)
+        edge_top = np.abs(yy - 56.0)
+        edge_bot = np.abs(yy - 394.0)
+        # Embossed panel frame + subtle crease grooves
+        crease_x = -0.45 * np.exp(-0.5 * (edge_x / 2.2) ** 2)
+        crease_top = -0.35 * np.exp(-0.5 * (edge_top / 2.0) ** 2)
+        crease_bot = -0.35 * np.exp(-0.5 * (edge_bot / 2.0) ** 2)
+        # Subtle label banner emboss on front panel (14..242, 178..274)
+        in_x = np.clip((xx - 14.0) / 3.0, 0.0, 1.0) * np.clip((242.0 - xx) / 3.0, 0.0, 1.0)
+        in_y = np.clip((yy - 178.0) / 3.0, 0.0, 1.0) * np.clip((274.0 - yy) / 3.0, 0.0, 1.0)
+        banner = 0.14 * in_x * in_y
+        if kind == "pack_big":
+            # Soft poly-wrap pillowing / roll bumps inside pack
+            h += 0.22 * np.sin(u * 6.0 * math.pi) * np.sin(v * 2.0 * math.pi) * label_mask
+        h += (crease_x + crease_top + crease_bot + banner) * label_mask
+        # Subtle corrugated flute hints on carton/pack_big
+        if kind == "carton":
+            h += 0.08 * np.exp(-0.5 * ((yy - 64.0) / 2.0) ** 2) * label_mask
+        strength = 2.8
+
+    elif kind in ("can", "can_drink"):
+        # Subtle horizontal beaded rib normals + top/bottom rim groove
+        ribs = 0.18 * np.sin(2.0 * math.pi * v * (26.0 if kind == "can" else 8.0))
+        if kind == "can_drink":
+            ribs *= 0.25  # beverage cans are smoother aluminum
+        # Rim grooves near top/bottom of label region (y=12, 434)
+        rim_top = -0.55 * np.exp(-0.5 * ((yy - 12.0) / 2.5) ** 2)
+        rim_bot = -0.55 * np.exp(-0.5 * ((yy - 434.0) / 2.5) ** 2)
+        # Can overlap vertical seam on back edge (x=508)
+        seam = -0.35 * np.exp(-0.5 * ((np.minimum(xx, 511.0 - xx)) / 1.8) ** 2)
+        metal_grain = _fbm_periodic(size, (0.8, 12.0), (0.5, 0.5), rng)
+        h += (ribs + rim_top + rim_bot + seam + 0.03 * metal_grain) * label_mask
+        strength = 2.5 if kind == "can" else 1.8
+
+    elif kind == "bag":
+        # Soft diagonal crinkle/fold normals + heat-seal crimp ridges at top/bottom
+        crinkle_1 = _fbm_periodic(size, (18.0, 9.0, 3.5), (0.50, 0.35, 0.15), rng)
+        # Directional diagonal creases
+        diag1 = np.sin((u * 3.0 + v * 2.2) * 2.0 * math.pi + crinkle_1 * 1.4)
+        diag2 = np.sin((u * 2.5 - v * 3.1) * 2.0 * math.pi + crinkle_1 * 1.1)
+        folds = 0.24 * crinkle_1 + 0.14 * (diag1 * 0.5 + diag2 * 0.5)
+        # Heat-seal vertical crimp ridges at top (y<40) & bottom (y>408)
+        crimp_env = np.clip((42.0 - yy) / 14.0, 0.0, 1.0) + np.clip((yy - 406.0) / 14.0, 0.0, 1.0)
+        crimp_env = np.clip(crimp_env, 0.0, 1.0) * label_mask
+        crimp = 0.38 * np.sin(xx * (2.0 * math.pi / 8.0)) * crimp_env
+        h += folds * label_mask * (1.0 - 0.5 * crimp_env) + crimp
+        strength = 2.6
+
+    elif kind in ("bottle_s", "bottle_l", "jar"):
+        # Smooth subtle label edge step + horizontal glass/PET mold & grip ridges
+        edge_top = np.clip((yy - 58.0) / 3.0, 0.0, 1.0)
+        edge_bot = np.clip((390.0 - yy) / 3.0, 0.0, 1.0)
+        label_step = 0.22 * edge_top * edge_bot
+        # Subtle horizontal mold/grip rings above & below label band
+        grip_zone = 1.0 - edge_top * edge_bot
+        grip_rings = 0.22 * np.sin(2.0 * math.pi * v * 34.0) * grip_zone
+        micro = _fbm_periodic(size, (3.0, 10.0), (0.6, 0.4), rng)
+        h += (label_step + grip_rings + 0.03 * micro) * label_mask
+        strength = 2.2
+
+    elif kind == "bar":
+        # Subtle foil wrap seam & chocolate segment embossing underneath
+        # 4x2 chocolate segment blocks centered on front panel (x: 18..238, y: 78..370)
+        sx_grid = np.sin(np.clip((xx - 18.0) / 220.0, 0.0, 1.0) * 4.0 * math.pi)
+        sy_grid = np.sin(np.clip((yy - 78.0) / 292.0, 0.0, 1.0) * 2.0 * math.pi)
+        in_bar = (
+            np.clip((xx - 20.0) / 6.0, 0.0, 1.0)
+            * np.clip((236.0 - xx) / 6.0, 0.0, 1.0)
+            * np.clip((yy - 80.0) / 6.0, 0.0, 1.0)
+            * np.clip((368.0 - yy) / 6.0, 0.0, 1.0)
+        )
+        segments = 0.28 * np.abs(sx_grid) ** 0.55 * np.abs(sy_grid) ** 0.55 * in_bar
+        # Back foil overlap seam along center of back panel (x=384)
+        back_seam = -0.35 * np.exp(-0.5 * ((xx - 384.0) / 2.2) ** 2)
+        foil = 0.06 * _fbm_periodic(size, (2.0, 7.0), (0.5, 0.5), rng)
+        h += (segments + back_seam + foil) * label_mask
+        strength = 2.6
+
+    elif kind in ("tub", "tray") and pid != "croissants":
+        # Lid rim crease + subtle side ribs
+        rim_crease = -0.45 * np.exp(-0.5 * ((yy - 60.0) / 2.5) ** 2)
+        base_lip = 0.18 * np.exp(-0.5 * ((yy - 392.0) / 3.0) ** 2)
+        ribs = 0.09 * np.sin(2.0 * math.pi * u * (24.0 if kind == "tub" else 16.0))
+        ribs *= np.clip((yy - 64.0) / 10.0, 0.0, 1.0) * np.clip((386.0 - yy) / 10.0, 0.0, 1.0)
+        micro = 0.04 * _fbm_periodic(size, (2.5, 9.0), (0.5, 0.5), rng)
+        h += (rim_crease + base_lip + ribs + micro) * label_mask
+        strength = 2.4
+
+    elif kind in ("loaf",) or pid == "croissants":
+        # Baked bread crust bubbles, scoring & rustic micro-texture
+        crust = _fbm_periodic(size, (1.5, 4.5, 14.0), (0.45, 0.35, 0.20), rng)
+        pits = -0.25 * np.clip(-crust - 0.8, 0.0, 2.0)
+        h += 0.28 * crust + pits
+        strength = 2.2
+
+    else:
+        # Produce / produce_big organic dimple/grain micro-normals tailored per item
+        if pid in ("orange",):
+            # Citrus peel dimples
+            p1 = _fbm_periodic(size, (1.4, 2.8), (0.7, 0.3), rng)
+            h += 0.22 * p1
+            strength = 2.0
+        elif pid in ("apple", "tomato", "onion"):
+            # Smooth waxy skin with subtle organic waviness
+            p1 = _fbm_periodic(size, (4.0, 16.0), (0.5, 0.5), rng)
+            h += 0.12 * p1
+            strength = 1.4
+        elif pid in ("banana",):
+            # Subtle fibrous longitudinal peel grain
+            n = rng.standard_normal((size, size)).astype(np.float32)
+            fibers = gaussian_filter(n, sigma=(1.2, 18.0), mode="wrap")
+            fibers /= max(float(fibers.std()), 1e-6)
+            h += 0.14 * fibers + 0.06 * _fbm_periodic(size, (6.0, 18.0), (0.6, 0.4), rng)
+            strength = 1.5
+        elif pid in ("carrot",):
+            # Subtle horizontal root rings + earthy micro-grain
+            rings = 0.14 * np.sin(2.0 * math.pi * v * 28.0 + 0.8 * _fbm_periodic(size, (12.0,), (1.0,), rng))
+            h += rings + 0.10 * _fbm_periodic(size, (2.0, 6.0), (0.6, 0.4), rng)
+            strength = 1.8
+        elif pid in ("lettuce",):
+            # Soft leafy veins and crinkles
+            h += 0.26 * _fbm_periodic(size, (2.2, 7.0, 18.0), (0.4, 0.4, 0.2), rng)
+            strength = 2.1
+        elif pid in ("pumpkin",):
+            # Subtle vertical ribs + organic rind bump
+            ribs = 0.18 * np.sin(2.0 * math.pi * u * 10.0)
+            h += ribs + 0.14 * _fbm_periodic(size, (3.0, 10.0), (0.6, 0.4), rng)
+            strength = 1.8
+        elif pid in ("potato",):
+            # Rough earthy russet skin with pits/eyes
+            grain = _fbm_periodic(size, (1.5, 5.0, 16.0), (0.45, 0.35, 0.20), rng)
+            pits = -0.30 * np.clip(-grain - 0.9, 0.0, 2.0)
+            h += 0.30 * grain + pits
+            strength = 2.8
+        elif pid in ("watermelon",):
+            # Smooth waxy rind with subtle stripe ripples
+            stripes = 0.10 * np.sin(2.0 * math.pi * u * 12.0)
+            h += stripes + 0.08 * _fbm_periodic(size, (4.0, 14.0), (0.5, 0.5), rng)
+            strength = 1.4
+        else:
+            h += 0.16 * _fbm_periodic(size, (2.0, 8.0), (0.6, 0.4), rng)
+            strength = 1.8
+
+    nrm_rgb = _height_to_normal_rgb(h, strength=strength)
+    os.makedirs(out_dir, exist_ok=True)
+    Image.fromarray(nrm_rgb, "RGB").save(os.path.join(out_dir, f"{pid}_normal.png"), "PNG", optimize=True)
+
+
 def main():
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "/tmp/fresh_aisle_labels"
     with open(os.path.join(REPO_ROOT, "data", "products.json"), "r", encoding="utf-8") as f:
         prods = json.load(f)["products"]
     count = 0
+    normal_count = 0
     for p in prods:
-        if p["visual"]["kind"] not in ("produce", "produce_big"):
+        pid = p["id"]
+        kind = p["visual"]["kind"]
+        if kind not in ("produce", "produce_big"):
             generate_packaging_texture(p, out_dir)
             count += 1
+        generate_product_normal(pid, kind, out_dir)
+        normal_count += 1
     generate_potato_texture(out_dir)
     generate_watermelon_texture(out_dir)
-    print(f"Generated {count} packaging textures + potato/watermelon textures in {out_dir}")
+    print(f"Generated {count} packaging textures + potato/watermelon textures + {normal_count} normal maps in {out_dir}")
 
 
 if __name__ == "__main__":

@@ -45,9 +45,12 @@ def clear_scene():
 
 
 def make_pbr_material(name: str, albedo_path: str, rough_path: str = None, metal_path: str = None,
-                      default_rough: float = 0.55, default_metal: float = 0.0):
+                      normal_path: str = None, normal_strength: float = 0.55,
+                      default_rough: float = 0.55, default_metal: float = 0.0,
+                      albedo_image=None):
     mat = bpy.data.materials.new(name=name)
     mat.use_nodes = True
+    mat.use_backface_culling = True
     nt = mat.node_tree
     nt.nodes.clear()
 
@@ -57,7 +60,12 @@ def make_pbr_material(name: str, albedo_path: str, rough_path: str = None, metal
     bsdf.inputs["Metallic"].default_value = default_metal
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
 
-    if albedo_path and os.path.exists(albedo_path):
+    if albedo_image is not None:
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        albedo_image.pack()
+        tex.image = albedo_image
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    elif albedo_path and os.path.exists(albedo_path):
         tex = nt.nodes.new("ShaderNodeTexImage")
         img = bpy.data.images.load(albedo_path, check_existing=True)
         img.pack()
@@ -79,6 +87,17 @@ def make_pbr_material(name: str, albedo_path: str, rough_path: str = None, metal
         img_m.pack()
         tex_m.image = img_m
         nt.links.new(tex_m.outputs["Color"], bsdf.inputs["Metallic"])
+
+    if normal_path and os.path.exists(normal_path):
+        tex_n = nt.nodes.new("ShaderNodeTexImage")
+        img_n = bpy.data.images.load(normal_path, check_existing=True)
+        img_n.colorspace_settings.name = "Non-Color"
+        img_n.pack()
+        tex_n.image = img_n
+        nmap = nt.nodes.new("ShaderNodeNormalMap")
+        nmap.inputs["Strength"].default_value = normal_strength
+        nt.links.new(tex_n.outputs["Color"], nmap.inputs["Color"])
+        nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
 
     return mat
 
@@ -507,8 +526,11 @@ def build_tray_wrapped(name, w, h, d, mat):
     return build_box(name, w, h, d, mat, bevel_amt=0.005, top_on_label=True)
 
 
-def build_potato(name, w, h, d, albedo_path):
-    mat = make_pbr_material(f"mat_{name}", albedo_path, default_rough=0.82)
+def build_potato(name, w, h, d, albedo_path, normal_path=None):
+    mat = make_pbr_material(
+        f"mat_{name}", albedo_path, normal_path=normal_path,
+        normal_strength=0.60, default_rough=0.85,
+    )
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=14, v_segments=10, radius=1.0)
     for v in bm.verts:
@@ -532,8 +554,11 @@ def build_potato(name, w, h, d, albedo_path):
     return obj
 
 
-def build_watermelon(name, w, h, d, albedo_path):
-    mat = make_pbr_material(f"mat_{name}", albedo_path, default_rough=0.38)
+def build_watermelon(name, w, h, d, albedo_path, normal_path=None):
+    mat = make_pbr_material(
+        f"mat_{name}", albedo_path, normal_path=normal_path,
+        normal_strength=0.45, default_rough=0.42,
+    )
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=18, v_segments=12, radius=1.0)
     for v in bm.verts:
@@ -689,10 +714,91 @@ def import_kenney_product(pid, kenney_glb, target_w, target_h, target_d, colorma
     return base_obj
 
 
+KENNEY_ROUGHNESS = {
+    "apple": 0.32,
+    "tomato": 0.30,
+    "orange": 0.36,
+    "banana": 0.48,
+    "onion": 0.50,
+    "carrot": 0.46,
+    "pumpkin": 0.52,
+    "lettuce": 0.58,
+    "bread_loaf": 0.86,
+    "baguette": 0.84,
+    "croissants": 0.85,
+}
+
+NORMAL_STRENGTH_BY_KIND = {
+    "box_small": 0.55,
+    "box_tall": 0.55,
+    "pack_big": 0.60,
+    "carton": 0.55,
+    "can": 0.55,
+    "can_drink": 0.45,
+    "bag": 0.65,
+    "bottle_s": 0.50,
+    "bottle_l": 0.50,
+    "jar": 0.50,
+    "bar": 0.60,
+    "tub": 0.55,
+    "tray": 0.55,
+    "loaf": 0.50,
+    "produce": 0.48,
+    "produce_big": 0.48,
+}
+
+
+def patch_existing_kenney_product(pid, existing_glb, normal_path):
+    """Patch an existing Kenney Food Kit GLB in-place:
+    preserve exact mesh geometry, dimensions, origin, and embedded albedo colormap,
+    while attaching calibrated roughness, subtle tangent normal map, and backface culling.
+    """
+    bpy.ops.import_scene.gltf(filepath=existing_glb)
+    meshes = [o for o in bpy.data.objects if o.type == "MESH"]
+    if not meshes:
+        raise RuntimeError(f"No mesh found in existing Kenney GLB: {existing_glb}")
+    obj = meshes[0]
+
+    # Recover existing embedded colormap image
+    albedo_img = None
+    for mat in obj.data.materials:
+        if mat and mat.use_nodes:
+            for node in mat.node_tree.nodes:
+                if node.type == "TEX_IMAGE" and node.image is not None:
+                    # Prefer colormap albedo over any normal map if re-patched
+                    if "normal" not in node.image.name.lower():
+                        albedo_img = node.image
+                        break
+        if albedo_img is not None:
+            break
+    if albedo_img is None:
+        raise RuntimeError(f"No embedded albedo image found in {existing_glb}")
+
+    rough_val = KENNEY_ROUGHNESS.get(pid, 0.50)
+    n_strength = 0.50 if pid in ("bread_loaf", "baguette", "croissants", "lettuce") else 0.45
+    new_mat = make_pbr_material(
+        f"mat_{pid}",
+        albedo_path=None,
+        normal_path=normal_path,
+        normal_strength=n_strength,
+        default_rough=rough_val,
+        default_metal=0.0,
+        albedo_image=albedo_img,
+    )
+    obj.data.materials.clear()
+    obj.data.materials.append(new_mat)
+    # Remove any unreferenced old materials so GLB has strictly 1 material
+    for m in list(bpy.data.materials):
+        if m != new_mat:
+            bpy.data.materials.remove(m, do_unlink=True)
+    return obj
+
+
 def export_glb(filepath: str):
     os.makedirs(os.path.dirname(filepath), exist_ok=True)
+    tmp_path = filepath + ".tmp.glb"
     bpy.ops.export_scene.gltf(
-        filepath=filepath,
+        filepath=tmp_path,
         export_format="GLB",
         export_yup=True,
         export_apply=True,
@@ -701,6 +807,7 @@ def export_glb(filepath: str):
         export_texcoords=True,
         export_normals=True,
     )
+    os.replace(tmp_path, filepath)
 
 
 def main():
@@ -755,19 +862,29 @@ def main():
         w, h, d = UNIT_SIZES[kind]
         clear_scene()
 
-        if pid in kenney_map and kenney_glb_dir:
-            kfn, arrange = kenney_map[pid]
-            kpath = os.path.join(kenney_glb_dir, kfn)
-            obj = import_kenney_product(pid, kpath, w, h, d, colormap_512, arrange=arrange)
+        normal_path = os.path.join(label_dir, f"{pid}_normal.png")
+        out_path = os.path.join(OUT_DIR, f"{pid}.glb")
+
+        if pid in kenney_map:
+            if kenney_glb_dir and os.path.isdir(kenney_glb_dir):
+                kfn, arrange = kenney_map[pid]
+                kpath = os.path.join(kenney_glb_dir, kfn)
+                obj = import_kenney_product(pid, kpath, w, h, d, colormap_512, arrange=arrange)
+            elif os.path.exists(out_path):
+                obj = patch_existing_kenney_product(pid, out_path, normal_path)
+            else:
+                raise RuntimeError(f"Kenney source missing for {pid} and no existing GLB at {out_path}")
         elif pid == "potato":
-            obj = build_potato(pid, w, h, d, os.path.join(label_dir, "potato_albedo.png"))
+            obj = build_potato(pid, w, h, d, os.path.join(label_dir, "potato_albedo.png"), normal_path=normal_path)
         elif pid == "watermelon":
-            obj = build_watermelon(pid, w, h, d, os.path.join(label_dir, "watermelon_albedo.png"))
+            obj = build_watermelon(pid, w, h, d, os.path.join(label_dir, "watermelon_albedo.png"), normal_path=normal_path)
         else:
             albedo = os.path.join(label_dir, f"{pid}_albedo.png")
             rough = os.path.join(label_dir, f"{pid}_rough.png")
             metal = os.path.join(label_dir, f"{pid}_metal.png")
-            mat = make_pbr_material(f"mat_{pid}", albedo, rough, metal)
+            n_strength = NORMAL_STRENGTH_BY_KIND.get(kind, 0.55)
+            mat = make_pbr_material(f"mat_{pid}", albedo, rough, metal,
+                                    normal_path=normal_path, normal_strength=n_strength)
 
             if kind in ("box_small", "box_tall"):
                 obj = build_box(pid, w, h, d, mat)
