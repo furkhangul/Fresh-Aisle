@@ -49,6 +49,15 @@ const TEMPLATES := {
 
 static func write(outcome: Dictionary, score: float, item: String, rng: RandomNumberGenerator,
 		cfg: Dictionary) -> String:
+	return render(choose(outcome, score, rng, cfg), item)
+
+
+static func render(sentence: String, item: String) -> String:
+	var translated := Sim.tr(sentence)
+	return translated % Sim.tr(item) if "%s" in sentence else translated
+
+
+static func choose(outcome: Dictionary, score: float, rng: RandomNumberGenerator, cfg: Dictionary) -> String:
 	var kind := "poor" if score < 0.5 else "ordinary"
 	if score >= 0.7:
 		if not outcome.missing.is_empty() or not outcome.too_expensive.is_empty() or outcome.get("partial", false):
@@ -68,5 +77,4 @@ static func write(outcome: Dictionary, score: float, item: String, rng: RandomNu
 	elif not outcome.too_expensive.is_empty():
 		kind = "price"
 	var options: Array = TEMPLATES[kind]
-	var sentence: String = options[rng.randi() % options.size()]
-	return sentence % item if "%s" in sentence else sentence
+	return options[rng.randi() % options.size()]

@@ -8,7 +8,7 @@
     "frequency": [1, 2],
     "basket_size": [3, 5],
     "hours": [1, 1, 2, 3, 6, 5, 3, 4, 5, 7, 8, 9, 8, 6],
-    "basket": {"dry": 3, "snacks": 5, "drinks": 4, "dairy": 2, "frozen": 3, "produce": 1, "bakery": 2, "household": 1}
+    "basket": {"dry": 3, "snacks": 5, "drinks": 4, "dairy": 2, "frozen": 3, "produce": 1, "bakery": 2, "household": 1, "meat_fish": 1, "deli_cheese": 2, "personal_care": 2, "baby": 0.05, "pet": 0.5, "home_stationery": 2, "international": 2, "seasonal": 1}
   },
   {
     "name": "Young worker",
@@ -19,7 +19,7 @@
     "frequency": [1, 2],
     "basket_size": [3, 6],
     "hours": [5, 3, 1, 1, 5, 4, 1, 2, 4, 9, 10, 7, 4, 2],
-    "basket": {"dry": 4, "snacks": 3, "drinks": 4, "dairy": 3, "frozen": 3, "produce": 3, "bakery": 2, "household": 1}
+    "basket": {"dry": 4, "snacks": 3, "drinks": 4, "dairy": 3, "frozen": 3, "produce": 3, "bakery": 2, "household": 1, "meat_fish": 3, "deli_cheese": 3, "personal_care": 2, "baby": 0.3, "pet": 1, "home_stationery": 1, "international": 3, "seasonal": 1}
   },
   {
     "name": "Family",
@@ -30,7 +30,7 @@
     "frequency": [1, 1.5],
     "basket_size": [6, 10],
     "hours": [2, 4, 6, 5, 4, 3, 3, 5, 7, 10, 9, 6, 3, 1],
-    "basket": {"dry": 7, "snacks": 3, "drinks": 3, "dairy": 5, "frozen": 3, "produce": 6, "bakery": 4, "household": 3}
+    "basket": {"dry": 7, "snacks": 3, "drinks": 3, "dairy": 5, "frozen": 3, "produce": 6, "bakery": 4, "household": 3, "meat_fish": 6, "deli_cheese": 4, "personal_care": 3, "baby": 2, "pet": 2, "home_stationery": 2, "international": 3, "seasonal": 2}
   },
   {
     "name": "Retiree",
@@ -41,7 +41,7 @@
     "frequency": [1.5, 2.5],
     "basket_size": [3, 5],
     "hours": [6, 9, 10, 8, 5, 3, 5, 6, 4, 2, 1, 1, 1, 1],
-    "basket": {"dry": 5, "snacks": 1, "drinks": 2, "dairy": 4, "frozen": 1, "produce": 6, "bakery": 3, "household": 2}
+    "basket": {"dry": 5, "snacks": 1, "drinks": 2, "dairy": 4, "frozen": 1, "produce": 6, "bakery": 3, "household": 2, "meat_fish": 3, "deli_cheese": 3, "personal_care": 1, "baby": 0.1, "pet": 1, "home_stationery": 1, "international": 2, "seasonal": 1}
   },
   {
     "name": "Bargain hunter",
@@ -52,7 +52,7 @@
     "frequency": [1, 2],
     "basket_size": [4, 7],
     "hours": [9, 7, 6, 4, 4, 4, 4, 4, 5, 6, 5, 5, 7, 9],
-    "basket": {"dry": 6, "snacks": 4, "drinks": 3, "dairy": 3, "frozen": 3, "produce": 3, "bakery": 2, "household": 3}
+    "basket": {"dry": 6, "snacks": 4, "drinks": 3, "dairy": 3, "frozen": 3, "produce": 3, "bakery": 2, "household": 3, "meat_fish": 3, "deli_cheese": 2, "personal_care": 2, "baby": 1, "pet": 1, "home_stationery": 2, "international": 2, "seasonal": 2}
   },
   {
     "name": "Health-conscious",
@@ -63,7 +63,7 @@
     "frequency": [1, 2],
     "basket_size": [4, 7],
     "hours": [6, 5, 3, 3, 5, 5, 4, 3, 6, 8, 8, 5, 3, 2],
-    "basket": {"dry": 4, "snacks": 1, "drinks": 3, "dairy": 4, "frozen": 1, "produce": 9, "bakery": 2, "household": 1}
+    "basket": {"dry": 4, "snacks": 1, "drinks": 3, "dairy": 4, "frozen": 1, "produce": 9, "bakery": 2, "household": 1, "meat_fish": 4, "deli_cheese": 3, "personal_care": 2, "baby": 0.5, "pet": 1, "home_stationery": 1, "international": 3, "seasonal": 1}
   },
   {
     "name": "Night-shift",
@@ -74,6 +74,6 @@
     "frequency": [1, 2],
     "basket_size": [3, 6],
     "hours": [10, 7, 3, 1, 1, 1, 2, 2, 3, 3, 5, 6, 8, 10],
-    "basket": {"dry": 3, "snacks": 4, "drinks": 6, "dairy": 2, "frozen": 4, "produce": 1, "bakery": 2, "household": 1}
+    "basket": {"dry": 3, "snacks": 4, "drinks": 6, "dairy": 2, "frozen": 4, "produce": 1, "bakery": 2, "household": 1, "meat_fish": 2, "deli_cheese": 2, "personal_care": 2, "baby": 0.3, "pet": 1, "home_stationery": 1, "international": 2, "seasonal": 1}
   }
 ]

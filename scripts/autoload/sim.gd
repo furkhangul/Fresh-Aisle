@@ -10,6 +10,31 @@ var events: Dictionary = read_data("events")
 var _streams: Dictionary[String, RandomNumberGenerator] = {}
 
 
+# Keep the project autoload order stable. The final autoload mounts these
+# siblings once, before the first new game and before scene code runs.
+var staff := preload("res://scripts/autoload/staff.gd").new()
+var incidents := preload("res://scripts/autoload/incidents.gd").new()
+var bank := preload("res://scripts/autoload/bank.gd").new()
+var promotions := preload("res://scripts/autoload/promotions.gd").new()
+var expansion := preload("res://scripts/autoload/expansion.gd").new()
+var achievements := preload("res://scripts/autoload/achievements.gd").new()
+var services: Dictionary = {
+	"Staff": staff, "Incidents": incidents, "Bank": bank,
+	"Promotions": promotions, "Expansion": expansion, "Achievements": achievements
+}
+
+
+func mount_services() -> void:
+	for key: String in services:
+		var service: Node = services[key]
+		service.name = "Loan" if key == "Bank" else key
+		# Root is still entering the tree. Initialize synchronously here, then
+		# expose the same instance to optional /root/* scene adapters.
+		add_child(service)
+		service.reparent.call_deferred(get_tree().root)
+	promotions.flyer_published.connect(Population.on_flyer_published)
+
+
 func read_data(file: String) -> Variant:
 	return JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % file))
 
@@ -34,6 +59,8 @@ func rng(stream: String) -> RandomNumberGenerator:
 
 func reset_new_game() -> void:
 	_streams.clear()
+	for service: Node in services.values():
+		service.reset_new_game()
 
 
 func to_save() -> Dictionary:

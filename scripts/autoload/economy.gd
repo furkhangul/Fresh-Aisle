@@ -15,7 +15,7 @@ var _cfg: Dictionary
 var _book: Book
 var _opening_stars: float
 var _week_profit: int
-var _cashier_paid_day: int
+var _paid_days := {}
 
 
 func _ready() -> void:
@@ -29,7 +29,7 @@ func reset_new_game() -> void:
 	store_level = 1
 	xp = 0
 	_week_profit = 0
-	_cashier_paid_day = 0
+	_paid_days.clear()
 	_book = Book.new(cash_cents)
 	_opening_stars = Sim.config.feedback.start_stars
 
@@ -64,16 +64,27 @@ func spend(cents: int, reason: String) -> bool:
 
 ## Call before putting a cashier on shift, both on hire and at each day start.
 ## A dismissal never reverses a worked shift, and rehiring that day is free.
-func pay_cashier(wage_cents: int) -> bool:
-	if wage_cents <= 0:
+func pay_cashier(wage_cents: int, lane: int = 0) -> bool:
+	if lane < 0 or lane >= Sim.expansion.checkout_lanes():
 		return false
-	if _cashier_paid_day == Clock.day():
+	return pay_staff("cashier" if lane == 0 else "cashier_2", wage_cents)
+
+
+func pay_staff(role: String, wage_cents: int) -> bool:
+	if role not in ["cashier", "cashier_2", "stocker", "cleaner", "guard"] or wage_cents <= 0:
+		return false
+	if _paid_days.get(role, 0) == Clock.day():
 		return true
 	if not can_afford(wage_cents):
 		return false
-	_cashier_paid_day = Clock.day()
+	_paid_days[role] = Clock.day()
 	_charge(wage_cents, "wages")
 	return true
+
+
+func pay_interest(cents: int) -> void:
+	if cents > 0:
+		_charge(cents, "interest")
 
 
 func _charge(cents: int, reason: String) -> void:
@@ -102,6 +113,19 @@ func record_change_error(change_error: int) -> void:
 
 func record_customer() -> void:
 	_book.customers += 1
+
+
+## Save and report keys stay stable across locale changes.
+func loss_label(reason: String) -> String:
+	match reason:
+		"stockout": return tr("Out of stock")
+		"expired": return tr("Expired")
+		"budget": return tr("Over budget")
+		"freshness": return tr("Too close to expiry")
+		"price": return tr("Price too high")
+		"queue": return tr("Long checkout line")
+		"denied": return tr("Store full")
+		_: return tr("Other")
 
 
 func record_pick(at_market: bool, refused: bool) -> void:
@@ -138,6 +162,7 @@ func today() -> Dictionary:
 
 func _close_day(day: int) -> void:
 	# Mandatory bills can overdraw the account. Only discretionary spending is capped.
+	Sim.bank.charge_interest(day)
 	_charge(_cfg.rent, "rent")
 	var power: float = Sim.events.get(Weather.today().kind, {}).get("fridge_power", 1.0)
 	_charge(int(_cfg.utilities) + roundi(cold_appliances * _cfg.cold_appliance * power), "utilities")
@@ -154,7 +179,7 @@ func _close_day(day: int) -> void:
 func to_save() -> Dictionary:
 	return {"cash": cash_cents, "level": store_level, "xp": xp, "cold": cold_appliances,
 		"week": _week_profit, "opening": _opening_stars, "ledger": today(),
-		"cashier_paid_day": _cashier_paid_day}
+		"cashier_paid_day": _paid_days.get("cashier", 0), "paid_days": _paid_days.duplicate()}
 
 
 func from_save(d: Dictionary) -> void:
@@ -166,4 +191,7 @@ func from_save(d: Dictionary) -> void:
 	_opening_stars = d.opening
 	_book.restore(d.ledger)
 	# Before shift IDs, the scene charged a single cashier through spend() at 06:00.
-	_cashier_paid_day = d.get("cashier_paid_day", Clock.day() if _book.expenses.wages > 0 else 0)
+	_paid_days = d.get("paid_days", {}).duplicate()
+	var cashier_day: int = d.get("cashier_paid_day", Clock.day() if _book.expenses.wages > 0 else 0)
+	if cashier_day > 0:
+		_paid_days["cashier"] = cashier_day

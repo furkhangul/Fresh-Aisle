@@ -24,43 +24,46 @@ static func _integer_map(data: Dictionary, nonnegative: bool = true) -> bool:
 
 static func error(state: Variant) -> String:
 	if not _fields(state, {"systems": TYPE_DICTIONARY, "providers": TYPE_DICTIONARY}):
-		return "Invalid save contents."
+		return Sim.tr("Invalid save contents.")
 	var s: Dictionary = state.systems
 	for key: String in Sim.SYSTEMS:
 		if not s.get(key) is Dictionary:
-			return "Missing or invalid system %s." % key
+			return Sim.tr("Missing or invalid system %s.") % key
 	if not _fields(s.Sim, {"seed": TYPE_INT, "states": TYPE_DICTIONARY}) or not _integer_map(s.Sim.states, false):
-		return "Invalid simulation seed or random streams."
+		return Sim.tr("Invalid simulation seed or random streams.")
 	if not _fields(s.Clock, {"minutes": TYPE_INT, "rate": TYPE_FLOAT, "paused": TYPE_BOOL,
 			"elapsed": TYPE_FLOAT}) or s.Clock.minutes < 0 or s.Clock.rate <= 0 or s.Clock.elapsed < 0:
-		return "Invalid clock."
+		return Sim.tr("Invalid clock.")
 	if not _fields(s.Market, {"index": TYPE_FLOAT, "previous": TYPE_FLOAT, "rate": TYPE_FLOAT}) \
 			or s.Market.index <= 0 or s.Market.previous <= 0:
-		return "Invalid market."
+		return Sim.tr("Invalid market.")
 	if not _fields(s.Weather, {"seed": TYPE_INT, "today": TYPE_DICTIONARY}) \
 			or not _fields(s.Weather.today, {"kind": TYPE_STRING, "temp_c": TYPE_INT}) \
 			or s.Weather.today.kind not in ["sunny", "cloudy", "rain", "heat", "snow"]:
-		return "Invalid weather."
+		return Sim.tr("Invalid weather.")
 	if not _fields(s.Reputation, {"stars": TYPE_FLOAT, "reviews": TYPE_ARRAY}) \
 			or s.Reputation.stars < 0 or s.Reputation.stars > 5:
-		return "Invalid reputation."
+		return Sim.tr("Invalid reputation.")
 	for review: Variant in s.Reputation.reviews:
 		if not _fields(review, {"day": TYPE_INT, "minute": TYPE_INT, "name": TYPE_STRING,
-				"stars": TYPE_INT, "text": TYPE_STRING}) or review.stars < 1 or review.stars > 5:
-			return "Invalid review."
+				"stars": TYPE_INT, "text": TYPE_STRING}) or review.stars < 1 or review.stars > 5 \
+				or not review.get("item", "") is String:
+			return Sim.tr("Invalid review.")
 	if not _economy(s.Economy, s.Clock.minutes / 1440 + 1):
-		return "Invalid accounts."
+		return Sim.tr("Invalid accounts.")
+	if not SaveGame.validate_services(s.SaveGame, s.Clock.minutes, s.Economy.level):
+		return Sim.tr("Invalid store services.")
 	if not _inventory(s.Inventory):
-		return "Invalid stock or prices."
+		return Sim.tr("Invalid stock or prices.")
 	if not _orders(s.Orders):
-		return "Invalid pending orders."
+		return Sim.tr("Invalid pending orders.")
 	if not _population(s.Population):
-		return "Invalid resident or shopping visit."
+		return Sim.tr("Invalid resident or shopping visit.")
 	for key: Variant in state.providers:
 		if not key is String or not state.providers[key] is Dictionary:
-			return "Invalid save provider."
+			return Sim.tr("Invalid save provider.")
 	if state.providers.has("scene") and not _scene(state.providers.scene, s.Inventory.cases):
-		return "Invalid scene data."
+		return Sim.tr("Invalid scene data.")
 	return ""
 
 
@@ -72,6 +75,12 @@ static func _economy(d: Dictionary, day: int) -> bool:
 	var paid: Variant = d.get("cashier_paid_day", 0)
 	if not paid is int or paid < 0 or paid > day:
 		return false
+	var days: Variant = d.get("paid_days", {})
+	if not days is Dictionary or not _integer_map(days):
+		return false
+	for role: String in days:
+		if role not in ["cashier", "cashier_2", "stocker", "cleaner", "guard"] or days[role] > day:
+			return false
 	var r: Dictionary = d.ledger
 	if not _fields(r, {"revenue": TYPE_INT, "cogs": TYPE_INT, "items_sold": TYPE_INT,
 			"waste_cents": TYPE_INT, "customers": TYPE_INT, "cash_end": TYPE_INT, "expenses": TYPE_DICTIONARY,

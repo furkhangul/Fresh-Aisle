@@ -1,0 +1,1310 @@
+msgid ""
+msgstr ""
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: scripts/autoload/clock.gd:119
+msgid "%s · %s %d · Year %d"
+msgstr ""
+
+#: data/achievements.json
+msgid "A Busy Till"
+msgstr ""
+
+#: data/achievements.json
+msgid "A Week in Retail"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:44
+msgid "A decent place for the basics."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:44
+msgid "A fairly ordinary shop."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:34
+msgid "A good trip overall."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:40
+msgid "A very easy shopping trip."
+msgstr ""
+
+#: data/products.json
+msgid "AA Batteries ×4"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:18
+msgid "Allow extra time for checkout."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:45
+msgid "An uneventful trip today."
+msgstr ""
+
+#: data/products.json
+msgid "Apple Baby Purée 125 g"
+msgstr ""
+
+#: data/products.json
+msgid "Apple Juice 1 L"
+msgstr ""
+
+#: scripts/autoload/clock.gd:13
+msgid "Autumn"
+msgstr ""
+
+#: data/products.json
+msgid "Ayran 250 ml"
+msgstr ""
+
+#: data/products.json
+msgid "Baby Diapers Size 4 ×24"
+msgstr ""
+
+#: data/products.json
+msgid "Baby Lotion 250 ml"
+msgstr ""
+
+#: data/products.json
+msgid "Baby Oat Cereal 250 g"
+msgstr ""
+
+#: data/products.json
+msgid "Baby Wipes ×72"
+msgstr ""
+
+#: data/products.json
+msgid "Baguette"
+msgstr ""
+
+#: data/products.json
+msgid "Baked Beans 400 g"
+msgstr ""
+
+#: data/products.json
+msgid "Bananas (each)"
+msgstr ""
+
+#: data/products.json
+msgid "Barbecue Charcoal 2 kg"
+msgstr ""
+
+#: data/archetypes.json
+msgid "Bargain hunter"
+msgstr ""
+
+#: data/products.json
+msgid "Beef Dog Food 400 g"
+msgstr ""
+
+#: data/products.json
+msgid "Bird Seed 500 g"
+msgstr ""
+
+#: data/products.json
+msgid "Black Olives 350 g"
+msgstr ""
+
+#: data/products.json
+msgid "Black Tea 100 bags"
+msgstr ""
+
+#: data/products.json
+msgid "Blue Pens ×5"
+msgstr ""
+
+#: data/products.json
+msgid "Blueberries 125 g"
+msgstr ""
+
+#: data/products.json
+msgid "Brie Wedge 200 g"
+msgstr ""
+
+#: data/products.json
+msgid "Butter Biscuits 200 g"
+msgstr ""
+
+#: data/products.json
+msgid "Button Mushrooms 250 g"
+msgstr ""
+
+#: data/achievements.json
+msgid "Buy a store expansion."
+msgstr ""
+
+#: data/products.json
+msgid "Cabbage Kimchi 300 g"
+msgstr ""
+
+#: scripts/autoload/save_game.gd:57
+msgid "Cannot open the save file."
+msgstr ""
+
+#: data/products.json
+msgid "Carrot Baby Purée 125 g"
+msgstr ""
+
+#: data/products.json
+msgid "Carrots (each)"
+msgstr ""
+
+#: data/products.json
+msgid "Cat Litter 5 L"
+msgstr ""
+
+#: data/achievements.json
+msgid "Caught in the Act"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:12
+msgid "Check the dates before you buy."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:8
+msgid "Check your change before you leave."
+msgstr ""
+
+#: data/products.json
+msgid "Cheddar Block 400 g"
+msgstr ""
+
+#: data/products.json
+msgid "Chicken Breast 500 g"
+msgstr ""
+
+#: data/products.json
+msgid "Chicken Thighs 600 g"
+msgstr ""
+
+#: data/products.json
+msgid "Chickpeas 400 g"
+msgstr ""
+
+#: data/products.json
+msgid "Chocolate Eggs 150 g"
+msgstr ""
+
+#: data/products.json
+msgid "Chocolate Selection 300 g"
+msgstr ""
+
+#: data/products.json
+msgid "Classic Hummus 200 g"
+msgstr ""
+
+#: data/achievements.json
+msgid "Clean a spill yourself or with a cleaner."
+msgstr ""
+
+#: data/achievements.json
+msgid "Clean-up Crew"
+msgstr ""
+
+#: data/products.json
+msgid "Clear Tape ×3"
+msgstr ""
+
+#: data/weather.json
+msgid "Cloudy"
+msgstr ""
+
+#: data/products.json
+msgid "Coarse Bulgur 500 g"
+msgstr ""
+
+#: data/products.json
+msgid "Coconut Milk 400 ml"
+msgstr ""
+
+#: data/products.json
+msgid "Cod Fillets 350 g"
+msgstr ""
+
+#: data/products.json
+msgid "Cola 1 L"
+msgstr ""
+
+#: data/products.json
+msgid "Colored Pencils ×12"
+msgstr ""
+
+#: data/products.json
+msgid "Compact Umbrella"
+msgstr ""
+
+#: data/products.json
+msgid "Cooked Ham 200 g"
+msgstr ""
+
+#: data/products.json
+msgid "Cooking Cream 200 ml"
+msgstr ""
+
+#: data/products.json
+msgid "Corn Flakes 500 g"
+msgstr ""
+
+#: data/products.json
+msgid "Corn Tortillas ×8"
+msgstr ""
+
+#: data/achievements.json
+msgid "Corner Shop"
+msgstr ""
+
+#: data/products.json
+msgid "Cotton Pads ×80"
+msgstr ""
+
+#: data/products.json
+msgid "Couscous 500 g"
+msgstr ""
+
+#: data/products.json
+msgid "Croissants ×4"
+msgstr ""
+
+#: data/products.json
+msgid "Dish Soap 500 ml"
+msgstr ""
+
+#: data/products.json
+msgid "Dishwasher Tablets ×24"
+msgstr ""
+
+#: data/products.json
+msgid "Disposable Razors ×5"
+msgstr ""
+
+#: data/products.json
+msgid "Dog Biscuits 300 g"
+msgstr ""
+
+#: data/products.json
+msgid "Dried Apricots 200 g"
+msgstr ""
+
+#: data/products.json
+msgid "Dry Cat Food 1 kg"
+msgstr ""
+
+#: data/products.json
+msgid "Dry Dog Food 2 kg"
+msgstr ""
+
+#: data/achievements.json
+msgid "Earn $1,000 in total sales."
+msgstr ""
+
+#: data/achievements.json
+msgid "Earn $10,000 in total sales."
+msgstr ""
+
+#: data/expansion.json
+msgid "East wing and second checkout"
+msgstr ""
+
+#: scripts/autoload/orders.gd:33
+msgid "Empty order"
+msgstr ""
+
+#: data/expansion.json
+msgid "End-cap displays"
+msgstr ""
+
+#: data/products.json
+msgid "Energy Drink 250 ml"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:40
+msgid "Everything on my list in one stop!"
+msgstr ""
+
+#: scripts/autoload/economy.gd:122
+msgid "Expired"
+msgstr ""
+
+#: scripts/autoload/orders.gd:52
+msgid "Express delivery must fit within store hours"
+msgstr ""
+
+#: data/products.json
+msgid "Face Moisturizer 100 ml"
+msgstr ""
+
+#: data/archetypes.json
+msgid "Family"
+msgstr ""
+
+#: data/products.json
+msgid "Feta Cheese 250 g"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:45
+msgid "Fine for a quick stop."
+msgstr ""
+
+#: data/achievements.json
+msgid "Finish a day with a net profit."
+msgstr ""
+
+#: data/achievements.json
+msgid "Finish your first week."
+msgstr ""
+
+#: data/achievements.json
+msgid "Finish your first year."
+msgstr ""
+
+#: data/products.json
+msgid "Fish Fingers ×10"
+msgstr ""
+
+#: data/products.json
+msgid "Fish Flakes 50 g"
+msgstr ""
+
+#: data/achievements.json
+msgid "Five Figures"
+msgstr ""
+
+#: data/achievements.json
+msgid "Flying Off the Shelves"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:41
+msgid "Found everything I needed."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:12
+msgid "Found expired food on the shelf."
+msgstr ""
+
+#: data/achievements.json
+msgid "Four Figures"
+msgstr ""
+
+#: data/achievements.json
+msgid "Four Seasons"
+msgstr ""
+
+#: data/products.json
+msgid "Free Range Eggs ×10"
+msgstr ""
+
+#: data/products.json
+msgid "French Fries 750 g"
+msgstr ""
+
+#: data/products.json
+msgid "Fresh Lemonade 500 ml"
+msgstr ""
+
+#: data/products.json
+msgid "Fresh Mozzarella 125 g"
+msgstr ""
+
+#: scripts/autoload/clock.gd:12
+msgid "Fri"
+msgstr ""
+
+#: data/products.json
+msgid "Frozen Berries 400 g"
+msgstr ""
+
+#: data/products.json
+msgid "Garden Peas 1 kg"
+msgstr ""
+
+#: data/products.json
+msgid "Gingerbread Cookies 250 g"
+msgstr ""
+
+#: scripts/game/interaction_test.gd:346
+msgid "Give change  ✓"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:41
+msgid "Glad to have this shop nearby."
+msgstr ""
+
+#: data/products.json
+msgid "Glue Sticks ×3"
+msgstr ""
+
+#: data/products.json
+msgid "Goat Cheese 150 g"
+msgstr ""
+
+#: data/products.json
+msgid "Gouda Slices 250 g"
+msgstr ""
+
+#: data/products.json
+msgid "Graphite Pencils ×12"
+msgstr ""
+
+#: data/products.json
+msgid "Grated Parmesan 100 g"
+msgstr ""
+
+#: data/products.json
+msgid "Ground Beef 500 g"
+msgstr ""
+
+#: data/products.json
+msgid "Ground Coffee 250 g"
+msgstr ""
+
+#: data/products.json
+msgid "Gummy Bears 200 g"
+msgstr ""
+
+#: data/products.json
+msgid "Hair Conditioner 400 ml"
+msgstr ""
+
+#: data/events.json
+msgid "Harvest Fair"
+msgstr ""
+
+#: data/archetypes.json
+msgid "Health-conscious"
+msgstr ""
+
+#: data/weather.json
+msgid "Heat"
+msgstr ""
+
+#: data/achievements.json
+msgid "Helping Hands"
+msgstr ""
+
+#: scripts/game/interaction_test.gd:202
+msgid "Hire"
+msgstr ""
+
+#: scripts/game/interaction_test.gd:204
+msgid "Hire a cashier"
+msgstr ""
+
+#: data/achievements.json
+msgid "Hire a cleaner."
+msgstr ""
+
+#: data/achievements.json
+msgid "Hire a security guard."
+msgstr ""
+
+#: scripts/game/interaction_test.gd:216
+msgid "Hire a stocker"
+msgstr ""
+
+#: data/achievements.json
+msgid "Hire a stocker."
+msgstr ""
+
+#: data/products.json
+msgid "Hot Cocoa Mix 300 g"
+msgstr ""
+
+#: data/achievements.json
+msgid "Hot Deals"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:27
+msgid "I came for %s and left without it."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:30
+msgid "I can get %s cheaper elsewhere."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:37
+msgid "I expected a better shop today."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:8
+msgid "I got less back than I was owed."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:34
+msgid "I got most of what I needed."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:26
+msgid "I had to go elsewhere for %s."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:31
+msgid "I had to skip %s this time."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:30
+msgid "I left %s on the shelf at that price."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:18
+msgid "I spent too long waiting to pay."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:7
+msgid "I was shortchanged at the till."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:22
+msgid "I wish they took cleaning more seriously."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:41
+msgid "I'll be coming back."
+msgstr ""
+
+#: data/products.json
+msgid "Iceberg Lettuce"
+msgstr ""
+
+#: data/achievements.json
+msgid "In a Hurry"
+msgstr ""
+
+#: data/achievements.json
+msgid "In the Black"
+msgstr ""
+
+#: scripts/autoload/orders.gd:66
+msgid "Insufficient funds"
+msgstr ""
+
+#: scripts/sim/save_schema.gd:53
+msgid "Invalid accounts."
+msgstr ""
+
+#: scripts/sim/save_schema.gd:36
+msgid "Invalid clock."
+msgstr ""
+
+#: scripts/sim/save_schema.gd:39
+msgid "Invalid market."
+msgstr ""
+
+#: scripts/autoload/orders.gd:39
+msgid "Invalid or locked product or quantity"
+msgstr ""
+
+#: scripts/autoload/orders.gd:36
+msgid "Invalid order line"
+msgstr ""
+
+#: scripts/sim/save_schema.gd:59
+msgid "Invalid pending orders."
+msgstr ""
+
+#: scripts/sim/save_schema.gd:46
+msgid "Invalid reputation."
+msgstr ""
+
+#: scripts/sim/save_schema.gd:61
+msgid "Invalid resident or shopping visit."
+msgstr ""
+
+#: scripts/sim/save_schema.gd:51
+msgid "Invalid review."
+msgstr ""
+
+#: scripts/sim/save_schema.gd:27
+msgid "Invalid save contents."
+msgstr ""
+
+#: scripts/autoload/save_game.gd:80
+msgid "Invalid save data for %s."
+msgstr ""
+
+#: scripts/autoload/save_game.gd:62
+msgid "Invalid save file."
+msgstr ""
+
+#: scripts/sim/save_schema.gd:64
+msgid "Invalid save provider."
+msgstr ""
+
+#: scripts/sim/save_schema.gd:66
+msgid "Invalid scene data."
+msgstr ""
+
+#: scripts/sim/save_schema.gd:33
+msgid "Invalid simulation seed or random streams."
+msgstr ""
+
+#: scripts/sim/save_schema.gd:57
+msgid "Invalid stock or prices."
+msgstr ""
+
+#: scripts/sim/save_schema.gd:55
+msgid "Invalid store services."
+msgstr ""
+
+#: scripts/sim/save_schema.gd:43
+msgid "Invalid weather."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:23
+msgid "It could be tidier in there."
+msgstr ""
+
+#: data/products.json
+msgid "Lamb Chops 400 g"
+msgstr ""
+
+#: data/products.json
+msgid "Laundry Liquid 1.5 L"
+msgstr ""
+
+#: data/products.json
+msgid "Lined Notebook A5"
+msgstr ""
+
+#: data/products.json
+msgid "Liquid Hand Soap 300 ml"
+msgstr ""
+
+#: data/achievements.json
+msgid "Local Favourite"
+msgstr ""
+
+#: data/products.json
+msgid "Long Grain Rice 1 kg"
+msgstr ""
+
+#: scripts/autoload/economy.gd:126
+msgid "Long checkout line"
+msgstr ""
+
+#: data/products.json
+msgid "Margherita Pizza"
+msgstr ""
+
+#: data/achievements.json
+msgid "Market Square"
+msgstr ""
+
+#: data/expansion.json
+msgid "Meat and deli counters"
+msgstr ""
+
+#: data/products.json
+msgid "Milk Chocolate 100 g"
+msgstr ""
+
+#: data/products.json
+msgid "Mint Mouthwash 500 ml"
+msgstr ""
+
+#: scripts/sim/save_schema.gd:31
+msgid "Missing or invalid system %s."
+msgstr ""
+
+#: scripts/autoload/save_game.gd:76
+msgid "Missing scene data."
+msgstr ""
+
+#: data/products.json
+msgid "Mixed Nuts 200 g"
+msgstr ""
+
+#: scripts/autoload/clock.gd:12
+msgid "Mon"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:44
+msgid "My visit went about as expected."
+msgstr ""
+
+#: data/archetypes.json
+msgid "Night-shift"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:26
+msgid "No %s on the shelf."
+msgstr ""
+
+#: data/products.json
+msgid "Olive Oil 1 L"
+msgstr ""
+
+#: data/achievements.json
+msgid "On Patrol"
+msgstr ""
+
+#: data/achievements.json
+msgid "On the Way"
+msgstr ""
+
+#: data/products.json
+msgid "Onions (each)"
+msgstr ""
+
+#: data/achievements.json
+msgid "Open for Business"
+msgstr ""
+
+#: data/products.json
+msgid "Orange Juice 1 L"
+msgstr ""
+
+#: data/products.json
+msgid "Orange Soda 1 L"
+msgstr ""
+
+#: data/products.json
+msgid "Oranges (each)"
+msgstr ""
+
+#: scripts/autoload/economy.gd:128
+msgid "Other"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:26
+msgid "Out of %s today."
+msgstr ""
+
+#: scripts/autoload/economy.gd:121
+msgid "Out of stock"
+msgstr ""
+
+#: scripts/autoload/economy.gd:123
+msgid "Over budget"
+msgstr ""
+
+#: data/achievements.json
+msgid "Paid in Full"
+msgstr ""
+
+#: data/products.json
+msgid "Paprika Chips 150 g"
+msgstr ""
+
+#: data/products.json
+msgid "Party Candy Mix 400 g"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:14
+msgid "Past its date and still for sale!"
+msgstr ""
+
+#: data/achievements.json
+msgid "Pay off a bank loan."
+msgstr ""
+
+#: data/products.json
+msgid "Peach Iced Tea 500 ml"
+msgstr ""
+
+#: data/products.json
+msgid "Peanut Butter 350 g"
+msgstr ""
+
+#: data/products.json
+msgid "Peeled Prawns 200 g"
+msgstr ""
+
+#: data/products.json
+msgid "Penne Pasta 500 g"
+msgstr ""
+
+#: data/products.json
+msgid "Picnic Cups ×20"
+msgstr ""
+
+#: data/products.json
+msgid "Pistachio Baklava 250 g"
+msgstr ""
+
+#: data/achievements.json
+msgid "Place a supply order."
+msgstr ""
+
+#: data/achievements.json
+msgid "Place an express order."
+msgstr ""
+
+#: data/products.json
+msgid "Plain Kefir 500 ml"
+msgstr ""
+
+#: data/products.json
+msgid "Plain Yogurt 500 g"
+msgstr ""
+
+#: data/products.json
+msgid "Plant Food 500 ml"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:27
+msgid "Please restock %s soon."
+msgstr ""
+
+#: data/products.json
+msgid "Pomegranate Molasses 250 ml"
+msgstr ""
+
+#: data/products.json
+msgid "Pork Sausages ×6"
+msgstr ""
+
+#: data/products.json
+msgid "Potato Salad 300 g"
+msgstr ""
+
+#: data/products.json
+msgid "Potatoes (each)"
+msgstr ""
+
+#: data/achievements.json
+msgid "Prevent a shoplifting attempt."
+msgstr ""
+
+#: scripts/autoload/market.gd:98
+msgid "Price index %.2f%%"
+msgstr ""
+
+#: scripts/autoload/economy.gd:125
+msgid "Price too high"
+msgstr ""
+
+#: data/achievements.json
+msgid "Publish a weekly promotion."
+msgstr ""
+
+#: scripts/game/interaction_test.gd:217
+msgid "Publish flyer"
+msgstr ""
+
+#: data/products.json
+msgid "Pumpkin"
+msgstr ""
+
+#: data/products.json
+msgid "Pumpkin Spice 50 g"
+msgstr ""
+
+#: scripts/autoload/orders.gd:43
+msgid "Quantity too large"
+msgstr ""
+
+#: data/weather.json
+msgid "Rain"
+msgstr ""
+
+#: data/achievements.json
+msgid "Reach a four-star rating."
+msgstr ""
+
+#: data/achievements.json
+msgid "Reach a rating of 4.5 stars."
+msgstr ""
+
+#: data/achievements.json
+msgid "Reach store level 12."
+msgstr ""
+
+#: data/achievements.json
+msgid "Reach store level 3."
+msgstr ""
+
+#: data/achievements.json
+msgid "Reach store level 6."
+msgstr ""
+
+#: data/achievements.json
+msgid "Reach store level 9."
+msgstr ""
+
+#: data/products.json
+msgid "Red Apples (each)"
+msgstr ""
+
+#: data/products.json
+msgid "Red Lentils 500 g"
+msgstr ""
+
+#: data/archetypes.json
+msgid "Retiree"
+msgstr ""
+
+#: data/products.json
+msgid "Rice Noodles 250 g"
+msgstr ""
+
+#: data/products.json
+msgid "Roll-On Deodorant 75 ml"
+msgstr ""
+
+#: data/products.json
+msgid "Rolled Oats 500 g"
+msgstr ""
+
+#: data/achievements.json
+msgid "Room to Grow"
+msgstr ""
+
+#: data/products.json
+msgid "Rose Lokum 200 g"
+msgstr ""
+
+#: data/products.json
+msgid "Rye Bread 500 g"
+msgstr ""
+
+#: data/products.json
+msgid "Salmon Fillets 300 g"
+msgstr ""
+
+#: data/products.json
+msgid "Salted Butter 250 g"
+msgstr ""
+
+#: data/products.json
+msgid "Sanitary Pads ×16"
+msgstr ""
+
+#: scripts/autoload/clock.gd:12
+msgid "Sat"
+msgstr ""
+
+#: scripts/autoload/save_game.gd:69
+msgid "Save checksum failed."
+msgstr ""
+
+#: data/products.json
+msgid "Sea Salt Chips 150 g"
+msgstr ""
+
+#: data/products.json
+msgid "Sea Salt Popcorn 100 g"
+msgstr ""
+
+#: data/achievements.json
+msgid "Sell 100 items in one day."
+msgstr ""
+
+#: data/achievements.json
+msgid "Sell 25 items in one day without losing any stock to waste."
+msgstr ""
+
+#: data/achievements.json
+msgid "Sell your first item."
+msgstr ""
+
+#: data/achievements.json
+msgid "Serve 50 paying customers in one day."
+msgstr ""
+
+#: data/products.json
+msgid "Sesame Simit"
+msgstr ""
+
+#: data/products.json
+msgid "Sesame Tahini 300 g"
+msgstr ""
+
+#: data/products.json
+msgid "Shampoo 400 ml"
+msgstr ""
+
+#: data/products.json
+msgid "Shower Gel 400 ml"
+msgstr ""
+
+#: data/products.json
+msgid "Sirloin Steak 300 g"
+msgstr ""
+
+#: data/products.json
+msgid "Sliced Salami 120 g"
+msgstr ""
+
+#: data/products.json
+msgid "Smoked Turkey Slices 150 g"
+msgstr ""
+
+#: data/weather.json
+msgid "Snow"
+msgstr ""
+
+#: data/products.json
+msgid "Soft Toothbrushes ×2"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:13
+msgid "Some of that food belongs in the bin."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:9
+msgid "Someone needs to count the change twice."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:21
+msgid "Someone should clean up those aisles."
+msgstr ""
+
+#: data/products.json
+msgid "Soy Sauce 250 ml"
+msgstr ""
+
+#: data/products.json
+msgid "Spaghetti 500 g"
+msgstr ""
+
+#: data/products.json
+msgid "Sparkling Water 1 L"
+msgstr ""
+
+#: data/products.json
+msgid "Spiced Apple Cider 1 L"
+msgstr ""
+
+#: data/achievements.json
+msgid "Spick and Span"
+msgstr ""
+
+#: scripts/autoload/clock.gd:13
+msgid "Spring"
+msgstr ""
+
+#: scripts/game/interaction_test.gd:200
+msgid "Staff"
+msgstr ""
+
+#: scripts/game/debug_bot.gd:81
+msgid "Start the next day  →"
+msgstr ""
+
+#: data/products.json
+msgid "Still Water 1.5 L"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:34
+msgid "Still glad I stopped in."
+msgstr ""
+
+#: scripts/autoload/economy.gd:127
+msgid "Store full"
+msgstr ""
+
+#: data/products.json
+msgid "Strawberries 250 g"
+msgstr ""
+
+#: data/products.json
+msgid "Strawberry Jam 370 g"
+msgstr ""
+
+#: data/archetypes.json
+msgid "Student"
+msgstr ""
+
+#: scripts/autoload/clock.gd:13
+msgid "Summer"
+msgstr ""
+
+#: scripts/autoload/clock.gd:12
+msgid "Sun"
+msgstr ""
+
+#: data/products.json
+msgid "Sunflower Oil 1 L"
+msgstr ""
+
+#: data/weather.json
+msgid "Sunny"
+msgstr ""
+
+#: data/products.json
+msgid "Sunscreen SPF 50 200 ml"
+msgstr ""
+
+#: data/achievements.json
+msgid "Supermarket"
+msgstr ""
+
+#: data/products.json
+msgid "Sweet Corn 340 g"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:37
+msgid "That was a disappointing trip."
+msgstr ""
+
+#: data/achievements.json
+msgid "The Talk of the Town"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:7
+msgid "The change came up short."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:21
+msgid "The floor needs a mop."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:18
+msgid "The line barely moved."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:22
+msgid "The place looked messy today."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:31
+msgid "The price of %s made me think twice."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:17
+msgid "The wait spoiled my trip."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:17
+msgid "They could use another cashier."
+msgstr ""
+
+#: scripts/sim/review_writer.gd:13
+msgid "They need to rotate their stock."
+msgstr ""
+
+#: scripts/autoload/clock.gd:12
+msgid "Thu"
+msgstr ""
+
+#: data/products.json
+msgid "Toilet Paper ×9"
+msgstr ""
+
+#: data/products.json
+msgid "Tomato Passata 700 g"
+msgstr ""
+
+#: data/products.json
+msgid "Tomato Soup 400 g"
+msgstr ""
+
+#: data/products.json
+msgid "Tomatoes (each)"
+msgstr ""
+
+#: scripts/autoload/economy.gd:124
+msgid "Too close to expiry"
+msgstr ""
+
+#: scripts/sim/review_writer.gd:30
+msgid "Too much for %s."
+msgstr ""
+
+#: data/products.json
+msgid "Toothpaste 75 ml"
+msgstr ""
+
+#: data/products.json
+msgid "Trash Bags 30 L ×20"
+msgstr ""
+
+#: scripts/autoload/clock.gd:12
+msgid "Tue"
+msgstr ""
+
+#: data/products.json
+msgid "Tuna Cat Food 180 g"
+msgstr ""
+
+#: data/products.json
+msgid "Tuna Chunks 160 g"
+msgstr ""
+
+#: data/products.json
+msgid "Turkey Cutlets 400 g"
+msgstr ""
+
+#: data/products.json
+msgid "Turkish Black Tea 500 g"
+msgstr ""
+
+#: data/products.json
+msgid "Turkish Coffee 100 g"
+msgstr ""
+
+#: scripts/autoload/save_game.gd:66
+msgid "Unsupported or missing save version."
+msgstr ""
+
+#: data/products.json
+msgid "Vanilla Ice Cream 1 L"
+msgstr ""
+
+#: data/products.json
+msgid "Warm LED Bulbs ×2"
+msgstr ""
+
+#: data/achievements.json
+msgid "Waste Not"
+msgstr ""
+
+#: data/products.json
+msgid "Watermelon"
+msgstr ""
+
+#: scripts/autoload/clock.gd:12
+msgid "Wed"
+msgstr ""
+
+#: scripts/game/interaction_test.gd:213
+msgid "Weekly promotion"
+msgstr ""
+
+#: data/products.json
+msgid "Wheat Crackers 250 g"
+msgstr ""
+
+#: data/products.json
+msgid "Wheat Flour 1 kg"
+msgstr ""
+
+#: data/products.json
+msgid "White Bread Loaf"
+msgstr ""
+
+#: data/products.json
+msgid "White Sugar 1 kg"
+msgstr ""
+
+#: data/products.json
+msgid "Whole Milk 1 L"
+msgstr ""
+
+#: data/products.json
+msgid "Wildflower Honey 450 g"
+msgstr ""
+
+#: data/products.json
+msgid "Wildflower Seed Mix 30 g"
+msgstr ""
+
+#: scripts/autoload/clock.gd:13
+msgid "Winter"
+msgstr ""
+
+#: data/events.json
+msgid "Winter Lights"
+msgstr ""
+
+#: data/achievements.json
+msgid "Word of Mouth"
+msgstr ""
+
+#: data/archetypes.json
+msgid "Young worker"
+msgstr ""

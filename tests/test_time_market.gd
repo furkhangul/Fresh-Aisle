@@ -95,7 +95,8 @@ func test_process_pause_and_rate() -> void:
 
 
 func test_catalogue() -> void:
-	assert_eq(Catalog.all_ids().size(), 62)
+	assert_true(Catalog.all_ids().size() >= 150)
+	assert_eq(Catalog.all_ids().size(), Sim.read_data("products").products.size())
 	assert_true("milk_1l" in Catalog.ids_by_category("dairy"))
 	assert_eq(Catalog.unit_size("pasta_500"), Vector3(0.14, 0.20, 0.05))
 	for id: String in Catalog.all_ids():

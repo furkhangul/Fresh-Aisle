@@ -1426,6 +1426,2214 @@
    ],
    "popularity": 0.1,
    "licence": 6
+  },
+  {
+   "id": "chicken_breast",
+   "name": "Chicken Breast 500 g",
+   "category": "meat_fish",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tray",
+    "color": "#E6A397",
+    "label": "CHICKEN"
+   },
+   "case_units": 4,
+   "cost": 417,
+   "base_price": 549,
+   "shelf_life_days": 3,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.95,
+   "licence": 7
+  },
+  {
+   "id": "chicken_thighs",
+   "name": "Chicken Thighs 600 g",
+   "category": "meat_fish",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tray",
+    "color": "#B55B43",
+    "label": "THIGHS"
+   },
+   "case_units": 4,
+   "cost": 379,
+   "base_price": 499,
+   "shelf_life_days": 3,
+   "season": [
+    1.1,
+    1.55,
+    1,
+    0.75
+   ],
+   "popularity": 0.8,
+   "licence": 7
+  },
+  {
+   "id": "beef_mince",
+   "name": "Ground Beef 500 g",
+   "category": "meat_fish",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tray",
+    "color": "#A63539",
+    "label": "BEEF"
+   },
+   "case_units": 4,
+   "cost": 478,
+   "base_price": 629,
+   "shelf_life_days": 2,
+   "season": [
+    1,
+    0.9,
+    1.1,
+    1.2
+   ],
+   "popularity": 0.9,
+   "licence": 7
+  },
+  {
+   "id": "beef_steak",
+   "name": "Sirloin Steak 300 g",
+   "category": "meat_fish",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tray",
+    "color": "#762C35",
+    "label": "SIRLOIN"
+   },
+   "case_units": 3,
+   "cost": 683,
+   "base_price": 899,
+   "shelf_life_days": 3,
+   "season": [
+    1.1,
+    1.55,
+    1,
+    0.75
+   ],
+   "popularity": 0.55,
+   "licence": 7
+  },
+  {
+   "id": "lamb_chops",
+   "name": "Lamb Chops 400 g",
+   "category": "meat_fish",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tray",
+    "color": "#98354D",
+    "label": "LAMB"
+   },
+   "case_units": 3,
+   "cost": 721,
+   "base_price": 949,
+   "shelf_life_days": 3,
+   "season": [
+    2.1,
+    1.1,
+    0.65,
+    0.55
+   ],
+   "popularity": 0.45,
+   "licence": 7
+  },
+  {
+   "id": "turkey_cutlets",
+   "name": "Turkey Cutlets 400 g",
+   "category": "meat_fish",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tray",
+    "color": "#D4775E",
+    "label": "TURKEY"
+   },
+   "case_units": 4,
+   "cost": 402,
+   "base_price": 529,
+   "shelf_life_days": 3,
+   "season": [
+    0.95,
+    0.9,
+    1,
+    1.45
+   ],
+   "popularity": 0.55,
+   "licence": 7
+  },
+  {
+   "id": "pork_sausages",
+   "name": "Pork Sausages ×6",
+   "category": "meat_fish",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tray",
+    "color": "#C46150",
+    "label": "SAUSAGES"
+   },
+   "case_units": 5,
+   "cost": 341,
+   "base_price": 449,
+   "shelf_life_days": 5,
+   "season": [
+    1.1,
+    1.55,
+    1,
+    0.75
+   ],
+   "popularity": 0.65,
+   "licence": 7
+  },
+  {
+   "id": "salmon_fillet",
+   "name": "Salmon Fillets 300 g",
+   "category": "meat_fish",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tray",
+    "color": "#EF8160",
+    "label": "SALMON"
+   },
+   "case_units": 3,
+   "cost": 645,
+   "base_price": 849,
+   "shelf_life_days": 2,
+   "season": [
+    1.1,
+    1.3,
+    1,
+    0.9
+   ],
+   "popularity": 0.7,
+   "licence": 7
+  },
+  {
+   "id": "cod_fillet",
+   "name": "Cod Fillets 350 g",
+   "category": "meat_fish",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tray",
+    "color": "#508BB6",
+    "label": "COD"
+   },
+   "case_units": 3,
+   "cost": 569,
+   "base_price": 749,
+   "shelf_life_days": 2,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.6,
+   "licence": 7
+  },
+  {
+   "id": "king_prawns",
+   "name": "Peeled Prawns 200 g",
+   "category": "meat_fish",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tray",
+    "color": "#CC6E7B",
+    "label": "PRAWNS"
+   },
+   "case_units": 3,
+   "cost": 493,
+   "base_price": 649,
+   "shelf_life_days": 2,
+   "season": [
+    1.1,
+    1.3,
+    1,
+    0.9
+   ],
+   "popularity": 0.45,
+   "licence": 7
+  },
+  {
+   "id": "blueberries",
+   "name": "Blueberries 125 g",
+   "category": "produce",
+   "shelf_type": "produce",
+   "visual": {
+    "kind": "tub",
+    "color": "#4A5096",
+    "label": "BERRIES"
+   },
+   "case_units": 8,
+   "cost": 179,
+   "base_price": 249,
+   "shelf_life_days": 5,
+   "season": [
+    1.15,
+    1.35,
+    1,
+    0.85
+   ],
+   "popularity": 0.65,
+   "licence": 7
+  },
+  {
+   "id": "strawberries",
+   "name": "Strawberries 250 g",
+   "category": "produce",
+   "shelf_type": "produce",
+   "visual": {
+    "kind": "tray",
+    "color": "#DC3D4A",
+    "label": "STRAWBERRY"
+   },
+   "case_units": 6,
+   "cost": 215,
+   "base_price": 299,
+   "shelf_life_days": 4,
+   "season": [
+    1.15,
+    1.35,
+    1,
+    0.85
+   ],
+   "popularity": 0.8,
+   "licence": 7
+  },
+  {
+   "id": "mushrooms",
+   "name": "Button Mushrooms 250 g",
+   "category": "produce",
+   "shelf_type": "produce",
+   "visual": {
+    "kind": "tray",
+    "color": "#AE8E74",
+    "label": "MUSHROOMS"
+   },
+   "case_units": 6,
+   "cost": 136,
+   "base_price": 189,
+   "shelf_life_days": 5,
+   "season": [
+    1,
+    0.9,
+    1.1,
+    1.2
+   ],
+   "popularity": 0.55,
+   "licence": 7
+  },
+  {
+   "id": "couscous",
+   "name": "Couscous 500 g",
+   "category": "dry",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "box_small",
+    "color": "#DFAF49",
+    "label": "COUSCOUS"
+   },
+   "case_units": 10,
+   "cost": 172,
+   "base_price": 239,
+   "shelf_life_days": 0,
+   "season": [
+    1.1,
+    1.3,
+    1,
+    0.9
+   ],
+   "popularity": 0.55,
+   "licence": 7
+  },
+  {
+   "id": "red_lentils",
+   "name": "Red Lentils 500 g",
+   "category": "dry",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bag",
+    "color": "#D3663C",
+    "label": "LENTILS"
+   },
+   "case_units": 10,
+   "cost": 143,
+   "base_price": 199,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    0.9,
+    1.1,
+    1.2
+   ],
+   "popularity": 0.65,
+   "licence": 7
+  },
+  {
+   "id": "chickpeas_can",
+   "name": "Chickpeas 400 g",
+   "category": "dry",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "can",
+    "color": "#D2A971",
+    "label": "CHICKPEAS"
+   },
+   "case_units": 12,
+   "cost": 100,
+   "base_price": 139,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.6,
+   "licence": 7
+  },
+  {
+   "id": "smoked_turkey",
+   "name": "Smoked Turkey Slices 150 g",
+   "category": "deli_cheese",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tray",
+    "color": "#944F35",
+    "label": "TURKEY"
+   },
+   "case_units": 6,
+   "cost": 240,
+   "base_price": 329,
+   "shelf_life_days": 10,
+   "season": [
+    1.1,
+    1.3,
+    1,
+    0.9
+   ],
+   "popularity": 0.75,
+   "licence": 8
+  },
+  {
+   "id": "cooked_ham",
+   "name": "Cooked Ham 200 g",
+   "category": "deli_cheese",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tray",
+    "color": "#E39093",
+    "label": "HAM"
+   },
+   "case_units": 6,
+   "cost": 255,
+   "base_price": 349,
+   "shelf_life_days": 10,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.8,
+   "licence": 8
+  },
+  {
+   "id": "salami",
+   "name": "Sliced Salami 120 g",
+   "category": "deli_cheese",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tray",
+    "color": "#942935",
+    "label": "SALAMI"
+   },
+   "case_units": 6,
+   "cost": 233,
+   "base_price": 319,
+   "shelf_life_days": 15,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.65,
+   "licence": 8
+  },
+  {
+   "id": "mozzarella",
+   "name": "Fresh Mozzarella 125 g",
+   "category": "deli_cheese",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tub",
+    "color": "#599FB8",
+    "label": "MOZZARELLA"
+   },
+   "case_units": 8,
+   "cost": 160,
+   "base_price": 219,
+   "shelf_life_days": 12,
+   "season": [
+    1.1,
+    1.3,
+    1,
+    0.9
+   ],
+   "popularity": 0.85,
+   "licence": 8
+  },
+  {
+   "id": "brie",
+   "name": "Brie Wedge 200 g",
+   "category": "deli_cheese",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tray",
+    "color": "#E5CA91",
+    "label": "BRIE"
+   },
+   "case_units": 6,
+   "cost": 291,
+   "base_price": 399,
+   "shelf_life_days": 18,
+   "season": [
+    0.95,
+    0.9,
+    1,
+    1.45
+   ],
+   "popularity": 0.5,
+   "licence": 8
+  },
+  {
+   "id": "gouda",
+   "name": "Gouda Slices 250 g",
+   "category": "deli_cheese",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tray",
+    "color": "#EEAA40",
+    "label": "GOUDA"
+   },
+   "case_units": 8,
+   "cost": 262,
+   "base_price": 359,
+   "shelf_life_days": 24,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.7,
+   "licence": 8
+  },
+  {
+   "id": "parmesan",
+   "name": "Grated Parmesan 100 g",
+   "category": "deli_cheese",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tub",
+    "color": "#568456",
+    "label": "PARMESAN"
+   },
+   "case_units": 8,
+   "cost": 277,
+   "base_price": 379,
+   "shelf_life_days": 28,
+   "season": [
+    1,
+    0.9,
+    1.1,
+    1.2
+   ],
+   "popularity": 0.55,
+   "licence": 8
+  },
+  {
+   "id": "goat_cheese",
+   "name": "Goat Cheese 150 g",
+   "category": "deli_cheese",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tub",
+    "color": "#7B97BE",
+    "label": "GOAT"
+   },
+   "case_units": 6,
+   "cost": 313,
+   "base_price": 429,
+   "shelf_life_days": 14,
+   "season": [
+    1.15,
+    1.35,
+    1,
+    0.85
+   ],
+   "popularity": 0.4,
+   "licence": 8
+  },
+  {
+   "id": "hummus",
+   "name": "Classic Hummus 200 g",
+   "category": "deli_cheese",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tub",
+    "color": "#C69C61",
+    "label": "HUMMUS"
+   },
+   "case_units": 6,
+   "cost": 196,
+   "base_price": 269,
+   "shelf_life_days": 8,
+   "season": [
+    1.1,
+    1.3,
+    1,
+    0.9
+   ],
+   "popularity": 0.75,
+   "licence": 8
+  },
+  {
+   "id": "potato_salad",
+   "name": "Potato Salad 300 g",
+   "category": "deli_cheese",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tub",
+    "color": "#A9BE6D",
+    "label": "SALAD"
+   },
+   "case_units": 5,
+   "cost": 204,
+   "base_price": 279,
+   "shelf_life_days": 5,
+   "season": [
+    1.1,
+    1.55,
+    1,
+    0.75
+   ],
+   "popularity": 0.5,
+   "licence": 8
+  },
+  {
+   "id": "lemonade",
+   "name": "Fresh Lemonade 500 ml",
+   "category": "drinks",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "bottle_s",
+    "color": "#F9D148",
+    "label": "LEMON"
+   },
+   "case_units": 12,
+   "cost": 136,
+   "base_price": 189,
+   "shelf_life_days": 10,
+   "season": [
+    1,
+    2.4,
+    0.7,
+    0.4
+   ],
+   "popularity": 0.7,
+   "licence": 8
+  },
+  {
+   "id": "apple_juice",
+   "name": "Apple Juice 1 L",
+   "category": "drinks",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "carton",
+    "color": "#A9CA44",
+    "label": "APPLE"
+   },
+   "case_units": 8,
+   "cost": 165,
+   "base_price": 229,
+   "shelf_life_days": 14,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.75,
+   "licence": 8
+  },
+  {
+   "id": "kefir",
+   "name": "Plain Kefir 500 ml",
+   "category": "dairy",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "bottle_s",
+    "color": "#79B8AC",
+    "label": "KEFIR"
+   },
+   "case_units": 8,
+   "cost": 143,
+   "base_price": 199,
+   "shelf_life_days": 12,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.5,
+   "licence": 8
+  },
+  {
+   "id": "rye_bread",
+   "name": "Rye Bread 500 g",
+   "category": "bakery",
+   "shelf_type": "bakery",
+   "visual": {
+    "kind": "loaf",
+    "color": "#976636",
+    "label": "RYE"
+   },
+   "case_units": 6,
+   "cost": 186,
+   "base_price": 259,
+   "shelf_life_days": 4,
+   "season": [
+    1,
+    0.9,
+    1.1,
+    1.2
+   ],
+   "popularity": 0.65,
+   "licence": 8
+  },
+  {
+   "id": "frozen_fries",
+   "name": "French Fries 750 g",
+   "category": "frozen",
+   "shelf_type": "freezer",
+   "visual": {
+    "kind": "bag",
+    "color": "#ECAD26",
+    "label": "FRIES"
+   },
+   "case_units": 8,
+   "cost": 230,
+   "base_price": 319,
+   "shelf_life_days": 180,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.85,
+   "licence": 8
+  },
+  {
+   "id": "frozen_berries",
+   "name": "Frozen Berries 400 g",
+   "category": "frozen",
+   "shelf_type": "freezer",
+   "visual": {
+    "kind": "bag",
+    "color": "#8B457C",
+    "label": "BERRIES"
+   },
+   "case_units": 8,
+   "cost": 323,
+   "base_price": 449,
+   "shelf_life_days": 180,
+   "season": [
+    1.1,
+    1.3,
+    1,
+    0.9
+   ],
+   "popularity": 0.6,
+   "licence": 8
+  },
+  {
+   "id": "hand_soap",
+   "name": "Liquid Hand Soap 300 ml",
+   "category": "personal_care",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bottle_s",
+    "color": "#48B9AE",
+    "label": "SOAP"
+   },
+   "case_units": 12,
+   "cost": 160,
+   "base_price": 229,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.85,
+   "licence": 9
+  },
+  {
+   "id": "conditioner",
+   "name": "Hair Conditioner 400 ml",
+   "category": "personal_care",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bottle_s",
+    "color": "#9655A9",
+    "label": "SOFT"
+   },
+   "case_units": 8,
+   "cost": 279,
+   "base_price": 399,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.7,
+   "licence": 9
+  },
+  {
+   "id": "body_wash",
+   "name": "Shower Gel 400 ml",
+   "category": "personal_care",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bottle_s",
+    "color": "#3E9BD4",
+    "label": "SHOWER"
+   },
+   "case_units": 8,
+   "cost": 244,
+   "base_price": 349,
+   "shelf_life_days": 0,
+   "season": [
+    1.1,
+    1.3,
+    1,
+    0.9
+   ],
+   "popularity": 0.85,
+   "licence": 9
+  },
+  {
+   "id": "deodorant",
+   "name": "Roll-On Deodorant 75 ml",
+   "category": "personal_care",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bottle_s",
+    "color": "#326B97",
+    "label": "FRESH"
+   },
+   "case_units": 12,
+   "cost": 209,
+   "base_price": 299,
+   "shelf_life_days": 0,
+   "season": [
+    1.1,
+    1.3,
+    1,
+    0.9
+   ],
+   "popularity": 0.75,
+   "licence": 9
+  },
+  {
+   "id": "toothbrushes",
+   "name": "Soft Toothbrushes ×2",
+   "category": "personal_care",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "box_small",
+    "color": "#85C481",
+    "label": "BRUSH"
+   },
+   "case_units": 12,
+   "cost": 174,
+   "base_price": 249,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.65,
+   "licence": 9
+  },
+  {
+   "id": "mouthwash",
+   "name": "Mint Mouthwash 500 ml",
+   "category": "personal_care",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bottle_s",
+    "color": "#288E9B",
+    "label": "MINT"
+   },
+   "case_units": 8,
+   "cost": 300,
+   "base_price": 429,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.5,
+   "licence": 9
+  },
+  {
+   "id": "face_cream",
+   "name": "Face Moisturizer 100 ml",
+   "category": "personal_care",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "jar",
+    "color": "#E7ABBB",
+    "label": "GLOW"
+   },
+   "case_units": 6,
+   "cost": 475,
+   "base_price": 679,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    0.9,
+    1.1,
+    1.2
+   ],
+   "popularity": 0.5,
+   "licence": 9
+  },
+  {
+   "id": "cotton_pads",
+   "name": "Cotton Pads ×80",
+   "category": "personal_care",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bag",
+    "color": "#C1D6E7",
+    "label": "COTTON"
+   },
+   "case_units": 10,
+   "cost": 125,
+   "base_price": 179,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.4,
+   "licence": 9
+  },
+  {
+   "id": "razors",
+   "name": "Disposable Razors ×5",
+   "category": "personal_care",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "box_small",
+    "color": "#435A7E",
+    "label": "RAZORS"
+   },
+   "case_units": 8,
+   "cost": 314,
+   "base_price": 449,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.45,
+   "licence": 9
+  },
+  {
+   "id": "period_pads",
+   "name": "Sanitary Pads ×16",
+   "category": "personal_care",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bag",
+    "color": "#8668B6",
+    "label": "PADS"
+   },
+   "case_units": 8,
+   "cost": 258,
+   "base_price": 369,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.75,
+   "licence": 9
+  },
+  {
+   "id": "diapers",
+   "name": "Baby Diapers Size 4 ×24",
+   "category": "baby",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "pack_big",
+    "color": "#67BEBD",
+    "label": "DIAPERS"
+   },
+   "case_units": 3,
+   "cost": 734,
+   "base_price": 979,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.85,
+   "licence": 9
+  },
+  {
+   "id": "baby_wipes",
+   "name": "Baby Wipes ×72",
+   "category": "baby",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "tray",
+    "color": "#85C0DC",
+    "label": "WIPES"
+   },
+   "case_units": 8,
+   "cost": 202,
+   "base_price": 269,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.9,
+   "licence": 9
+  },
+  {
+   "id": "baby_food_apple",
+   "name": "Apple Baby Purée 125 g",
+   "category": "baby",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "jar",
+    "color": "#94B951",
+    "label": "APPLE"
+   },
+   "case_units": 12,
+   "cost": 112,
+   "base_price": 149,
+   "shelf_life_days": 180,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.65,
+   "licence": 9
+  },
+  {
+   "id": "baby_food_carrot",
+   "name": "Carrot Baby Purée 125 g",
+   "category": "baby",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "jar",
+    "color": "#F28C47",
+    "label": "CARROT"
+   },
+   "case_units": 12,
+   "cost": 104,
+   "base_price": 139,
+   "shelf_life_days": 180,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.55,
+   "licence": 9
+  },
+  {
+   "id": "baby_cereal",
+   "name": "Baby Oat Cereal 250 g",
+   "category": "baby",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "box_small",
+    "color": "#DAB76B",
+    "label": "OATS"
+   },
+   "case_units": 8,
+   "cost": 284,
+   "base_price": 379,
+   "shelf_life_days": 180,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.6,
+   "licence": 9
+  },
+  {
+   "id": "baby_lotion",
+   "name": "Baby Lotion 250 ml",
+   "category": "baby",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bottle_s",
+    "color": "#F0B6BB",
+    "label": "LOTION"
+   },
+   "case_units": 8,
+   "cost": 314,
+   "base_price": 419,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    0.9,
+    1.1,
+    1.2
+   ],
+   "popularity": 0.45,
+   "licence": 9
+  },
+  {
+   "id": "cat_kibble",
+   "name": "Dry Cat Food 1 kg",
+   "category": "pet",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bag",
+    "color": "#B264A2",
+    "label": "CAT"
+   },
+   "case_units": 6,
+   "cost": 431,
+   "base_price": 599,
+   "shelf_life_days": 180,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.85,
+   "licence": 10
+  },
+  {
+   "id": "cat_tuna",
+   "name": "Tuna Cat Food 180 g",
+   "category": "pet",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "can",
+    "color": "#3E95B1",
+    "label": "TUNA"
+   },
+   "case_units": 12,
+   "cost": 107,
+   "base_price": 149,
+   "shelf_life_days": 365,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.75,
+   "licence": 10
+  },
+  {
+   "id": "cat_litter",
+   "name": "Cat Litter 5 L",
+   "category": "pet",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "pack_big",
+    "color": "#958A79",
+    "label": "LITTER"
+   },
+   "case_units": 3,
+   "cost": 453,
+   "base_price": 629,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.65,
+   "licence": 10
+  },
+  {
+   "id": "dog_kibble",
+   "name": "Dry Dog Food 2 kg",
+   "category": "pet",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "pack_big",
+    "color": "#BD793D",
+    "label": "DOG"
+   },
+   "case_units": 4,
+   "cost": 647,
+   "base_price": 899,
+   "shelf_life_days": 180,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.9,
+   "licence": 10
+  },
+  {
+   "id": "dog_beef",
+   "name": "Beef Dog Food 400 g",
+   "category": "pet",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "can",
+    "color": "#9E4C35",
+    "label": "BEEF"
+   },
+   "case_units": 12,
+   "cost": 158,
+   "base_price": 219,
+   "shelf_life_days": 365,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.8,
+   "licence": 10
+  },
+  {
+   "id": "dog_biscuits",
+   "name": "Dog Biscuits 300 g",
+   "category": "pet",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "box_small",
+    "color": "#C99551",
+    "label": "TREATS"
+   },
+   "case_units": 8,
+   "cost": 237,
+   "base_price": 329,
+   "shelf_life_days": 120,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.6,
+   "licence": 10
+  },
+  {
+   "id": "bird_seed",
+   "name": "Bird Seed 500 g",
+   "category": "pet",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bag",
+    "color": "#90A84C",
+    "label": "SEED"
+   },
+   "case_units": 8,
+   "cost": 201,
+   "base_price": 279,
+   "shelf_life_days": 180,
+   "season": [
+    1,
+    0.9,
+    1.1,
+    1.2
+   ],
+   "popularity": 0.35,
+   "licence": 10
+  },
+  {
+   "id": "fish_flakes",
+   "name": "Fish Flakes 50 g",
+   "category": "pet",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "tub",
+    "color": "#E98942",
+    "label": "FLAKES"
+   },
+   "case_units": 10,
+   "cost": 251,
+   "base_price": 349,
+   "shelf_life_days": 180,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.3,
+   "licence": 10
+  },
+  {
+   "id": "notebook",
+   "name": "Lined Notebook A5",
+   "category": "home_stationery",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "box_small",
+    "color": "#4871BA",
+    "label": "NOTES"
+   },
+   "case_units": 10,
+   "cost": 174,
+   "base_price": 249,
+   "shelf_life_days": 0,
+   "season": [
+    0.95,
+    0.85,
+    1.65,
+    0.9
+   ],
+   "popularity": 0.75,
+   "licence": 10
+  },
+  {
+   "id": "pencils",
+   "name": "Graphite Pencils ×12",
+   "category": "home_stationery",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "box_small",
+    "color": "#F1B935",
+    "label": "PENCILS"
+   },
+   "case_units": 12,
+   "cost": 139,
+   "base_price": 199,
+   "shelf_life_days": 0,
+   "season": [
+    0.95,
+    0.85,
+    1.65,
+    0.9
+   ],
+   "popularity": 0.6,
+   "licence": 10
+  },
+  {
+   "id": "colored_pencils",
+   "name": "Colored Pencils ×12",
+   "category": "home_stationery",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "box_small",
+    "color": "#D64154",
+    "label": "COLOR"
+   },
+   "case_units": 10,
+   "cost": 230,
+   "base_price": 329,
+   "shelf_life_days": 0,
+   "season": [
+    0.95,
+    0.85,
+    1.65,
+    0.9
+   ],
+   "popularity": 0.5,
+   "licence": 10
+  },
+  {
+   "id": "ballpoint_pens",
+   "name": "Blue Pens ×5",
+   "category": "home_stationery",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "box_small",
+    "color": "#395CA3",
+    "label": "PENS"
+   },
+   "case_units": 12,
+   "cost": 160,
+   "base_price": 229,
+   "shelf_life_days": 0,
+   "season": [
+    0.95,
+    0.85,
+    1.65,
+    0.9
+   ],
+   "popularity": 0.65,
+   "licence": 10
+  },
+  {
+   "id": "glue_sticks",
+   "name": "Glue Sticks ×3",
+   "category": "home_stationery",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "box_small",
+    "color": "#F69A37",
+    "label": "GLUE"
+   },
+   "case_units": 10,
+   "cost": 181,
+   "base_price": 259,
+   "shelf_life_days": 0,
+   "season": [
+    0.95,
+    0.85,
+    1.65,
+    0.9
+   ],
+   "popularity": 0.4,
+   "licence": 10
+  },
+  {
+   "id": "tape_rolls",
+   "name": "Clear Tape ×3",
+   "category": "home_stationery",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "tray",
+    "color": "#67A68E",
+    "label": "TAPE"
+   },
+   "case_units": 8,
+   "cost": 153,
+   "base_price": 219,
+   "shelf_life_days": 0,
+   "season": [
+    0.95,
+    0.9,
+    1,
+    1.45
+   ],
+   "popularity": 0.45,
+   "licence": 10
+  },
+  {
+   "id": "batteries_aa",
+   "name": "AA Batteries ×4",
+   "category": "home_stationery",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bar",
+    "color": "#3C4954",
+    "label": "POWER"
+   },
+   "case_units": 12,
+   "cost": 279,
+   "base_price": 399,
+   "shelf_life_days": 0,
+   "season": [
+    0.95,
+    0.9,
+    1,
+    1.45
+   ],
+   "popularity": 0.8,
+   "licence": 10
+  },
+  {
+   "id": "led_bulbs",
+   "name": "Warm LED Bulbs ×2",
+   "category": "home_stationery",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "box_small",
+    "color": "#EDCC68",
+    "label": "LIGHT"
+   },
+   "case_units": 8,
+   "cost": 384,
+   "base_price": 549,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    0.9,
+    1.1,
+    1.2
+   ],
+   "popularity": 0.55,
+   "licence": 10
+  },
+  {
+   "id": "turkish_tea",
+   "name": "Turkish Black Tea 500 g",
+   "category": "international",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bag",
+    "color": "#B63939",
+    "label": "TEA"
+   },
+   "case_units": 8,
+   "cost": 425,
+   "base_price": 599,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    0.9,
+    1.1,
+    1.2
+   ],
+   "popularity": 0.8,
+   "licence": 11
+  },
+  {
+   "id": "turkish_coffee",
+   "name": "Turkish Coffee 100 g",
+   "category": "international",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bag",
+    "color": "#88502E",
+    "label": "COFFEE"
+   },
+   "case_units": 10,
+   "cost": 212,
+   "base_price": 299,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    0.9,
+    1.1,
+    1.2
+   ],
+   "popularity": 0.75,
+   "licence": 11
+  },
+  {
+   "id": "baklava",
+   "name": "Pistachio Baklava 250 g",
+   "category": "international",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "tray",
+    "color": "#96A645",
+    "label": "BAKLAVA"
+   },
+   "case_units": 5,
+   "cost": 461,
+   "base_price": 649,
+   "shelf_life_days": 10,
+   "season": [
+    0.95,
+    0.9,
+    1,
+    1.45
+   ],
+   "popularity": 0.7,
+   "licence": 11
+  },
+  {
+   "id": "black_olives",
+   "name": "Black Olives 350 g",
+   "category": "international",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "jar",
+    "color": "#53475D",
+    "label": "OLIVES"
+   },
+   "case_units": 8,
+   "cost": 269,
+   "base_price": 379,
+   "shelf_life_days": 180,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.7,
+   "licence": 11
+  },
+  {
+   "id": "tahini",
+   "name": "Sesame Tahini 300 g",
+   "category": "international",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "jar",
+    "color": "#D2AC72",
+    "label": "TAHINI"
+   },
+   "case_units": 8,
+   "cost": 340,
+   "base_price": 479,
+   "shelf_life_days": 180,
+   "season": [
+    1,
+    0.9,
+    1.1,
+    1.2
+   ],
+   "popularity": 0.6,
+   "licence": 11
+  },
+  {
+   "id": "lokum",
+   "name": "Rose Lokum 200 g",
+   "category": "international",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "box_small",
+    "color": "#DD7C98",
+    "label": "LOKUM"
+   },
+   "case_units": 8,
+   "cost": 283,
+   "base_price": 399,
+   "shelf_life_days": 90,
+   "season": [
+    0.95,
+    0.9,
+    1,
+    1.45
+   ],
+   "popularity": 0.55,
+   "licence": 11
+  },
+  {
+   "id": "bulgur",
+   "name": "Coarse Bulgur 500 g",
+   "category": "international",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bag",
+    "color": "#E1B356",
+    "label": "BULGUR"
+   },
+   "case_units": 10,
+   "cost": 155,
+   "base_price": 219,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.7,
+   "licence": 11
+  },
+  {
+   "id": "pomegranate_molasses",
+   "name": "Pomegranate Molasses 250 ml",
+   "category": "international",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bottle_s",
+    "color": "#83314D",
+    "label": "TANG"
+   },
+   "case_units": 8,
+   "cost": 326,
+   "base_price": 459,
+   "shelf_life_days": 180,
+   "season": [
+    1.1,
+    1.3,
+    1,
+    0.9
+   ],
+   "popularity": 0.45,
+   "licence": 11
+  },
+  {
+   "id": "soy_sauce",
+   "name": "Soy Sauce 250 ml",
+   "category": "international",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bottle_s",
+    "color": "#65372D",
+    "label": "SOY"
+   },
+   "case_units": 10,
+   "cost": 205,
+   "base_price": 289,
+   "shelf_life_days": 365,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.65,
+   "licence": 11
+  },
+  {
+   "id": "rice_noodles",
+   "name": "Rice Noodles 250 g",
+   "category": "international",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bag",
+    "color": "#409C9E",
+    "label": "NOODLES"
+   },
+   "case_units": 10,
+   "cost": 163,
+   "base_price": 229,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    0.9,
+    1.1,
+    1.2
+   ],
+   "popularity": 0.65,
+   "licence": 11
+  },
+  {
+   "id": "coconut_milk",
+   "name": "Coconut Milk 400 ml",
+   "category": "international",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "can",
+    "color": "#649C68",
+    "label": "COCONUT"
+   },
+   "case_units": 12,
+   "cost": 184,
+   "base_price": 259,
+   "shelf_life_days": 365,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.55,
+   "licence": 11
+  },
+  {
+   "id": "corn_tortillas",
+   "name": "Corn Tortillas ×8",
+   "category": "international",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "tray",
+    "color": "#DFA439",
+    "label": "TORTILLAS"
+   },
+   "case_units": 6,
+   "cost": 212,
+   "base_price": 299,
+   "shelf_life_days": 15,
+   "season": [
+    1.1,
+    1.3,
+    1,
+    0.9
+   ],
+   "popularity": 0.7,
+   "licence": 11
+  },
+  {
+   "id": "simit",
+   "name": "Sesame Simit",
+   "category": "international",
+   "shelf_type": "bakery",
+   "visual": {
+    "kind": "tray",
+    "color": "#B77538",
+    "label": "SIMIT"
+   },
+   "case_units": 5,
+   "cost": 92,
+   "base_price": 129,
+   "shelf_life_days": 2,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.85,
+   "licence": 11
+  },
+  {
+   "id": "feta",
+   "name": "Feta Cheese 250 g",
+   "category": "international",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "tub",
+    "color": "#4276B2",
+    "label": "FETA"
+   },
+   "case_units": 6,
+   "cost": 312,
+   "base_price": 439,
+   "shelf_life_days": 21,
+   "season": [
+    1.1,
+    1.3,
+    1,
+    0.9
+   ],
+   "popularity": 0.8,
+   "licence": 11
+  },
+  {
+   "id": "ayran",
+   "name": "Ayran 250 ml",
+   "category": "international",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "carton",
+    "color": "#4986B8",
+    "label": "AYRAN"
+   },
+   "case_units": 10,
+   "cost": 84,
+   "base_price": 119,
+   "shelf_life_days": 10,
+   "season": [
+    1,
+    2.4,
+    0.7,
+    0.4
+   ],
+   "popularity": 0.75,
+   "licence": 11
+  },
+  {
+   "id": "kimchi",
+   "name": "Cabbage Kimchi 300 g",
+   "category": "international",
+   "shelf_type": "fridge",
+   "visual": {
+    "kind": "jar",
+    "color": "#C94734",
+    "label": "KIMCHI"
+   },
+   "case_units": 6,
+   "cost": 333,
+   "base_price": 469,
+   "shelf_life_days": 28,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.45,
+   "licence": 11
+  },
+  {
+   "id": "flower_seeds",
+   "name": "Wildflower Seed Mix 30 g",
+   "category": "seasonal",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bag",
+    "color": "#9C76B6",
+    "label": "BLOOM"
+   },
+   "case_units": 12,
+   "cost": 139,
+   "base_price": 199,
+   "shelf_life_days": 0,
+   "season": [
+    2.1,
+    1.1,
+    0.65,
+    0.55
+   ],
+   "popularity": 0.45,
+   "licence": 12
+  },
+  {
+   "id": "plant_food",
+   "name": "Plant Food 500 ml",
+   "category": "seasonal",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bottle_s",
+    "color": "#4A9251",
+    "label": "GROW"
+   },
+   "case_units": 8,
+   "cost": 279,
+   "base_price": 399,
+   "shelf_life_days": 0,
+   "season": [
+    2.1,
+    1.1,
+    0.65,
+    0.55
+   ],
+   "popularity": 0.45,
+   "licence": 12
+  },
+  {
+   "id": "chocolate_eggs",
+   "name": "Chocolate Eggs 150 g",
+   "category": "seasonal",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bag",
+    "color": "#DB94BC",
+    "label": "EGGS"
+   },
+   "case_units": 8,
+   "cost": 244,
+   "base_price": 349,
+   "shelf_life_days": 120,
+   "season": [
+    2.1,
+    1.1,
+    0.65,
+    0.55
+   ],
+   "popularity": 0.65,
+   "licence": 12
+  },
+  {
+   "id": "sunscreen",
+   "name": "Sunscreen SPF 50 200 ml",
+   "category": "seasonal",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bottle_s",
+    "color": "#F19D35",
+    "label": "SUN"
+   },
+   "case_units": 6,
+   "cost": 629,
+   "base_price": 899,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    2.4,
+    0.7,
+    0.4
+   ],
+   "popularity": 0.75,
+   "licence": 12
+  },
+  {
+   "id": "charcoal",
+   "name": "Barbecue Charcoal 2 kg",
+   "category": "seasonal",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "pack_big",
+    "color": "#42454D",
+    "label": "GRILL"
+   },
+   "case_units": 4,
+   "cost": 489,
+   "base_price": 699,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    2.4,
+    0.7,
+    0.4
+   ],
+   "popularity": 0.55,
+   "licence": 12
+  },
+  {
+   "id": "paper_cups",
+   "name": "Picnic Cups ×20",
+   "category": "seasonal",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bag",
+    "color": "#42A8B4",
+    "label": "PICNIC"
+   },
+   "case_units": 8,
+   "cost": 139,
+   "base_price": 199,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    2.4,
+    0.7,
+    0.4
+   ],
+   "popularity": 0.55,
+   "licence": 12
+  },
+  {
+   "id": "pumpkin_spice",
+   "name": "Pumpkin Spice 50 g",
+   "category": "seasonal",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "jar",
+    "color": "#B76B2B",
+    "label": "SPICE"
+   },
+   "case_units": 10,
+   "cost": 209,
+   "base_price": 299,
+   "shelf_life_days": 0,
+   "season": [
+    0.65,
+    0.7,
+    2.2,
+    1.15
+   ],
+   "popularity": 0.6,
+   "licence": 12
+  },
+  {
+   "id": "candy_mix",
+   "name": "Party Candy Mix 400 g",
+   "category": "seasonal",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bag",
+    "color": "#92459A",
+    "label": "PARTY"
+   },
+   "case_units": 8,
+   "cost": 314,
+   "base_price": 449,
+   "shelf_life_days": 180,
+   "season": [
+    0.65,
+    0.7,
+    2.2,
+    1.15
+   ],
+   "popularity": 0.7,
+   "licence": 12
+  },
+  {
+   "id": "apple_cider",
+   "name": "Spiced Apple Cider 1 L",
+   "category": "seasonal",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "carton",
+    "color": "#C26A34",
+    "label": "CIDER"
+   },
+   "case_units": 8,
+   "cost": 244,
+   "base_price": 349,
+   "shelf_life_days": 90,
+   "season": [
+    0.65,
+    0.7,
+    2.2,
+    1.15
+   ],
+   "popularity": 0.65,
+   "licence": 12
+  },
+  {
+   "id": "gingerbread",
+   "name": "Gingerbread Cookies 250 g",
+   "category": "seasonal",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "box_small",
+    "color": "#A04D35",
+    "label": "GINGER"
+   },
+   "case_units": 8,
+   "cost": 265,
+   "base_price": 379,
+   "shelf_life_days": 60,
+   "season": [
+    0.6,
+    0.4,
+    1.3,
+    2.3
+   ],
+   "popularity": 0.7,
+   "licence": 12
+  },
+  {
+   "id": "hot_cocoa",
+   "name": "Hot Cocoa Mix 300 g",
+   "category": "seasonal",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "tub",
+    "color": "#824B3A",
+    "label": "COCOA"
+   },
+   "case_units": 8,
+   "cost": 300,
+   "base_price": 429,
+   "shelf_life_days": 180,
+   "season": [
+    0.6,
+    0.4,
+    1.3,
+    2.3
+   ],
+   "popularity": 0.85,
+   "licence": 12
+  },
+  {
+   "id": "gift_chocolates",
+   "name": "Chocolate Selection 300 g",
+   "category": "seasonal",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "box_small",
+    "color": "#9A3749",
+    "label": "GIFT"
+   },
+   "case_units": 6,
+   "cost": 524,
+   "base_price": 749,
+   "shelf_life_days": 120,
+   "season": [
+    0.6,
+    0.4,
+    1.3,
+    2.3
+   ],
+   "popularity": 0.65,
+   "licence": 12
+  },
+  {
+   "id": "popcorn",
+   "name": "Sea Salt Popcorn 100 g",
+   "category": "snacks",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bag",
+    "color": "#EAC246",
+    "label": "POPCORN"
+   },
+   "case_units": 10,
+   "cost": 136,
+   "base_price": 189,
+   "shelf_life_days": 90,
+   "season": [
+    1,
+    0.9,
+    1.1,
+    1.2
+   ],
+   "popularity": 0.75,
+   "licence": 12
+  },
+  {
+   "id": "dried_apricots",
+   "name": "Dried Apricots 200 g",
+   "category": "snacks",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "bag",
+    "color": "#E28D44",
+    "label": "APRICOTS"
+   },
+   "case_units": 8,
+   "cost": 266,
+   "base_price": 369,
+   "shelf_life_days": 120,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.55,
+   "licence": 12
+  },
+  {
+   "id": "trash_bags",
+   "name": "Trash Bags 30 L ×20",
+   "category": "household",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "box_small",
+    "color": "#528670",
+    "label": "BAGS"
+   },
+   "case_units": 8,
+   "cost": 273,
+   "base_price": 379,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.85,
+   "licence": 12
+  },
+  {
+   "id": "dish_tabs",
+   "name": "Dishwasher Tablets ×24",
+   "category": "household",
+   "shelf_type": "shelf",
+   "visual": {
+    "kind": "box_tall",
+    "color": "#3587A5",
+    "label": "TABS"
+   },
+   "case_units": 6,
+   "cost": 460,
+   "base_price": 639,
+   "shelf_life_days": 0,
+   "season": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "popularity": 0.7,
+   "licence": 12
   }
  ]
 }

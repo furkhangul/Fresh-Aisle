@@ -1,0 +1,32 @@
+[
+  {
+    "stage": 1,
+    "name": "East wing and second checkout",
+    "price": 600000,
+    "min_level": 5,
+    "width_m": 6,
+    "slots": {"shelf": 64, "fridge": 0, "freezer": 0, "produce": 0, "bakery": 0},
+    "cold_appliances": 0,
+    "extra_checkouts": 1
+  },
+  {
+    "stage": 2,
+    "name": "Meat and deli counters",
+    "price": 240000,
+    "min_level": 7,
+    "width_m": 0,
+    "slots": {"shelf": 0, "fridge": 15, "freezer": 0, "produce": 0, "bakery": 0},
+    "cold_appliances": 2,
+    "extra_checkouts": 0
+  },
+  {
+    "stage": 3,
+    "name": "End-cap displays",
+    "price": 36000,
+    "min_level": 9,
+    "width_m": 0,
+    "slots": {"shelf": 12, "fridge": 0, "freezer": 0, "produce": 0, "bakery": 0},
+    "cold_appliances": 0,
+    "extra_checkouts": 0
+  }
+]
