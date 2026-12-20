@@ -8,6 +8,7 @@ enum S { ENTER, SHOP, BROWSE, TO_QUEUE, QUEUE, UNLOAD, WAIT_SCAN, PAY, LEAVE, DO
 static var _models: Array = []
 static var _anims: Dictionary = {}
 static var _manifest_loaded := false
+static var _scenes: Dictionary = {}   # model path -> PackedScene, filled once by preload_models()
 
 var visit: Dictionary
 var store: Dictionary            # refs from StoreBuilder: entry, exit, checkout, fixtures
@@ -25,6 +26,7 @@ var _queue_start_min := -1
 var _queue_minutes := 0.0
 var _waited_s := 0.0            # real seconds spent queueing (not while being scanned)
 const PATIENCE_SECONDS_PER_MIN := 8.0
+## "teleports" counts stuck recoveries (replans); the key name is kept for the bot report.
 static var stats := {"visits": 0, "angry": 0, "minutes": 0.0, "teleports": 0}
 var _born_min := 0
 var _paid := 0
@@ -36,6 +38,10 @@ var _stuck := 0.0
 var _last_pos := Vector3.ZERO
 var _speed := 1.2
 var _left_angry := false
+var _recover := 0                   # stuck recoveries for the current destination
+var _resume := Vector3.INF          # real destination while side-stepping
+var _hold := 0.0                    # seconds to stand still before retrying a blocked queue spot
+var _bubble_on := 0.0               # seconds left on the current speech bubble
 
 
 func setup(p_visit: Dictionary, p_store: Dictionary) -> Customer:
@@ -84,8 +90,9 @@ func _build_body() -> void:
 	_load_manifest()
 	if not _models.is_empty():
 		var path: String = _models[abs(hash(visit.get("resident_id", 0))) % _models.size()]
-		if ResourceLoader.exists(path):
-			var m := (load(path) as PackedScene).instantiate()
+		var ps := _scene(path)
+		if ps:
+			var m := ps.instantiate()
 			m.rotation.y = 0.0
 			add_child(m)
 			_anim = _find_anim(m)
@@ -133,6 +140,34 @@ static func _load_manifest() -> void:
 		_anims = (d as Dictionary).get("anims", {})
 
 
+## Start loading every character scene in the background so the first shopper does not stall.
+static func preload_models() -> void:
+	_load_manifest()
+	for path: String in _models:
+		if not _scenes.has(path) and ResourceLoader.exists(path):
+			ResourceLoader.load_threaded_request(path)
+			_scenes[path] = null
+
+
+static func release_models() -> void:
+	for path: String in _scenes:
+		if _scenes[path] == null and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_LOADED:
+			ResourceLoader.load_threaded_get(path)
+	_scenes.clear()
+
+
+static func _scene(path: String) -> PackedScene:
+	var ps: PackedScene = _scenes.get(path)
+	if ps:
+		return ps
+	if _scenes.has(path):
+		ps = ResourceLoader.load_threaded_get(path) as PackedScene   # waits only if still loading
+	elif ResourceLoader.exists(path):
+		ps = load(path) as PackedScene
+	_scenes[path] = ps
+	return ps
+
+
 func _find_anim(n: Node) -> AnimationPlayer:
 	if n is AnimationPlayer:
 		return n
@@ -155,20 +190,71 @@ func _play(k: String) -> void:
 
 func say(t: String, secs: float = 2.5) -> void:
 	_bubble.text = t
+	_bubble_on = secs + 0.6
 	var tw := create_tween()
 	tw.tween_property(_bubble, "modulate:a", 1.0, 0.2)
 	tw.tween_interval(secs)
 	tw.tween_property(_bubble, "modulate:a", 0.0, 0.4)
 
 
+## True while a speech bubble is up. CustomerDirector decides which bubbles are shown.
+func is_speaking() -> bool:
+	return _bubble_on > 0.0
+
+
+func set_bubble_visible(on: bool) -> void:
+	_bubble.visible = on
+
+
 # ---------- movement ----------
-func _go(p: Vector3) -> void:
+func _go(p: Vector3, keep_recovery := false) -> void:
 	_agent.target_position = p
 	_stuck = 0.0
+	_last_pos = global_position
+	if not keep_recovery:
+		_recover = 0
+		_resume = Vector3.INF
 
 
 func _arrived() -> bool:
-	return _agent.is_navigation_finished()
+	return _resume == Vector3.INF and _agent.is_navigation_finished()
+
+
+## Stuck for a while: replan to the nearest reachable point, then side-step, then give up the stop.
+func _unstick() -> void:
+	stats["teleports"] += 1
+	_recover += 1
+	var map := get_world_3d().navigation_map
+	var goal := _resume if _resume != Vector3.INF else _agent.target_position
+	print_verbose("[customer] %s stuck in %s at %s -> %s (try %d)" % [name, S.keys()[state], global_position, goal, _recover])
+	if _recover == 1:
+		_resume = Vector3.INF
+		_go(NavigationServer3D.map_get_closest_point(map, goal), true)
+	elif _recover == 2:
+		var a := randf() * TAU
+		var side := NavigationServer3D.map_get_closest_point(map, global_position + Vector3(cos(a), 0, sin(a)) * 0.9)
+		_go(side, true)
+		_resume = goal
+	else:
+		_resume = Vector3.INF
+		_give_up_stop()
+
+
+func _give_up_stop() -> void:
+	_recover = 0
+	match state:
+		S.ENTER, S.SHOP:
+			state = S.SHOP
+			_next_item()
+		S.LEAVE:
+			state = S.DONE
+			queue_free()
+		S.TO_QUEUE, S.QUEUE:
+			_go(global_position)
+			_hold = 4.0
+		_:
+			# unload / pay: serve them from where they stand
+			_go(global_position)
 
 
 func _physics_process(delta: float) -> void:
@@ -183,15 +269,19 @@ func _physics_process(delta: float) -> void:
 		_agent.velocity = v
 	else:
 		_on_velocity(Vector3.ZERO)
+	if _resume != Vector3.INF and _agent.is_navigation_finished():
+		_go(_resume, true)
+	_bubble_on = maxf(_bubble_on - delta, 0.0)
+	_hold = maxf(_hold - delta, 0.0)
 	_tick(delta)
+	if state == S.DONE:
+		return
 	_stuck += delta
 	if global_position.distance_to(_last_pos) > 0.3:
 		_stuck = 0.0
 		_last_pos = global_position
 	if _stuck > 7.0 and not _agent.is_navigation_finished():
-		global_position = global_position.move_toward(_agent.target_position, 0.6)
-		_stuck = 0.0
-		stats["teleports"] += 1
+		_unstick()
 
 
 func _on_velocity(v: Vector3) -> void:
@@ -327,8 +417,17 @@ func _basket_total() -> int:
 	return t
 
 
+## Spoken product name: the catalogue short_name if present, else the name without its pack size.
 func _short(pid: String) -> String:
-	return String(ProductVisuals.product(pid).get("name", pid)).split(" ")[0].to_lower()
+	var p := ProductVisuals.product(pid)
+	if p.has("short_name"):
+		return String(p["short_name"]).to_lower()
+	var words := PackedStringArray()
+	for w in String(p.get("name", pid)).split(" ", false):
+		if w.begins_with("(") or w.begins_with("×") or w[0].is_valid_int() or w in ["g", "kg", "ml", "L", "bags"]:
+			break
+		words.append(w)
+	return " ".join(words).to_lower() if not words.is_empty() else String(p.get("name", pid)).to_lower()
 
 
 func _finish_shopping() -> void:
@@ -352,10 +451,13 @@ func _update_queue() -> void:
 	if i == 0:
 		_go(co.unload_point())
 		state = S.UNLOAD
-	else:
+	elif i - 1 < co.queue_capacity() and _hold <= 0.0:
 		var p := co.queue_point(i - 1)
 		if _agent.target_position.distance_to(p) > 0.2:
 			_go(p)
+	elif i - 1 >= co.queue_capacity() and _agent.target_position.distance_to(global_position) > 0.5 and _agent.is_navigation_finished() == false and _resume == Vector3.INF:
+		# line is full: wait where you are until a spot frees up
+		_go(global_position)
 	_check_patience()
 
 
