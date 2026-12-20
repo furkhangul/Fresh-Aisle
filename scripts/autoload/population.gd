@@ -196,18 +196,34 @@ func resolve_virtual(visit: Dictionary) -> void:
 	if not _offered.has(visit.visit_id):
 		return
 	spawned(visit.visit_id)
+	# Virtual shoppers have no world position, but can still pocket one unit
+	# at their first stocked facing. Never ring up a stolen item as a sale.
+	if Clock.day() >= Sim.incidents.THEFT_START_DAY:
+		for line: Dictionary in visit.list:
+			var facings := Inventory.slots_with(line.product_id)
+			if facings.is_empty():
+				continue
+			if Sim.incidents.try_theft(visit.visit_id, facings[0]):
+				release_visit(visit.visit_id)
+				return
+			break
 	var wait := Sim.rng("queue").randf_range(_cfg.virtual_queue[0], _cfg.virtual_queue[1])
 	var outcome := Shopper.shop(visit, Inventory, Market, Economy, Clock.day(), wait)
 	report_visit(visit.visit_id, outcome)
+
+
+## A shoplifter leaves without a checkout, a purchase record or a review.
+func release_visit(visit_id: String) -> void:
+	if _active.erase(visit_id):
+		_progress.erase(visit_id)
+		in_store -= 1
 
 
 func report_visit(visit_id: String, outcome: Dictionary) -> void:
 	if not _active.has(visit_id):
 		return
 	var visit: Dictionary = _active[visit_id]
-	_active.erase(visit_id)
-	_progress.erase(visit_id)
-	in_store -= 1
+	release_visit(visit_id)
 	var person: Dictionary = _people[visit.resident_id]
 	if outcome.paid > 0:
 		Economy.record_customer()

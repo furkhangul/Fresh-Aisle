@@ -10,6 +10,7 @@ signal theft_attempt(visit_id: String, product_id: String, stopped: bool)
 signal camera_installed()
 
 const CAMERA_COST := 30000
+const THEFT_START_DAY := 15
 const THEFT_CHANCE := 0.015
 const DROP_CHANCE := 0.01
 const SLIP_INTERVAL := 5
@@ -81,7 +82,7 @@ func buy_camera() -> bool:
 ## Call once per visit at the first stocked facing, before the normal pick.
 ## True means the visitor stole a unit and can leave without a sale.
 func try_theft(visit_id: String, slot_id: String) -> bool:
-	if Clock.day() < 15 or visit_id.is_empty():
+	if Clock.day() < THEFT_START_DAY or visit_id.is_empty():
 		return false
 	var slot := Inventory.get_slot(slot_id)
 	if slot.is_empty() or slot.units.is_empty() or Sim.rng("theft").randf() >= THEFT_CHANCE:

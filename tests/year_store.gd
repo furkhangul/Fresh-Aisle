@@ -19,6 +19,7 @@ func run() -> bool:
 	Clock.paused = true
 	Population.customer_due.connect(Population.resolve_virtual)
 	Economy.day_report_ready.connect(_report)
+	Economy.level_up.connect(func(level: int) -> void: print("LEVEL %d day=%d" % [level, Clock.day()]))
 	Orders.delivery_arrived.connect(_receive)
 	Clock.advance(Clock.opening_minute_of_day(1) - Clock.minutes)
 	if not _order(true):
@@ -41,7 +42,7 @@ func run() -> bool:
 	print("YEAR seed=42 days=%d customers=%d revenue=$%.2f profit=$%.2f cash=$%.2f waste=$%.2f stars=%.2f population=%d elapsed=%dms" % [
 		_days, _customers, _revenue / 100.0, _profit / 100.0, Economy.cash_cents / 100.0,
 		_waste / 100.0, Reputation.stars, Population.residents().size(), elapsed])
-	return _days == 56 and _profit > 0 and elapsed < 60000
+	return _days == 56 and Economy.store_level >= 12 and _profit > 0 and elapsed < 60000
 
 
 func _order(express: bool) -> bool:
