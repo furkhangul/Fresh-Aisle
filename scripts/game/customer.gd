@@ -387,7 +387,7 @@ func _next_item() -> void:
 			missing.append(pid)
 			Economy.record_lost_sale(pid, "stockout", _vid(), int(_cur.get("qty", 1)))
 			if randf() < 0.25:
-				say("No %s?" % _short(pid))
+				say(tr("No %s?") % _short(pid))
 			continue
 		_slot = best
 		_fixture = best_f
@@ -466,11 +466,11 @@ func _pick_current() -> void:
 	match reason:
 		"expired":
 			expired_seen += 1
-			say("This is expired!")
+			say(tr("This is expired!"))
 		"price", "budget", "freshness":
 			too_expensive.append(pid)
 			if randf() < 0.2:
-				say("%s for %s? No." % [Money.fmt(price), _short(pid)])
+				say(tr("%s for %s? No.") % [Money.fmt(price), _short(pid)])
 		_:
 			if took == 0:
 				missing.append(pid)
@@ -491,19 +491,19 @@ func _basket_total() -> int:
 func _short(pid: String) -> String:
 	var p := ProductVisuals.product(pid)
 	if p.has("short_name"):
-		return String(p["short_name"]).to_lower()
+		return tr(String(p["short_name"])).to_lower()
 	var words := PackedStringArray()
-	for w in String(p.get("name", pid)).split(" ", false):
+	for w in tr(String(p.get("name", pid))).split(" ", false):
 		if w.begins_with("(") or w.begins_with("×") or w[0].is_valid_int() or w in ["g", "kg", "ml", "L", "bags"]:
 			break
 		words.append(w)
-	return " ".join(words).to_lower() if not words.is_empty() else String(p.get("name", pid)).to_lower()
+	return " ".join(words).to_lower() if not words.is_empty() else tr(String(p.get("name", pid))).to_lower()
 
 
 func _finish_shopping() -> void:
 	if basket.is_empty():
 		if missing.size() > 0:
-			say("Nothing I need here...")
+			say(tr("Nothing I need here..."))
 		_leave()
 		return
 	_co = _pick_lane()
@@ -560,7 +560,7 @@ func _check_patience() -> void:
 	if waited > float(visit.get("patience_min", 6.0)):
 		_left_angry = true
 		_queue_minutes = waited
-		say("Forget it, I'm leaving!")
+		say(tr("Forget it, I'm leaving!"))
 		Sfx.play_random("customer_angry", 2, global_position, -4.0)
 		for it: Dictionary in basket:
 			Economy.record_lost_sale(it["product_id"], "queue", _vid(), 1)
@@ -584,9 +584,9 @@ func pays_cash() -> bool:
 func checkout_done(total: int, change_error: int) -> void:
 	SaleBook.commit(basket, total, change_error)
 	if change_error < 0:
-		say("You owe me %s!" % Money.fmt(-change_error))
+		say(tr("You owe me %s!") % Money.fmt(-change_error))
 	elif randf() < 0.3:
-		say("Thanks!")
+		say(tr("Thanks!"))
 		Sfx.play_random("customer_happy", 2, global_position, -8.0)
 	_report(total, change_error)
 	_leave(false)

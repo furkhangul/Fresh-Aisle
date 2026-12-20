@@ -136,7 +136,7 @@ func _process(_delta: float) -> void:
 		win.material_override = _lit_window() if (night and lit > 0.45) else Mats.get_mat("window_glass")
 	var oc: Label3D = store.get("open_sign")
 	if oc:
-		oc.text = "OPEN" if open else "CLOSED"
+		oc.text = tr("OPEN") if open else tr("CLOSED")
 		oc.modulate = Color(0.3, 1.0, 0.5) if open else Color(1, 0.3, 0.25)
 	_update_poster()
 	var wc: Label3D = store.get("wall_clock")

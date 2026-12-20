@@ -118,7 +118,7 @@ func _on_delivery(_order_id: String, case_ids: PackedStringArray) -> void:
 			waiting += 1
 	Sfx.play("truck_arrive", store["dock"] + Vector3(0, 1, -2), -4.0)
 	if waiting > 0 and player:
-		player.message.emit("The dock is full: %d case(s) wait on the truck and are unloaded as room frees up." % waiting)
+		player.message.emit(tr("The dock is full: %d case(s) wait on the truck and are unloaded as room frees up.") % waiting)
 
 
 func _process(delta: float) -> void:
@@ -219,7 +219,7 @@ func _ready() -> void:
 			# Cannot afford the shift: the cashier does not work today.
 			co.set_cashier(false)
 			if main_toast.is_valid():
-				main_toast.call("Not enough cash for your cashier's wage today. They stayed home.")
+				main_toast.call(tr("Not enough cash for your cashier's wage today. They stayed home."))
 		_staff_second_lane(true)
 	)
 

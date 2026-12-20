@@ -71,8 +71,8 @@ func refresh() -> void:
 		return
 	var pid: String = c.get("product_id", "")
 	var n: int = (c.get("units", []) as Array).size()
-	var pname: String = ProductVisuals.product(pid).get("name", pid) if pid != "" else "Empty case"
-	var txt := "%s\n× %d" % [pname, n] if n > 0 else "EMPTY\n(take to the bin)"
+	var pname: String = tr(ProductVisuals.product(pid).get("name", pid)) if pid != "" else tr("Empty case")
+	var txt := "%s\n× %d" % [pname, n] if n > 0 else tr("EMPTY\n(take to the bin)")
 	_label.text = txt
 	_label2.text = txt
 

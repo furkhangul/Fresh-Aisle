@@ -151,7 +151,7 @@ func _update_target() -> void:
 ## Prompt text for the HUD.
 func current_prompt() -> String:
 	if _target == null:
-		return "[G] Drop case" if carried else ""
+		return tr("[G] Drop case") if carried else ""
 	if _target is Fixture:
 		if _target_slot == "":
 			return ""
@@ -160,17 +160,17 @@ func current_prompt() -> String:
 		var n: int = (s.get("units", []) as Array).size()
 		var pname: String = ProductVisuals.product(pid).get("name", "") if pid != "" else "Empty slot"
 		if carried:
-			return "%s  (%d)\n[E / hold LMB] Stock   [RMB] Take back   [G] Drop case" % [pname, n]
+			return tr("%s  (%d)\n[E / hold LMB] Stock   [RMB] Take back   [G] Drop case") % [pname, n]
 		if pid == "":
-			return "Empty slot (%s)" % (_target as Fixture).def["shelf_type"]
-		return "%s  ·  %d on shelf  ·  %s\n[E] Set price" % [pname, n, Money.fmt(Inventory.get_price(pid))]
+			return tr("Empty slot (%s)") % tr((_target as Fixture).def["shelf_type"])
+		return tr("%s  ·  %d on shelf  ·  %s\n[E] Set price") % [pname, n, Money.fmt(Inventory.get_price(pid))]
 	if _target is CaseBox:
 		var c := _target as CaseBox
 		if carried:
-			return "[G] Drop the case you carry first"
-		return "%s  ·  %d units\n[E] Pick up" % [ProductVisuals.product(c.product_id()).get("name", "Empty case"), c.units_left()]
+			return tr("[G] Drop the case you carry first")
+		return tr("%s  ·  %d units\n[E] Pick up") % [tr(ProductVisuals.product(c.product_id()).get("name", "Empty case")), c.units_left()]
 	if _target is Interactable:
-		return "[E] %s" % (_target as Interactable).prompt(self)
+		return "[E] %s" % tr((_target as Interactable).prompt(self))
 	return ""
 
 
@@ -204,19 +204,19 @@ func _stock_one(repeat: bool) -> void:
 	var pid := carried.product_id()
 	if pid == "" or carried.units_left() == 0:
 		if not repeat:
-			message.emit("This case is empty. Take it to the bin by the back door.")
+			message.emit(tr("This case is empty. Take it to the bin by the back door."))
 		return
 	var prod := ProductVisuals.product(pid)
 	var slot: Dictionary = Inventory.get_slot(_target_slot)
 	if prod.get("shelf_type", "") != f.def["shelf_type"]:
 		if not repeat:
-			message.emit("%s goes on a %s, not a %s." % [prod.get("name", pid), prod.get("shelf_type", ""), f.def["shelf_type"]])
+			message.emit(tr("%s goes on a %s, not a %s.") % [tr(prod.get("name", pid)), tr(prod.get("shelf_type", "")), tr(f.def["shelf_type"])])
 			Sfx.play("error_buzz", Vector3.INF, -12.0)
 		return
 	var spid: String = slot.get("product_id", "")
 	if spid != "" and spid != pid and not (slot.get("units", []) as Array).is_empty():
 		if not repeat:
-			message.emit("This slot already holds %s." % ProductVisuals.product(spid).get("name", spid))
+			message.emit(tr("This slot already holds %s.") % tr(ProductVisuals.product(spid).get("name", spid)))
 		return
 	var placed := Inventory.place_from_case(_target_slot, carried.case_id, 1)
 	if placed > 0:
@@ -225,7 +225,7 @@ func _stock_one(repeat: bool) -> void:
 		Sfx.play(snd, f.slot_global_center(_target_slot), -4.0)
 		carried.refresh()
 	elif not repeat:
-		message.emit("No more room in this slot.")
+		message.emit(tr("No more room in this slot."))
 
 
 func pick_up(c: CaseBox) -> void:

@@ -143,7 +143,7 @@ func _reset_session() -> void:
 		lane._serving = null
 		lane._paying = false
 		lane._total = 0
-		lane._set_display("WELCOME")
+		lane._set_display(tr("WELCOME"))
 	ui.close_all()
 	_drop_carried()
 
@@ -160,8 +160,8 @@ func _new_game() -> void:
 	player.global_position = store["player_start"]
 	player.rotation.y = 0.0
 	_enter_game()
-	ui.hud.toast("Welcome to Fresh Aisle! You have %s and a half-empty store. Doors open at 08:00." % Money.fmt(Economy.cash_cents), UIKit.GREEN, 7.0)
-	_hint("Your first cases are on the pallet ahead on your left, by the racks. Look at one and press [E] to pick it up.")
+	ui.hud.toast(tr("Welcome to Fresh Aisle! You have %s and a half-empty store. Doors open at 08:00.") % Money.fmt(Economy.cash_cents), UIKit.GREEN, 7.0)
+	_hint(tr("Your first cases are on the pallet ahead on your left, by the racks. Look at one and press [E] to pick it up."))
 	_tut = 1
 	objectives.start()
 	SaveGame.save_game(UIRoot.slot)
@@ -176,7 +176,7 @@ func _continue() -> void:
 		Sim.new_game(1)
 		_register_fixtures()
 		_to_menu()
-		ui.hud.toast("The save file could not be read, so it was left untouched. Start a new store or try again.", UIKit.RED, 8.0)
+		ui.hud.toast(tr("The save file could not be read, so it was left untouched. Start a new store or try again."), UIKit.RED, 8.0)
 		return
 	(store["expansion"] as ExpansionView).sync()
 	state.sync_cases()
@@ -210,7 +210,7 @@ func _update_lock_labels() -> void:
 			lab.position = Vector3(0, f.def["size"].y + 0.25, 0.1)
 			lab.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 			f.add_child(lab)
-		lab.text = "Coming soon\nunlocks at store level %d" % need
+		lab.text = tr("Coming soon\nunlocks at store level %d") % need
 
 
 func _drop_carried() -> void:
@@ -277,10 +277,10 @@ func _on_close() -> void:
 func _on_trash(p: Node) -> void:
 	var pl := p as Player
 	if pl.carried == null:
-		ui.hud.toast("Bring an empty case here to throw it away.", UIKit.GOLD, 3.0)
+		ui.hud.toast(tr("Bring an empty case here to throw it away."), UIKit.GOLD, 3.0)
 		return
 	if pl.carried.units_left() > 0:
-		ui.hud.toast("That case still holds %d items. Put them on a shelf first." % pl.carried.units_left(), UIKit.GOLD, 3.5)
+		ui.hud.toast(tr("That case still holds %d items. Put them on a shelf first.") % pl.carried.units_left(), UIKit.GOLD, 3.5)
 		return
 	pl.discard_carried()
 
@@ -309,18 +309,18 @@ func _tutorial() -> void:
 		1:
 			if player.carried:
 				_tut = 2
-				_hint("Walk to a matching shelf and hold [E] to stock it. Right-click takes items back into the case.")
+				_hint(tr("Walk to a matching shelf and hold [E] to stock it. Right-click takes items back into the case."))
 		2:
 			if player.carried and player.carried.units_left() == 0:
 				_tut = 3
-				_hint("Case empty! Throw it in the bin by the back-room door. Tip: look at a price tag and press [E] to change prices.")
+				_hint(tr("Case empty! Throw it in the bin by the back-room door. Tip: look at a price tag and press [E] to change prices."))
 		3:
 			if Clock.is_open():
 				_tut = 4
-				_hint("We're open. When customers queue, stand behind the till and press [E] to serve them.")
+				_hint(tr("We're open. When customers queue, stand behind the till and press [E] to serve them."))
 		4:
 			if int(Economy.today().get("customers", 0)) >= 1:
 				_tut = 5
-				_hint("First sale! Order stock on the back-office computer before midnight; it arrives at 07:00.")
+				_hint(tr("First sale! Order stock on the back-office computer before midnight; it arrives at 07:00."))
 		5:
 			_tut = 0

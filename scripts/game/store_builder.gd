@@ -298,12 +298,12 @@ func _office() -> void:
 		_solid(Vector3(0.06, 0.4, 0.62), Vector3(5.75, 1.0, -6.6), Mats.get_mat("plastic_black"), off, false)
 		var scr := _solid(Vector3(0.01, 0.34, 0.56), Vector3(5.715, 1.0, -6.6), Mats.get_mat("led"), off, false)
 		scr.material_override = _screen_mat()
-	var comp := Interactable.new().setup("computer", "Use computer  (order stock)", Vector3(0.8, 1.4, 1.4))
+	var comp := Interactable.new().setup("computer", tr("Use computer  (order stock)"), Vector3(0.8, 1.4, 1.4))
 	comp.position = Vector3(5.55, 0, -6.6)
 	off.add_child(comp)
 	refs["computer"] = comp
 	# trash bin
-	var bin := Interactable.new().setup("trash", "Throw away empty case", Vector3(0.6, 0.9, 0.6))
+	var bin := Interactable.new().setup("trash", tr("Throw away empty case"), Vector3(0.6, 0.9, 0.6))
 	bin.position = Vector3(0.6, 0, -5.7)
 	off.add_child(bin)
 	if _glb("res://assets/props/trash_bin.glb", Vector3.ZERO, 0.0, bin) == null:
@@ -366,7 +366,7 @@ func _signage() -> void:
 	if sign_node == null:
 		_solid(Vector3(5.0, 0.8, 0.15), Vector3(0, H + 0.45, 5.3), Mats.get_mat("brand"), null, false)
 		var l := Label3D.new()
-		l.text = "FRESH AISLE"
+		l.text = tr("FRESH AISLE")
 		l.font_size = 140
 		l.pixel_size = 0.004
 		l.position = Vector3(0, H + 0.45, 5.39)
@@ -375,7 +375,7 @@ func _signage() -> void:
 		root.add_child(l)
 		refs["sign_label"] = l
 		var sub := Label3D.new()
-		sub.text = "groceries · fresh produce · bakery"
+		sub.text = tr("groceries · fresh produce · bakery")
 		sub.font_size = 48
 		sub.pixel_size = 0.004
 		sub.position = Vector3(0, H + 0.12, 5.39)
@@ -383,7 +383,7 @@ func _signage() -> void:
 		root.add_child(sub)
 	# open/closed sign on the door glass
 	var oc := Label3D.new()
-	oc.text = "CLOSED"
+	oc.text = tr("CLOSED")
 	oc.font_size = 64
 	oc.pixel_size = 0.003
 	oc.position = Vector3(-1.4, 1.7, 5.14)
