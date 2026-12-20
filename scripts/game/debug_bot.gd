@@ -78,7 +78,7 @@ func _acknowledge_report() -> void:
 	# Only the day's report may be dismissed. A stray modal must trip the timeout.
 	var window: Control = ui._stack.back()
 	for button: Button in window.find_children("*", "Button", true, false):
-		if button.text.begins_with("Start the next day") and button.is_visible_in_tree() and not button.disabled:
+		if button.text == tr("Start the next day  →") and button.is_visible_in_tree() and not button.disabled:
 			button.pressed.emit()
 			if get_tree().paused or ui.is_modal_open():
 				_fail("report did not resume play")
