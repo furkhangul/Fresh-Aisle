@@ -156,7 +156,7 @@ func test_sleep_resolves_visits() -> void:
 
 
 func test_planner_and_tick_budget() -> void:
-	Economy.store_level = 6
+	Economy.store_level = 12
 	var start := Time.get_ticks_usec()
 	for i: int in 20:
 		Population._plan(1)

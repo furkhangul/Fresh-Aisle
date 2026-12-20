@@ -217,7 +217,7 @@ func test_all_products_fit_their_rendered_slots() -> void:
 			assert_eq(Inventory.slot_layout("shelf:0:0", "chocolate_bar"), Vector3i(3, 3, 7))
 			assert_eq(Inventory.slot_layout("shelf:0:0", "missing"), Vector3i.ZERO)
 		fixture.free()
-	assert_eq(checked, 62)
+	assert_eq(checked, Catalog.all_ids().size())
 
 
 func test_overfull_save_becomes_dated_cases_once() -> void:
