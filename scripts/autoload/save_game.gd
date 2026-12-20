@@ -4,6 +4,7 @@ extends Node
 ## Providers are restored after all simulation services, in registration order.
 
 const VERSION := 1
+const Schema := preload("res://scripts/sim/save_schema.gd")
 var _providers := {}
 
 
@@ -36,55 +37,122 @@ func has_save(slot: int = 0) -> bool:
 	return FileAccess.file_exists(_path(slot))
 
 
+func validate(slot: int = 0) -> Dictionary:
+	return _status(_path(slot))
+
+
+func validate_backup(slot: int = 0) -> Dictionary:
+	return _status(_path(slot) + ".bak")
+
+
+func _status(path: String) -> Dictionary:
+	var result := _read(path)
+	return {"ok": result.error == "", "error": result.error}
+
+
+func _read(path: String) -> Dictionary:
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return {"error": "Cannot open the save file."}
+	var text := file.get_as_text()
+	file.close()
+	var parser := JSON.new()
+	if parser.parse(text) != OK or not parser.data is Dictionary:
+		return {"error": "Invalid save file."}
+	var data: Dictionary = parser.data
+	if typeof(data.get("version")) not in [TYPE_INT, TYPE_FLOAT] or data.version != VERSION \
+			or not data.get("data") is String:
+		return {"error": "Unsupported or missing save version."}
+	var payload: String = data.data
+	if not data.get("checksum") is String or payload.sha256_text() != data.checksum:
+		return {"error": "Save checksum failed."}
+	var state: Variant = Marshalls.base64_to_variant(payload)
+	var problem := Schema.error(state)
+	if not problem.is_empty():
+		return {"error": problem}
+	var live := _live_providers()
+	if live.has("scene") and not state.providers.has("scene"):
+		return {"error": "Missing scene data."}
+	for key: String in live:
+		if state.providers.has(key) and live[key].has_method("validate_save") \
+				and not live[key].validate_save(state.providers[key]):
+			return {"error": "Invalid save data for %s." % key}
+	return {"error": "", "state": state, "text": text}
+
+
+## Never move the primary out of place. Prepare its replacement beside it,
+## then publish the previous verified bytes as backup before the final rename.
 func save_game(slot: int = 0) -> bool:
-	var systems := {}
-	for key: String in Sim.SYSTEMS:
-		systems[key] = get_node("/root/" + key).to_save()
+	var path := _path(slot)
+	var previous := ""
+	if has_save(slot):
+		var old := _read(path)
+		if old.error != "":
+			return false
+		previous = old.text
+	# Scene providers can attach the current basket to each visit before Population is captured.
 	var providers := {}
 	var live := _live_providers()
 	for key: String in live:
 		providers[key] = live[key].to_save()
+	var systems := {}
+	for key: String in Sim.SYSTEMS:
+		systems[key] = get_node("/root/" + key).to_save()
 	var payload := Marshalls.variant_to_base64({"systems": systems, "providers": providers})
 	var data := {"version": VERSION, "checksum": payload.sha256_text(), "data": payload}
-	var path := _path(slot)
-	var file := FileAccess.open(path + ".tmp", FileAccess.WRITE)
+	var text := JSON.stringify(data, "", false, true)
+	var tmp := path + ".tmp"
+	if not _stage(tmp, text):
+		return false
+	var ok: bool = _read(tmp).error == ""
+	if ok and (previous != "" or not FileAccess.file_exists(path + ".bak")):
+		var backup := path + ".bak"
+		ok = _stage(backup + ".tmp", previous if previous != "" else text)
+		if ok and DirAccess.rename_absolute(backup + ".tmp", backup) != OK:
+			DirAccess.remove_absolute(backup + ".tmp")
+			ok = false
+	if ok and DirAccess.rename_absolute(tmp, path) == OK:
+		return true
+	DirAccess.remove_absolute(tmp)
+	return false
+
+
+func _stage(tmp: String, text: String) -> bool:
+	var file := FileAccess.open(tmp, FileAccess.WRITE)
 	if file == null:
 		return false
-	file.store_string(JSON.stringify(data, "", false, true))
+	file.store_string(text)
 	file.flush()
 	var ok := file.get_error() == OK
 	file.close()
-	if ok and DirAccess.rename_absolute(path + ".tmp", path) == OK:
-		return true
-	DirAccess.remove_absolute(path + ".tmp")
+	if ok:
+		var check := FileAccess.open(tmp, FileAccess.READ)
+		if check != null and check.get_as_text() == text:
+			return true
+	DirAccess.remove_absolute(tmp)
 	return false
 
 
 func load_game(slot: int = 0) -> bool:
-	var file := FileAccess.open(_path(slot), FileAccess.READ)
-	if file == null:
+	return _load(_path(slot))
+
+
+## Recovery is explicit. Loading the backup never modifies either file.
+func load_backup(slot: int = 0) -> bool:
+	return _load(_path(slot) + ".bak")
+
+
+func _load(path: String) -> bool:
+	var result := _read(path)
+	if result.error != "":
 		return false
-	var parser := JSON.new()
-	if parser.parse(file.get_as_text()) != OK:
-		return false
-	var data: Variant = parser.data
-	if not data is Dictionary or data.get("version") != VERSION or not data.get("data") is String:
-		return false
-	var payload: String = data.data
-	if payload.sha256_text() != data.get("checksum"):
-		return false
-	var decoded: Variant = Marshalls.base64_to_variant(payload)
-	if not decoded is Dictionary or not decoded.get("systems") is Dictionary or not decoded.get("providers") is Dictionary:
-		return false
+	var state: Dictionary = result.state
 	for key: String in Sim.SYSTEMS:
-		if not decoded.systems.get(key) is Dictionary:
-			return false
-	for key: String in Sim.SYSTEMS:
-		get_node("/root/" + key).from_save(decoded.systems[key])
+		get_node("/root/" + key).from_save(state.systems[key])
 	var live := _live_providers()
 	for key: String in live:
-		if decoded.providers.has(key):
-			live[key].from_save(decoded.providers[key])
+		if state.providers.has(key):
+			live[key].from_save(state.providers[key])
 	return true
 
 

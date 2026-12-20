@@ -1,4 +1,4 @@
-"""Generate assets/audio/manifest.json, assets/audio/SOURCES.md, and audit all 84 audio files."""
+"""Generate assets/audio/manifest.json, optionally SOURCES.md, and audit all 86 audio files."""
 
 from __future__ import annotations
 
@@ -6,11 +6,15 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Tuple
 
 import numpy as np
-import pyloudnorm as pyln
-import soundfile as sf
+
+THIS_DIR = Path(__file__).resolve().parent
+if str(THIS_DIR) not in sys.path:
+    sys.path.insert(0, str(THIS_DIR))
+
+from audio_utils import measure_lufs_file, probe_audio, read_audio  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 AUDIO_ROOT = REPO_ROOT / "assets" / "audio"
@@ -74,6 +78,8 @@ EXPECTED_SFX: List[str] = [
     "truck_reverse_beep",
     "mop",
     "spill",
+    "bag_rustle",
+    "shutter_clunk",
     "customer_hmm_1",
     "customer_hmm_2",
     "customer_hmm_3",
@@ -111,7 +117,7 @@ EXPECTED_MUSIC: List[str] = [
 # Default mix volume_db in manifest.json (tuned for balanced in-game supermarket mix)
 VOLUME_DB: Dict[str, float] = {
     # Checkout & payment
-    "scanner_beep": -4.0,
+    "scanner_beep": -8.0,
     "scanner_beep_error": -3.0,
     "till_open": -3.0,
     "till_close": -4.0,
@@ -124,6 +130,7 @@ VOLUME_DB: Dict[str, float] = {
     "card_approved": -4.0,
     "card_declined": -3.0,
     "receipt_print": -6.0,
+    "bag_rustle": -6.0,
     # Doors & fixtures
     "door_chime": -5.0,
     "door_slide_open": -8.0,
@@ -132,6 +139,7 @@ VOLUME_DB: Dict[str, float] = {
     "fridge_door_close": -5.0,
     "freezer_lid_slide": -6.0,
     "price_gun": -6.0,
+    "shutter_clunk": -3.0,
     # Stock & handling
     "box_pickup_1": -6.0,
     "box_pickup_2": -6.0,
@@ -206,25 +214,86 @@ VOLUME_DB: Dict[str, float] = {
 }
 
 
+def get_spatial_hints(name: str, category: str) -> Tuple[int, float, float]:
+    """Return sensible (min_interval_ms, unit_size, max_distance) hints for each asset."""
+    if category == "music":
+        return (0, 0.0, 0.0)
+    if category == "amb":
+        if name == "fridge_hum_loop":
+            return (0, 3.0, 14.0)
+        if name == "fluorescent_hum_loop":
+            return (0, 4.0, 18.0)
+        if name in {"backroom_loop", "street_day_loop", "street_night_loop"}:
+            return (0, 6.0, 28.0)
+        return (0, 0.0, 0.0)
+
+    # SFX categories
+    if name in {"ui_click", "ui_back", "phone_open", "phone_close", "notification", "money_in", "error_buzz", "level_up"}:
+        return (60 if name == "ui_click" else 80, 0.0, 0.0)
+    if name == "ui_hover":
+        return (45, 0.0, 0.0)
+    if name.startswith("footstep_"):
+        return (180, 2.2, 12.0)
+    if name in {"scanner_beep", "scanner_beep_error", "card_key"}:
+        return (75, 2.5, 14.0)
+    if name in {"card_approved", "card_declined", "receipt_print", "till_open", "till_close", "bag_rustle"}:
+        return (120, 2.8, 14.0)
+    if name.startswith("coins_") or name.startswith("notes_"):
+        return (80, 2.0, 10.0)
+    if name in {"door_chime"}:
+        return (800, 4.0, 24.0)
+    if name in {"door_slide_open", "door_slide_close"}:
+        return (400, 3.5, 18.0)
+    if name == "shutter_clunk":
+        return (500, 5.0, 26.0)
+    if name in {"fridge_door_open", "fridge_door_close", "freezer_lid_slide", "price_gun"}:
+        return (120, 2.8, 14.0)
+    if name.startswith("box_"):
+        return (90, 3.0, 16.0)
+    if name.startswith("item_"):
+        return (65, 2.2, 12.0)
+    if name in {"basket_pickup", "mop", "spill"}:
+        return (120, 2.8, 15.0)
+    if name == "cart_roll_loop":
+        return (0, 2.5, 14.0)
+    if name in {"truck_arrive", "truck_reverse_beep"}:
+        return (400, 7.0, 40.0)
+    if name.startswith("customer_"):
+        return (600, 2.6, 12.0)
+    return (80, 3.0, 15.0)
+
+
 def build_manifest() -> dict:
     manifest: dict = {}
     for name in EXPECTED_SFX:
+        min_ms, unit_size, max_dist = get_spatial_hints(name, "sfx")
         manifest[name] = {
             "path": f"res://assets/audio/sfx/{name}.ogg",
             "loop": name == "cart_roll_loop",
             "volume_db": VOLUME_DB[name],
+            "min_interval_ms": min_ms,
+            "unit_size": unit_size,
+            "max_distance": max_dist,
         }
     for name in EXPECTED_AMB:
+        min_ms, unit_size, max_dist = get_spatial_hints(name, "amb")
         manifest[name] = {
             "path": f"res://assets/audio/amb/{name}.ogg",
             "loop": True,
             "volume_db": VOLUME_DB[name],
+            "min_interval_ms": min_ms,
+            "unit_size": unit_size,
+            "max_distance": max_dist,
         }
     for name in EXPECTED_MUSIC:
+        min_ms, unit_size, max_dist = get_spatial_hints(name, "music")
         manifest[name] = {
             "path": f"res://assets/audio/music/{name}.ogg",
             "loop": name == "menu_theme",
             "volume_db": VOLUME_DB[name],
+            "min_interval_ms": min_ms,
+            "unit_size": unit_size,
+            "max_distance": max_dist,
         }
     return manifest
 
@@ -238,7 +307,7 @@ def write_sources_md(meta_files: List[Path], out_path: Path) -> None:
     lines: List[str] = [
         "# Audio Asset Sources & Licences",
         "",
-        "All 84 audio assets in `assets/audio/` are real recordings or studio-recorded foley/music using free commercial licences only (CC0 1.0 Public Domain, Sonniss #GameAudioGDC Royalty-Free Commercial Licence, or CC-BY 4.0 with full attribution below). This table matches the format of `docs/SOURCES.md` for merging.",
+        f"All {len(EXPECTED_SFX) + len(EXPECTED_AMB) + len(EXPECTED_MUSIC)} audio assets in `assets/audio/` use free commercial licences only (CC0 1.0 Public Domain, Project / CC0 original procedural synthesis, Sonniss #GameAudioGDC Royalty-Free Commercial Licence, or CC-BY 4.0 with full attribution below). This table matches the format of `docs/SOURCES.md` for merging.",
         "",
         "| Asset | Author | Source URL | Licence | Licence URL | Local Path |",
         "|---|---|---|---|---|---|",
@@ -270,7 +339,6 @@ def write_sources_md(meta_files: List[Path], out_path: Path) -> None:
 
 def audit_audio(manifest: dict) -> bool:
     errors: List[str] = []
-    meter = pyln.Meter(44100)
 
     for name, entry in manifest.items():
         rel = entry["path"].replace("res://", "")
@@ -278,34 +346,40 @@ def audit_audio(manifest: dict) -> bool:
         if not p.exists():
             errors.append(f"MISSING: {rel}")
             continue
-        info = sf.info(str(p))
-        y, sr = sf.read(str(p), dtype="float64", always_2d=False)
+        meta = probe_audio(p)
+        sr = meta["sr"]
+        ch = meta["channels"]
+        dur = meta["duration_s"]
+        codec = meta["codec"]
+        container = meta["container"]
+
+        y = read_audio(p, target_sr=44100, always_2d=False)
         peak_db = 20.0 * np.log10(max(float(np.max(np.abs(y))), 1e-12))
 
         if sr != 44100:
             errors.append(f"BAD SR ({sr}): {rel}")
-        if info.format != "OGG" or info.subtype != "VORBIS":
-            errors.append(f"BAD FORMAT ({info.format}/{info.subtype}): {rel}")
+        if "ogg" not in container or codec != "vorbis":
+            errors.append(f"BAD FORMAT ({container}/{codec}): {rel}")
 
         if rel.startswith("assets/audio/sfx/"):
-            if info.channels != 1:
-                errors.append(f"SFX NOT MONO ({info.channels}ch): {rel}")
-            if not (-4.2 <= peak_db <= -1.8):
-                errors.append(f"SFX PEAK OUT OF RANGE ({peak_db:.2f} dBFS, target -3.0): {rel}")
+            if ch != 1:
+                errors.append(f"SFX NOT MONO ({ch}ch): {rel}")
+            if not (-3.5 <= peak_db <= -2.5):
+                errors.append(f"SFX PEAK OUT OF RANGE ({peak_db:.2f} dBFS, target -3.0 ± 0.5): {rel}")
         elif rel.startswith("assets/audio/amb/"):
-            if info.channels != 2:
-                errors.append(f"AMB NOT STEREO ({info.channels}ch): {rel}")
-            if info.duration < 8.0:
-                errors.append(f"AMB TOO SHORT ({info.duration:.1f}s): {rel}")
+            if ch != 2:
+                errors.append(f"AMB NOT STEREO ({ch}ch): {rel}")
+            if dur < 8.0:
+                errors.append(f"AMB TOO SHORT ({dur:.1f}s): {rel}")
         elif rel.startswith("assets/audio/music/"):
-            if info.channels != 2:
-                errors.append(f"MUSIC NOT STEREO ({info.channels}ch): {rel}")
-            lufs = meter.integrated_loudness(y)
+            if ch != 2:
+                errors.append(f"MUSIC NOT STEREO ({ch}ch): {rel}")
+            lufs = measure_lufs_file(p)
             if not (-16.8 <= lufs <= -15.2):
-                errors.append(f"MUSIC LUFS OUT OF RANGE ({lufs:.2f} LUFS, target -16.0): {rel}")
+                errors.append(f"MUSIC LUFS OUT OF RANGE ({lufs:.2f} LUFS, target -16.0 ± 0.8): {rel}")
             if name.startswith("radio_") and name != "radio_jingle":
-                if not (115.0 <= info.duration <= 245.0):
-                    errors.append(f"RADIO TRACK DURATION OUT OF 2-4 MIN ({info.duration:.1f}s): {rel}")
+                if not (115.0 <= dur <= 245.0):
+                    errors.append(f"RADIO TRACK DURATION OUT OF 2-4 MIN ({dur:.1f}s): {rel}")
 
     # Check no stray unmanifested .ogg files exist
     expected_paths = {REPO_ROOT / e["path"].replace("res://", "") for e in manifest.values()}

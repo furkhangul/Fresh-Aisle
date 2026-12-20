@@ -1164,7 +1164,7 @@
    "case_units": 10,
    "cost": 45,
    "base_price": 119,
-   "shelf_life_days": 2,
+   "shelf_life_days": 3,
    "season": [
     1.1,
     1.1,
