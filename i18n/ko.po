@@ -982,3 +982,711 @@ msgstr ""
 
 msgid "Start the next day  →"
 msgstr ""
+
+msgid " & "
+msgstr ""
+
+msgid " · unlocks %s"
+msgstr ""
+
+msgid "%.2f ★ from your neighbourhood"
+msgstr ""
+
+msgid "%d cases · arrives %s"
+msgstr ""
+
+msgid "%d cold appliances"
+msgstr ""
+
+msgid "%d days left. Prices are cut automatically and shoppers react."
+msgstr ""
+
+msgid "%d expired"
+msgstr ""
+
+msgid "%d m wider shop"
+msgstr ""
+
+msgid "%d new shelf slots"
+msgstr ""
+
+msgid "%d of %d unlocked"
+msgstr ""
+
+msgid "%d per case · Shelf %d / Back %d"
+msgstr ""
+
+msgid "%s / day"
+msgstr ""
+
+msgid "+ Sales"
+msgstr ""
+
+msgid "+1 case"
+msgstr ""
+
+msgid "A new flyer can be printed once this one ends."
+msgstr ""
+
+msgid "A price must be more than $0.00."
+msgstr ""
+
+msgid "Achievement unlocked"
+msgstr ""
+
+msgid "Achievements"
+msgstr ""
+
+msgid "Achievements are not available in this save."
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Adds cases for products that are running low or selling today."
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "Amount doesn't match the total. Try again."
+msgstr ""
+
+msgid "Are you sure?"
+msgstr ""
+
+msgid "Baby"
+msgstr ""
+
+msgid "Bakery"
+msgstr ""
+
+msgid "Bank loan"
+msgstr ""
+
+msgid "Best sellers: %s"
+msgstr ""
+
+msgid "Bin %d"
+msgstr ""
+
+msgid "Borrow %s at %d%% a year"
+msgstr ""
+
+msgid "Borrow money for stock or an expansion. Interest is charged daily."
+msgstr ""
+
+msgid "Build"
+msgstr ""
+
+msgid "Built"
+msgstr ""
+
+msgid "CARD PAYMENT"
+msgstr ""
+
+msgid "CASH PAYMENT"
+msgstr ""
+
+msgid "CLOSED"
+msgstr ""
+
+msgid "Cart is empty. Orders before midnight arrive at 07:00."
+msgstr ""
+
+msgid "Case cost"
+msgstr ""
+
+msgid "Cash"
+msgstr ""
+
+msgid "Cashier"
+msgstr ""
+
+msgid "Catalogue"
+msgstr ""
+
+msgid "Change  %s"
+msgstr ""
+
+msgid "Change due: count it out from the drawer."
+msgstr ""
+
+msgid "Change was off by %s."
+msgstr ""
+
+msgid "Check a price tag  [E]"
+msgstr ""
+
+msgid "Cleaner"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Closing cash"
+msgstr ""
+
+msgid "Closing time. Serve the last customers, then sleep from your phone [Tab]."
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+msgid "Cost %s · Market %s"
+msgstr ""
+
+msgid "Cost + 30%"
+msgstr ""
+
+msgid "Cost of goods"
+msgstr ""
+
+msgid "Could not save the game!"
+msgstr ""
+
+msgid "Credits"
+msgstr ""
+
+msgid "Customer gave  %s"
+msgstr ""
+
+msgid "Customers"
+msgstr ""
+
+msgid "Customers served"
+msgstr ""
+
+msgid "Dairy & fridge"
+msgstr ""
+
+msgid "Day %d report"
+msgstr ""
+
+msgid "Deli & cheese"
+msgstr ""
+
+msgid "Delivery"
+msgstr ""
+
+msgid "Delivery arrived: %d cases on the back-room pallet."
+msgstr ""
+
+msgid "Drinks"
+msgstr ""
+
+msgid "End in .99"
+msgstr ""
+
+msgid "Exact money, no change needed."
+msgstr ""
+
+msgid "Expired & wasted stock"
+msgstr ""
+
+msgid "Express delivery (2 h, store hours only)"
+msgstr ""
+
+msgid "Extend the shop with more floor space, shelves and a second checkout lane."
+msgstr ""
+
+msgid "FREE"
+msgstr ""
+
+msgid "Field of view"
+msgstr ""
+
+msgid "Finance"
+msgstr ""
+
+msgid "First day  ·  %d/%d"
+msgstr ""
+
+msgid "First-day checklist complete. The store is yours!"
+msgstr ""
+
+msgid "Flyer is running"
+msgstr ""
+
+msgid "Free delivery from %s."
+msgstr ""
+
+msgid "Fresh produce"
+msgstr ""
+
+msgid "Frozen food"
+msgstr ""
+
+msgid "Fullscreen"
+msgstr ""
+
+msgid "Game"
+msgstr ""
+
+msgid "Game saved."
+msgstr ""
+
+msgid "Game speed (sec / min)"
+msgstr ""
+
+msgid "Goods %s\nDelivery %s\nTotal %s   ·   arrives %s"
+msgstr ""
+
+msgid "Graphics"
+msgstr ""
+
+msgid "Graphics: High"
+msgstr ""
+
+msgid "Graphics: Low"
+msgstr ""
+
+msgid "Graphics: Medium"
+msgstr ""
+
+msgid "Gross profit"
+msgstr ""
+
+msgid "Home & stationery"
+msgstr ""
+
+msgid "Hot days sell cold drinks and ice cream. Rain sells umbrellas and soup. Paydays (1st & 15th) bring bigger baskets."
+msgstr ""
+
+msgid "Household"
+msgstr ""
+
+msgid "In store now"
+msgstr ""
+
+msgid "Interest"
+msgstr ""
+
+msgid "Interest per day"
+msgstr ""
+
+msgid "Interest rate"
+msgstr ""
+
+msgid "Interface"
+msgstr ""
+
+msgid "International"
+msgstr ""
+
+msgid "Items sold"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Let them go"
+msgstr ""
+
+msgid "Level %d"
+msgstr ""
+
+msgid "Level %d · top level reached"
+msgstr ""
+
+msgid "Level %d → %d: %s to go"
+msgstr ""
+
+msgid "Loan"
+msgstr ""
+
+msgid "Loan: %s owed · %s interest per day"
+msgstr ""
+
+msgid "Lock up and sleep until morning  ☾"
+msgstr ""
+
+msgid "Low stock first"
+msgstr ""
+
+msgid "Margin"
+msgstr ""
+
+msgid "Market news"
+msgstr ""
+
+msgid "Market price"
+msgstr ""
+
+msgid "Market: %s"
+msgstr ""
+
+msgid "Master volume"
+msgstr ""
+
+msgid "Meat & fish"
+msgstr ""
+
+msgid "Missed sales: %s"
+msgstr ""
+
+msgid "Mouse sensitivity"
+msgstr ""
+
+msgid "Music & radio"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Needs store level %d."
+msgstr ""
+
+msgid "Net profit"
+msgstr ""
+
+msgid "New store"
+msgstr ""
+
+msgid "News"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "No deliveries pending."
+msgstr ""
+
+msgid "No expansion is available yet."
+msgstr ""
+
+msgid "No products match."
+msgstr ""
+
+msgid "No reviews yet. Serve some customers!"
+msgstr ""
+
+msgid "Not enough cash (including your credit line)."
+msgstr ""
+
+msgid "Not enough cash to pay a cashier today (%s)."
+msgstr ""
+
+msgid "Not enough cash to pay the first day's wage (%s)."
+msgstr ""
+
+msgid "Not enough cash to repay."
+msgstr ""
+
+msgid "Not enough cash."
+msgstr ""
+
+msgid "Not hired"
+msgstr ""
+
+msgid "Nothing needs restocking right now."
+msgstr ""
+
+msgid "Nothing paid yet today."
+msgstr ""
+
+msgid "OPEN"
+msgstr ""
+
+msgid "On shift"
+msgstr ""
+
+msgid "On the way"
+msgstr ""
+
+msgid "Opening cash"
+msgstr ""
+
+msgid "Order placed: %s, arrives %s."
+msgstr ""
+
+msgid "Order stock on the computer"
+msgstr ""
+
+msgid "Pantry"
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Personal care"
+msgstr ""
+
+msgid "Pet"
+msgstr ""
+
+msgid "Place order"
+msgstr ""
+
+msgid "Price label · %s"
+msgstr ""
+
+msgid "Price trend"
+msgstr ""
+
+msgid "Prices"
+msgstr ""
+
+msgid "Print a weekly flyer: pick up to three products and a discount. Demand and traffic rise while it runs."
+msgstr ""
+
+msgid "Print flyer"
+msgstr ""
+
+msgid "Print label  ✓"
+msgstr ""
+
+msgid "Profit & loss"
+msgstr ""
+
+msgid "Promotions"
+msgstr ""
+
+msgid "Quit"
+msgstr ""
+
+msgid "Red = running low on the shelf."
+msgstr ""
+
+msgid "Rent"
+msgstr ""
+
+msgid "Repay %s"
+msgstr ""
+
+msgid "Repay all"
+msgstr ""
+
+msgid "Reputation"
+msgstr ""
+
+msgid "Resume"
+msgstr ""
+
+msgid "Revenue"
+msgstr ""
+
+msgid "Reviews"
+msgstr ""
+
+msgid "Run the corner supermarket. Every day, every season."
+msgstr ""
+
+msgid "Runs the till so you can stock shelves."
+msgstr ""
+
+msgid "Save & quit to desktop"
+msgstr ""
+
+msgid "Save & quit to main menu"
+msgstr ""
+
+msgid "Save game  [F5]"
+msgstr ""
+
+msgid "Search products"
+msgstr ""
+
+msgid "Seasonal"
+msgstr ""
+
+msgid "Security guard"
+msgstr ""
+
+msgid "Serve customers at the till"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Shelf %d · Back %d"
+msgstr ""
+
+msgid "Sleep from your phone  [Tab]"
+msgstr ""
+
+msgid "Snacks"
+msgstr ""
+
+msgid "Sort: %s"
+msgstr ""
+
+msgid "Sound"
+msgstr ""
+
+msgid "Sound effects"
+msgstr ""
+
+msgid "Speech-bubble subtitles"
+msgstr ""
+
+msgid "Start over? Your current store will be replaced when you next save."
+msgstr ""
+
+msgid "Stock"
+msgstr ""
+
+msgid "Stock a shelf from a case"
+msgstr ""
+
+msgid "Stocker"
+msgstr ""
+
+msgid "Store expansion"
+msgstr ""
+
+msgid "Store level"
+msgstr ""
+
+msgid "Store level %d! New products unlocked in SupplyNet."
+msgstr ""
+
+msgid "Suggested order"
+msgstr ""
+
+msgid "SupplyNet · Wholesale ordering"
+msgstr ""
+
+msgid "Tap a price to change it."
+msgstr ""
+
+msgid "Tax"
+msgstr ""
+
+msgid "The flyer could not be printed."
+msgstr ""
+
+msgid "The store is open! Customers are on their way."
+msgstr ""
+
+msgid "The weekly flyer is out!"
+msgstr ""
+
+msgid "Threw out %d expired item."
+msgstr ""
+
+msgid "Threw out %d expired items."
+msgstr ""
+
+msgid "Throw out all expired (%d)"
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Today's bills"
+msgstr ""
+
+msgid "Total  %s"
+msgstr ""
+
+msgid "Type a price, e.g. 2.49"
+msgstr ""
+
+msgid "Type the total on the terminal (cents, e.g. 1249 = $12.49)."
+msgstr ""
+
+msgid "UI scale"
+msgstr ""
+
+msgid "Unit cost"
+msgstr ""
+
+msgid "Utilities"
+msgstr ""
+
+msgid "Wages"
+msgstr ""
+
+msgid "Wages are paid every morning. Staff cost money even on slow days."
+msgstr ""
+
+msgid "Weekly flyer: up to %d%% off · %d days left"
+msgstr ""
+
+msgid "Weekly promotions are not available in this save."
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "You can sleep after closing time once every customer has left."
+msgstr ""
+
+msgid "You can't build that yet."
+msgstr ""
+
+msgid "You can't sleep yet: wait until closing time and until every customer has left."
+msgstr ""
+
+msgid "You owe"
+msgstr ""
+
+msgid "You're on the till again."
+msgstr ""
+
+msgid "Your cart"
+msgstr ""
+
+msgid "Your new cashier starts right away. Today's wage is paid; after that, wages are paid each morning."
+msgstr ""
+
+msgid "[Click] Scan items on the belt    [Esc] Leave the till"
+msgstr ""
+
+msgid "[Tab] Phone    [E] Use / stock    [RMB] Take back    [G] Drop case    [Esc] Menu"
+msgstr ""
+
+msgid "a second checkout lane"
+msgstr ""
+
+msgid "day %d"
+msgstr ""
+
+msgid "expired on shelf"
+msgstr ""
+
+msgid "gave up waiting"
+msgstr ""
+
+msgid "new products"
+msgstr ""
+
+msgid "off"
+msgstr ""
+
+msgid "out of stock"
+msgstr ""
+
+msgid "today"
+msgstr ""
+
+msgid "tomorrow"
+msgstr ""
+
+msgid "too expensive"
+msgstr ""
+
+msgid "v0.2.0 · Early prototype"
+msgstr ""
+
+msgid "vs market"
+msgstr ""
+
+msgid "year"
+msgstr ""
+
+msgid "− Stock purchases"
+msgstr ""
+
+msgid "− Wages & bills"
+msgstr ""
+
+msgid "⚠ %d items put back because of the price."
+msgstr ""
+
+msgid "⚠ %d sales lost to empty shelves today."
+msgstr ""

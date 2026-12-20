@@ -391,10 +391,84 @@ func _staff_card(title: String, desc: String, wage: int, hired: bool, on_hire: C
 
 
 # ---------------- Promotions ----------------
+var _promo_sel := {}      # product_id -> percent off, being drafted
+
+
 func _promos() -> Control:
 	var v := UIKit.vbox(UIKit.S2 + 2)
 	if not UIData.has("Promotions"):
 		v.add_child(UIKit.muted(tr("Weekly promotions are not available in this save.")))
+		return _scroll_of(v)
+	var act := UIData.promo_active()
+	if not act.is_empty():
+		var c := UIKit.card(UIKit.S3)
+		var col := UIKit.vbox(UIKit.S2)
+		c.add_child(col)
+		col.add_child(UIKit.heading(tr("Flyer is running"), UIKit.T_BODY + 1, UIKit.GOLD.darkened(0.25)))
+		col.add_child(UIKit.muted(tr("%d days left. Prices are cut automatically and shoppers react.") % int(UIData.call_sys("Promotions", "days_left", [], 0))))
+		for id: String in act:
+			col.add_child(UIKit.kv(tr(str(Catalog.get_product(id).get("name", id))), "−%d%%" % int(act[id]), UIKit.GREEN_D, true))
+		v.add_child(c)
+		v.add_child(UIKit.muted(tr("A new flyer can be printed once this one ends.")))
+		return _scroll_of(v)
+	v.add_child(UIKit.muted(tr("Print a weekly flyer: pick up to three products and a discount. Demand and traffic rise while it runs.")))
+	var sel := UIKit.vbox(UIKit.S1 + 2)
+	var list := UIKit.vbox(UIKit.S1 + 1)
+	var pub := UIKit.button(tr("Print flyer"), func() -> void:
+		if UIData.promo_publish(_promo_sel):
+			Sfx.play("money_in", Vector3.INF, -10.0, 0.0)
+			ui.hud.toast(tr("The weekly flyer is out!"), UIKit.GOLD)
+			_promo_sel = {}
+		else:
+			ui.hud.toast(tr("The flyer could not be printed."), UIKit.RED)
+		_rebuild())
+	var refresh_sel := func() -> void:
+		UIKit.clear(sel)
+		for id: String in _promo_sel:
+			var r := UIKit.hbox(UIKit.S2)
+			var l := UIKit.label(tr(str(Catalog.get_product(id).get("name", id))), UIKit.T_BODY - 1, UIKit.INK, true)
+			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			l.clip_text = true
+			l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			r.add_child(l)
+			r.add_child(UIKit.button("−", func() -> void:
+				_promo_sel[id] = maxi(5, int(_promo_sel[id]) - 5)
+				_rebuild(), 0, "secondary"))
+			r.add_child(UIKit.label("%d%%" % int(_promo_sel[id]), UIKit.T_BODY - 1, UIKit.GREEN_D, true))
+			r.add_child(UIKit.button("+", func() -> void:
+				_promo_sel[id] = mini(30, int(_promo_sel[id]) + 5)
+				_rebuild(), 0, "secondary"))
+			r.add_child(UIKit.button("✕", func() -> void:
+				_promo_sel.erase(id)
+				_rebuild(), 0, "secondary"))
+			sel.add_child(r)
+		pub.disabled = _promo_sel.is_empty()
+	var sc := UIKit.card(UIKit.S3)
+	sc.add_child(sel)
+	v.add_child(sc)
+	v.add_child(pub)
+	var fill := func() -> void:
+		UIKit.clear(list)
+		var ids := Array(Catalog.all_ids()).filter(func(id: String) -> bool: return Catalog.is_unlocked(id) and _matches(id) and not _promo_sel.has(id))
+		ids.sort_custom(func(a: String, b: String) -> bool: return tr(str(Catalog.get_product(a).get("name", a))) < tr(str(Catalog.get_product(b).get("name", b))))
+		for id: String in ids.slice(0, 40):
+			var r := UIKit.hbox(UIKit.S2)
+			var l := UIKit.label(tr(str(Catalog.get_product(id).get("name", id))), UIKit.T_BODY - 1)
+			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			l.clip_text = true
+			l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			r.add_child(l)
+			var b := UIKit.slim_button(tr("Add"), func() -> void:
+				if _promo_sel.size() < 3:
+					_promo_sel[id] = 10
+					_rebuild(), "secondary", 80)
+			b.disabled = _promo_sel.size() >= 3
+			r.add_child(b)
+			list.add_child(r)
+	v.add_child(_search_box(fill))
+	refresh_sel.call()
+	fill.call()
+	v.add_child(list)
 	return _scroll_of(v)
 
 
@@ -422,7 +496,48 @@ func _finance() -> Control:
 	if not any:
 		col.add_child(UIKit.muted(tr("Nothing paid yet today.")))
 	v.add_child(c)
+	if UIData.has("Loan"):
+		v.add_child(_loan_card())
 	return _scroll_of(v)
+
+
+func _loan_card() -> Control:
+	var c := UIKit.card(UIKit.S3)
+	var col := UIKit.vbox(UIKit.S2)
+	c.add_child(col)
+	col.add_child(UIKit.heading(tr("Bank loan"), UIKit.T_BODY + 1))
+	var owed := UIData.loan_principal()
+	if owed > 0:
+		col.add_child(UIKit.kv(tr("You owe"), Money.fmt(owed), UIKit.RED, true))
+		col.add_child(UIKit.kv(tr("Interest rate"), "%d%% / %s" % [UIData.loan_apr(), tr("year")]))
+		col.add_child(UIKit.kv(tr("Interest per day"), Money.fmt(int(UIData.call_sys("Loan", "daily_interest", [], 0)))))
+		var row := UIKit.hbox(UIKit.S2)
+		for amt: int in [10000, 50000, owed]:
+			var pay := mini(amt, owed)
+			var label := tr("Repay all") if amt == owed else tr("Repay %s") % Money.fmt(pay)
+			var b := UIKit.slim_button(label, func() -> void:
+				if UIData.loan_repay(pay):
+					Sfx.play("money_in", Vector3.INF, -10.0, 0.0)
+				else:
+					ui.hud.toast(tr("Not enough cash to repay."), UIKit.RED)
+				_rebuild(), "secondary")
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(b)
+			if amt == owed:
+				break
+		col.add_child(row)
+	else:
+		col.add_child(UIKit.muted(tr("Borrow money for stock or an expansion. Interest is charged daily.")))
+		var offers := UIData.loan_offers()
+		var keys := offers.keys()
+		keys.sort()
+		for cents: int in keys:
+			var apr := int(offers[cents])
+			col.add_child(UIKit.button(tr("Borrow %s at %d%% a year") % [Money.fmt(cents), apr], func() -> void:
+				if UIData.loan_borrow(cents):
+					Sfx.play("money_in", Vector3.INF, -10.0, 0.0)
+				_rebuild(), 0, "secondary"))
+	return c
 
 
 # ---------------- Achievements ----------------
@@ -430,6 +545,26 @@ func _achievements() -> Control:
 	var v := UIKit.vbox(UIKit.S2 + 2)
 	if not UIData.has("Achievements"):
 		v.add_child(UIKit.muted(tr("Achievements are not available in this save.")))
+		return _scroll_of(v)
+	var rows := UIData.achievements()
+	var done := 0
+	for r: Dictionary in rows:
+		if r.unlocked:
+			done += 1
+	v.add_child(UIKit.label(tr("%d of %d unlocked") % [done, rows.size()], UIKit.T_LEAD, UIKit.GREEN_D, true))
+	v.add_child(UIKit.progress(float(done) / maxf(1.0, float(rows.size())), 12))
+	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return bool(a.unlocked) and not bool(b.unlocked))
+	for r: Dictionary in rows:
+		var c := UIKit.card(UIKit.S2 + 2)
+		var h := UIKit.hbox(UIKit.S3)
+		c.add_child(h)
+		h.add_child(UIKit.label("★" if r.unlocked else "○", UIKit.T_H2, UIKit.GOLD if r.unlocked else UIKit.MUTED, true))
+		var col := UIKit.vbox(0)
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_child(UIKit.wrapl(UIKit.label(tr(str(r.name)), UIKit.T_BODY, UIKit.INK if r.unlocked else UIKit.MUTED, true)))
+		col.add_child(UIKit.muted(tr(str(r.description))))
+		h.add_child(col)
+		v.add_child(c)
 	return _scroll_of(v)
 
 

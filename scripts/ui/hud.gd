@@ -283,9 +283,12 @@ func set_objectives(rows: Array) -> void:
 
 
 func _on_achievement(id: Variant) -> void:
-	var info: Dictionary = UIData.call_sys("Achievements", "info", [id], {})
-	var title := tr(str(info.get("name", str(id))))
-	toast("%s\n%s" % [title, tr(str(info.get("desc", "")))], UIKit.GOLD, 6.0, tr("Achievement unlocked"))
+	var info := {}
+	for r: Dictionary in UIData.achievements():
+		if r.get("id", "") == str(id):
+			info = r
+	toast("%s\n%s" % [tr(str(info.get("name", str(id)))), tr(str(info.get("description", "")))], UIKit.GOLD, 6.0, tr("Achievement unlocked"))
+	Sfx.play("level_up", Vector3.INF, -4.0, 0.0)
 
 
 func toast(text: String, color: Color = UIKit.GREEN, secs := 4.5, title := "") -> void:
