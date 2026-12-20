@@ -64,7 +64,12 @@ func active_events() -> Array[Dictionary]:
 
 
 func demand_multiplier(id: String) -> float:
-	return Demand.multiplier(Catalog.get_product(id), Clock.season(), active_events())
+	return product_demand(Catalog.get_product(id), Clock.season(), active_events())
+
+
+## The planner computes the shared season and event list once per day.
+func product_demand(product: Dictionary, season: int, events: Array[Dictionary]) -> float:
+	return Demand.multiplier(product, season, events) * Sim.promotions.demand_multiplier(product.id)
 
 
 func will_buy(visit: Dictionary, id: String, shelf_price: int, days_to_expiry: int) -> bool:
@@ -90,10 +95,10 @@ func pick_reason(visit: Dictionary, id: String, shelf_price: int, days_to_expiry
 
 
 func news() -> PackedStringArray:
-	var lines := PackedStringArray(["Price index %.2f%%" % (inflation_index * 100.0)])
+	var lines := PackedStringArray([tr("Price index %.2f%%") % (inflation_index * 100.0)])
 	for event: Dictionary in active_events():
 		if event.has("name"):
-			lines.append(event.name)
+			lines.append(tr(event.name))
 	return lines
 
 

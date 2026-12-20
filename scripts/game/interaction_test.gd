@@ -154,19 +154,22 @@ func _run() -> void:
 		_finish()
 		return
 	# --- hired cashier serves a queue on their own
-	_ok(Economy.pay_cashier(CheckoutCounter.CASHIER_WAGE), "cashier wage paid before starting")
-	co.set_cashier(true)
+	await _hire_and_promote(ui, co)
+	if fails > 0:
+		_finish()
+		return
 	var cash1 := Economy.cash_cents
 	var fake2 := FakeShopper.new()
 	add_child(fake2)
-	fake2.basket = [{"product_id": "pasta_500", "price": 249}]
+	var sale_price := Inventory.get_price("pasta_500")
+	fake2.basket = [{"product_id": "pasta_500", "price": sale_price}]
 	co.join_queue(fake2)
 	co.start_unload(fake2, fake2.basket)
 	for i in 50:
 		await get_tree().create_timer(0.1).timeout
 		if fake2.done_total >= 0:
 			break
-	_ok(fake2.done_total == 249 and Economy.cash_cents - cash1 == 249, "cashier scanned and took payment alone")
+	_ok(fake2.done_total == sale_price and Economy.cash_cents - cash1 == sale_price, "cashier collected the flyer price once")
 	_ok(ui.find_children("*", "PaymentPanel", true, false).is_empty(), "no payment UI while the cashier works")
 	# --- save and load round trip keeps cash and loose cases
 	var cash_before := Economy.cash_cents
@@ -177,7 +180,58 @@ func _run() -> void:
 	_ok(Economy.cash_cents == cash_before, "load restores cash")
 	_ok(get_tree().current_scene.find_children("*", "CaseBox", true, false).size() >= 1, "cases respawned after load")
 	_ok(co.cashier != null, "cashier still hired after load")
+	_ok(Sim.staff.is_hired("stocker"), "stocker still hired after load")
+	_ok(Sim.promotions.discount_percent("pasta_500") == 20 and Inventory.get_price("pasta_500") == sale_price,
+		"active flyer and discounted price survive load")
 	_finish()
+
+
+func _hire_and_promote(ui: UIRoot, co: CheckoutCounter) -> void:
+	for service: Node in Sim.services.values():
+		_ok(get_node_or_null("/root/" + str(service.name)) == service, "%s service is available" % service.name)
+	var cash := Economy.cash_cents
+	_key(KEY_TAB)
+	await _frames(5)
+	if not ui.is_modal_open():
+		_ok(false, "Tab opens phone for hiring")
+		return
+	var phone: Control = ui._stack.back()
+	if phone.has_method("_staff"):
+		_button(phone, tr("Staff"))
+		await _frames(4)
+		_button(phone, tr("Hire"))
+	else:
+		_button(phone, tr("Hire a cashier"))
+	await _frames(4)
+	ui.close_all()
+	_ok(co.cashier != null and cash - Economy.cash_cents == CheckoutCounter.CASHIER_WAGE,
+		"phone click hires cashier and charges one shift")
+	if fails > 0:
+		return
+	# This branch has the original phone. Exercise the new actions with real
+	# viewport clicks in a UIKit fixture until Lead's phone tabs are merged.
+	var window := UIKit.window(tr("Weekly promotion"), Vector2(520, 0), ui.pop)
+	var panel: Control = window.root
+	var body: VBoxContainer = window.body
+	var hire := UIKit.button(tr("Hire a stocker"), Sim.staff.hire.bind("stocker"))
+	var publish := UIKit.button(tr("Publish flyer"), Sim.promotions.publish.bind({"pasta_500": 20}))
+	body.add_child(hire)
+	body.add_child(publish)
+	ui.push(panel)
+	await _frames(5)
+	cash = Economy.cash_cents
+	_click(hire.get_global_rect().get_center())
+	await _frames(2)
+	_ok(Sim.staff.is_hired("stocker") and cash - Economy.cash_cents == Sim.staff.wage("stocker"),
+		"stocker click pays exactly one shift")
+	var regular := Inventory.regular_price("pasta_500")
+	_click(publish.get_global_rect().get_center())
+	await _frames(2)
+	_ok(Sim.promotions.discount_percent("pasta_500") == 20 and Sim.achievements.is_unlocked("flyer"),
+		"publish click activates the flyer and unlocks its badge")
+	_ok(Inventory.get_price("pasta_500") == roundi(regular * 0.8), "20% off the regular ticket")
+	ui.pop(panel)
+	await _frames(3)
 
 
 func _key(code: Key) -> void:
@@ -211,7 +265,7 @@ func _button(panel: Control, label: String) -> void:
 		if button.text == label and button.is_visible_in_tree() and not button.disabled:
 			_click(button.get_global_rect().get_center())
 			return
-	_ok(false, "missing payment button '%s'" % label)
+	_ok(false, "missing button '%s'" % label)
 
 
 func _enter(co: CheckoutCounter, p: Player) -> void:
@@ -289,7 +343,7 @@ func _checkout(co: CheckoutCounter, p: Player, ui: UIRoot, cash: bool, full_belt
 			while due >= denomination:
 				_button(panel, Money.fmt(denomination).replace(".00", ""))
 				due -= denomination
-		_button(panel, "Give change  ✓")
+		_button(panel, tr("Give change  ✓"))
 	else:
 		for digit: String in "378":
 			_button(panel, digit)

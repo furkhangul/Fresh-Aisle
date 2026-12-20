@@ -98,3 +98,11 @@ Git could not lock the linked worktree index. Commits used a temporary index, le
   - Godot headless runtime verification script loading all 84 `manifest.json` paths as `AudioStreamOggVorbis`: `ok=84 errs=0 total=84` (every stream loaded with positive length and exact `loop` flag match).
 - Notes:
   - `godot --headless --path . -s tools/validate_assets.gd` reports the expected 114 pre-existing `docs/SOURCES.md` coverage errors for `assets/art/` and `assets/audio/` because the lead developer merges `assets/audio/SOURCES.md` into `docs/SOURCES.md` (kept untouched per AGY-04 scope).
+
+## 2026-12-20 Codex — V3 Phase A
+
+The first commit, `0020b55`, expands the catalogue to 158 products. The eight V3 departments extend the closed category list in TECH §6. All five existing shelf types and all original product IDs and visuals remain intact.
+
+V3 limits project settings edits to internationalization. TECH §3 assigns autoload registration to Lead. The existing Sim autoload therefore owns the new services and mounts them as root nodes after initialization. Use the typed Sim properties in startup code. See `docs/review/V3-codex.md` for APIs and integration checks.
+
+The asset validator still expects 62 products and the 96 new GLBs belong to the asset track. The original phone lacks the new tabs, so the click test uses a UIKit fixture for the two new actions. The sandbox refused the linked worktree's index lock. Commits used a temporary Git index. The ordinary index still points to the starting tree.

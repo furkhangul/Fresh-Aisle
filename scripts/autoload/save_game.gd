@@ -10,6 +10,7 @@ var _providers := {}
 
 func _ready() -> void:
 	# Last autoload. Initialize before the main scene registers fixtures.
+	Sim.mount_services()
 	Sim.new_game()
 
 
@@ -53,30 +54,30 @@ func _status(path: String) -> Dictionary:
 func _read(path: String) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
-		return {"error": "Cannot open the save file."}
+		return {"error": tr("Cannot open the save file.")}
 	var text := file.get_as_text()
 	file.close()
 	var parser := JSON.new()
 	if parser.parse(text) != OK or not parser.data is Dictionary:
-		return {"error": "Invalid save file."}
+		return {"error": tr("Invalid save file.")}
 	var data: Dictionary = parser.data
 	if typeof(data.get("version")) not in [TYPE_INT, TYPE_FLOAT] or data.version != VERSION \
 			or not data.get("data") is String:
-		return {"error": "Unsupported or missing save version."}
+		return {"error": tr("Unsupported or missing save version.")}
 	var payload: String = data.data
 	if not data.get("checksum") is String or payload.sha256_text() != data.checksum:
-		return {"error": "Save checksum failed."}
+		return {"error": tr("Save checksum failed.")}
 	var state: Variant = Marshalls.base64_to_variant(payload)
 	var problem := Schema.error(state)
 	if not problem.is_empty():
 		return {"error": problem}
 	var live := _live_providers()
 	if live.has("scene") and not state.providers.has("scene"):
-		return {"error": "Missing scene data."}
+		return {"error": tr("Missing scene data.")}
 	for key: String in live:
 		if state.providers.has(key) and live[key].has_method("validate_save") \
 				and not live[key].validate_save(state.providers[key]):
-			return {"error": "Invalid save data for %s." % key}
+			return {"error": tr("Invalid save data for %s.") % key}
 	return {"error": "", "state": state, "text": text}
 
 
@@ -160,10 +161,43 @@ func reset_new_game() -> void:
 	_live_providers()
 
 
+## SaveGame was an empty dictionary in earlier v1 snapshots. Restore these
+## services after Clock/Economy/Inventory, before any scene provider runs.
 func to_save() -> Dictionary:
-	return {}
+	var state := {}
+	for key: String in Sim.services:
+		state[key] = Sim.services[key].to_save()
+	return state
 
 
-@warning_ignore("unused_parameter")
+func validate_services(state: Dictionary, minutes: int, level: int) -> bool:
+	if state.is_empty():
+		return true
+	for key: String in Sim.services:
+		if not state.get(key) is Dictionary or not Sim.services[key].validate_save(state[key]):
+			return false
+	var day := minutes / Clock.DAY + 1
+	if state.Bank.charged_day > day:
+		return false
+	for minute: int in state.Achievements.unlocked.values():
+		if minute > minutes:
+			return false
+	for spill: Dictionary in state.Incidents.spills.values():
+		if spill.next_slip > minutes + Sim.incidents.SLIP_INTERVAL:
+			return false
+	var flyer: Dictionary = state.Promotions
+	if not flyer.discounts.is_empty():
+		if flyer.end_day <= day or flyer.end_day > day + 8:
+			return false
+		for id: String in flyer.discounts:
+			if Catalog.get_product(id).licence > level:
+				return false
+	return true
+
+
 func from_save(d: Dictionary) -> void:
-	pass
+	for key: String in Sim.services:
+		if d.has(key):
+			Sim.services[key].from_save(d[key])
+		else:
+			Sim.services[key].reset_new_game()

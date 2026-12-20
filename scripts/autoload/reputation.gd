@@ -3,6 +3,8 @@ extends Node
 
 signal changed(stars: float)
 
+const Writer := preload("res://scripts/sim/review_writer.gd")
+
 var stars: float
 var _reviews: Array[Dictionary] = []
 var _cfg: Dictionary
@@ -26,7 +28,14 @@ func expired_seen(count: int) -> void:
 
 
 func reviews() -> Array[Dictionary]:
-	return _reviews.duplicate(true)
+	var result := _reviews.duplicate(true)
+	for review: Dictionary in result:
+		if review.has("item"):
+			review.text = Writer.render(review.text, review.item)
+			review.erase("item")
+		else:
+			review.text = tr(review.text)
+	return result
 
 
 func add_review(r: Dictionary) -> void:
@@ -36,7 +45,7 @@ func add_review(r: Dictionary) -> void:
 
 
 func to_save() -> Dictionary:
-	return {"stars": stars, "reviews": reviews()}
+	return {"stars": stars, "reviews": _reviews.duplicate(true)}
 
 
 func from_save(d: Dictionary) -> void:

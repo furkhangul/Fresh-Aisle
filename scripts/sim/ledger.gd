@@ -39,7 +39,7 @@ func expense(reason: String, cents: int) -> void:
 func profit() -> int:
 	var net := revenue - cogs - waste
 	for reason: String in expenses:
-		if reason != "stock":
+		if reason not in ["stock", "loan_repayment"]:
 			net -= expenses[reason]
 	return net
 

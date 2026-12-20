@@ -1,0 +1,984 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Baguette"
+msgstr ""
+
+msgid "Baked Beans 400 g"
+msgstr ""
+
+msgid "Bananas (each)"
+msgstr ""
+
+msgid "Bargain hunter"
+msgstr ""
+
+msgid "Black Tea 100 bags"
+msgstr ""
+
+msgid "Butter Biscuits 200 g"
+msgstr ""
+
+msgid "Carrots (each)"
+msgstr ""
+
+msgid "Cheddar Block 400 g"
+msgstr ""
+
+msgid "Cola 1 L"
+msgstr ""
+
+msgid "Compact Umbrella"
+msgstr ""
+
+msgid "Cooking Cream 200 ml"
+msgstr ""
+
+msgid "Corn Flakes 500 g"
+msgstr ""
+
+msgid "Croissants ×4"
+msgstr ""
+
+msgid "Dish Soap 500 ml"
+msgstr ""
+
+msgid "Energy Drink 250 ml"
+msgstr ""
+
+msgid "Family"
+msgstr ""
+
+msgid "Fish Fingers ×10"
+msgstr ""
+
+msgid "Free Range Eggs ×10"
+msgstr ""
+
+msgid "Garden Peas 1 kg"
+msgstr ""
+
+msgid "Ground Coffee 250 g"
+msgstr ""
+
+msgid "Gummy Bears 200 g"
+msgstr ""
+
+msgid "Harvest Fair"
+msgstr ""
+
+msgid "Health-conscious"
+msgstr ""
+
+msgid "Iceberg Lettuce"
+msgstr ""
+
+msgid "Laundry Liquid 1.5 L"
+msgstr ""
+
+msgid "Long Grain Rice 1 kg"
+msgstr ""
+
+msgid "Margherita Pizza"
+msgstr ""
+
+msgid "Milk Chocolate 100 g"
+msgstr ""
+
+msgid "Mixed Nuts 200 g"
+msgstr ""
+
+msgid "Night-shift"
+msgstr ""
+
+msgid "Olive Oil 1 L"
+msgstr ""
+
+msgid "Onions (each)"
+msgstr ""
+
+msgid "Orange Juice 1 L"
+msgstr ""
+
+msgid "Orange Soda 1 L"
+msgstr ""
+
+msgid "Oranges (each)"
+msgstr ""
+
+msgid "Paprika Chips 150 g"
+msgstr ""
+
+msgid "Peach Iced Tea 500 ml"
+msgstr ""
+
+msgid "Peanut Butter 350 g"
+msgstr ""
+
+msgid "Penne Pasta 500 g"
+msgstr ""
+
+msgid "Plain Yogurt 500 g"
+msgstr ""
+
+msgid "Potatoes (each)"
+msgstr ""
+
+msgid "Pumpkin"
+msgstr ""
+
+msgid "Red Apples (each)"
+msgstr ""
+
+msgid "Retiree"
+msgstr ""
+
+msgid "Rolled Oats 500 g"
+msgstr ""
+
+msgid "Salted Butter 250 g"
+msgstr ""
+
+msgid "Sea Salt Chips 150 g"
+msgstr ""
+
+msgid "Shampoo 400 ml"
+msgstr ""
+
+msgid "Spaghetti 500 g"
+msgstr ""
+
+msgid "Sparkling Water 1 L"
+msgstr ""
+
+msgid "Still Water 1.5 L"
+msgstr ""
+
+msgid "Strawberry Jam 370 g"
+msgstr ""
+
+msgid "Student"
+msgstr ""
+
+msgid "Sunflower Oil 1 L"
+msgstr ""
+
+msgid "Sweet Corn 340 g"
+msgstr ""
+
+msgid "Toilet Paper ×9"
+msgstr ""
+
+msgid "Tomato Passata 700 g"
+msgstr ""
+
+msgid "Tomato Soup 400 g"
+msgstr ""
+
+msgid "Tomatoes (each)"
+msgstr ""
+
+msgid "Toothpaste 75 ml"
+msgstr ""
+
+msgid "Tuna Chunks 160 g"
+msgstr ""
+
+msgid "Vanilla Ice Cream 1 L"
+msgstr ""
+
+msgid "Watermelon"
+msgstr ""
+
+msgid "Wheat Crackers 250 g"
+msgstr ""
+
+msgid "Wheat Flour 1 kg"
+msgstr ""
+
+msgid "White Bread Loaf"
+msgstr ""
+
+msgid "White Sugar 1 kg"
+msgstr ""
+
+msgid "Whole Milk 1 L"
+msgstr ""
+
+msgid "Wildflower Honey 450 g"
+msgstr ""
+
+msgid "Winter Lights"
+msgstr ""
+
+msgid "Young worker"
+msgstr ""
+
+msgid "A Busy Till"
+msgstr ""
+
+msgid "A Week in Retail"
+msgstr ""
+
+msgid "A decent place for the basics."
+msgstr ""
+
+msgid "A fairly ordinary shop."
+msgstr ""
+
+msgid "A good trip overall."
+msgstr ""
+
+msgid "A very easy shopping trip."
+msgstr ""
+
+msgid "AA Batteries ×4"
+msgstr ""
+
+msgid "Allow extra time for checkout."
+msgstr ""
+
+msgid "An uneventful trip today."
+msgstr ""
+
+msgid "Apple Baby Purée 125 g"
+msgstr ""
+
+msgid "Apple Juice 1 L"
+msgstr ""
+
+msgid "Autumn"
+msgstr ""
+
+msgid "Ayran 250 ml"
+msgstr ""
+
+msgid "Baby Diapers Size 4 ×24"
+msgstr ""
+
+msgid "Baby Lotion 250 ml"
+msgstr ""
+
+msgid "Baby Oat Cereal 250 g"
+msgstr ""
+
+msgid "Baby Wipes ×72"
+msgstr ""
+
+msgid "Barbecue Charcoal 2 kg"
+msgstr ""
+
+msgid "Beef Dog Food 400 g"
+msgstr ""
+
+msgid "Bird Seed 500 g"
+msgstr ""
+
+msgid "Black Olives 350 g"
+msgstr ""
+
+msgid "Blue Pens ×5"
+msgstr ""
+
+msgid "Blueberries 125 g"
+msgstr ""
+
+msgid "Brie Wedge 200 g"
+msgstr ""
+
+msgid "Button Mushrooms 250 g"
+msgstr ""
+
+msgid "Buy a store expansion."
+msgstr ""
+
+msgid "Cabbage Kimchi 300 g"
+msgstr ""
+
+msgid "Carrot Baby Purée 125 g"
+msgstr ""
+
+msgid "Cat Litter 5 L"
+msgstr ""
+
+msgid "Caught in the Act"
+msgstr ""
+
+msgid "Check the dates before you buy."
+msgstr ""
+
+msgid "Check your change before you leave."
+msgstr ""
+
+msgid "Chicken Breast 500 g"
+msgstr ""
+
+msgid "Chicken Thighs 600 g"
+msgstr ""
+
+msgid "Chickpeas 400 g"
+msgstr ""
+
+msgid "Chocolate Eggs 150 g"
+msgstr ""
+
+msgid "Chocolate Selection 300 g"
+msgstr ""
+
+msgid "Classic Hummus 200 g"
+msgstr ""
+
+msgid "Clean a spill yourself or with a cleaner."
+msgstr ""
+
+msgid "Clean-up Crew"
+msgstr ""
+
+msgid "Clear Tape ×3"
+msgstr ""
+
+msgid "Cloudy"
+msgstr ""
+
+msgid "Coarse Bulgur 500 g"
+msgstr ""
+
+msgid "Coconut Milk 400 ml"
+msgstr ""
+
+msgid "Cod Fillets 350 g"
+msgstr ""
+
+msgid "Colored Pencils ×12"
+msgstr ""
+
+msgid "Cooked Ham 200 g"
+msgstr ""
+
+msgid "Corn Tortillas ×8"
+msgstr ""
+
+msgid "Corner Shop"
+msgstr ""
+
+msgid "Cotton Pads ×80"
+msgstr ""
+
+msgid "Couscous 500 g"
+msgstr ""
+
+msgid "Dishwasher Tablets ×24"
+msgstr ""
+
+msgid "Disposable Razors ×5"
+msgstr ""
+
+msgid "Dog Biscuits 300 g"
+msgstr ""
+
+msgid "Dried Apricots 200 g"
+msgstr ""
+
+msgid "Dry Cat Food 1 kg"
+msgstr ""
+
+msgid "Dry Dog Food 2 kg"
+msgstr ""
+
+msgid "Earn $1,000 in total sales."
+msgstr ""
+
+msgid "Earn $10,000 in total sales."
+msgstr ""
+
+msgid "Everything on my list in one stop!"
+msgstr ""
+
+msgid "Face Moisturizer 100 ml"
+msgstr ""
+
+msgid "Feta Cheese 250 g"
+msgstr ""
+
+msgid "Fine for a quick stop."
+msgstr ""
+
+msgid "Finish a day with a net profit."
+msgstr ""
+
+msgid "Finish your first week."
+msgstr ""
+
+msgid "Finish your first year."
+msgstr ""
+
+msgid "Fish Flakes 50 g"
+msgstr ""
+
+msgid "Five Figures"
+msgstr ""
+
+msgid "Flying Off the Shelves"
+msgstr ""
+
+msgid "Found everything I needed."
+msgstr ""
+
+msgid "Found expired food on the shelf."
+msgstr ""
+
+msgid "Four Figures"
+msgstr ""
+
+msgid "Four Seasons"
+msgstr ""
+
+msgid "French Fries 750 g"
+msgstr ""
+
+msgid "Fresh Lemonade 500 ml"
+msgstr ""
+
+msgid "Fresh Mozzarella 125 g"
+msgstr ""
+
+msgid "Fri"
+msgstr ""
+
+msgid "Frozen Berries 400 g"
+msgstr ""
+
+msgid "Gingerbread Cookies 250 g"
+msgstr ""
+
+msgid "Glad to have this shop nearby."
+msgstr ""
+
+msgid "Glue Sticks ×3"
+msgstr ""
+
+msgid "Goat Cheese 150 g"
+msgstr ""
+
+msgid "Gouda Slices 250 g"
+msgstr ""
+
+msgid "Graphite Pencils ×12"
+msgstr ""
+
+msgid "Grated Parmesan 100 g"
+msgstr ""
+
+msgid "Ground Beef 500 g"
+msgstr ""
+
+msgid "Hair Conditioner 400 ml"
+msgstr ""
+
+msgid "Heat"
+msgstr ""
+
+msgid "Helping Hands"
+msgstr ""
+
+msgid "Hire a cleaner."
+msgstr ""
+
+msgid "Hire a security guard."
+msgstr ""
+
+msgid "Hire a stocker."
+msgstr ""
+
+msgid "Hot Cocoa Mix 300 g"
+msgstr ""
+
+msgid "Hot Deals"
+msgstr ""
+
+msgid "I came for %s and left without it."
+msgstr ""
+
+msgid "I can get %s cheaper elsewhere."
+msgstr ""
+
+msgid "I expected a better shop today."
+msgstr ""
+
+msgid "I got less back than I was owed."
+msgstr ""
+
+msgid "I got most of what I needed."
+msgstr ""
+
+msgid "I had to go elsewhere for %s."
+msgstr ""
+
+msgid "I had to skip %s this time."
+msgstr ""
+
+msgid "I left %s on the shelf at that price."
+msgstr ""
+
+msgid "I spent too long waiting to pay."
+msgstr ""
+
+msgid "I was shortchanged at the till."
+msgstr ""
+
+msgid "I wish they took cleaning more seriously."
+msgstr ""
+
+msgid "I'll be coming back."
+msgstr ""
+
+msgid "In a Hurry"
+msgstr ""
+
+msgid "In the Black"
+msgstr ""
+
+msgid "It could be tidier in there."
+msgstr ""
+
+msgid "Lamb Chops 400 g"
+msgstr ""
+
+msgid "Lined Notebook A5"
+msgstr ""
+
+msgid "Liquid Hand Soap 300 ml"
+msgstr ""
+
+msgid "Local Favourite"
+msgstr ""
+
+msgid "Market Square"
+msgstr ""
+
+msgid "Mint Mouthwash 500 ml"
+msgstr ""
+
+msgid "Mon"
+msgstr ""
+
+msgid "My visit went about as expected."
+msgstr ""
+
+msgid "No %s on the shelf."
+msgstr ""
+
+msgid "On Patrol"
+msgstr ""
+
+msgid "On the Way"
+msgstr ""
+
+msgid "Open for Business"
+msgstr ""
+
+msgid "Out of %s today."
+msgstr ""
+
+msgid "Paid in Full"
+msgstr ""
+
+msgid "Party Candy Mix 400 g"
+msgstr ""
+
+msgid "Past its date and still for sale!"
+msgstr ""
+
+msgid "Pay off a bank loan."
+msgstr ""
+
+msgid "Peeled Prawns 200 g"
+msgstr ""
+
+msgid "Picnic Cups ×20"
+msgstr ""
+
+msgid "Pistachio Baklava 250 g"
+msgstr ""
+
+msgid "Place a supply order."
+msgstr ""
+
+msgid "Place an express order."
+msgstr ""
+
+msgid "Plain Kefir 500 ml"
+msgstr ""
+
+msgid "Plant Food 500 ml"
+msgstr ""
+
+msgid "Please restock %s soon."
+msgstr ""
+
+msgid "Pomegranate Molasses 250 ml"
+msgstr ""
+
+msgid "Pork Sausages ×6"
+msgstr ""
+
+msgid "Potato Salad 300 g"
+msgstr ""
+
+msgid "Prevent a shoplifting attempt."
+msgstr ""
+
+msgid "Price index %.2f%%"
+msgstr ""
+
+msgid "Publish a weekly promotion."
+msgstr ""
+
+msgid "Pumpkin Spice 50 g"
+msgstr ""
+
+msgid "Rain"
+msgstr ""
+
+msgid "Reach a four-star rating."
+msgstr ""
+
+msgid "Reach a rating of 4.5 stars."
+msgstr ""
+
+msgid "Reach store level 12."
+msgstr ""
+
+msgid "Reach store level 3."
+msgstr ""
+
+msgid "Reach store level 6."
+msgstr ""
+
+msgid "Reach store level 9."
+msgstr ""
+
+msgid "Red Lentils 500 g"
+msgstr ""
+
+msgid "Rice Noodles 250 g"
+msgstr ""
+
+msgid "Roll-On Deodorant 75 ml"
+msgstr ""
+
+msgid "Room to Grow"
+msgstr ""
+
+msgid "Rose Lokum 200 g"
+msgstr ""
+
+msgid "Rye Bread 500 g"
+msgstr ""
+
+msgid "Salmon Fillets 300 g"
+msgstr ""
+
+msgid "Sanitary Pads ×16"
+msgstr ""
+
+msgid "Sat"
+msgstr ""
+
+msgid "Sea Salt Popcorn 100 g"
+msgstr ""
+
+msgid "Sell 100 items in one day."
+msgstr ""
+
+msgid "Sell 25 items in one day without losing any stock to waste."
+msgstr ""
+
+msgid "Sell your first item."
+msgstr ""
+
+msgid "Serve 50 paying customers in one day."
+msgstr ""
+
+msgid "Sesame Simit"
+msgstr ""
+
+msgid "Sesame Tahini 300 g"
+msgstr ""
+
+msgid "Shower Gel 400 ml"
+msgstr ""
+
+msgid "Sirloin Steak 300 g"
+msgstr ""
+
+msgid "Sliced Salami 120 g"
+msgstr ""
+
+msgid "Smoked Turkey Slices 150 g"
+msgstr ""
+
+msgid "Snow"
+msgstr ""
+
+msgid "Soft Toothbrushes ×2"
+msgstr ""
+
+msgid "Some of that food belongs in the bin."
+msgstr ""
+
+msgid "Someone needs to count the change twice."
+msgstr ""
+
+msgid "Someone should clean up those aisles."
+msgstr ""
+
+msgid "Soy Sauce 250 ml"
+msgstr ""
+
+msgid "Spiced Apple Cider 1 L"
+msgstr ""
+
+msgid "Spick and Span"
+msgstr ""
+
+msgid "Spring"
+msgstr ""
+
+msgid "Still glad I stopped in."
+msgstr ""
+
+msgid "Strawberries 250 g"
+msgstr ""
+
+msgid "Summer"
+msgstr ""
+
+msgid "Sun"
+msgstr ""
+
+msgid "Sunny"
+msgstr ""
+
+msgid "Sunscreen SPF 50 200 ml"
+msgstr ""
+
+msgid "Supermarket"
+msgstr ""
+
+msgid "That was a disappointing trip."
+msgstr ""
+
+msgid "The Talk of the Town"
+msgstr ""
+
+msgid "The change came up short."
+msgstr ""
+
+msgid "The floor needs a mop."
+msgstr ""
+
+msgid "The line barely moved."
+msgstr ""
+
+msgid "The place looked messy today."
+msgstr ""
+
+msgid "The price of %s made me think twice."
+msgstr ""
+
+msgid "The wait spoiled my trip."
+msgstr ""
+
+msgid "They could use another cashier."
+msgstr ""
+
+msgid "They need to rotate their stock."
+msgstr ""
+
+msgid "Thu"
+msgstr ""
+
+msgid "Too much for %s."
+msgstr ""
+
+msgid "Trash Bags 30 L ×20"
+msgstr ""
+
+msgid "Tue"
+msgstr ""
+
+msgid "Tuna Cat Food 180 g"
+msgstr ""
+
+msgid "Turkey Cutlets 400 g"
+msgstr ""
+
+msgid "Turkish Black Tea 500 g"
+msgstr ""
+
+msgid "Turkish Coffee 100 g"
+msgstr ""
+
+msgid "Warm LED Bulbs ×2"
+msgstr ""
+
+msgid "Waste Not"
+msgstr ""
+
+msgid "Wed"
+msgstr ""
+
+msgid "Wildflower Seed Mix 30 g"
+msgstr ""
+
+msgid "Winter"
+msgstr ""
+
+msgid "Word of Mouth"
+msgstr ""
+
+msgid "%s · %s %d · Year %d"
+msgstr ""
+
+msgid "Cannot open the save file."
+msgstr ""
+
+msgid "East wing and second checkout"
+msgstr ""
+
+msgid "Empty order"
+msgstr ""
+
+msgid "End-cap displays"
+msgstr ""
+
+msgid "Expired"
+msgstr ""
+
+msgid "Express delivery must fit within store hours"
+msgstr ""
+
+msgid "Give change  ✓"
+msgstr ""
+
+msgid "Hire"
+msgstr ""
+
+msgid "Hire a cashier"
+msgstr ""
+
+msgid "Hire a stocker"
+msgstr ""
+
+msgid "Insufficient funds"
+msgstr ""
+
+msgid "Invalid accounts."
+msgstr ""
+
+msgid "Invalid clock."
+msgstr ""
+
+msgid "Invalid market."
+msgstr ""
+
+msgid "Invalid or locked product or quantity"
+msgstr ""
+
+msgid "Invalid order line"
+msgstr ""
+
+msgid "Invalid pending orders."
+msgstr ""
+
+msgid "Invalid reputation."
+msgstr ""
+
+msgid "Invalid resident or shopping visit."
+msgstr ""
+
+msgid "Invalid review."
+msgstr ""
+
+msgid "Invalid save contents."
+msgstr ""
+
+msgid "Invalid save data for %s."
+msgstr ""
+
+msgid "Invalid save file."
+msgstr ""
+
+msgid "Invalid save provider."
+msgstr ""
+
+msgid "Invalid scene data."
+msgstr ""
+
+msgid "Invalid simulation seed or random streams."
+msgstr ""
+
+msgid "Invalid stock or prices."
+msgstr ""
+
+msgid "Invalid store services."
+msgstr ""
+
+msgid "Invalid weather."
+msgstr ""
+
+msgid "Long checkout line"
+msgstr ""
+
+msgid "Meat and deli counters"
+msgstr ""
+
+msgid "Missing or invalid system %s."
+msgstr ""
+
+msgid "Missing scene data."
+msgstr ""
+
+msgid "Other"
+msgstr ""
+
+msgid "Out of stock"
+msgstr ""
+
+msgid "Over budget"
+msgstr ""
+
+msgid "Price too high"
+msgstr ""
+
+msgid "Publish flyer"
+msgstr ""
+
+msgid "Quantity too large"
+msgstr ""
+
+msgid "Save checksum failed."
+msgstr ""
+
+msgid "Staff"
+msgstr ""
+
+msgid "Store full"
+msgstr ""
+
+msgid "Too close to expiry"
+msgstr ""
+
+msgid "Unsupported or missing save version."
+msgstr ""
+
+msgid "Weekly promotion"
+msgstr ""
+
+msgid "Start the next day  →"
+msgstr ""
