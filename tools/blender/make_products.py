@@ -522,8 +522,77 @@ def build_pack_big(name, w, h, d, mat, pid):
 
 
 def build_tray_wrapped(name, w, h, d, mat):
-    """Wrapped dairy tray (cheddar block, butter) with prominent top & front label."""
+    """Wrapped dairy/meat/deli tray with prominent top & front label."""
     return build_box(name, w, h, d, mat, bevel_amt=0.005, top_on_label=True)
+
+
+def build_loaf(name, w, h, d, mat):
+    """Rounded artisan bakery loaf with scored dome top and flat bottom."""
+    bm = bmesh.new()
+    segs_x = 12
+    segs_y = 8
+    hw, hd = w * 0.5, d * 0.5
+    grid = []
+    # Build bottom rim + rounded arched top
+    for ix in range(segs_x + 1):
+        tx = ix / segs_x
+        x = (tx * 2.0 - 1.0) * hw
+        end_taper = math.sqrt(max(0.18, 1.0 - (0.82 * (tx * 2.0 - 1.0)) ** 4))
+        ring = []
+        for iy in range(segs_y + 1):
+            ang = math.pi * (iy / segs_y)  # 0 (front -Y) -> pi (back +Y)
+            y = -math.cos(ang) * hd * end_taper
+            z = math.sin(ang) * h * (0.88 + 0.12 * end_taper)
+            # Subtle artisan diagonal scoring dips on top dome
+            if z > h * 0.55:
+                score = abs(math.sin((x / max(1e-4, w) + y / max(1e-4, d)) * math.pi * 4.5))
+                z -= h * 0.045 * max(0.0, 0.25 - score)
+            ring.append(bm.verts.new((x, y, max(0.0, z))))
+        grid.append(ring)
+
+    uv_layer = bm.loops.layers.uv.verify()
+    for ix in range(segs_x):
+        for iy in range(segs_y):
+            f = bm.faces.new((grid[ix][iy], grid[ix + 1][iy], grid[ix + 1][iy + 1], grid[ix][iy + 1]))
+            f.smooth = True
+            for loop in f.loops:
+                co = loop.vert.co
+                u = 0.02 + 0.46 * ((co.x + hw) / w)
+                v = 0.14 + 0.84 * ((co.y + hd) / d)
+                loop[uv_layer].uv = (max(0.01, min(0.49, u)), max(0.13, min(0.99, v)))
+    # Close bottom flat face
+    bot_verts = [grid[ix][0] for ix in range(segs_x + 1)] + [grid[ix][segs_y] for ix in range(segs_x, -1, -1)]
+    fb = bm.faces.new(bot_verts)
+    set_face_swatch(fb, uv_layer, SWATCH_DARK)
+    # Close left/right ends
+    fl = bm.faces.new(grid[0][::-1])
+    fr = bm.faces.new(grid[segs_x])
+    set_face_swatch(fl, uv_layer, SWATCH_BASE)
+    set_face_swatch(fr, uv_layer, SWATCH_BASE)
+    obj = create_mesh_object(name, bm, mat)
+    return obj
+
+
+def build_produce_generic(name, w, h, d, mat):
+    """Organic rounded fruit/veg silhouette with subtle stem dimple."""
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=14, v_segments=10, radius=1.0)
+    for v in bm.verts:
+        x, y, z = v.co.x, v.co.y, v.co.z
+        bump = 1.0 + 0.04 * math.sin(x * 3.1 + y * 2.4)
+        v.co.x = x * bump
+        v.co.y = y * bump
+        v.co.z = z * 0.92 * (0.90 if z > 0.75 else 1.0)
+    uv_layer = bm.loops.layers.uv.verify()
+    for f in bm.faces:
+        for loop in f.loops:
+            n = loop.vert.co.normalized()
+            loop[uv_layer].uv = (0.5 + math.atan2(n.y, n.x) / (2.0 * math.pi),
+                                 0.5 + math.asin(max(-1.0, min(1.0, n.z))) / math.pi)
+    obj = create_mesh_object(name, bm, mat)
+    for p in obj.data.polygons:
+        p.use_smooth = True
+    return obj
 
 
 def build_potato(name, w, h, d, albedo_path, normal_path=None):
@@ -813,8 +882,21 @@ def export_glb(filepath: str):
 def main():
     argv = sys.argv
     extra = argv[argv.index("--") + 1:] if "--" in argv else []
-    label_dir = extra[0] if len(extra) > 0 else "/tmp/fresh_aisle_labels"
-    kenney_dir = extra[1] if len(extra) > 1 else ""
+    only_missing = "--only-missing" in extra
+    only_ids = None
+    pos_args = []
+    i = 0
+    while i < len(extra):
+        if extra[i] == "--only-missing":
+            i += 1
+        elif extra[i] == "--ids" and i + 1 < len(extra):
+            only_ids = set(extra[i + 1].split(","))
+            i += 2
+        else:
+            pos_args.append(extra[i])
+            i += 1
+    label_dir = pos_args[0] if len(pos_args) > 0 else "/tmp/fresh_aisle_labels"
+    kenney_dir = pos_args[1] if len(pos_args) > 1 else ""
 
     # Prepare 512px colormap for Kenney Food Kit if available
     colormap_512 = os.path.join(label_dir, "kenney_food_colormap_512.png")
@@ -856,14 +938,19 @@ def main():
     kenney_glb_dir = os.path.join(kenney_dir, "Models", "GLB format") if kenney_dir else ""
     os.makedirs(OUT_DIR, exist_ok=True)
 
+    generated = 0
     for prod in products:
         pid = prod["id"]
+        if only_ids is not None and pid not in only_ids:
+            continue
+        out_path = os.path.join(OUT_DIR, f"{pid}.glb")
+        if only_missing and os.path.exists(out_path):
+            continue
         kind = prod["visual"]["kind"]
         w, h, d = UNIT_SIZES[kind]
         clear_scene()
 
         normal_path = os.path.join(label_dir, f"{pid}_normal.png")
-        out_path = os.path.join(OUT_DIR, f"{pid}.glb")
 
         if pid in kenney_map:
             if kenney_glb_dir and os.path.isdir(kenney_glb_dir):
@@ -910,6 +997,10 @@ def main():
                 obj = build_bar(pid, w, h, d, mat)
             elif kind == "tray":
                 obj = build_tray_wrapped(pid, w, h, d, mat)
+            elif kind == "loaf":
+                obj = build_loaf(pid, w, h, d, mat)
+            elif kind in ("produce", "produce_big"):
+                obj = build_produce_generic(pid, w, h, d, mat)
             else:
                 obj = build_box(pid, w, h, d, mat)
 
@@ -920,9 +1011,10 @@ def main():
         tris = len(obj.data.loop_triangles)
         out_path = os.path.join(OUT_DIR, f"{pid}.glb")
         export_glb(out_path)
+        generated += 1
         print(f"Exported {pid:18s} ({kind:11s}) tris={tris:4d} dims=({w:.3f},{h:.3f},{d:.3f})")
 
-    print(f"Done! Generated {len(products)} products in {OUT_DIR}")
+    print(f"Done! Generated {generated} products in {OUT_DIR}")
 
 
 if __name__ == "__main__":

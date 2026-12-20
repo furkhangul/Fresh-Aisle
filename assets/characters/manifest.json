@@ -27,7 +27,10 @@
     "res://assets/characters/customer_10_david.glb": "male",
     "res://assets/characters/customer_11_chloe.glb": "female",
     "res://assets/characters/customer_12_hassan.glb": "male",
-    "res://assets/characters/cashier.glb": "male"
+    "res://assets/characters/cashier.glb": "male",
+    "res://assets/characters/staff_stocker.glb": "male",
+    "res://assets/characters/staff_cleaner.glb": "female",
+    "res://assets/characters/staff_guard.glb": "male"
   },
   "voices": {
     "female": {
@@ -60,5 +63,11 @@
     "pick": "pick",
     "talk": "talk"
   },
-  "height_m": 1.75
+  "height_m": 1.75,
+  "staff": {
+    "cashier": "res://assets/characters/cashier.glb",
+    "stocker": "res://assets/characters/staff_stocker.glb",
+    "cleaner": "res://assets/characters/staff_cleaner.glb",
+    "guard": "res://assets/characters/staff_guard.glb"
+  }
 }

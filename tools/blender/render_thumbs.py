@@ -140,7 +140,9 @@ def frame_camera(cam_obj, mins: Vector, maxs: Vector, view_dir: Vector, margin: 
 def main():
     argv = sys.argv
     extra = argv[argv.index("--") + 1:] if "--" in argv else []
-    only_ids = set(extra) if extra else None
+    only_missing = "--only-missing" in extra
+    id_args = [a for a in extra if not a.startswith("--")]
+    only_ids = set(id_args) if id_args else None
 
     with open(os.path.join(REPO_ROOT, "data", "products.json"), "r", encoding="utf-8") as f:
         products = json.load(f)["products"]
@@ -157,6 +159,9 @@ def main():
     for prod in products:
         pid = prod["id"]
         if only_ids is not None and pid not in only_ids:
+            continue
+        out_path = os.path.join(OUT_DIR, f"{pid}.png")
+        if only_missing and os.path.exists(out_path):
             continue
         glb_path = os.path.join(PRODUCTS_DIR, f"{pid}.glb")
         if not os.path.exists(glb_path):
