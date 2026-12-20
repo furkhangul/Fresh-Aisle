@@ -85,9 +85,29 @@ func day_progress() -> float:
 	return float(minutes % DAY) / DAY
 
 
+## Use this for the phone button and recheck after its fade.
+func can_sleep() -> bool:
+	var t := minutes % DAY
+	return not sleeping and Population.in_store == 0 and (
+		t >= closing_minute_of_day(day()) or t < _cfg.start_minute)
+
+
+func try_sleep_until_morning() -> bool:
+	if not can_sleep():
+		return false
+	sleep_until_morning()
+	return true
+
+
+## Also used for deliberate full-day simulation, including a 07:00 start.
 func sleep_until_morning() -> void:
+	if sleeping:
+		return
+	var until_morning := int(_cfg.start_minute) - minutes % DAY
+	if until_morning <= 0:
+		until_morning += DAY
 	sleeping = true
-	advance(DAY - minutes % DAY + int(_cfg.start_minute))
+	advance(until_morning)
 	sleeping = false
 
 

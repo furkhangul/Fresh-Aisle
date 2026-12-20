@@ -68,12 +68,25 @@ func demand_multiplier(id: String) -> float:
 
 
 func will_buy(visit: Dictionary, id: String, shelf_price: int, days_to_expiry: int) -> bool:
+	return pick_reason(visit, id, shelf_price, days_to_expiry, shelf_price).is_empty()
+
+
+## One decision per attempted unit. Only affordable, fresh units enter the
+## resistance denominator. An empty reason means take the unit.
+func pick_reason(visit: Dictionary, id: String, shelf_price: int, days_to_expiry: int,
+		remaining_budget: int) -> String:
+	if days_to_expiry < 0:
+		return "expired"
+	if shelf_price > remaining_budget:
+		return "budget"
 	var ref := reference_price(id)
 	if not Demand.eligible(shelf_price, ref, days_to_expiry, _cfg):
-		return false
+		return "freshness"
 	var chance := Demand.probability(float(shelf_price) / ref, visit.price_sensitivity,
 		visit.get("popularity_mod", 1.0), _cfg)
-	return Sim.rng("purchases").randf() < chance
+	var refused := Sim.rng("purchases").randf() >= chance
+	Economy.record_pick(shelf_price == ref, refused)
+	return "price" if refused else ""
 
 
 func news() -> PackedStringArray:

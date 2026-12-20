@@ -118,9 +118,23 @@ func _enter_game() -> void:
 		Sfx.inst.start_radio(store["radio"])
 
 
-func _new_game() -> void:
+## Forget everything about the current shift: shoppers, the checkout queue/belt and till mode.
+func _reset_session() -> void:
+	var co: CheckoutCounter = store["checkout"]
+	co.exit_till()
 	director.clear_all()
+	co._clear_belt()
+	co.queue.clear()
+	co._serving = null
+	co._paying = false
+	co._total = 0
+	co._set_display("WELCOME")
+	ui.close_all()
 	_drop_carried()
+
+
+func _new_game() -> void:
+	_reset_session()
 	Sim.new_game(0)
 	_register_fixtures()
 	state.reset_new_game()
@@ -139,13 +153,15 @@ func _new_game() -> void:
 
 
 func _continue() -> void:
-	director.clear_all()
-	_drop_carried()
+	_reset_session()
 	Sim.new_game(1)
 	_register_fixtures()
 	if not SaveGame.load_game(UIRoot.slot):
-		ui.hud.toast("The save file could not be read. Starting a new store.", UIKit.RED, 6.0)
-		_new_game()
+		# Never overwrite a save we could not read: stay in the menu and say so.
+		Sim.new_game(1)
+		_register_fixtures()
+		_to_menu()
+		ui.hud.toast("The save file could not be read, so it was left untouched. Start a new store or try again.", UIKit.RED, 8.0)
 		return
 	state.sync_cases()
 	_refresh_fixtures()

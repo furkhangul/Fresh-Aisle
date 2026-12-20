@@ -35,6 +35,7 @@
     "supply_response": 0.1,
     "supply_floor": 0.8,
     "midpoint": 1.15,
+    "value_sensitivity": 10.5,
     "price_ceiling": 1.6,
     "markdown_days": 1,
     "markdown": 0.3
@@ -58,6 +59,8 @@
     "loyalty_base": 0.55,
     "loyalty_weight": 0.7,
     "price_weight": 0.6,
+    "min_retry": 0.15,
+    "price_decay": 0.1,
     "pantry_days": 3,
     "pantry_bonus": 1,
     "virtual_queue": [0.0, 3.0]

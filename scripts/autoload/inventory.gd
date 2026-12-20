@@ -7,12 +7,29 @@ signal case_removed(case_id: String)
 signal price_changed(product_id: String, cents: int)
 
 const NEVER := 9999
+const StarterStock := preload("res://scripts/sim/starter_stock.gd")
 const LOCATIONS := ["dock", "backroom", "floor", "carried"]
+const DISPLAY_GAP := Vector3(0.006, 0.004, 0.006)
+const STACK_LIMITS := {"bar": 3, "tray": 3, "produce": 3, "produce_big": 1}
 
 var _slots := {}
 var _cases := {}
 var _prices := {}
 var _next_id: int
+
+
+func _ready() -> void:
+	Clock.hour_changed.connect(_refresh_reference_prices)
+
+
+func _refresh_reference_prices(hour: int) -> void:
+	# Market updates first. Refresh each affected facing once, leaving printed
+	# overrides alone (price_changed currently rebuilds the entire fixture).
+	if hour == 0 and (Clock.weekday() == 0 or Clock.day_of_season() == 1):
+		for sid: String in _slots:
+			var pid: String = _slots[sid].product_id
+			if pid != "" and not _prices.has(pid):
+				slot_changed.emit(sid)
 
 
 func reset_new_game() -> void:
@@ -28,13 +45,38 @@ func register_slot(slot_id: String, shelf_type: String, space: Vector3) -> void:
 		_slots[slot_id] = {"product_id": "", "units": units, "shelf_type": shelf_type, "space": space}
 
 
+## Pass registered slot IDs or {slot_id, category} rows before opening.
+## Result rows are {slot_id, product_id, units}. An empty slot_id means dock.
+func starter_plan(fixture_slots: Array) -> Array:
+	return StarterStock.plan(fixture_slots, Population.planned_quantities(), self, Catalog)
+
+
 func slot_capacity(slot_id: String, product_id: String) -> int:
+	var grid := slot_layout(slot_id, product_id)
+	return grid.x * grid.y * grid.z
+
+
+## Column, stack and depth counts in the renderer's X/Y/Z order.
+func slot_layout(slot_id: String, product_id: String) -> Vector3i:
 	var slot: Dictionary = _slots.get(slot_id, {})
-	if slot.is_empty() or slot.shelf_type != Catalog.get_product(product_id).get("shelf_type"):
-		return 0
-	# Allow for single-precision error at an exact fit.
-	var fit: Vector3 = slot.space / Catalog.unit_size(product_id) + Vector3.ONE * 0.00001
-	return maxi(0, floori(fit.x)) * maxi(0, floori(fit.y)) * maxi(0, floori(fit.z))
+	var product := Catalog.get_product(product_id)
+	if slot.is_empty() or slot.shelf_type != product.get("shelf_type"):
+		return Vector3i.ZERO
+	var size := Catalog.unit_size(product_id)
+	var space: Vector3 = slot.space
+	if slot.shelf_type == "produce" and space.y > 0.0:
+		# Open-topped crates can take one layer of large produce above the rim.
+		space.y = maxf(space.y, size.y)
+	var fit := space / size
+	if fit.x < 0.99999 or fit.y < 0.99999 or fit.z < 0.99999:
+		return Vector3i.ZERO
+	# A snug insert sized to an exact grid needs no display gaps. Otherwise
+	# leave the same clearance as Fixture, with a minimum of one fitting unit.
+	var grid := Vector3i((space / (size + DISPLAY_GAP)).floor()).max(Vector3i.ONE)
+	if fit.is_equal_approx(fit.round()):
+		grid = Vector3i(fit.round())
+	grid.y = mini(grid.y, STACK_LIMITS.get(product.visual.kind, grid.y))
+	return grid
 
 
 func get_slot(slot_id: String) -> Dictionary:
@@ -97,6 +139,32 @@ func take_front_unit(slot_id: String) -> Dictionary:
 	return unit
 
 
+## The basket already owns this dated unit. Return its destination so the scene
+## can give a new overflow case a body, even when every facing is occupied.
+func return_unit(product_id: String, expiry_day: int) -> String:
+	var product := Catalog.get_product(product_id)
+	if product.is_empty() or expiry_day < 1:
+		return ""
+	for target: String in [product_id, ""]:
+		for sid: String in slots_with(target):
+			var slot: Dictionary = _slots[sid]
+			if slot.units.size() < slot_capacity(sid, product_id):
+				slot.product_id = product_id
+				slot.units.push_front(expiry_day)
+				slot_changed.emit(sid)
+				return sid
+	for cid: String in _cases:
+		var box: Dictionary = _cases[cid]
+		if box.location == "backroom" and box.product_id == product_id and box.units.size() < product.case_units:
+			box.units.append(expiry_day)
+			case_changed.emit(cid)
+			return cid
+	var contents: Array[int] = [expiry_day]
+	var id := _store_case(product_id, contents, "backroom")
+	case_created.emit(id)
+	return id
+
+
 func slots_with(product_id: String) -> PackedStringArray:
 	var result := PackedStringArray()
 	for key: String in _slots:
@@ -131,10 +199,15 @@ func create_case(product_id: String, units: int, location: String) -> String:
 	var contents: Array[int] = []
 	contents.resize(units)
 	contents.fill(expiry)
+	var id := _store_case(product_id, contents, location)
+	case_created.emit(id)
+	return id
+
+
+func _store_case(product_id: String, contents: Array[int], location: String) -> String:
 	var id := "case_%d" % _next_id
 	_next_id += 1
 	_cases[id] = {"product_id": product_id, "units": contents, "location": location}
-	case_created.emit(id)
 	return id
 
 
@@ -166,26 +239,34 @@ func set_price(product_id: String, cents: int) -> void:
 
 
 func remove_expired(slot_id: String) -> int:
-	if not _slots.has(slot_id):
+	return dispose_expired(slot_id) if _slots.has(slot_id) else 0
+
+
+## Accept a facing or a case ID, including a carried case at the bin.
+func dispose_expired(sid: String) -> int:
+	var container: Dictionary = _slots.get(sid, _cases.get(sid, {}))
+	if container.is_empty():
 		return 0
-	var slot: Dictionary = _slots[slot_id]
 	var removed := 0
-	for i: int in range(slot.units.size() - 1, -1, -1):
-		if slot.units[i] != NEVER and slot.units[i] < Clock.day():
-			slot.units.remove_at(i)
+	for i: int in range(container.units.size() - 1, -1, -1):
+		if container.units[i] != NEVER and container.units[i] < Clock.day():
+			container.units.remove_at(i)
 			removed += 1
 	if removed > 0:
-		Economy.record_waste(slot.product_id, removed, Market.unit_cost(slot.product_id))
-		_refresh(slot_id)
+		Economy.record_waste(container.product_id, removed, Market.unit_cost(container.product_id))
+		if _slots.has(sid):
+			_refresh(sid)
+		else:
+			case_changed.emit(sid)
 	return removed
 
 
 func expired_count(slot_id: String) -> int:
 	var total := 0
-	if _slots.has(slot_id):
-		for expiry: int in _slots[slot_id].units:
-			if expiry != NEVER and expiry < Clock.day():
-				total += 1
+	var container: Dictionary = _slots.get(slot_id, _cases.get(slot_id, {}))
+	for expiry: int in container.get("units", []):
+		if expiry != NEVER and expiry < Clock.day():
+			total += 1
 	return total
 
 
@@ -198,3 +279,20 @@ func from_save(d: Dictionary) -> void:
 	_cases = d.cases.duplicate(true)
 	_prices = d.prices.duplicate()
 	_next_id = d.next
+	# Older saves could hold more stock than the fixture could draw. Keep
+	# the FIFO front on display and let the scene sync dated overflow cases.
+	for sid: String in _slots:
+		var slot: Dictionary = _slots[sid]
+		if slot.units.is_empty():
+			continue
+		var pid: String = slot.product_id
+		var capacity := slot_capacity(sid, pid)
+		var pack: int = Catalog.get_product(pid).case_units
+		for start: int in range(capacity, slot.units.size(), pack):
+			var contents: Array[int] = []
+			contents.assign(slot.units.slice(start, start + pack))
+			_store_case(pid, contents, "backroom")
+		if slot.units.size() > capacity:
+			slot.units.resize(capacity)
+			if capacity == 0:
+				slot.product_id = ""
