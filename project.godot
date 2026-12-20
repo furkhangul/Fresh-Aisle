@@ -4,7 +4,7 @@ config_version=5
 [application]
 
 config/name="Fresh Aisle"
-config/version="0.1.0"
+config/version="0.2.0"
 config/icon="res://assets/art/logo/fresh_aisle_icon.png"
 config/description="A supermarket simulator where time, seasons and people matter."
 run/main_scene="res://scenes/main.tscn"

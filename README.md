@@ -54,7 +54,7 @@ Mahalledeki küçük bir marketi devralıyorsun. Günlük işler senin elinde:
 
 Zaman da işin içinde. Günler, haftalar ve mevsimler geçer; fiyatlar enflasyonla artar, ürünlerin son kullanma tarihi dolar, hava durumu ve maaş günleri talebi değiştirir. Mahallenin 380 sakini de onlara nasıl davrandığını hatırlar.
 
-> **Durum:** Erken prototip (v0.1). Baştan sona oynanabilir, ama Steam sürümü için denge ve içerik çalışması sürüyor. Oyunun dili şimdilik İngilizce; Türkçe çeviri yol haritasında.
+> **Durum:** Erken prototip (v0.2). Baştan sona oynanabilir, ama Steam sürümü için denge ve içerik çalışması sürüyor. Oyunun dili şimdilik İngilizce; Türkçe çeviri yol haritasında.
 
 ### İndir ve oyna
 
@@ -237,7 +237,7 @@ You take over a small corner store, and the day-to-day work is yours:
 
 Time matters too. Days, weeks and seasons pass, prices inflate, food expires, and weather and paydays change demand. The neighbourhood's 380 residents remember how you treated them.
 
-> **Status:** early prototype (v0.1). It is playable end to end; balance and content work for a Steam release is ongoing. The game is in English; a Turkish translation is on the roadmap.
+> **Status:** early prototype (v0.2). It is playable end to end; balance and content work for a Steam release is ongoing. The game is in English; a Turkish translation is on the roadmap.
 
 ### Download and play
 
