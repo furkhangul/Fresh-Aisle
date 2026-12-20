@@ -202,8 +202,15 @@ func reset_new_game() -> void:
 	(store["checkout"] as CheckoutCounter).set_cashier(false)
 
 
+var main_toast: Callable = Callable()
+
+
 func _ready() -> void:
 	Clock.day_started.connect(func(_d: int) -> void:
 		var co: CheckoutCounter = store["checkout"]
-		if co.cashier:
-			Economy.spend(CheckoutCounter.CASHIER_WAGE, "wages"))
+		if co.cashier and not Economy.pay_cashier(CheckoutCounter.CASHIER_WAGE):
+			# Cannot afford the shift: the cashier does not work today.
+			co.set_cashier(false)
+			if main_toast.is_valid():
+				main_toast.call("Not enough cash for your cashier's wage today. They stayed home.")
+	)
