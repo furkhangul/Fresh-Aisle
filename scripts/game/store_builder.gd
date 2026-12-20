@@ -292,14 +292,25 @@ func _office() -> void:
 		tb.material_override = Mats.get_mat("counter")
 		bin.add_child(tb)
 	refs["trash"] = bin
-	# storage racks and pallet for deliveries
+	# storage racks and pallet for deliveries; StoreState fills rack levels when the pallet is full
+	refs["dock_racks"] = []
 	for i in 2:
 		var p := Vector3(2.0 + i * 2.1, 0, -8.7)
-		if _glb("res://assets/props/storage_rack.glb", p, 0.0, off) == null:
+		var levels: Array[float] = []
+		var rack := _glb("res://assets/props/storage_rack.glb", p, 0.0, off)
+		if rack == null:
 			for lv in 4:
 				_solid(Vector3(2.0, 0.04, 0.6), p + Vector3(0, 0.2 + lv * 0.6, 0), Mats.get_mat("steel_dark"), off, lv == 0)
+				levels.append(0.22 + lv * 0.6)
 			for sx in [-0.98, 0.98]:
 				_solid(Vector3(0.05, 2.2, 0.05), p + Vector3(sx, 1.1, 0.28), Mats.get_mat("steel_dark"), off, false)
+		else:
+			for lv in 8:
+				var e := rack.find_child("level_%d" % lv, true, false) as Node3D
+				if e == null:
+					break
+				levels.append(e.position.y)
+		refs["dock_racks"].append({"pos": p, "levels": levels})
 	if _glb("res://assets/props/pallet.glb", refs.get("dock", Vector3(1.4, 0, -7.4)), 0.0, off) == null:
 		_solid(Vector3(1.2, 0.14, 1.0), Vector3(1.4, 0.07, -7.4), Mats.get_mat("wood"), off, false)
 
