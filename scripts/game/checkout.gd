@@ -7,13 +7,33 @@ signal till_mode_changed(active: bool)
 signal payment_requested(total: int, pays_cash: bool, given: int)
 signal scanned(product_id: String, price: int, running_total: int)
 
-const BELT_Y := 0.92
+## Belt surface height when the counter GLB is missing (fallback belt box top).
+const BELT_Y_FALLBACK := 0.915
 const ITEM_LAYER := 4
+## Items that fit on the belt at once (two rows of six); the rest follow as slots free up.
+const BELT_SLOTS := 12
+## Queue spots inside the store (local space, customer side +Z). The line runs west from the
+## unload point, then folds back and forth in front of the counter so it never reaches the wall.
+const QUEUE_SPOTS := [
+	Vector3(-1.45, 0, 0.95), Vector3(-2.25, 0, 0.95), Vector3(-3.05, 0, 0.95), Vector3(-3.85, 0, 0.95),
+	Vector3(-3.85, 0, 0.15), Vector3(-3.05, 0, 0.15), Vector3(-2.25, 0, 0.15),
+	Vector3(-2.25, 0, -0.65), Vector3(-3.05, 0, -0.65), Vector3(-3.85, 0, -0.65),
+]
+## Sales-floor interior (global x/z) that queue spots are clamped to.
+const FLOOR_RECT := Rect2(-5.6, -4.4, 11.2, 9.0)
+
+## Belt surface (local): derived from the GLB "belt" node when present.
+var belt_y := BELT_Y_FALLBACK
+var belt_rect := Rect2(-1.3, -0.13, 1.5, 0.5)   # x/z extent of the belt (local)
+var _scanner_pos := Vector3(0.38, 1.0, 0.1)
 
 var queue: Array = []          # Customer nodes, [0] is being served
 var till_active := false
 var player: Player = null
 var _belt_items: Array[StaticBody3D] = []
+var _belt_pending: Array = []   # basket items still in the basket (belt full)
+var _sweeping := false
+var _last_sweep := Vector2.INF
 var _total := 0
 var _serving: Node = null
 var _paying := false
@@ -39,8 +59,11 @@ func build() -> CheckoutCounter:
 	cs.position.y = 0.45
 	body.add_child(cs)
 	add_child(body)
-	if ResourceLoader.exists(glb):
-		add_child((load(glb) as PackedScene).instantiate())
+	var has_glb := ResourceLoader.exists(glb)
+	if has_glb:
+		var model := (load(glb) as PackedScene).instantiate() as Node3D
+		add_child(model)
+		_fit_to_model(model)
 	else:
 		_box(Vector3(2.6, 0.86, 0.9), Vector3(0, 0.43, 0), Mats.get_mat("counter"))
 		_box(Vector3(2.62, 0.04, 0.92), Vector3(0, 0.88, 0), Mats.get_mat("counter_top"))
@@ -52,21 +75,26 @@ func build() -> CheckoutCounter:
 		_box(Vector3(0.38, 0.28, 0.04), Vector3(0.7, 1.22, -0.28), Mats.get_mat("plastic_black"))
 		_box(Vector3(0.12, 0.05, 0.18), Vector3(0.25, 0.93, -0.3), Mats.get_mat("plastic_black"))
 		_box(Vector3(0.55, 0.1, 0.55), Vector3(1.05, 0.93, 0.05), Mats.get_mat("steel_white"))
-	# pole-mounted two-sided price display (cashier side and customer side)
-	_box(Vector3(0.03, 0.36, 0.03), Vector3(0.7, 1.06, -0.28), Mats.get_mat("plastic_black"))
-	_box(Vector3(0.44, 0.24, 0.04), Vector3(0.7, 1.26, -0.28), Mats.get_mat("plastic_black"))
+	# Two-sided price display. The GLB already has a register mast, so the panel sits on it;
+	# only the fallback counter gets its own pole.
+	var disp_pos := Vector3(0.7, 1.26, -0.28)
+	if has_glb:
+		disp_pos = Vector3(0.44, 1.13, -0.26)
+	else:
+		_box(Vector3(0.03, 0.36, 0.03), Vector3(0.7, 1.06, -0.28), Mats.get_mat("plastic_black"))
+	_box(Vector3(0.44, 0.24, 0.04), disp_pos, Mats.get_mat("plastic_black"))
 	display = Label3D.new()
 	display.text = "WELCOME"
 	display.font_size = 40
 	display.pixel_size = 0.001
 	display.modulate = Color(0.5, 1.0, 0.7)
-	display.position = Vector3(0.7, 1.26, -0.305)
+	display.position = disp_pos + Vector3(0, 0, -0.025)
 	display.rotation.y = PI
 	display.double_sided = false
 	add_child(display)
 	var cust_disp := display.duplicate() as Label3D
 	cust_disp.rotation.y = 0
-	cust_disp.position = Vector3(0.7, 1.26, -0.255)
+	cust_disp.position = disp_pos + Vector3(0, 0, 0.025)
 	cust_disp.name = "CustomerDisplay"
 	add_child(cust_disp)
 	station = Interactable.new().setup("till", "Work the till", Vector3(0.9, 1.6, 0.6))
@@ -75,6 +103,27 @@ func build() -> CheckoutCounter:
 	station.used.connect(_on_station_used)
 	add_child(station)
 	return self
+
+
+## Read belt height/extent and scanner position from the imported counter.
+func _fit_to_model(model: Node3D) -> void:
+	var belt := model.find_child("belt", true, false) as MeshInstance3D
+	if belt:
+		var a := _local_xform(belt) * belt.get_aabb()
+		belt_y = a.end.y
+		belt_rect = Rect2(a.position.x, a.position.z, a.size.x, a.size.z)
+	var sc := model.find_child("scanner", true, false) as Node3D
+	if sc:
+		_scanner_pos = _local_xform(sc).origin + Vector3(0, 0.1, 0)
+
+
+func _local_xform(n: Node3D) -> Transform3D:
+	var t := Transform3D.IDENTITY
+	var c: Node = n
+	while c != null and c != self:
+		t = (c as Node3D).transform * t
+		c = c.get_parent()
+	return t
 
 
 func _scanner_mat() -> StandardMaterial3D:
@@ -98,8 +147,17 @@ func _box(s: Vector3, p: Vector3, m: Material) -> MeshInstance3D:
 
 
 # ---------- Queue geometry ----------
+## Standing spot for the i-th waiting customer (behind the one unloading). Spots past the end
+## of the line are not used: those customers wait where they are (see queue_capacity()).
 func queue_point(i: int) -> Vector3:
-	return to_global(Vector3(-1.45 - i * 0.8, 0, 0.95))
+	var p := to_global(QUEUE_SPOTS[clampi(i, 0, QUEUE_SPOTS.size() - 1)])
+	p.x = clampf(p.x, FLOOR_RECT.position.x, FLOOR_RECT.end.x)
+	p.z = clampf(p.z, FLOOR_RECT.position.y, FLOOR_RECT.end.y)
+	return p
+
+
+func queue_capacity() -> int:
+	return QUEUE_SPOTS.size()
 
 
 func unload_point() -> Vector3:
@@ -147,27 +205,51 @@ func start_unload(c: Node, basket: Array) -> void:
 	_serving = c
 	_total = 0
 	_paying = false
+	_belt_pending.clear()
 	for i in basket.size():
-		var it: Dictionary = basket[i]
-		var body := StaticBody3D.new()
-		body.collision_layer = ITEM_LAYER
-		body.set_meta("item", it)
-		var mi := ProductVisuals.make_instance(it["product_id"])
-		body.add_child(mi)
-		var sz := ProductVisuals.size_of(it["product_id"])
-		var col := CollisionShape3D.new()
-		var bx := BoxShape3D.new()
-		bx.size = sz.max(Vector3(0.07, 0.07, 0.07))
-		col.shape = bx
-		col.position.y = sz.y * 0.5
-		body.add_child(col)
-		add_child(body)
-		var x := -1.2 + fmod(i * 0.2, 1.2)
-		var z := 0.0 if (i / 6) % 2 == 0 else 0.22  # two rows on the belt
-		body.position = Vector3(x, BELT_Y, z)
-		body.rotation.y = randf_range(-0.4, 0.4)
-		_belt_items.append(body)
+		if i < BELT_SLOTS:
+			_put_on_belt(basket[i], i)
+		else:
+			_belt_pending.append(basket[i])
 	_set_display("%d ITEMS" % basket.size())
+
+
+## Local position of belt slot i: two rows of six, the scanner end first.
+@warning_ignore("integer_division")
+func belt_slot_pos(i: int) -> Vector3:
+	var per_row := BELT_SLOTS / 2
+	var col := i % per_row
+	var row := (i / per_row) % 2
+	var step := (belt_rect.size.x - 0.2) / per_row
+	var x := belt_rect.position.x + 0.1 + step * (col + 0.5)
+	var z := belt_rect.position.y + belt_rect.size.y * (0.3 if row == 0 else 0.72)
+	return Vector3(x, belt_y, z)
+
+
+func _put_on_belt(it: Dictionary, slot: int) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.collision_layer = ITEM_LAYER
+	body.set_meta("item", it)
+	body.set_meta("slot", slot)
+	var mi := ProductVisuals.make_instance(it["product_id"])
+	body.add_child(mi)
+	var sz := ProductVisuals.size_of(it["product_id"])
+	var col := CollisionShape3D.new()
+	var bx := BoxShape3D.new()
+	bx.size = sz.max(Vector3(0.07, 0.07, 0.07))
+	col.shape = bx
+	col.position.y = sz.y * 0.5
+	body.add_child(col)
+	add_child(body)
+	body.position = belt_slot_pos(slot)
+	body.rotation.y = randf_range(-0.4, 0.4)
+	_belt_items.append(body)
+	return body
+
+
+## Number of items still to scan (on the belt plus those waiting in the basket).
+func items_left() -> int:
+	return _belt_items.size() + _belt_pending.size()
 
 
 func is_serving(c: Node) -> bool:
@@ -241,28 +323,68 @@ func _unhandled_input(event: InputEvent) -> void:
 		exit_till()
 		get_viewport().set_input_as_handled()
 		return
-	if _paying:
+	var mb := event as InputEventMouseButton
+	if mb and mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed:
+		_sweeping = false
 		return
-	if event is InputEventMouseButton and (event as InputEventMouseButton).pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
-		var cam := get_viewport().get_camera_3d()
-		var mp := (event as InputEventMouseButton).position
-		var from := cam.project_ray_origin(mp)
-		var to := from + cam.project_ray_normal(mp) * 4.0
-		var q := PhysicsRayQueryParameters3D.create(from, to, ITEM_LAYER)
-		var hit := get_world_3d().direct_space_state.intersect_ray(q)
-		if hit and hit["collider"] in _belt_items:
-			_scan(hit["collider"])
+	if _paying:
+		_sweeping = false
+		return
+	if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+		# Click scans one item; keeping the button held sweeps (see motion below).
+		_sweeping = true
+		_last_sweep = mb.position
+		if _scan_at(mb.position):
 			get_viewport().set_input_as_handled()
+		return
+	var mm := event as InputEventMouseMotion
+	if mm and _sweeping:
+		if not (mm.button_mask & MOUSE_BUTTON_MASK_LEFT):
+			_sweeping = false
+			return
+		# Sample the whole drag segment so a fast sweep does not skip items.
+		var from := _last_sweep if _last_sweep != Vector2.INF else mm.position
+		var steps := maxi(1, ceili(from.distance_to(mm.position) / 6.0))
+		var any := false
+		for k in range(1, steps + 1):
+			any = _scan_at(from.lerp(mm.position, float(k) / steps)) or any
+			if _paying:
+				break
+		_last_sweep = mm.position
+		if any:
+			get_viewport().set_input_as_handled()
+
+
+## Scan the belt item under a screen point, if any.
+func _scan_at(mp: Vector2) -> bool:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return false
+	var from := cam.project_ray_origin(mp)
+	var to := from + cam.project_ray_normal(mp) * 4.0
+	var q := PhysicsRayQueryParameters3D.create(from, to, ITEM_LAYER)
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	if hit and hit["collider"] in _belt_items:
+		_scan(hit["collider"])
+		return true
+	return false
 
 
 func _scan(body: StaticBody3D) -> void:
 	var it: Dictionary = body.get_meta("item")
 	_belt_items.erase(body)
+	body.collision_layer = 0   # already scanned: a sweep must not hit it again mid-tween
 	_total += int(it["price"])
-	Sfx.play("scanner_beep", to_global(Vector3(0.38, 1.0, 0.1)), -3.0, 0.0)
+	Sfx.play("scanner_beep", to_global(_scanner_pos), -3.0, 0.0)
 	var tw := create_tween()
-	tw.tween_property(body, "position", Vector3(1.0 + randf_range(-0.12, 0.12), BELT_Y + 0.05, randf_range(-0.1, 0.2)), 0.25)
+	tw.tween_property(body, "position", Vector3(1.0 + randf_range(-0.12, 0.12), belt_y + 0.05, randf_range(-0.1, 0.2)), 0.25)
 	tw.tween_callback(body.queue_free)
+	# Belt overflow: the next basket item goes onto the slot that just freed.
+	if not _belt_pending.is_empty():
+		var nb := _put_on_belt(_belt_pending.pop_front(), int(body.get_meta("slot", 0)))
+		var end := nb.position
+		nb.position = end + Vector3(-0.12, 0.06, 0)
+		create_tween().tween_property(nb, "position", end, 0.2)
 	scanned.emit(it["product_id"], int(it["price"]), _total)
 	_set_display("%s\n%s" % [ProductVisuals.product(it["product_id"]).get("name", "").substr(0, 16), Money.fmt(_total)])
 	if _belt_items.is_empty() and _serving != null:
@@ -313,6 +435,7 @@ func _clear_belt() -> void:
 	for b in _belt_items:
 		b.queue_free()
 	_belt_items.clear()
+	_belt_pending.clear()
 
 
 func _set_display(t: String) -> void:
@@ -341,7 +464,7 @@ func enter_till() -> void:
 	player.velocity = Vector3.ZERO
 	# Look at the middle of the belt so every item is on screen.
 	var eye := player.global_position + Vector3(0, player.camera.position.y, 0)
-	var aim := to_global(Vector3(-0.55, BELT_Y, 0.15)) - eye
+	var aim := to_global(Vector3(belt_rect.get_center().x, belt_y, belt_rect.get_center().y)) - eye
 	player.rotation.y = atan2(-aim.x, -aim.z)
 	player.camera.rotation.x = atan2(aim.y, Vector2(aim.x, aim.z).length())
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -357,6 +480,7 @@ func exit_till() -> void:
 	if not till_active:
 		return
 	till_active = false
+	_sweeping = false
 	if player:
 		player.input_enabled = true
 		player.camera.rotation.x = 0.0
