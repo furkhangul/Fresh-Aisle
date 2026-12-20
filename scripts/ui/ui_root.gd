@@ -39,14 +39,29 @@ func bind_player(p: Player) -> void:
 	p.message.connect(func(t: String) -> void: hud.toast(t, UIKit.GOLD, 3.0))
 
 
+## Language (or UI scale) changed: re-create the open windows and the main menu in the new language.
+func relocalize() -> void:
+	var again: Array[Callable] = []
+	for w in _stack:
+		if w.has_meta("reopen"):
+			again.append(w.get_meta("reopen"))
+	close_all()
+	if in_menu:
+		show_main_menu()
+	for c in again:
+		c.call()
+
+
 func is_modal_open() -> bool:
 	return not _stack.is_empty()
 
 
 # ---------------- modal stack ----------------
-func push(w: Control, pause_clock := false) -> void:
+func push(w: Control, pause_clock := false, reopen := Callable()) -> void:
 	w.theme = UIKit.theme()
 	w.set_meta("pause_clock", pause_clock)
+	if reopen.is_valid():
+		w.set_meta("reopen", reopen)
 	add_child(w)
 	_stack.append(w)
 	_apply()
@@ -157,25 +172,31 @@ func open_payment(co: CheckoutCounter, total: int, pays_cash: bool, given: int) 
 
 func open_price_editor(pid: String) -> void:
 	var prod := Catalog.get_product(pid)
-	var w := UIKit.window("Price label · %s" % prod.get("name", pid), Vector2(520, 0), func() -> void: pop())
+	var w := UIKit.window(tr("Price label · %s") % tr(str(prod.get("name", pid))), Vector2(560, 0), func() -> void: pop())
 	var body: VBoxContainer = w["body"]
 	var cost := Market.unit_cost(pid)
 	var ref := Market.reference_price(pid)
 	var price := [Inventory.get_price(pid)]
-	var info := UIKit.label("", 17, UIKit.MUTED)
-	var big := UIKit.label("", 54, UIKit.GREEN_D, true)
+	var big := UIKit.label("", UIKit.T_DISPLAY, UIKit.GREEN_D, true)
 	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var tiles := UIKit.hbox(UIKit.S2)
+	var t_cost := UIKit.stat(tr("Unit cost"), Money.fmt(cost))
+	var t_ref := UIKit.stat(tr("Market price"), Money.fmt(ref))
+	var t_margin := UIKit.stat(tr("Margin"), "")
+	var t_vs := UIKit.stat(tr("vs market"), "")
+	for t: Control in [t_cost, t_ref, t_margin, t_vs]:
+		tiles.add_child(t)
 	var edit := LineEdit.new()
-	edit.placeholder_text = "Type a price, e.g. 2.49"
+	edit.placeholder_text = tr("Type a price, e.g. 2.49")
 	edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var err := UIKit.label("", 15, UIKit.RED)
+	var err := UIKit.wrapl(UIKit.label("", UIKit.T_CAPTION + 1, UIKit.RED))
 	err.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	err.visible = false
-	var apply := UIKit.button("Print label  ✓", func() -> void:
+	var apply := UIKit.button(tr("Print label  ✓"), func() -> void:
 		Inventory.set_price(pid, price[0])
 		Sfx.play("price_gun", Vector3.INF, -4.0, 0.0)
 		pop())
-	apply.custom_minimum_size.y = 46
+	apply.custom_minimum_size.y = 48
 	var set_error := func(msg: String) -> void:
 		err.text = msg
 		err.visible = msg != ""
@@ -185,30 +206,34 @@ func open_price_editor(pid: String) -> void:
 		big.text = Money.fmt(price[0])
 		var margin: float = (price[0] - cost) * 100.0 / maxf(1.0, float(price[0]))
 		var vs: float = price[0] * 100.0 / maxf(1.0, float(ref)) - 100.0
-		info.text = "Unit cost %s   ·   Market price %s\nMargin %.0f%%   ·   %s%.0f%% vs market" % [
-			Money.fmt(cost), Money.fmt(ref), margin, "+" if vs >= 0 else "", vs]
-		info.add_theme_color_override("font_color", UIKit.RED if vs > 25.0 or price[0] < cost else UIKit.MUTED)
+		var bad: bool = vs > 25.0 or price[0] < cost
+		_set_stat(t_margin, "%.0f%%" % margin, UIKit.RED if margin < 0 else UIKit.GREEN_D)
+		_set_stat(t_vs, "%s%.0f%%" % ["+" if vs >= 0 else "", vs], UIKit.RED if bad else UIKit.INK)
 	refresh.call()
-	body.add_child(big)
-	body.add_child(info)
-	var row := UIKit.hbox(8)
+	var head_card := UIKit.card(UIKit.S4)
+	var hv := UIKit.vbox(UIKit.S2)
+	head_card.add_child(hv)
+	hv.add_child(big)
+	hv.add_child(tiles)
+	body.add_child(head_card)
+	var row := UIKit.hbox(UIKit.S2)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	for d in [-100, -10, 10, 100]:
 		row.add_child(UIKit.button(("+" if d > 0 else "−") + Money.fmt(absi(d)), func() -> void:
 			price[0] = maxi(1, price[0] + d)
-			refresh.call(), 90))
+			refresh.call(), 90, "secondary"))
 	body.add_child(row)
-	var row2 := UIKit.hbox(8)
+	var row2 := UIKit.hbox(UIKit.S2)
 	row2.alignment = BoxContainer.ALIGNMENT_CENTER
-	row2.add_child(UIKit.button("Market price", func() -> void:
-		price[0] = ref
-		refresh.call()))
-	row2.add_child(UIKit.button("End in .99", func() -> void:
-		price[0] = UIRoot.nearest_99(price[0])
-		refresh.call()))
-	row2.add_child(UIKit.button("Cost + 30%", func() -> void:
-		price[0] = int(round(cost * 1.3))
-		refresh.call()))
+	for pr: Array in [[tr("Market price"), func() -> void: price[0] = ref],
+			[tr("End in .99"), func() -> void: price[0] = UIRoot.nearest_99(price[0])],
+			[tr("Cost + 30%"), func() -> void: price[0] = int(round(cost * 1.3))]]:
+		var act: Callable = pr[1]
+		var b := UIKit.button(pr[0], func() -> void:
+			act.call()
+			refresh.call(), 150, "secondary")
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row2.add_child(b)
 	body.add_child(row2)
 	# Typed prices go through Money.parse_checked: an unclear amount is never printed.
 	edit.text_changed.connect(func(t: String) -> void:
@@ -217,9 +242,9 @@ func open_price_editor(pid: String) -> void:
 			return
 		var r := Money.parse_checked(t)
 		if not bool(r.get("ok", false)):
-			set_error.call(str(r.get("error", "That is not a price.")))
+			set_error.call(tr(str(r.get("error", "That is not a price."))))
 		elif int(r.get("cents", 0)) <= 0:
-			set_error.call("A price must be more than $0.00.")
+			set_error.call(tr("A price must be more than $0.00."))
 		else:
 			price[0] = int(r["cents"])
 			refresh.call())
@@ -233,112 +258,169 @@ func open_price_editor(pid: String) -> void:
 	price_editor_opened.emit(pid)
 
 
+## Sets the value text/colour of a tile made by UIKit.stat().
+func _set_stat(tile: Control, text: String, col: Color) -> void:
+	var v := tile.get_child(0) as VBoxContainer
+	var val := v.get_child(1) as Label
+	val.text = text
+	val.add_theme_color_override("font_color", col)
+
+
 ## The x.99 price closest to `cents` (never more than 50¢ away; ties go up): 1.49 → 1.99, 1.20 → 0.99.
 static func nearest_99(cents: int) -> int:
 	return maxi(1, (cents + 51) / 100) * 100 - 1
 
 
 func open_pause() -> void:
-	var w := UIKit.window("Paused", Vector2(440, 0), func() -> void: pop())
+	var w := UIKit.window(tr("Paused"), Vector2(460, 0), func() -> void: pop())
 	var body: VBoxContainer = w["body"]
-	body.add_child(UIKit.button("Resume", func() -> void: pop()))
-	body.add_child(UIKit.button("Save game  [F5]", func() -> void:
+	body.add_child(UIKit.button(tr("Resume"), func() -> void: pop()))
+	body.add_child(UIKit.button(tr("Save game  [F5]"), func() -> void:
 		_save()
-		pop()))
-	body.add_child(UIKit.button("Settings", func() -> void: open_settings()))
-	body.add_child(UIKit.button("Save & quit to main menu", func() -> void:
+		pop(), 0, "secondary"))
+	body.add_child(UIKit.button(tr("Settings"), func() -> void: open_settings(), 0, "secondary"))
+	body.add_child(UIKit.button(tr("Save & quit to main menu"), func() -> void:
 		_save()
 		close_all()
-		quit_to_menu_requested.emit()))
-	body.add_child(UIKit.button("Save & quit to desktop", func() -> void:
+		quit_to_menu_requested.emit(), 0, "secondary"))
+	body.add_child(UIKit.button(tr("Save & quit to desktop"), func() -> void:
 		_save()
-		get_tree().quit()))
-	push(w["root"], true)
+		get_tree().quit(), 0, "danger"))
+	push(w["root"], true, open_pause)
 
 
 func _save() -> void:
 	if SaveGame.save_game(UIRoot.slot):
-		hud.toast("Game saved.", UIKit.GREEN, 2.0)
+		hud.toast(tr("Game saved."), UIKit.GREEN, 2.0)
 	else:
-		hud.toast("Could not save the game!", UIKit.RED, 4.0)
+		hud.toast(tr("Could not save the game!"), UIKit.RED, 4.0)
 
 
 func open_settings() -> void:
-	var w := UIKit.window("Settings", Vector2(620, 0), func() -> void: pop())
+	var w := UIKit.window(tr("Settings"), Vector2(720, 0), func() -> void: pop())
 	# Saved however the window closes: the button, Esc, or close_all().
 	(w["root"] as Control).tree_exiting.connect(Settings.save)
-	var body: VBoxContainer = w["body"]
-	var add_slider := func(title: String, lo: float, hi: float, step: float, value: float, cb: Callable) -> void:
-		var r := UIKit.hbox(12)
-		var l := UIKit.label(title, 18)
-		l.custom_minimum_size.x = 230
+	var outer: VBoxContainer = w["body"]
+	var col := UIKit.vbox(UIKit.S3)
+	outer.add_child(UIKit.scroll(col, mini(640, int(UIKit.view_size().y) - 200)))
+	var section := func(title: String) -> VBoxContainer:
+		var c := UIKit.card(UIKit.S3 + 2)
+		var v := UIKit.vbox(UIKit.S2 + 2)
+		c.add_child(v)
+		v.add_child(UIKit.heading(title, UIKit.T_BODY + 1))
+		col.add_child(c)
+		return v
+	var add_slider := func(into: VBoxContainer, title: String, lo: float, hi: float, step: float, value: float, cb: Callable, fmt: Callable, live := true) -> void:
+		var r := UIKit.hbox(UIKit.S3)
+		var l := UIKit.wrapl(UIKit.label(title, UIKit.T_BODY), 150)
+		l.size_flags_stretch_ratio = 0.9
 		r.add_child(l)
-		var val := UIKit.label("", 17, UIKit.GREEN_D, true)
-		val.custom_minimum_size.x = 64
+		var val := UIKit.label(fmt.call(value), UIKit.T_BODY - 1, UIKit.GREEN_D, true)
+		val.custom_minimum_size.x = 70
 		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		var show := func(v: float) -> void:
-			val.text = ("%d%%" % roundi(v * 100.0)) if hi <= 1.0 else (str(roundi(v)) if step >= 1.0 else "%.2f" % v)
-		show.call(value)
 		var s := HSlider.new()
 		s.min_value = lo
 		s.max_value = hi
 		s.step = step
 		s.value = value
 		s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		s.custom_minimum_size.x = 260
-		s.value_changed.connect(cb)
-		s.value_changed.connect(show)
+		s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		s.custom_minimum_size = Vector2(200, 24)
+		var drag := [false]
+		s.value_changed.connect(func(v: float) -> void:
+			val.text = fmt.call(v)
+			if live or not drag[0]:
+				cb.call(v))
+		if not live:
+			s.drag_started.connect(func() -> void: drag[0] = true)
+			s.drag_ended.connect(func(_c: bool) -> void:
+				drag[0] = false
+				cb.call(s.value))
 		r.add_child(s)
 		r.add_child(val)
-		body.add_child(r)
-	add_slider.call("Master volume", 0.0, 1.0, 0.05, Settings.get_v("master", 0.9), func(v: float) -> void: Settings.set_v("master", v))
-	add_slider.call("Music & radio", 0.0, 1.0, 0.05, Settings.get_v("music", 0.6), func(v: float) -> void: Settings.set_v("music", v))
-	add_slider.call("Sound effects", 0.0, 1.0, 0.05, Settings.get_v("sfx", 0.9), func(v: float) -> void: Settings.set_v("sfx", v))
-	add_slider.call("Mouse sensitivity", 0.4, 3.0, 0.1, Settings.get_v("mouse", 1.0), func(v: float) -> void: Settings.set_v("mouse", v))
-	add_slider.call("Field of view", 60.0, 95.0, 1.0, Settings.get_v("fov", 72.0), func(v: float) -> void: Settings.set_v("fov", v))
-	add_slider.call("Game speed (sec / min)", 0.5, 2.0, 0.25, Settings.get_v("speed", 1.0), func(v: float) -> void: Settings.set_v("speed", v))
+		into.add_child(r)
+	var pct := func(v: float) -> String: return "%d%%" % roundi(v * 100.0)
+	var whole := func(v: float) -> String: return str(roundi(v))
+	var dec := func(v: float) -> String: return "%.2f" % v
+	# Language
+	var lang := section.call(tr("Language")) as VBoxContainer
+	var lp := OptionButton.new()
+	var cur := Settings.language()
+	for i in Settings.LANGUAGES.size():
+		lp.add_item(Settings.LANGUAGES[i][1])
+		if Settings.LANGUAGES[i][0] == cur:
+			lp.selected = i
+	lp.item_selected.connect(func(i: int) -> void:
+		Settings.set_v("lang", Settings.LANGUAGES[i][0])
+		_relocalize_later.call_deferred())
+	lang.add_child(lp)
+	# Interface
+	var ifc := section.call(tr("Interface")) as VBoxContainer
+	add_slider.call(ifc, tr("UI scale"), Settings.UI_SCALE_MIN, Settings.UI_SCALE_MAX, 0.05, Settings.ui_scale(),
+		func(v: float) -> void:
+			Settings.set_v("ui_scale", v)
+			_relocalize_later.call_deferred(), pct, false)
+	var sub := CheckBox.new()
+	sub.text = tr("Speech-bubble subtitles")
+	sub.button_pressed = Settings.subtitles()
+	sub.toggled.connect(func(on: bool) -> void: Settings.set_v("subtitles", on))
+	ifc.add_child(sub)
+	# Sound
+	var snd := section.call(tr("Sound")) as VBoxContainer
+	add_slider.call(snd, tr("Master volume"), 0.0, 1.0, 0.05, Settings.get_v("master", 0.9), func(v: float) -> void: Settings.set_v("master", v), pct)
+	add_slider.call(snd, tr("Music & radio"), 0.0, 1.0, 0.05, Settings.get_v("music", 0.6), func(v: float) -> void: Settings.set_v("music", v), pct)
+	add_slider.call(snd, tr("Sound effects"), 0.0, 1.0, 0.05, Settings.get_v("sfx", 0.9), func(v: float) -> void: Settings.set_v("sfx", v), pct)
+	# Game
+	var gm := section.call(tr("Game")) as VBoxContainer
+	add_slider.call(gm, tr("Mouse sensitivity"), 0.4, 3.0, 0.1, Settings.get_v("mouse", 1.0), func(v: float) -> void: Settings.set_v("mouse", v), dec)
+	add_slider.call(gm, tr("Field of view"), 60.0, 95.0, 1.0, Settings.get_v("fov", 72.0), func(v: float) -> void: Settings.set_v("fov", v), whole)
+	add_slider.call(gm, tr("Game speed (sec / min)"), 0.5, 2.0, 0.25, Settings.get_v("speed", 1.0), func(v: float) -> void: Settings.set_v("speed", v), dec)
+	# Graphics
+	var gfx := section.call(tr("Graphics")) as VBoxContainer
 	var fs := CheckBox.new()
-	fs.text = "Fullscreen"
+	fs.text = tr("Fullscreen")
 	fs.button_pressed = Settings.get_v("fullscreen", false)
 	fs.toggled.connect(func(on: bool) -> void: Settings.set_v("fullscreen", on))
-	body.add_child(fs)
+	gfx.add_child(fs)
 	var q := OptionButton.new()
-	for t in ["Graphics: Low", "Graphics: Medium", "Graphics: High"]:
+	for t in [tr("Graphics: Low"), tr("Graphics: Medium"), tr("Graphics: High")]:
 		q.add_item(t)
 	q.selected = int(Settings.get_v("quality", 2))
 	q.item_selected.connect(func(i: int) -> void: Settings.set_v("quality", i))
-	body.add_child(q)
-	push(w["root"], true)
+	gfx.add_child(q)
+	push(w["root"], true, open_settings)
+
+
+func _relocalize_later() -> void:
+	Settings.save()
+	relocalize()
 
 
 func open_day_report(r: Dictionary) -> void:
-	var w := UIKit.window("Day %d report" % int(r.get("day", 0)), Vector2(860, 0), func() -> void: pop())
+	var w := UIKit.window(tr("Day %d report") % int(r.get("day", 0)), Vector2(900, 0), func() -> void: pop())
 	var body: VBoxContainer = w["body"]
-	var cols := UIKit.hbox(40)
-	var make_grid := func(title: String) -> GridContainer:
-		var v := UIKit.vbox(6)
-		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		v.add_child(UIKit.label(title, 19, UIKit.GREEN_D, true))
-		var g := GridContainer.new()
-		g.columns = 2
-		g.add_theme_constant_override("h_separation", 24)
-		g.add_theme_constant_override("v_separation", 5)
-		g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		v.add_child(g)
-		cols.add_child(v)
-		return g
-	var grid: GridContainer = make_grid.call("Profit & loss")
-	var line := func(g: GridContainer, k: String, v: String, col: Color = UIKit.INK, strong := false) -> void:
-		g.add_child(UIKit.label(k, 17, UIKit.INK if strong else UIKit.MUTED, strong))
-		var vl := UIKit.label(v, 17, col, true)
-		vl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		vl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		g.add_child(vl)
-	line.call(grid, "Customers served", str(r.get("customers", 0)))
-	line.call(grid, "Items sold", str(r.get("items_sold", 0)))
-	line.call(grid, "Revenue", Money.fmt(int(r.get("revenue", 0))))
-	line.call(grid, "Cost of goods", UIKit.minus(int(r.get("cogs", 0))))
-	line.call(grid, "Gross profit", Money.fmt(int(r.get("gross_profit", 0))))
+	var net := int(r.get("net_profit", 0))
+	var rd := float(r.get("reputation_delta", 0.0))
+	var tiles := UIKit.hbox(UIKit.S2)
+	tiles.add_child(UIKit.stat(tr("Net profit"), UIKit.signed(net), UIKit.GREEN if net >= 0 else UIKit.RED))
+	tiles.add_child(UIKit.stat(tr("Revenue"), Money.fmt(int(r.get("revenue", 0)))))
+	tiles.add_child(UIKit.stat(tr("Customers served"), str(r.get("customers", 0))))
+	tiles.add_child(UIKit.stat(tr("Reputation"), "%s%.2f ★" % ["+" if rd >= 0 else "−", absf(rd)], UIKit.GREEN if rd >= 0 else UIKit.RED))
+	body.add_child(tiles)
+	var cols := UIKit.hbox(UIKit.S3)
+	var make_grid := func(title: String) -> VBoxContainer:
+		var c := UIKit.card(UIKit.S3 + 2)
+		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var v := UIKit.vbox(UIKit.S1 + 1)
+		c.add_child(v)
+		v.add_child(UIKit.heading(title, UIKit.T_BODY + 1))
+		cols.add_child(c)
+		return v
+	var grid: VBoxContainer = make_grid.call(tr("Profit & loss"))
+	grid.add_child(UIKit.kv(tr("Items sold"), str(r.get("items_sold", 0))))
+	grid.add_child(UIKit.kv(tr("Revenue"), Money.fmt(int(r.get("revenue", 0)))))
+	grid.add_child(UIKit.kv(tr("Cost of goods"), UIKit.minus(int(r.get("cogs", 0)))))
+	grid.add_child(UIKit.kv(tr("Gross profit"), Money.fmt(int(r.get("gross_profit", 0)))))
 	var expenses: Dictionary = r.get("expenses", {})
 	var stock_buys := 0
 	var bills := 0
@@ -349,50 +431,41 @@ func open_day_report(r: Dictionary) -> void:
 		else:
 			bills += c
 		if c != 0 and k != "stock":
-			line.call(grid, "  " + k.replace("_", " ").capitalize(), UIKit.minus(c))
+			grid.add_child(UIKit.kv("  " + UIStrings.ledger(k), UIKit.minus(c)))
 	if int(r.get("waste_cents", 0)) > 0:
-		line.call(grid, "Expired & wasted stock", UIKit.minus(int(r["waste_cents"])), UIKit.RED)
-	var net := int(r.get("net_profit", 0))
-	line.call(grid, "Net profit", UIKit.signed(net), UIKit.GREEN if net >= 0 else UIKit.RED, true)
-	var rd := float(r.get("reputation_delta", 0.0))
-	line.call(grid, "Reputation", "%s%.2f ★" % ["+" if rd >= 0 else "−", absf(rd)], UIKit.GREEN if rd >= 0 else UIKit.RED)
+		grid.add_child(UIKit.kv(tr("Expired & wasted stock"), UIKit.minus(int(r["waste_cents"])), UIKit.RED))
+	grid.add_child(UIKit.kv(tr("Net profit"), UIKit.signed(net), UIKit.GREEN if net >= 0 else UIKit.RED, true))
 	# Cash bridge: where the money went. Opening cash is derived so the bridge always adds up.
-	var cash := make_grid.call("Cash") as GridContainer
+	var cash: VBoxContainer = make_grid.call(tr("Cash"))
 	var revenue := int(r.get("revenue", 0))
 	var closing := int(r.get("cash_end", 0))
 	var opening := closing - revenue + stock_buys + bills
-	line.call(cash, "Opening cash", Money.fmt(opening))
-	line.call(cash, "+ Sales", UIKit.signed(revenue), UIKit.GREEN if revenue > 0 else UIKit.INK)
-	line.call(cash, "− Stock purchases", UIKit.minus(stock_buys))
-	line.call(cash, "− Wages & bills", UIKit.minus(bills))
-	line.call(cash, "Closing cash", Money.fmt(closing), UIKit.GREEN_D if closing >= 0 else UIKit.RED, true)
-	var lvl := UIKit.label(Objectives.level_text(), 15, UIKit.MUTED)
-	lvl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	lvl.custom_minimum_size.x = 300
-	cash.get_parent().add_child(lvl)
+	cash.add_child(UIKit.kv(tr("Opening cash"), Money.fmt(opening)))
+	cash.add_child(UIKit.kv(tr("+ Sales"), UIKit.signed(revenue), UIKit.GREEN if revenue > 0 else UIKit.INK))
+	cash.add_child(UIKit.kv(tr("− Stock purchases"), UIKit.minus(stock_buys)))
+	cash.add_child(UIKit.kv(tr("− Wages & bills"), UIKit.minus(bills)))
+	cash.add_child(UIKit.kv(tr("Closing cash"), Money.fmt(closing), UIKit.GREEN_D if closing >= 0 else UIKit.RED, true))
+	cash.add_child(UIKit.muted(Objectives.level_text()))
 	body.add_child(cols)
 	var lost: Dictionary = r.get("lost_sales", {})
 	var lost_txt := PackedStringArray()
-	var why := {"stockout": "out of stock", "price": "too expensive", "expired": "expired on shelf", "queue": "gave up waiting"}
 	for k: String in lost:
 		if int(lost[k]) > 0:
-			lost_txt.append("%d %s" % [int(lost[k]), why.get(k, k)])
+			lost_txt.append("%d %s" % [int(lost[k]), UIStrings.lost_reason(k)])
 	if not lost_txt.is_empty():
-		var ll := UIKit.label("Missed sales: " + ", ".join(lost_txt), 17, UIKit.RED)
-		ll.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		body.add_child(ll)
+		body.add_child(UIKit.wrapl(UIKit.label(tr("Missed sales: %s") % ", ".join(lost_txt), UIKit.T_BODY, UIKit.RED)))
 	var top: Array = r.get("top_products", [])
 	if not top.is_empty():
 		var names := PackedStringArray()
 		for i in mini(5, top.size()):
 			var t: Dictionary = top[i]
-			names.append("%s ×%d" % [Catalog.get_product(str(t.get("id", ""))).get("name", t.get("id", "")), int(t.get("qty", 0))])
-		var tl := UIKit.label("Best sellers: " + ", ".join(names), 17, UIKit.GREEN_D)
-		tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		body.add_child(tl)
-	body.add_child(UIKit.button("Start the next day  →", func() -> void:
+			names.append("%s ×%d" % [tr(str(Catalog.get_product(str(t.get("id", ""))).get("name", t.get("id", "")))), int(t.get("qty", 0))])
+		body.add_child(UIKit.wrapl(UIKit.label(tr("Best sellers: %s") % ", ".join(names), UIKit.T_BODY, UIKit.GREEN_D)))
+	var go := UIKit.button(tr("Start the next day  →"), func() -> void:
 		pop()
-		SaveGame.save_game(UIRoot.slot)))
+		SaveGame.save_game(UIRoot.slot))
+	go.custom_minimum_size.y = 48
+	body.add_child(go)
 	Sfx.play("receipt_print", Vector3.INF, -8.0, 0.0)
 	push(w["root"], true)
 
@@ -411,27 +484,27 @@ func show_main_menu() -> void:
 	var bg_path := "res://assets/art/menu/menu_bg.png"
 	var painted := ResourceLoader.exists(bg_path)   # the painting carries the store's fascia logo
 	if painted:
-		var tr := TextureRect.new()
-		tr.texture = load(bg_path)
-		tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		_menu.add_child(tr)
+		var bg := TextureRect.new()
+		bg.texture = load(bg_path)
+		bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		_menu.add_child(bg)
 	var shade := ColorRect.new()
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.color = Color(0.03, 0.06, 0.05, 0.25)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_menu.add_child(shade)
 	var card := PanelContainer.new()
-	var csb := UIKit.dark_pill(0.5, 18)
-	csb.set_content_margin_all(26)
+	var csb := UIKit.dark_pill(0.55, 20)
+	csb.set_content_margin_all(UIKit.S5 + 4)
 	card.add_theme_stylebox_override("panel", csb)
 	card.anchor_top = 0.5
 	card.anchor_bottom = 0.5
 	card.offset_left = 96
-	card.offset_top = -230
+	card.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_menu.add_child(card)
-	var col := UIKit.vbox(14)
+	var col := UIKit.vbox(UIKit.S3 + 2)
 	col.custom_minimum_size.x = 380
 	card.add_child(col)
 	var logo_path := "res://assets/art/logo/fresh_aisle_logo.png"
@@ -449,56 +522,65 @@ func show_main_menu() -> void:
 		t.add_theme_constant_override("outline_size", 14)
 		t.add_theme_color_override("font_outline_color", UIKit.GREEN_D)
 		col.add_child(t)
-	var sub := UIKit.label("Run the corner supermarket. Every day, every season.", 20, Color.WHITE)
+	var sub := UIKit.wrapl(UIKit.label(tr("Run the corner supermarket. Every day, every season."), UIKit.T_LEAD, Color.WHITE), 380)
 	sub.add_theme_constant_override("outline_size", 5)
 	sub.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
 	col.add_child(sub)
 	col.add_child(Control.new())
 	if SaveGame.has_save(UIRoot.slot):
-		col.add_child(_menu_btn("Continue", func() -> void: continue_requested.emit()))
-	col.add_child(_menu_btn("New store", func() -> void:
+		col.add_child(_menu_btn(tr("Continue"), func() -> void: continue_requested.emit()))
+	col.add_child(_menu_btn(tr("New store"), func() -> void:
 		if SaveGame.has_save(UIRoot.slot):
-			_confirm("Start over? Your current store will be replaced when you next save.", func() -> void: new_game_requested.emit())
+			_confirm(tr("Start over? Your current store will be replaced when you next save."), func() -> void: new_game_requested.emit())
 		else:
-			new_game_requested.emit()))
-	col.add_child(_menu_btn("Settings", func() -> void: open_settings()))
-	col.add_child(_menu_btn("Credits", func() -> void: _open_credits()))
-	col.add_child(_menu_btn("Quit", func() -> void: get_tree().quit()))
-	var ver := UIKit.label("v0.1 · Early prototype", 14, Color(1, 1, 1, 0.6))
+			new_game_requested.emit(), true))
+	col.add_child(_menu_btn(tr("Settings"), func() -> void: open_settings(), true))
+	col.add_child(_menu_btn(tr("Credits"), func() -> void: _open_credits(), true))
+	col.add_child(_menu_btn(tr("Quit"), func() -> void: get_tree().quit(), true))
+	var ver := UIKit.label(tr("v0.2.0 · Early prototype"), UIKit.T_CAPTION, Color(1, 1, 1, 0.6))
 	ver.anchor_top = 1.0
 	ver.anchor_bottom = 1.0
 	ver.anchor_left = 1.0
 	ver.anchor_right = 1.0
-	ver.offset_left = -220
+	ver.offset_left = -300
 	ver.offset_top = -36
+	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	ver.offset_right = -20
 	_menu.add_child(ver)
 	_apply()
 	Sfx.ambience("menu_theme", -8.0)
+	if _menu.get_child_count() > 0:
+		_focus_first(col)
 
 
-func _menu_btn(t: String, cb: Callable) -> Button:
-	var b := UIKit.button(t, cb)
+func _focus_first(n: Node) -> void:
+	for c in n.get_children():
+		if c is Button and not c.disabled:
+			(c as Button).grab_focus.call_deferred()
+			return
+
+
+func _menu_btn(t: String, cb: Callable, secondary := false) -> Button:
+	var b := UIKit.button(t, cb, 320, "secondary" if secondary else "")
 	b.custom_minimum_size = Vector2(320, 54)
 	b.add_theme_font_size_override("font_size", 22)
 	return b
 
 
 func _confirm(text: String, yes: Callable) -> void:
-	var w := UIKit.window("Are you sure?", Vector2(480, 0), func() -> void: pop())
-	var l := UIKit.label(text, 18)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	w["body"].add_child(l)
+	var w := UIKit.window(tr("Are you sure?"), Vector2(500, 0), func() -> void: pop())
+	w["body"].add_child(UIKit.wrapl(UIKit.label(text, UIKit.T_BODY + 1), 440))
 	var r := UIKit.hbox()
-	r.add_child(UIKit.button("Yes", func() -> void:
+	r.add_child(UIKit.button(tr("Yes"), func() -> void:
 		pop()
-		yes.call()))
-	r.add_child(UIKit.button("No", func() -> void: pop()))
+		yes.call(), 120))
+	r.add_child(UIKit.button(tr("No"), func() -> void: pop(), 120, "secondary"))
 	w["body"].add_child(r)
 	push(w["root"])
 
 
 func _open_credits() -> void:
-	var w := UIKit.window("Credits", Vector2(820, 600), func() -> void: pop())
+	var w := UIKit.window(tr("Credits"), Vector2(820, 600), func() -> void: pop())
 	var txt := "Fresh Aisle\nA game by furkhangul.\n\n"
 	for p in ["res://CREDITS.md", "res://docs/SOURCES.md", "res://assets/audio/SOURCES.md"]:
 		var f := FileAccess.open(p, FileAccess.READ)
