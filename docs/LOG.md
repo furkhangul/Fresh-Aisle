@@ -98,3 +98,18 @@ Git could not lock the linked worktree index. Commits used a temporary index, le
   - Godot headless runtime verification script loading all 84 `manifest.json` paths as `AudioStreamOggVorbis`: `ok=84 errs=0 total=84` (every stream loaded with positive length and exact `loop` flag match).
 - Notes:
   - `godot --headless --path . -s tools/validate_assets.gd` reports the expected 114 pre-existing `docs/SOURCES.md` coverage errors for `assets/art/` and `assets/audio/` because the lead developer merges `assets/audio/SOURCES.md` into `docs/SOURCES.md` (kept untouched per AGY-04 scope).
+
+## 2026-12-20 agy — V3-Phase-A
+- **Done:**
+  - Subsetted 8 SIL OFL 1.1 Noto Sans fonts (`NotoSans-{Regular,Bold}.ttf`, `NotoSans{JP,SC,KR}-{Regular,Bold}.otf`) + `OFL-Noto.txt` + `assets/fonts/README.md` (8.09 MB total, covering all 11 languages + Greek + `€₺₽₩£¥`; `★☆✓` via CJK fallback).
+  - Generated 7 new props/fixtures (`meat_fish_counter`, `deli_case`, `wall_shelf`, `checkout_counter_2`, `security_camera`, `broom_mop`, `spill_puddle`) via `tools/blender/make_v3_props.py` (`endcap.glb` untouched).
+  - Generated 4 store-extension building pieces (`wall_opening`, `wall_extension`, `floor_extension`, `ceiling_extension`) via `tools/blender/make_v3_building.py`.
+  - Generated 3 staff characters (`staff_stocker`, `staff_cleaner`, `staff_guard`) on the shared 65-bone rig via `tools/blender/make_staff.py` and added `"staff"` to `assets/characters/manifest.json`.
+  - Externalized shared textures in all 11 new prop/building GLBs and shared skin maps in the 3 staff GLBs via `tools/blender/optimize_glb.py` (~30 MB saved).
+  - Merged `feat/codex-sim` (`0020b55`), upgraded `make_product_labels.py`, `make_products.py`, and `render_thumbs.py`, and built all 96 new product GLBs + 96 new 128×128 RGBA thumbnails (158/158 total).
+  - Synthesized 5 new mono 44.1 kHz Ogg Vorbis SFX (`slip`, `shoplift_alarm`, `achievement_jingle`, `flyer_rustle`, `extension_construction`) via `tools/audio/build_v3_sfx.py`; updated `generate_manifest.py`, `assets/audio/manifest.json` (91/91 audit passed), and `assets/audio/SOURCES.md`.
+  - Created 38 new monochrome white-stroke SVG icons (`16 dept_*`, `4 staff_*`, `10 icon_*`, `8 ach_*`, no flags; 64 valid SVGs total).
+  - Updated `tools/validate_assets.gd`, `docs/SOURCES.md`, `CREDITS.md`, and wrote `docs/review/V3-agy.md`.
+  - Verified with Godot `--import` (exit 0) and `tools/validate_assets.gd` (220 GLBs, 631 files, 0 uncovered, 0 warnings, 0 errors).
+- **Not done:** Phase B translations (`pt_BR`, `ru`, `ja`, `zh_CN`, `ko`), extra optional music tracks.
+- **Known issues:** None. Godot `--import` extracts `<glb_stem>_*.png` sidecar files for the 96 newly embedded product GLBs; do not commit `.import`, `.uid`, or extracted sidecars.
