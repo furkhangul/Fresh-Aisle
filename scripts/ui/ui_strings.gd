@@ -42,4 +42,6 @@ func all_keys() -> Array[String]:
 		tr("Baby"), tr("Pet"), tr("Home & stationery"), tr("International"), tr("Seasonal"),
 		tr("Wages"), tr("Rent"), tr("Utilities"), tr("Tax"), tr("Delivery"), tr("Stock"), tr("Interest"), tr("Loan"),
 		tr("out of stock"), tr("too expensive"), tr("expired on shelf"), tr("gave up waiting"),
+		tr("Level %d · top level reached"), tr("Level %d → %d: %s to go"), tr(" · unlocks %s"), tr("new products"), tr(" & "),
+		tr("Mon"), tr("Tue"), tr("Wed"), tr("Thu"), tr("Fri"), tr("Sat"), tr("Sun"),
 		tr("Cashier"), tr("Stocker"), tr("Cleaner"), tr("Security guard")]

@@ -191,6 +191,8 @@ func _play(k: String) -> void:
 
 
 func say(t: String, secs: float = 2.5) -> void:
+	if not Settings.subtitles():
+		return
 	_bubble.text = t
 	_bubble_on = secs + 0.6
 	var tw := create_tween()

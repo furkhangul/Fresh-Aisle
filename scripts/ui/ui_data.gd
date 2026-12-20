@@ -57,3 +57,13 @@ static func hire_staff(_id: String) -> String:
 
 static func fire_staff(_id: String) -> void:
 	pass
+
+
+## Store extension stages: [{id, name, desc, price, min_level, bought, can_buy}].
+static func expansion_stages() -> Array:
+	return []
+
+
+## "" on success, otherwise a player-readable reason.
+static func buy_expansion(_id: String) -> String:
+	return ""
