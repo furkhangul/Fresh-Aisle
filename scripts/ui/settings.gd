@@ -53,6 +53,7 @@ static func apply() -> void:
 	var vp := Engine.get_main_loop() as SceneTree
 	if vp and vp.root:
 		vp.root.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][q]
+		vp.root.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if q == 0 else Viewport.SCREEN_SPACE_AA_DISABLED  # no FXAA blur over MSAA
 		vp.root.scaling_3d_scale = [0.75, 0.9, 1.0][q]
 		var we := vp.root.find_child("WorldEnvironment", true, false) as WorldEnvironment
 		if we and we.environment:
