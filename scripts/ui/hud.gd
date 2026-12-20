@@ -12,6 +12,14 @@ var _prompt: Label
 var _cross: Control
 var _toasts: VBoxContainer
 var _hint: Label
+var _hint_pill: PanelContainer
+var _level: Label
+var _level_bar: ProgressBar
+var _level_key := ""
+var _right: VBoxContainer
+var _goals: PanelContainer
+var _goal_list: VBoxContainer
+var _goal_head: Label
 var _cash_shown := -1
 
 
@@ -35,7 +43,9 @@ func _ready() -> void:
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bar)
 	var h := UIKit.hbox(26)
-	bar.add_child(h)
+	var bar_v := UIKit.vbox(6)
+	bar.add_child(bar_v)
+	bar_v.add_child(h)
 	_time = UIKit.label("07:00", 30, Color.WHITE, true)
 	_date = UIKit.label("", 17, Color(0.85, 0.9, 0.87))
 	var tcol := UIKit.vbox(0)
@@ -48,6 +58,26 @@ func _ready() -> void:
 	h.add_child(_cash)
 	_stars = UIKit.label("", 22, UIKit.GOLD)
 	h.add_child(_stars)
+	var lv := UIKit.hbox(10)
+	_level_bar = ProgressBar.new()
+	_level_bar.show_percentage = false
+	_level_bar.custom_minimum_size = Vector2(120, 8)
+	_level_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_level_bar.max_value = 1.0
+	_level_bar.step = 0.001
+	_level_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(1, 1, 1, 0.15)
+	bg.set_corner_radius_all(4)
+	var fg := StyleBoxFlat.new()
+	fg.bg_color = UIKit.GOLD
+	fg.set_corner_radius_all(4)
+	_level_bar.add_theme_stylebox_override("background", bg)
+	_level_bar.add_theme_stylebox_override("fill", fg)
+	lv.add_child(_level_bar)
+	_level = UIKit.label("", 15, Color(0.92, 0.94, 0.9))
+	lv.add_child(_level)
+	bar_v.add_child(lv)
 	_cross = Control.new()
 	_cross.set_anchors_preset(Control.PRESET_CENTER)
 	_cross.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -65,23 +95,47 @@ func _ready() -> void:
 	_prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_prompt)
+	# right column: first-day checklist, then toasts flowing below it
+	_right = UIKit.vbox(10)
+	_right.anchor_left = 1.0
+	_right.anchor_right = 1.0
+	_right.offset_left = -440
+	_right.offset_right = -24
+	_right.offset_top = 20
+	_right.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_right)
+	_goals = PanelContainer.new()
+	var gsb := UIKit.dark_pill(0.72, 12)
+	gsb.content_margin_left = 16
+	gsb.content_margin_right = 16
+	gsb.content_margin_top = 10
+	gsb.content_margin_bottom = 12
+	_goals.add_theme_stylebox_override("panel", gsb)
+	_goals.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_goals.visible = false
+	_right.add_child(_goals)
+	var gv := UIKit.vbox(4)
+	_goals.add_child(gv)
+	_goal_head = UIKit.label("First day", 17, UIKit.GOLD, true)
+	gv.add_child(_goal_head)
+	_goal_list = UIKit.vbox(3)
+	gv.add_child(_goal_list)
 	_toasts = UIKit.vbox(8)
-	_toasts.anchor_left = 1.0
-	_toasts.anchor_right = 1.0
-	_toasts.offset_left = -440
-	_toasts.offset_right = -24
-	_toasts.offset_top = 24
 	_toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_toasts)
-	_hint = UIKit.label("", 16, Color(1, 1, 1, 0.75))
-	_hint.add_theme_constant_override("outline_size", 4)
-	_hint.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
-	_hint.anchor_top = 1.0
-	_hint.anchor_bottom = 1.0
-	_hint.offset_left = 26
-	_hint.offset_top = -44
+	_right.add_child(_toasts)
+	_hint_pill = PanelContainer.new()
+	_hint_pill.add_theme_stylebox_override("panel", UIKit.dark_pill(0.62, 16))
+	_hint_pill.anchor_top = 1.0
+	_hint_pill.anchor_bottom = 1.0
+	_hint_pill.offset_left = 22
+	_hint_pill.offset_top = -56
+	_hint_pill.offset_bottom = -18
+	_hint_pill.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_hint_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_hint_pill)
+	_hint = UIKit.label("", 18, Color(1, 1, 1, 0.95))
 	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_hint)
+	_hint_pill.add_child(_hint)
 	set_till_mode(false)
 	Economy.cash_changed.connect(_on_cash)
 	Orders.delivery_arrived.connect(func(_o: String, ids: PackedStringArray) -> void:
@@ -111,6 +165,11 @@ func _process(_d: float) -> void:
 		_cash_shown = Economy.cash_cents
 		_cash.text = Money.fmt(_cash_shown)
 		_cash.add_theme_color_override("font_color", Color("9be3b8") if _cash_shown >= 0 else Color("ff8a7a"))
+	var key := "%d:%d" % [Economy.store_level, Economy.xp]
+	if key != _level_key:
+		_level_key = key
+		_level.text = Objectives.level_text()
+		_level_bar.value = float(Objectives.level_progress()["frac"])
 	if player and is_instance_valid(player) and player.input_enabled:
 		_prompt.text = player.current_prompt()
 	else:
@@ -122,6 +181,26 @@ func _on_cash(_c: int, delta: int, reason: String) -> void:
 		return
 	if absi(delta) >= 100:
 		toast("%s%s  (%s)" % ["+" if delta > 0 else "−", Money.fmt(absi(delta)), reason.replace("_", " ")], UIKit.GREEN if delta > 0 else UIKit.RED, 3.0)
+
+
+## Checklist rows [{text, done}]; an empty list hides the panel.
+func set_objectives(rows: Array) -> void:
+	if _goals == null:
+		return
+	_goals.visible = not rows.is_empty()
+	UIKit.clear(_goal_list)
+	var n := 0
+	for r: Dictionary in rows:
+		var ok: bool = r.get("done", false)
+		if ok:
+			n += 1
+		var row := UIKit.hbox(8)
+		var box := UIKit.label("✓" if ok else "○", 17, Color("9be3b8") if ok else Color(1, 1, 1, 0.7), true)
+		box.custom_minimum_size.x = 18
+		row.add_child(box)
+		row.add_child(UIKit.label(str(r.get("text", "")), 16, Color(1, 1, 1, 0.55) if ok else Color.WHITE))
+		_goal_list.add_child(row)
+	_goal_head.text = "First day  ·  %d/%d" % [n, rows.size()]
 
 
 func toast(text: String, color: Color = UIKit.GREEN, secs := 4.5) -> void:

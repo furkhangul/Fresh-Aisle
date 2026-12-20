@@ -12,6 +12,7 @@ var sfx: Sfx
 var menu_cam: Camera3D
 var _menu_t := 0.0
 var _tut := 0          # 0 = off; 1..5 first-day hints
+var objectives: Objectives
 
 
 func _ready() -> void:
@@ -45,6 +46,8 @@ func _ready() -> void:
 	ui = UIRoot.new()
 	add_child(ui)
 	ui.bind_player(player)
+	objectives = Objectives.new().setup(ui)
+	add_child(objectives)
 	ui.new_game_requested.connect(_new_game)
 	ui.continue_requested.connect(_continue)
 	ui.quit_to_menu_requested.connect(_to_menu)
@@ -129,8 +132,9 @@ func _new_game() -> void:
 	player.rotation.y = 0.0
 	_enter_game()
 	ui.hud.toast("Welcome to Fresh Aisle! You have %s and a half-empty store. Doors open at 08:00." % Money.fmt(Economy.cash_cents), UIKit.GREEN, 7.0)
-	_hint("Cases are waiting on the pallet behind you. Look at one and press [E] to pick it up.")
+	_hint("Your first cases are on the pallet ahead on your left, by the racks. Look at one and press [E] to pick it up.")
 	_tut = 1
+	objectives.start()
 	SaveGame.save_game(UIRoot.slot)
 
 

@@ -3,6 +3,7 @@ extends Control
 ## The manager's phone: today's numbers, stock levels and prices, reviews, forecast, sleep.
 
 var ui: UIRoot
+var start_tab := 0
 var _tabs: TabContainer
 
 
@@ -19,6 +20,7 @@ func _ready() -> void:
 	_tabs.add_child(_stock())
 	_tabs.add_child(_reviews())
 	_tabs.add_child(_forecast())
+	_tabs.current_tab = clampi(start_tab, 0, _tabs.get_tab_count() - 1)
 
 
 func _page(title: String) -> VBoxContainer:
@@ -41,11 +43,31 @@ func _today() -> Control:
 		grid.add_child(UIKit.label(kv[0], 16, UIKit.MUTED))
 		grid.add_child(UIKit.label(kv[1], 18, UIKit.INK, true))
 	v.add_child(grid)
+	var lp := Objectives.level_progress()
+	var lvl := UIKit.hbox(12)
+	var bar := ProgressBar.new()
+	bar.show_percentage = false
+	bar.max_value = 1.0
+	bar.step = 0.001
+	bar.value = float(lp["frac"])
+	bar.custom_minimum_size = Vector2(220, 14)
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0.86, 0.85, 0.8)
+	bg.set_corner_radius_all(7)
+	var fg := StyleBoxFlat.new()
+	fg.bg_color = UIKit.GOLD
+	fg.set_corner_radius_all(7)
+	bar.add_theme_stylebox_override("background", bg)
+	bar.add_theme_stylebox_override("fill", fg)
+	lvl.add_child(bar)
+	lvl.add_child(UIKit.label(Objectives.level_text(), 17, UIKit.GREEN_D, true))
+	v.add_child(lvl)
 	var lost: Dictionary = r.get("lost_sales", {})
 	if int(lost.get("stockout", 0)) > 0:
 		v.add_child(UIKit.label("⚠ %d sales lost to empty shelves today." % int(lost.stockout), 17, UIKit.RED))
 	if int(lost.get("price", 0)) > 0:
-		v.add_child(UIKit.label("⚠ %d customers put items back because of price." % int(lost.price), 17, UIKit.RED))
+		v.add_child(UIKit.label("⚠ %d item%s put back because of the price." % [int(lost.price), "" if int(lost.price) == 1 else "s"], 17, UIKit.RED))
 	var co: CheckoutCounter = ui.get_tree().get_first_node_in_group("checkouts")
 	if co:
 		var staff := UIKit.hbox(12)
@@ -94,10 +116,21 @@ func _sleep() -> void:
 
 func _stock() -> Control:
 	var v := _page("Stock & prices")
-	v.add_child(UIKit.label("Click a price to change it. Red = running low on the shelf.", 15, UIKit.MUTED))
+	var can_dispose := Inventory.has_method("dispose_expired")
+	var all_expired := 0
+	for id in Catalog.all_ids():
+		all_expired += _expired(id)
+	var top := UIKit.hbox(12)
+	var tip := UIKit.label("Click a price to change it. Red = running low on the shelf.", 15, UIKit.MUTED)
+	tip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(tip)
+	if can_dispose and all_expired > 0:
+		top.add_child(UIKit.button("Throw out all expired (%d)" % all_expired, func() -> void:
+			_dispose(PackedStringArray(Catalog.all_ids()))))
+	v.add_child(top)
 	var list := UIKit.vbox(3)
 	var head := UIKit.hbox(10)
-	for t: Array in [["Product", 260], ["Shelf", 70], ["Back", 70], ["Cost", 90], ["Market", 90], ["Your price", 120]]:
+	for t: Array in [["Product", 250], ["Shelf", 60], ["Back", 60], ["Cost", 80], ["Market", 80], ["Your price", 110], ["Expired", 110]]:
 		var l := UIKit.label(t[0], 15, UIKit.MUTED)
 		l.custom_minimum_size.x = t[1]
 		head.add_child(l)
@@ -111,22 +144,51 @@ func _stock() -> Control:
 		var back := Inventory.units_in_cases(id)
 		var r := UIKit.hbox(10)
 		var n := UIKit.label(str(Catalog.get_product(id).get("name", id)), 16, UIKit.INK if shelf + back > 0 else UIKit.MUTED)
-		n.custom_minimum_size.x = 260
+		n.custom_minimum_size.x = 250
 		n.clip_text = true
 		r.add_child(n)
 		var sl := UIKit.label(str(shelf), 16, UIKit.RED if shelf < 4 and back > 0 else UIKit.INK)
-		sl.custom_minimum_size.x = 70
+		sl.custom_minimum_size.x = 60
 		r.add_child(sl)
-		for t: Array in [[str(back), 70], [Money.fmt(Market.unit_cost(id)), 90], [Money.fmt(Market.reference_price(id)), 90]]:
+		for t: Array in [[str(back), 60], [Money.fmt(Market.unit_cost(id)), 80], [Money.fmt(Market.reference_price(id)), 80]]:
 			var c := UIKit.label(t[0], 16)
 			c.custom_minimum_size.x = t[1]
 			r.add_child(c)
 		r.add_child(UIKit.button(Money.fmt(Inventory.get_price(id)), func() -> void:
 			ui.pop(self)
-			ui.open_price_editor(id), 120))
+			ui.open_price_editor(id), 110))
+		var ex := _expired(id)
+		if ex > 0 and can_dispose:
+			r.add_child(UIKit.button("Bin %d" % ex, func() -> void: _dispose(PackedStringArray([id])), 110))
+		elif ex > 0:
+			r.add_child(UIKit.label("%d expired" % ex, 15, UIKit.RED))
 		list.add_child(r)
 	v.add_child(UIKit.scroll(list, 440))
 	return v
+
+
+## Expired units of a product still on the shelves.
+func _expired(id: String) -> int:
+	var n := 0
+	for sid in Inventory.slots_with(id):
+		n += Inventory.expired_count(sid)
+	return n
+
+
+## Throws out expired units of these products through the sim (books the waste), then refreshes.
+func _dispose(ids: PackedStringArray) -> void:
+	if not Inventory.has_method("dispose_expired"):
+		return
+	var n := 0
+	for id in ids:
+		for sid in Inventory.slots_with(id):
+			if Inventory.expired_count(sid) > 0:
+				n += int(Inventory.call("dispose_expired", sid))
+	ui.pop(self)
+	if n > 0:
+		Sfx.play("box_flatten", Vector3.INF, -8.0, 0.0)
+		ui.hud.toast("Threw out %d expired item%s." % [n, "" if n == 1 else "s"], UIKit.GOLD, 3.0)
+	ui.open_phone(1)
 
 
 func _reviews() -> Control:

@@ -10,6 +10,7 @@ signal quit_to_menu_requested
 ## Save slot; test runs use 9 so they never touch the player's save.
 static var slot := 0
 signal till_exit_requested
+signal price_editor_opened(product_id: String)
 var hud: HUD
 var player: Player
 var _stack: Array[Control] = []
@@ -102,6 +103,10 @@ func set_till_mode(on: bool) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if in_menu:
+		# Esc closes main-menu windows (settings, credits, confirm) too.
+		if event.is_action_pressed("pause") and not _stack.is_empty():
+			get_viewport().set_input_as_handled()
+			pop()
 		return
 	if event.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
@@ -130,10 +135,11 @@ func _process(_d: float) -> void:
 
 
 # ---------------- windows ----------------
-func open_phone() -> void:
+func open_phone(tab := 0) -> void:
 	Sfx.play("phone_open", Vector3.INF, -6.0, 0.0)
 	var p := PhoneApp.new()
 	p.ui = self
+	p.start_tab = tab
 	push(p)
 
 
@@ -185,7 +191,7 @@ func open_price_editor(pid: String) -> void:
 		price[0] = ref
 		refresh.call()))
 	row2.add_child(UIKit.button("End in .99", func() -> void:
-		price[0] = maxi(99, int(price[0] / 100.0 + 0.5) * 100 - 1)
+		price[0] = UIRoot.nearest_99(price[0])
 		refresh.call()))
 	row2.add_child(UIKit.button("Cost + 30%", func() -> void:
 		price[0] = int(round(cost * 1.3))
@@ -205,6 +211,12 @@ func open_price_editor(pid: String) -> void:
 	body.add_child(apply)
 	push(w["root"])
 	edit.text_submitted.connect(func(_t: String) -> void: apply.pressed.emit())
+	price_editor_opened.emit(pid)
+
+
+## The x.99 price closest to `cents` (never more than 50¢ away; ties go up): 1.49 → 1.99, 1.20 → 0.99.
+static func nearest_99(cents: int) -> int:
+	return maxi(1, (cents + 51) / 100) * 100 - 1
 
 
 func open_pause() -> void:
@@ -233,15 +245,21 @@ func _save() -> void:
 
 
 func open_settings() -> void:
-	var w := UIKit.window("Settings", Vector2(560, 0), func() -> void:
-		Settings.save()
-		pop())
+	var w := UIKit.window("Settings", Vector2(620, 0), func() -> void: pop())
+	# Saved however the window closes: the button, Esc, or close_all().
+	(w["root"] as Control).tree_exiting.connect(Settings.save)
 	var body: VBoxContainer = w["body"]
 	var add_slider := func(title: String, lo: float, hi: float, step: float, value: float, cb: Callable) -> void:
 		var r := UIKit.hbox(12)
 		var l := UIKit.label(title, 18)
-		l.custom_minimum_size.x = 210
+		l.custom_minimum_size.x = 230
 		r.add_child(l)
+		var val := UIKit.label("", 17, UIKit.GREEN_D, true)
+		val.custom_minimum_size.x = 64
+		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		var show := func(v: float) -> void:
+			val.text = ("%d%%" % roundi(v * 100.0)) if hi <= 1.0 else (str(roundi(v)) if step >= 1.0 else "%.2f" % v)
+		show.call(value)
 		var s := HSlider.new()
 		s.min_value = lo
 		s.max_value = hi
@@ -250,7 +268,9 @@ func open_settings() -> void:
 		s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		s.custom_minimum_size.x = 260
 		s.value_changed.connect(cb)
+		s.value_changed.connect(show)
 		r.add_child(s)
+		r.add_child(val)
 		body.add_child(r)
 	add_slider.call("Master volume", 0.0, 1.0, 0.05, Settings.get_v("master", 0.9), func(v: float) -> void: Settings.set_v("master", v))
 	add_slider.call("Music & radio", 0.0, 1.0, 0.05, Settings.get_v("music", 0.6), func(v: float) -> void: Settings.set_v("music", v))
@@ -273,35 +293,65 @@ func open_settings() -> void:
 
 
 func open_day_report(r: Dictionary) -> void:
-	var w := UIKit.window("Day %d report" % int(r.get("day", 0)), Vector2(720, 0), func() -> void: pop())
+	var w := UIKit.window("Day %d report" % int(r.get("day", 0)), Vector2(860, 0), func() -> void: pop())
 	var body: VBoxContainer = w["body"]
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 40)
-	grid.add_theme_constant_override("v_separation", 6)
-	var line := func(k: String, v: String, col: Color = UIKit.INK) -> void:
-		grid.add_child(UIKit.label(k, 18, UIKit.MUTED))
-		var vl := UIKit.label(v, 18, col, true)
+	var cols := UIKit.hbox(40)
+	var make_grid := func(title: String) -> GridContainer:
+		var v := UIKit.vbox(6)
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		v.add_child(UIKit.label(title, 19, UIKit.GREEN_D, true))
+		var g := GridContainer.new()
+		g.columns = 2
+		g.add_theme_constant_override("h_separation", 24)
+		g.add_theme_constant_override("v_separation", 5)
+		g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		v.add_child(g)
+		cols.add_child(v)
+		return g
+	var grid: GridContainer = make_grid.call("Profit & loss")
+	var line := func(g: GridContainer, k: String, v: String, col: Color = UIKit.INK, strong := false) -> void:
+		g.add_child(UIKit.label(k, 17, UIKit.INK if strong else UIKit.MUTED, strong))
+		var vl := UIKit.label(v, 17, col, true)
 		vl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		vl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		grid.add_child(vl)
-	line.call("Customers served", str(r.get("customers", 0)))
-	line.call("Items sold", str(r.get("items_sold", 0)))
-	line.call("Revenue", Money.fmt(int(r.get("revenue", 0))))
-	line.call("Cost of goods", "−" + Money.fmt(int(r.get("cogs", 0))))
-	line.call("Gross profit", Money.fmt(int(r.get("gross_profit", 0))))
+		g.add_child(vl)
+	line.call(grid, "Customers served", str(r.get("customers", 0)))
+	line.call(grid, "Items sold", str(r.get("items_sold", 0)))
+	line.call(grid, "Revenue", Money.fmt(int(r.get("revenue", 0))))
+	line.call(grid, "Cost of goods", UIKit.minus(int(r.get("cogs", 0))))
+	line.call(grid, "Gross profit", Money.fmt(int(r.get("gross_profit", 0))))
 	var expenses: Dictionary = r.get("expenses", {})
+	var stock_buys := 0
+	var bills := 0
 	for k: String in expenses:
-		if int(expenses[k]) != 0 and k != "stock":
-			line.call("  " + k.replace("_", " ").capitalize(), "−" + Money.fmt(int(expenses[k])))
+		var c := int(expenses[k])
+		if k == "stock" or k == "delivery":
+			stock_buys += c
+		else:
+			bills += c
+		if c != 0 and k != "stock":
+			line.call(grid, "  " + k.replace("_", " ").capitalize(), UIKit.minus(c))
 	if int(r.get("waste_cents", 0)) > 0:
-		line.call("Expired & wasted stock", "−" + Money.fmt(int(r["waste_cents"])), UIKit.RED)
+		line.call(grid, "Expired & wasted stock", UIKit.minus(int(r["waste_cents"])), UIKit.RED)
 	var net := int(r.get("net_profit", 0))
-	line.call("Net profit", Money.fmt(net), UIKit.GREEN if net >= 0 else UIKit.RED)
-	line.call("Cash on hand", Money.fmt(int(r.get("cash_end", 0))))
+	line.call(grid, "Net profit", UIKit.signed(net), UIKit.GREEN if net >= 0 else UIKit.RED, true)
 	var rd := float(r.get("reputation_delta", 0.0))
-	line.call("Reputation", "%s%.2f ★" % ["+" if rd >= 0 else "", rd], UIKit.GREEN if rd >= 0 else UIKit.RED)
-	body.add_child(grid)
+	line.call(grid, "Reputation", "%s%.2f ★" % ["+" if rd >= 0 else "−", absf(rd)], UIKit.GREEN if rd >= 0 else UIKit.RED)
+	# Cash bridge: where the money went. Opening cash is derived so the bridge always adds up.
+	var cash := make_grid.call("Cash") as GridContainer
+	var revenue := int(r.get("revenue", 0))
+	var closing := int(r.get("cash_end", 0))
+	var opening := closing - revenue + stock_buys + bills
+	line.call(cash, "Opening cash", Money.fmt(opening))
+	line.call(cash, "+ Sales", UIKit.signed(revenue), UIKit.GREEN if revenue > 0 else UIKit.INK)
+	line.call(cash, "− Stock purchases", UIKit.minus(stock_buys))
+	line.call(cash, "− Wages & bills", UIKit.minus(bills))
+	line.call(cash, "Closing cash", Money.fmt(closing), UIKit.GREEN_D if closing >= 0 else UIKit.RED, true)
+	var lvl := UIKit.label(Objectives.level_text(), 15, UIKit.MUTED)
+	lvl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lvl.custom_minimum_size.x = 300
+	cash.get_parent().add_child(lvl)
+	body.add_child(cols)
 	var lost: Dictionary = r.get("lost_sales", {})
 	var lost_txt := PackedStringArray()
 	var why := {"stockout": "out of stock", "price": "too expensive", "expired": "expired on shelf", "queue": "gave up waiting"}
@@ -340,7 +390,8 @@ func show_main_menu() -> void:
 	_menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_menu)
 	var bg_path := "res://assets/art/menu/menu_bg.png"
-	if ResourceLoader.exists(bg_path):
+	var painted := ResourceLoader.exists(bg_path)   # the painting carries the store's fascia logo
+	if painted:
 		var tr := TextureRect.new()
 		tr.texture = load(bg_path)
 		tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -352,15 +403,22 @@ func show_main_menu() -> void:
 	shade.color = Color(0.03, 0.06, 0.05, 0.25)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_menu.add_child(shade)
+	var card := PanelContainer.new()
+	var csb := UIKit.dark_pill(0.5, 18)
+	csb.set_content_margin_all(26)
+	card.add_theme_stylebox_override("panel", csb)
+	card.anchor_top = 0.5
+	card.anchor_bottom = 0.5
+	card.offset_left = 96
+	card.offset_top = -230
+	_menu.add_child(card)
 	var col := UIKit.vbox(14)
-	col.anchor_top = 0.5
-	col.anchor_bottom = 0.5
-	col.offset_left = 110
-	col.offset_top = -260
 	col.custom_minimum_size.x = 380
-	_menu.add_child(col)
+	card.add_child(col)
 	var logo_path := "res://assets/art/logo/fresh_aisle_logo.png"
-	if ResourceLoader.exists(logo_path):
+	if painted:
+		pass   # one logo only: the painted sign
+	elif ResourceLoader.exists(logo_path):
 		var lg := TextureRect.new()
 		lg.texture = load(logo_path)
 		lg.custom_minimum_size = Vector2(440, 220)
