@@ -19,6 +19,20 @@ const DEFS := {
 	"bakery": {"size": Vector3(1.2, 1.6, 0.5), "shelf_type": "bakery", "glb": "bread_rack",
 		"levels": [{"y": 0.22, "h": 0.3, "slots": 2}, {"y": 0.56, "h": 0.3, "slots": 2}, {"y": 0.9, "h": 0.3, "slots": 2}, {"y": 1.24, "h": 0.3, "slots": 2}],
 		"depth": 0.42, "z_front": 0.23},
+	# --- v0.2 kinds. meat_counter/deli_case hold chilled ("fridge") products; wall_shelf/end_cap hold shelf products.
+	# "glb_levels": read the board heights from the GLB's level_N empties when they exist.
+	"meat_counter": {"size": Vector3(2.0, 1.15, 0.9), "shelf_type": "fridge", "glb": "meat_counter", "glb_levels": true, "cool": true,
+		"levels": [{"y": 0.52, "h": 0.28, "slots": 3}, {"y": 0.84, "h": 0.2, "slots": 3, "z_front": 0.26, "depth": 0.4}],
+		"depth": 0.62, "z_front": 0.3},
+	"deli_case": {"size": Vector3(1.8, 1.35, 0.8), "shelf_type": "fridge", "glb": "deli_case", "glb_levels": true, "cool": true,
+		"levels": [{"y": 0.3, "h": 0.28, "slots": 3}, {"y": 0.63, "h": 0.28, "slots": 3}, {"y": 0.96, "h": 0.26, "slots": 3}],
+		"depth": 0.58, "z_front": 0.26},
+	"wall_shelf": {"size": Vector3(2.4, 2.0, 0.4), "shelf_type": "shelf", "glb": "wall_shelf", "glb_levels": true,
+		"levels": [{"y": 0.12, "h": 0.40, "slots": 4}, {"y": 0.55, "h": 0.40, "slots": 4}, {"y": 0.98, "h": 0.40, "slots": 4}, {"y": 1.41, "h": 0.42, "slots": 4}],
+		"depth": 0.34, "z_front": 0.18},
+	"end_cap": {"size": Vector3(1.0, 1.5, 0.5), "shelf_type": "shelf", "glb": "endcap", "glb_levels": true,
+		"levels": [{"y": 0.12, "h": 0.40, "slots": 2}, {"y": 0.56, "h": 0.40, "slots": 2}, {"y": 1.0, "h": 0.42, "slots": 2}],
+		"depth": 0.42, "z_front": 0.22},
 }
 const MARGIN := 0.03
 
@@ -33,7 +47,7 @@ func setup(p_kind: String, p_name: String) -> Fixture:
 	kind = p_kind
 	fixture_name = p_name
 	name = p_name
-	def = DEFS[kind]
+	def = (DEFS[kind] as Dictionary).duplicate(true)
 	collision_layer = 1 | 2
 	add_to_group("fixtures")
 	var shape := CollisionShape3D.new()
@@ -206,7 +220,9 @@ func _build_visual() -> void:
 	if ResourceLoader.exists(glb):
 		var inst := (load(glb) as PackedScene).instantiate()
 		add_child(inst)
-		if kind == "fridge":
+		if def.get("glb_levels", false):
+			_levels_from_glb(inst)
+		if kind == "fridge" or def.get("cool", false):
 			_fridge_light()
 		return
 	var size: Vector3 = def["size"]
@@ -219,6 +235,19 @@ func _build_visual() -> void:
 			for lv: Dictionary in def["levels"]:
 				_box(Vector3(size.x - 0.1, 0.015, def["depth"]), Vector3(0, lv["y"] - 0.008, def["z_front"] - def["depth"] * 0.5), Mats.get_mat("wire"))
 			_fridge_light()
+		"meat_counter", "deli_case":
+			var h: float = size.y
+			_box(Vector3(size.x, 0.42, size.z), Vector3(0, 0.21, 0), Mats.get_mat("steel_white"))
+			_box(Vector3(size.x - 0.06, 0.04, size.z - 0.1), Vector3(0, 0.44, -0.02), Mats.get_mat("wire"))
+			_box(Vector3(size.x, 0.05, size.z), Vector3(0, 0.025, 0), Mats.get_mat("steel_dark"))
+			_box(Vector3(size.x - 0.04, h - 0.5, 0.02), Vector3(0, 0.46 + (h - 0.5) * 0.5, size.z * 0.5 - 0.02), Mats.get_mat("glass"))
+			_box(Vector3(size.x, 0.03, size.z * 0.55), Vector3(0, h - 0.015, -size.z * 0.22), Mats.get_mat("steel_white"))
+			_box(Vector3(size.x - 0.1, 0.03, 0.02), Vector3(0, h - 0.08, size.z * 0.1), Mats.get_mat("led"))
+			if kind == "deli_case":
+				_box(Vector3(size.x, h - 0.45, 0.03), Vector3(0, 0.45 + (h - 0.45) * 0.5, -size.z * 0.5 + 0.015), Mats.get_mat("steel_dark"))
+			for lv: Dictionary in def["levels"]:
+				var d: float = lv.get("depth", def["depth"])
+				_box(Vector3(size.x - 0.1, 0.015, d), Vector3(0, lv["y"] - 0.008, lv.get("z_front", def["z_front"]) - d * 0.5), Mats.get_mat("wire"))
 		"freezer":
 			_box(Vector3(size.x, 0.25, size.z), Vector3(0, 0.125, 0), Mats.get_mat("steel_white"))
 			_box(Vector3(size.x, size.y - 0.25, 0.05), Vector3(0, 0.25 + (size.y - 0.25) * 0.5, size.z * 0.5 - 0.025), steel)
@@ -243,6 +272,19 @@ func _build_visual() -> void:
 				_box(Vector3(size.x - 0.06, 0.05, 0.012), Vector3(0, lv["y"] - 0.025, def["z_front"] + 0.03), Mats.get_mat("rail"))
 			if kind == "shelf":
 				_box(Vector3(size.x, 0.18, 0.03), Vector3(0, size.y + 0.09, -size.z * 0.5 + 0.03), Mats.get_mat("brand"))
+
+
+## Snap board heights to the GLB's level_N empties (board tops) when every level has one.
+func _levels_from_glb(inst: Node) -> void:
+	var levels: Array = def["levels"]
+	var ys: Array[float] = []
+	for i in levels.size():
+		var e := inst.find_child("level_%d" % i, true, false) as Node3D
+		if e == null:
+			return
+		ys.append(e.position.y)
+	for i in levels.size():
+		levels[i]["y"] = ys[i]
 
 
 ## Cool interior light behind the glass (the LED strip mesh alone lights nothing).
