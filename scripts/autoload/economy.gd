@@ -15,6 +15,7 @@ var _cfg: Dictionary
 var _book: Book
 var _opening_stars: float
 var _week_profit: int
+var _cashier_paid_day: int
 
 
 func _ready() -> void:
@@ -28,13 +29,19 @@ func reset_new_game() -> void:
 	store_level = 1
 	xp = 0
 	_week_profit = 0
-	_book = Book.new()
+	_cashier_paid_day = 0
+	_book = Book.new(cash_cents)
 	_opening_stars = Sim.config.feedback.start_stars
 
 
 func earn(cents: int, reason: String) -> void:
 	if cents < 0:
 		return
+	_book.other_income += cents
+	_credit(cents, reason)
+
+
+func _credit(cents: int, reason: String) -> void:
 	cash_cents += cents
 	if reason == "sales":
 		xp += cents
@@ -55,6 +62,20 @@ func spend(cents: int, reason: String) -> bool:
 	return true
 
 
+## Call before putting a cashier on shift, both on hire and at each day start.
+## A dismissal never reverses a worked shift, and rehiring that day is free.
+func pay_cashier(wage_cents: int) -> bool:
+	if wage_cents <= 0:
+		return false
+	if _cashier_paid_day == Clock.day():
+		return true
+	if not can_afford(wage_cents):
+		return false
+	_cashier_paid_day = Clock.day()
+	_charge(wage_cents, "wages")
+	return true
+
+
 func _charge(cents: int, reason: String) -> void:
 	cash_cents -= cents
 	_book.expense(reason, cents)
@@ -65,17 +86,44 @@ func record_sale(product_id: String, qty: int, price_cents: int, cost_cents: int
 	if qty <= 0 or price_cents < 0 or cost_cents < 0:
 		return
 	_book.sale(product_id, qty, price_cents, cost_cents)
-	earn(qty * price_cents, "sales")
+	_credit(qty * price_cents, "sales")
+
+
+## Negative errors are made good immediately, so short change is never spendable.
+## Extra change already left the drawer, even if it took cash below the credit limit.
+func record_change_error(change_error: int) -> void:
+	if change_error < 0:
+		_book.change_refunded -= change_error
+	elif change_error > 0:
+		_book.change_overpaid += change_error
+		cash_cents -= change_error
+		cash_changed.emit(cash_cents, -change_error, "till_shortage")
 
 
 func record_customer() -> void:
 	_book.customers += 1
 
 
-@warning_ignore("unused_parameter")
-func record_lost_sale(product_id: String, reason: String) -> void:
-	if _book.lost.has(reason):
-		_book.lost[reason] += 1
+func record_pick(at_market: bool, refused: bool) -> void:
+	_book.metrics.pick(at_market, refused)
+
+
+## Preserve the four historical event counters separately from people and units.
+func record_lost_sale(product_id: String, reason: String, visit_id: String = "", qty: int = 1) -> void:
+	if qty <= 0 or reason not in Book.Metrics.REASONS:
+		return
+	if reason == "denied" and (visit_id.is_empty() or not product_id.is_empty()):
+		return
+	if (product_id.is_empty() and reason not in ["queue", "denied"]) or (
+			not product_id.is_empty() and Catalog.get_product(product_id).is_empty()):
+		return
+	var summary := reason
+	if reason in ["budget", "freshness"]:
+		summary = "price"
+	elif reason == "denied":
+		summary = "queue"
+	_book.lost[summary] += 1
+	_book.metrics.record(visit_id, product_id, reason, qty)
 
 
 @warning_ignore("unused_parameter")
@@ -98,14 +146,15 @@ func _close_day(day: int) -> void:
 		_charge(roundi(maxi(0, _week_profit) * _cfg.tax_rate), "tax")
 		_week_profit = 0
 	var report := today()
-	_book = Book.new()
+	_book = Book.new(cash_cents)
 	_opening_stars = Reputation.stars
 	day_report_ready.emit(report)
 
 
 func to_save() -> Dictionary:
 	return {"cash": cash_cents, "level": store_level, "xp": xp, "cold": cold_appliances,
-		"week": _week_profit, "opening": _opening_stars, "ledger": today()}
+		"week": _week_profit, "opening": _opening_stars, "ledger": today(),
+		"cashier_paid_day": _cashier_paid_day}
 
 
 func from_save(d: Dictionary) -> void:
@@ -116,3 +165,5 @@ func from_save(d: Dictionary) -> void:
 	_week_profit = d.week
 	_opening_stars = d.opening
 	_book.restore(d.ledger)
+	# Before shift IDs, the scene charged a single cashier through spend() at 06:00.
+	_cashier_paid_day = d.get("cashier_paid_day", Clock.day() if _book.expenses.wages > 0 else 0)

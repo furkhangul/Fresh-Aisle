@@ -6,8 +6,18 @@ static func update(person: Dictionary, visit: Dictionary, outcome: Dictionary, d
 		ratio: float, cfg: Dictionary) -> float:
 	var missing: int = outcome.missing.size()
 	var expensive: int = outcome.too_expensive.size()
+	var requested := 0
+	var filled := 0
+	for line: Dictionary in visit.list:
+		requested += line.qty
+	for line: Dictionary in outcome.bought:
+		filled += line.qty
 	var wait := minf(1.0, outcome.queue_minutes / visit.patience_min)
 	var score: float = 1.0 - (missing * cfg.stockout + expensive * cfg.price) / maxi(1, visit.list.size())
+	# A partial line still costs satisfaction. A completely failed trip
+	# must rate below the starting three stars, regardless of the cause.
+	if requested > 0 and (filled > 0 or missing + expensive + outcome.expired_seen > 0):
+		score = minf(score, lerpf(cfg.upset, 1.0, float(filled) / requested))
 	score -= wait * cfg.queue + (1.0 - outcome.cleanliness) * cfg.dirt + outcome.expired_seen * cfg.expired
 	if outcome.left_angry or outcome.change_error < 0:
 		score = minf(score, cfg.upset)
@@ -18,7 +28,8 @@ static func update(person: Dictionary, visit: Dictionary, outcome: Dictionary, d
 	if outcome.change_error < 0:
 		loyalty = person.loyalty - cfg.short_change
 	person.loyalty = clampf(loyalty, 0.0, 1.0)
-	person.price_perception = lerpf(person.price_perception, ratio, cfg.price_rate)
+	ratio = clampf(ratio, 0.0, 2.0)
+	person.price_perception = lerpf(clampf(person.price_perception, 0.0, 2.0), ratio, cfg.price_rate)
 	person.memory.append({"day": day, "stockouts": outcome.missing.duplicate(), "price_perception": ratio,
 		"queue_minutes": outcome.queue_minutes, "cleanliness": outcome.cleanliness,
 		"expired_seen": outcome.expired_seen, "satisfaction": score})

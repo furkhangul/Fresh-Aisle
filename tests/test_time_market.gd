@@ -59,6 +59,30 @@ func test_sleep_signal_order() -> void:
 	assert_eq(Clock.format_time(), "07:00")
 
 
+func test_sleep_after_close_never_crosses_store_hours() -> void:
+	var openings: Array[int] = []
+	var capture := func() -> void: openings.append(Clock.minutes)
+	Clock.store_opened.connect(capture)
+	var sunday := 6 * 1440
+	Clock.minutes = sunday + 18 * 60 - 1
+	assert_true(not Clock.try_sleep_until_morning())
+	assert_eq(Clock.minutes, sunday + 1079)
+	for t: int in [1080, 1439, 1440, 1441, 1440 + 419]:
+		Clock.minutes = sunday + t
+		assert_true(Clock.can_sleep())
+		assert_true(Clock.try_sleep_until_morning())
+		assert_eq(Clock.minutes, sunday + 1440 + 420)
+		assert_true(not Clock.can_sleep())
+	Clock.store_opened.disconnect(capture)
+	assert_eq(openings, [])
+	Clock.minutes = 7 * 1440 + 1320
+	assert_true(Clock.can_sleep())
+	Population.in_store = 1
+	assert_true(not Clock.try_sleep_until_morning())
+	assert_eq(Clock.minutes, 7 * 1440 + 1320)
+	Population.in_store = 0
+
+
 func test_process_pause_and_rate() -> void:
 	Clock._process(2.0)
 	assert_eq(Clock.minutes, 420)
@@ -132,3 +156,61 @@ func test_forecast_replay_and_events() -> void:
 			assert_true(w.kind != "heat" or season == 1)
 	var events: Array[Dictionary] = [Sim.events.rain]
 	assert_near(Demand.multiplier(Catalog.get_product("umbrella"), 0, events), 7.2)
+
+
+func test_cashier_wage_once_per_shift_across_reload() -> void:
+	const WAGE := 8500
+	assert_true(not Economy.pay_cashier(0))
+	assert_true(Economy.pay_cashier(WAGE))
+	assert_true(Economy.pay_cashier(WAGE))
+	assert_eq(Economy.cash_cents, 500000 - WAGE)
+	var save := Economy.to_save()
+	Sim.new_game(42)
+	Economy.from_save(save)
+	assert_true(Economy.pay_cashier(WAGE))
+	assert_eq(Economy.today().expenses.wages, WAGE)
+	save.erase("cashier_paid_day")
+	Economy.from_save(save)
+	assert_true(Economy.pay_cashier(WAGE))
+	assert_eq(Economy.cash_cents, 500000 - WAGE)
+	Clock.advance(1440)
+	assert_true(Economy.pay_cashier(WAGE))
+	assert_eq(Economy.today().expenses.wages, WAGE)
+	assert_eq(Economy.cash_cents, 500000 - 2 * WAGE - 12100)
+	Clock.advance(1440)
+	assert_true(Economy.spend(Economy.cash_cents + 50000, "stock"))
+	assert_true(not Economy.pay_cashier(WAGE))
+	assert_eq(Economy.today().expenses.wages, 0)
+	Economy.earn(WAGE, "loan")
+	assert_true(Economy.pay_cashier(WAGE))
+	assert_eq(Economy.cash_cents, -50000)
+
+
+func test_change_and_cash_bridge() -> void:
+	var reports: Array[Dictionary] = []
+	Economy.day_report_ready.connect(func(r: Dictionary) -> void: reports.append(r), CONNECT_ONE_SHOT)
+	assert_true(Economy.spend(18644, "stock"))
+	Economy.record_sale("pasta_500", 1, 119472, 85)
+	var basket := [{"product_id": "pasta_500", "price": 159}, {"product_id": "pasta_500", "price": 219}]
+	SaleBook.commit(basket, 378, -25)
+	assert_eq(Economy.today().change_refunded, 25)
+	assert_eq(Economy.cash_cents, 500000 - 18644 + 119850)
+	Clock.advance(1439 - Clock.minutes)
+	var r := reports[0]
+	assert_eq([r.cash_start, r.revenue, r.change_refunded, r.change_overpaid], [500000, 119850, 25, 0])
+	assert_eq(r.cash_end, 589106)
+	assert_eq(Economy.today().cash_start, r.cash_end)
+	assert_eq(Economy.today().change_refunded, 0)
+	Clock.advance(1)
+	Economy.earn(40, "refund")
+	assert_true(Economy.spend(Economy.cash_cents + 50000, "stock"))
+	var profit: int = Economy.today().net_profit
+	Economy.record_change_error(30)
+	assert_eq(Economy.cash_cents, -50030)
+	assert_eq(Economy.today().net_profit, profit)
+	var save := Economy.to_save()
+	Sim.new_game(42)
+	Economy.from_save(save)
+	r = Economy.today()
+	assert_eq([r.change_overpaid, r.other_income], [30, 40])
+	assert_eq(r.cash_start + r.revenue + r.other_income - r.expenses.stock - r.change_overpaid, r.cash_end)

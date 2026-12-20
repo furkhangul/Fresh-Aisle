@@ -1,6 +1,6 @@
 class_name ReviewWriter
 extends RefCounted
-## Prefer specific incidents over a general impression.
+## Tie the tone to the same score used to display stars.
 
 const TEMPLATES := {
 	"change": [
@@ -30,6 +30,12 @@ const TEMPLATES := {
 		"Too much for %s.", "I can get %s cheaper elsewhere.", "I left %s on the shelf at that price.",
 		"The price of %s made me think twice.", "I had to skip %s this time."
 	],
+	"mostly": [
+		"A good trip overall.", "I got most of what I needed.", "Still glad I stopped in."
+	],
+	"poor": [
+		"That was a disappointing trip.", "I expected a better shop today."
+	],
 	"happy": [
 		"Everything on my list in one stop!", "A very easy shopping trip.",
 		"Glad to have this shop nearby.", "I'll be coming back.", "Found everything I needed."
@@ -43,8 +49,13 @@ const TEMPLATES := {
 
 static func write(outcome: Dictionary, score: float, item: String, rng: RandomNumberGenerator,
 		cfg: Dictionary) -> String:
-	var kind := "happy" if score >= cfg.review_positive else "ordinary"
-	if outcome.change_error < 0:
+	var kind := "poor" if score < 0.5 else "ordinary"
+	if score >= 0.7:
+		if not outcome.missing.is_empty() or not outcome.too_expensive.is_empty() or outcome.get("partial", false):
+			kind = "mostly"
+		elif score >= cfg.review_positive:
+			kind = "happy"
+	elif outcome.change_error < 0:
 		kind = "change"
 	elif outcome.expired_seen > 0:
 		kind = "expired"
