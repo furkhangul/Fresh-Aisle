@@ -18,6 +18,8 @@ func setup(p_store: Dictionary) -> StoreState:
 	store = p_store
 	Orders.delivery_arrived.connect(_on_delivery)
 	Inventory.case_removed.connect(func(id: String) -> void: _nodes.erase(id))
+	# Cases the simulation creates on its own (returned units, shelf overflow) need a body too.
+	Inventory.case_created.connect(func(id: String) -> void: _give_body.call_deferred(id))
 	SaveGame.register_provider("scene", self)
 	return self
 
@@ -130,6 +132,14 @@ func _process(delta: float) -> void:
 			return
 		_overflow.pop_front()
 		spawn_case(id, _cells[i]["pos"], float(_cells[i]["rot"]))
+
+
+func _give_body(case_id: String) -> void:
+	if Inventory.get_case(case_id).is_empty() or Inventory.get_case(case_id).get("location", "") == "carried":
+		return
+	if _nodes.has(case_id) and is_instance_valid(_nodes[case_id]):
+		return
+	place_on_dock(case_id)
 
 
 ## Cases still waiting on the truck.
