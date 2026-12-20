@@ -1,13 +1,14 @@
 class_name Customer
 extends CharacterBody3D
 ## An in-store shopper driven by a Population visit (TECH §3.10). Walks with a NavigationAgent3D,
-## picks products by price/expiry (Market.will_buy), queues, pays, and reports the outcome.
+## picks products by price/expiry (Market.pick_reason per unit), queues, pays, and reports the outcome.
 
 enum S { ENTER, SHOP, BROWSE, TO_QUEUE, QUEUE, UNLOAD, WAIT_SCAN, PAY, LEAVE, DONE }
 
 static var _models: Array = []
 static var _anims: Dictionary = {}
 static var _manifest_loaded := false
+static var _scenes: Dictionary = {}   # model path -> PackedScene, filled once by preload_models()
 
 var visit: Dictionary
 var store: Dictionary            # refs from StoreBuilder: entry, exit, checkout, fixtures
@@ -25,6 +26,7 @@ var _queue_start_min := -1
 var _queue_minutes := 0.0
 var _waited_s := 0.0            # real seconds spent queueing (not while being scanned)
 const PATIENCE_SECONDS_PER_MIN := 8.0
+## "teleports" counts stuck recoveries (replans); the key name is kept for the bot report.
 static var stats := {"visits": 0, "angry": 0, "minutes": 0.0, "teleports": 0}
 var _born_min := 0
 var _paid := 0
@@ -36,6 +38,12 @@ var _stuck := 0.0
 var _last_pos := Vector3.ZERO
 var _speed := 1.2
 var _left_angry := false
+var _recover := 0                   # stuck recoveries for the current destination
+var _resume := Vector3.INF          # real destination while side-stepping
+var _hold := 0.0                    # seconds to stand still before retrying a blocked queue spot
+var _ghost := 0.0                   # seconds left walking without crowd avoidance (stuck recovery)
+const STUCK_SECONDS := 4.0
+var _bubble_on := 0.0               # seconds left on the current speech bubble
 
 
 func setup(p_visit: Dictionary, p_store: Dictionary) -> Customer:
@@ -84,8 +92,9 @@ func _build_body() -> void:
 	_load_manifest()
 	if not _models.is_empty():
 		var path: String = _models[abs(hash(visit.get("resident_id", 0))) % _models.size()]
-		if ResourceLoader.exists(path):
-			var m := (load(path) as PackedScene).instantiate()
+		var ps := _scene(path)
+		if ps:
+			var m := ps.instantiate()
 			m.rotation.y = 0.0
 			add_child(m)
 			_anim = _find_anim(m)
@@ -133,6 +142,34 @@ static func _load_manifest() -> void:
 		_anims = (d as Dictionary).get("anims", {})
 
 
+## Start loading every character scene in the background so the first shopper does not stall.
+static func preload_models() -> void:
+	_load_manifest()
+	for path: String in _models:
+		if not _scenes.has(path) and ResourceLoader.exists(path):
+			ResourceLoader.load_threaded_request(path)
+			_scenes[path] = null
+
+
+static func release_models() -> void:
+	for path: String in _scenes:
+		if _scenes[path] == null and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_LOADED:
+			ResourceLoader.load_threaded_get(path)
+	_scenes.clear()
+
+
+static func _scene(path: String) -> PackedScene:
+	var ps: PackedScene = _scenes.get(path)
+	if ps:
+		return ps
+	if _scenes.has(path):
+		ps = ResourceLoader.load_threaded_get(path) as PackedScene   # waits only if still loading
+	elif ResourceLoader.exists(path):
+		ps = load(path) as PackedScene
+	_scenes[path] = ps
+	return ps
+
+
 func _find_anim(n: Node) -> AnimationPlayer:
 	if n is AnimationPlayer:
 		return n
@@ -155,20 +192,74 @@ func _play(k: String) -> void:
 
 func say(t: String, secs: float = 2.5) -> void:
 	_bubble.text = t
+	_bubble_on = secs + 0.6
 	var tw := create_tween()
 	tw.tween_property(_bubble, "modulate:a", 1.0, 0.2)
 	tw.tween_interval(secs)
 	tw.tween_property(_bubble, "modulate:a", 0.0, 0.4)
 
 
+## True while a speech bubble is up. CustomerDirector decides which bubbles are shown.
+func is_speaking() -> bool:
+	return _bubble_on > 0.0
+
+
+func set_bubble_visible(on: bool) -> void:
+	_bubble.visible = on
+
+
 # ---------- movement ----------
-func _go(p: Vector3) -> void:
+func _go(p: Vector3, keep_recovery := false) -> void:
 	_agent.target_position = p
 	_stuck = 0.0
+	_last_pos = global_position
+	if not keep_recovery:
+		_recover = 0
+		_resume = Vector3.INF
 
 
 func _arrived() -> bool:
-	return _agent.is_navigation_finished()
+	return _resume == Vector3.INF and _agent.is_navigation_finished()
+
+
+## Stuck for a while: replan to the nearest reachable point and walk through the crowd
+## (avoidance off for a moment), then side-step, then give up the stop. Never teleports.
+func _unstick() -> void:
+	stats["teleports"] += 1
+	_recover += 1
+	var map := get_world_3d().navigation_map
+	var goal := _resume if _resume != Vector3.INF else _agent.target_position
+	print_verbose("[customer] %s stuck in %s at %s -> %s (try %d)" % [name, S.keys()[state], global_position, goal, _recover])
+	_ghost = 4.0
+	_agent.avoidance_enabled = false
+	if _recover == 1:
+		_resume = Vector3.INF
+		_go(NavigationServer3D.map_get_closest_point(map, goal), true)
+	elif _recover == 2:
+		var a := randf() * TAU
+		var side := NavigationServer3D.map_get_closest_point(map, global_position + Vector3(cos(a), 0, sin(a)) * 0.9)
+		_go(side, true)
+		_resume = goal
+	else:
+		_resume = Vector3.INF
+		_give_up_stop()
+
+
+func _give_up_stop() -> void:
+	_recover = 0
+	match state:
+		S.ENTER, S.SHOP:
+			state = S.SHOP
+			_next_item()
+		S.LEAVE:
+			state = S.DONE
+			queue_free()
+		S.TO_QUEUE, S.QUEUE:
+			_go(global_position)
+			_hold = 4.0
+		_:
+			# unload / pay: serve them from where they stand
+			_go(global_position)
 
 
 func _physics_process(delta: float) -> void:
@@ -180,18 +271,31 @@ func _physics_process(delta: float) -> void:
 		var dir := next - global_position
 		dir.y = 0
 		var v := dir.normalized() * _speed if dir.length() > 0.01 else Vector3.ZERO
-		_agent.velocity = v
+		if _agent.avoidance_enabled:
+			_agent.velocity = v
+		else:
+			_on_velocity(v)
 	else:
 		_on_velocity(Vector3.ZERO)
+	if _resume != Vector3.INF and _agent.is_navigation_finished():
+		var r := _resume
+		_resume = Vector3.INF
+		_go(r, true)
+	if _ghost > 0.0:
+		_ghost -= delta
+		if _ghost <= 0.0:
+			_agent.avoidance_enabled = true
+	_bubble_on = maxf(_bubble_on - delta, 0.0)
+	_hold = maxf(_hold - delta, 0.0)
 	_tick(delta)
+	if state == S.DONE:
+		return
 	_stuck += delta
 	if global_position.distance_to(_last_pos) > 0.3:
 		_stuck = 0.0
 		_last_pos = global_position
-	if _stuck > 7.0 and not _agent.is_navigation_finished():
-		global_position = global_position.move_toward(_agent.target_position, 0.6)
-		_stuck = 0.0
-		stats["teleports"] += 1
+	if _stuck > STUCK_SECONDS and not _agent.is_navigation_finished():
+		_unstick()
 
 
 func _on_velocity(v: Vector3) -> void:
@@ -270,7 +374,7 @@ func _next_item() -> void:
 				best_f = f
 		if best == "":
 			missing.append(pid)
-			Economy.record_lost_sale(pid, "stockout")
+			Economy.record_lost_sale(pid, "stockout", _vid(), int(_cur.get("qty", 1)))
 			if randf() < 0.25:
 				say("No %s?" % _short(pid))
 			continue
@@ -291,33 +395,44 @@ func _pick_current() -> void:
 	var pid: String = _cur["product_id"]
 	var qty: int = int(_cur.get("qty", 1))
 	var took := 0
-	for i in qty:
-		var s: Dictionary = Inventory.get_slot(_slot)
-		var units: Array = s.get("units", [])
-		if units.is_empty() or s.get("product_id", "") != pid:
+	var reason := ""
+	var price := Inventory.get_price(pid)
+	for _i in qty:
+		var sl: Dictionary = Inventory.get_slot(_slot)
+		var units: Array = sl.get("units", [])
+		if units.is_empty() or sl.get("product_id", "") != pid:
 			break
-		var days_left: int = int(units[0]) - Clock.day()
-		if days_left < 0:
-			expired_seen += 1
-			Economy.record_lost_sale(pid, "expired")
-			say("This is expired!")
-			break
-		var price := Inventory.get_price(pid)
-		if _basket_total() + price > int(visit.get("budget", 1 << 30)) or not Market.will_buy(visit, pid, price, days_left):
-			too_expensive.append(pid)
-			Economy.record_lost_sale(pid, "price")
-			if randf() < 0.2:
-				say("%s for %s? No." % [Money.fmt(price), _short(pid)])
+		var expiry := int(units[0])
+		var days_left := 9999 if expiry == 9999 else expiry - Clock.day()
+		# one decision per attempted unit; an empty reason means take it
+		reason = Market.pick_reason(visit, pid, price, days_left, int(visit.get("budget", 1 << 30)) - _basket_total())
+		if not reason.is_empty():
 			break
 		var u := Inventory.take_front_unit(_slot)
 		if u.is_empty():
 			break
 		basket.append({"product_id": pid, "price": price, "expiry": u.get("expiry_day", 9999)})
 		took += 1
-	if took < qty and took > 0:
-		pass
-	if took == 0 and pid not in too_expensive and expired_seen == 0:
-		missing.append(pid)
+	if took >= qty:
+		return
+	if reason.is_empty():
+		reason = "stockout"
+	Economy.record_lost_sale(pid, reason, _vid(), qty - took)
+	match reason:
+		"expired":
+			expired_seen += 1
+			say("This is expired!")
+		"price", "budget", "freshness":
+			too_expensive.append(pid)
+			if randf() < 0.2:
+				say("%s for %s? No." % [Money.fmt(price), _short(pid)])
+		_:
+			if took == 0:
+				missing.append(pid)
+
+
+func _vid() -> String:
+	return str(visit.get("visit_id", ""))
 
 
 func _basket_total() -> int:
@@ -327,8 +442,17 @@ func _basket_total() -> int:
 	return t
 
 
+## Spoken product name: the catalogue short_name if present, else the name without its pack size.
 func _short(pid: String) -> String:
-	return String(ProductVisuals.product(pid).get("name", pid)).split(" ")[0].to_lower()
+	var p := ProductVisuals.product(pid)
+	if p.has("short_name"):
+		return String(p["short_name"]).to_lower()
+	var words := PackedStringArray()
+	for w in String(p.get("name", pid)).split(" ", false):
+		if w.begins_with("(") or w.begins_with("×") or w[0].is_valid_int() or w in ["g", "kg", "ml", "L", "bags"]:
+			break
+		words.append(w)
+	return " ".join(words).to_lower() if not words.is_empty() else String(p.get("name", pid)).to_lower()
 
 
 func _finish_shopping() -> void:
@@ -352,10 +476,13 @@ func _update_queue() -> void:
 	if i == 0:
 		_go(co.unload_point())
 		state = S.UNLOAD
-	else:
+	elif i - 1 < co.queue_capacity() and _hold <= 0.0:
 		var p := co.queue_point(i - 1)
 		if _agent.target_position.distance_to(p) > 0.2:
 			_go(p)
+	elif i - 1 >= co.queue_capacity() and _agent.target_position.distance_to(global_position) > 0.5 and _agent.is_navigation_finished() == false and _resume == Vector3.INF:
+		# line is full: wait where you are until a spot frees up
+		_go(global_position)
 	_check_patience()
 
 
@@ -373,28 +500,11 @@ func _check_patience() -> void:
 		say("Forget it, I'm leaving!")
 		Sfx.play_random("customer_angry", 2, global_position, -4.0)
 		for it: Dictionary in basket:
-			Economy.record_lost_sale(it["product_id"], "queue")
-			_restock_returned(it)
+			Economy.record_lost_sale(it["product_id"], "queue", _vid(), 1)
+			Inventory.return_unit(it["product_id"], int(it.get("expiry", 9999)))
 		basket.clear()
 		co.leave_queue(self)
 		_leave()
-
-
-## Abandoned baskets go back on a shelf (same product first, else an empty slot of the right type).
-func _restock_returned(it: Dictionary) -> void:
-	var pid: String = it["product_id"]
-	var cid := Inventory.create_case(pid, 1, "backroom")
-	var targets := Array(Inventory.slots_with(pid))
-	var st: String = Catalog.get_product(pid).get("shelf_type", "")
-	for fx: Fixture in store["fixtures"].values():
-		if fx.def["shelf_type"] == st:
-			for sid in fx.slot_ids():
-				if Inventory.get_slot(sid).get("units", []).is_empty():
-					targets.append(sid)
-	for sid: String in targets:
-		if Inventory.place_from_case(sid, cid, 1) > 0:
-			break
-	Inventory.remove_case(cid)
 
 
 ## Called by the checkout when the belt is empty.

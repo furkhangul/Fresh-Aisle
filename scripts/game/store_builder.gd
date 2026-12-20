@@ -292,14 +292,25 @@ func _office() -> void:
 		tb.material_override = Mats.get_mat("counter")
 		bin.add_child(tb)
 	refs["trash"] = bin
-	# storage racks and pallet for deliveries
+	# storage racks and pallet for deliveries; StoreState fills rack levels when the pallet is full
+	refs["dock_racks"] = []
 	for i in 2:
 		var p := Vector3(2.0 + i * 2.1, 0, -8.7)
-		if _glb("res://assets/props/storage_rack.glb", p, 0.0, off) == null:
+		var levels: Array[float] = []
+		var rack := _glb("res://assets/props/storage_rack.glb", p, 0.0, off)
+		if rack == null:
 			for lv in 4:
 				_solid(Vector3(2.0, 0.04, 0.6), p + Vector3(0, 0.2 + lv * 0.6, 0), Mats.get_mat("steel_dark"), off, lv == 0)
+				levels.append(0.22 + lv * 0.6)
 			for sx in [-0.98, 0.98]:
 				_solid(Vector3(0.05, 2.2, 0.05), p + Vector3(sx, 1.1, 0.28), Mats.get_mat("steel_dark"), off, false)
+		else:
+			for lv in 8:
+				var e := rack.find_child("level_%d" % lv, true, false) as Node3D
+				if e == null:
+					break
+				levels.append(e.position.y)
+		refs["dock_racks"].append({"pos": p, "levels": levels})
 	if _glb("res://assets/props/pallet.glb", refs.get("dock", Vector3(1.4, 0, -7.4)), 0.0, off) == null:
 		_solid(Vector3(1.2, 0.14, 1.0), Vector3(1.4, 0.07, -7.4), Mats.get_mat("wood"), off, false)
 
@@ -315,6 +326,18 @@ func _screen_mat() -> StandardMaterial3D:
 
 func _signage() -> void:
 	var sign_node := _glb("res://assets/building/store_sign.glb", Vector3(0, H + 0.05, 5.3), 0.0)
+	if sign_node:
+		# The imported neon letters glow at 5.5x and clip to a white bar at night: take over the
+		# emissive material so DayNight can cap it.
+		for mi: Node in sign_node.find_children("*", "MeshInstance3D", true, false):
+			var m3 := mi as MeshInstance3D
+			for si in m3.mesh.get_surface_count():
+				var sm := m3.get_active_material(si) as StandardMaterial3D
+				if sm and sm.emission_enabled:
+					var own := sm.duplicate() as StandardMaterial3D
+					own.emission_energy_multiplier = 0.6
+					m3.set_surface_override_material(si, own)
+					refs["sign_mats"] = refs.get("sign_mats", []) + [own]
 	if sign_node == null:
 		_solid(Vector3(5.0, 0.8, 0.15), Vector3(0, H + 0.45, 5.3), Mats.get_mat("brand"), null, false)
 		var l := Label3D.new()
