@@ -26,6 +26,7 @@ func build(parent: Node3D) -> Dictionary:
 	_fixtures()
 	_checkout()
 	_office()
+	_annex()
 	_signage()
 	_decor()
 	refs["entry"] = Vector3(-2.4, 0, 3.6)
@@ -36,8 +37,23 @@ func build(parent: Node3D) -> Dictionary:
 	refs["player_start"] = Vector3(3.0, 0, -6.6)
 	refs["radio"] = Vector3(0, 2.9, 0)
 	refs["cleanliness"] = 1.0
+	refs["builder"] = self
 	_bake_nav()
 	return refs
+
+
+## Expansion annex (east of the sales floor): built once, switched on/off by ExpansionView.
+func _annex() -> void:
+	var view := ExpansionView.new()
+	view.name = "ExpansionView"
+	root.add_child(view)
+	view.build(self)
+	refs["expansion"] = view
+
+
+## Re-bake the navigation mesh after the layout changed (expansion stages).
+func rebake() -> void:
+	_bake_nav()
 
 
 # ---------------- helpers ----------------
@@ -84,6 +100,11 @@ func _floors() -> void:
 
 
 func _walls() -> void:
+	# The east wall of the sales floor is a "plug": ExpansionView removes it when the annex opens.
+	var plug := Node3D.new()
+	plug.name = "EastWallPlug"
+	nav.add_child(plug)
+	refs["east_plug"] = plug
 	var paint := Mats.get_mat("wall_paint")
 	var brick := Mats.get_mat("brick")
 	# back wall of sales floor (z = -5), doorway to backroom at x 3.9..5.1
@@ -92,7 +113,8 @@ func _walls() -> void:
 	_solid(Vector3(1.2, H - 2.3, WALL_T), Vector3(4.5, 2.3 + (H - 2.3) * 0.5, -5.1), paint)
 	# side walls
 	_solid(Vector3(WALL_T, H, 10.2), Vector3(-6.1, H * 0.5, 0), paint)
-	_solid(Vector3(WALL_T, H, 14.2), Vector3(6.1, H * 0.5, -2), paint)
+	_solid(Vector3(WALL_T, H, 10.1), Vector3(6.1, H * 0.5, 0.05), paint, plug)
+	_solid(Vector3(WALL_T, H, 4.1), Vector3(6.1, H * 0.5, -7.05), paint)
 	# backroom walls
 	_solid(Vector3(WALL_T, H, 4), Vector3(-0.1, H * 0.5, -7), paint)
 	_solid(Vector3(3.6, H, WALL_T), Vector3(1.6, H * 0.5, -9.1), paint)
@@ -103,7 +125,8 @@ func _walls() -> void:
 	# exterior skin
 	_solid(Vector3(6.3, H + 0.6, 0.1), Vector3(-3.05, (H + 0.6) * 0.5, -5.25), brick, null, false)
 	_solid(Vector3(0.1, H + 0.6, 10.4), Vector3(-6.25, (H + 0.6) * 0.5, 0), brick, null, false)
-	_solid(Vector3(0.1, H + 0.6, 14.4), Vector3(6.25, (H + 0.6) * 0.5, -2), brick, null, false)
+	_solid(Vector3(0.1, H + 0.6, 10.2), Vector3(6.25, (H + 0.6) * 0.5, 0.1), brick, plug, false)
+	_solid(Vector3(0.1, H + 0.6, 4.2), Vector3(6.25, (H + 0.6) * 0.5, -7.1), brick, null, false)
 	_solid(Vector3(6.4, H + 0.6, 0.1), Vector3(3, (H + 0.6) * 0.5, -9.25), brick, null, false)
 	# front facade (z = 5): low wall, glass, header; door gap x -3.2..-1.6
 	var low := 0.55
@@ -260,6 +283,7 @@ func _checkout() -> void:
 	nav.add_child(co)
 	co.build()
 	refs["checkout"] = co
+	refs["checkouts"] = [co]
 
 
 func _office() -> void:
@@ -442,7 +466,9 @@ func _neighbours(deco: Node3D) -> void:
 		var m := StandardMaterial3D.new()
 		m.albedo_color = Color.from_hsv(rng.randf_range(0.03, 0.1), 0.25, rng.randf_range(0.35, 0.55))
 		m.roughness = 0.95
-		_solid(Vector3(7.98, h, 14.0), Vector3(x, h * 0.5, -2.35), m, deco, false)
+		var blk := _solid(Vector3(7.98, h, 14.0), Vector3(x, h * 0.5, -2.35), m, deco, false)
+		if absf(x - 10.3) < 0.01:
+			refs["east_neighbour"] = [f, blk]
 	# trees in pits along the kerb
 	var bark := StandardMaterial3D.new()
 	bark.albedo_color = Color(0.3, 0.22, 0.16)
@@ -494,7 +520,7 @@ func _decor() -> void:
 	var band := Mats.get_mat("wall_accent")
 	_solid(Vector3(12.0, 0.16, 0.02), Vector3(0, 2.35, -4.99), band, null, false)
 	_solid(Vector3(0.02, 0.16, 10.0), Vector3(-5.99, 2.35, 0), band, null, false)
-	_solid(Vector3(0.02, 0.16, 10.0), Vector3(5.99, 2.35, 0), band, null, false)
+	_solid(Vector3(0.02, 0.16, 10.0), Vector3(5.99, 2.35, 0), band, refs["east_plug"], false)
 	# hanging aisle signs
 	_hang_sign("sign_snacks", Vector3(-3.35, 2.55, -1.21), 0.0)
 	_hang_sign("sign_drinks", Vector3(-1.25, 2.55, -1.21), 0.0)
@@ -516,11 +542,14 @@ func _decor() -> void:
 	for p: Array in [["poster_fresh", Vector3(5.98, 1.6, -2.6), -PI * 0.5], ["poster_lowprices", Vector3(-5.98, 1.55, 4.0), PI * 0.5]]:
 		var t := _art("res://assets/art/posters/%s.png" % p[0])
 		if t:
-			_picture(t, Vector2(0.7, 1.05), p[1], p[2])
+			var pic := _picture(t, Vector2(0.7, 1.05), p[1], p[2])
+			if p[1].x > 5.0:
+				pic.reparent(refs["east_plug"])
 	var hiring := _art("res://assets/art/posters/poster_hiring.png")
 	if hiring:
 		_picture(hiring, Vector2(0.55, 0.82), Vector3(3.6, 1.35, 5.06), 0.0)
 	refs["season_poster"] = _picture(_art("res://assets/art/posters/poster_spring.png"), Vector2(0.7, 1.05), Vector3(5.98, 1.6, 3.6), -PI * 0.5)
+	(refs["season_poster"] as Node).reparent(refs["east_plug"])
 
 
 func _bake_nav() -> void:

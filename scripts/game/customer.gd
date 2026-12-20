@@ -20,6 +20,7 @@ var expired_seen := 0
 var _list: Array = []
 var _cur: Dictionary = {}
 var _slot := ""
+var _co: CheckoutCounter          # the lane this customer queues at (chosen when shopping ends)
 var _fixture: Fixture
 var _wait := 0.0
 var _queue_start_min := -1
@@ -83,6 +84,7 @@ func setup(p_visit: Dictionary, p_store: Dictionary) -> Customer:
 
 
 func _ready() -> void:
+	_co = store["checkout"]
 	_born_min = Clock.minutes
 	_go(store["entry"])
 
@@ -337,7 +339,7 @@ func _tick(delta: float) -> void:
 			_update_queue()
 		S.UNLOAD:
 			if _arrived():
-				var co: CheckoutCounter = store["checkout"]
+				var co := _co
 				if co.position_in_queue(self) == 0:
 					co.start_unload(self, basket)
 					state = S.WAIT_SCAN
@@ -461,15 +463,31 @@ func _finish_shopping() -> void:
 			say("Nothing I need here...")
 		_leave()
 		return
-	var co: CheckoutCounter = store["checkout"]
+	_co = _pick_lane()
+	var co := _co
 	co.join_queue(self)
 	_queue_start_min = Clock.minutes
 	state = S.QUEUE
 	_update_queue()
 
 
+## The shortest open lane; ties go to the nearer counter.
+func _pick_lane() -> CheckoutCounter:
+	var best: CheckoutCounter = store["checkout"]
+	var best_load := 1 << 30
+	var best_d := 1e9
+	for c: CheckoutCounter in store.get("checkouts", [best]):
+		var l := c.lane_load()
+		var d := global_position.distance_to(c.unload_point())
+		if l < best_load or (l == best_load and d < best_d):
+			best = c
+			best_load = l
+			best_d = d
+	return best
+
+
 func _update_queue() -> void:
-	var co: CheckoutCounter = store["checkout"]
+	var co := _co
 	var i := co.position_in_queue(self)
 	if i < 0:
 		return
@@ -489,7 +507,7 @@ func _update_queue() -> void:
 func _check_patience() -> void:
 	if _queue_start_min < 0:
 		return
-	var co: CheckoutCounter = store["checkout"]
+	var co := _co
 	if co.is_serving(self) and (co.till_active or co.cashier != null):
 		return
 	_waited_s += get_physics_process_delta_time() / maxf(Clock.seconds_per_minute, 0.01)
@@ -510,7 +528,7 @@ func _check_patience() -> void:
 ## Called by the checkout when the belt is empty.
 func go_pay() -> void:
 	state = S.PAY
-	_go((store["checkout"] as CheckoutCounter).pay_point())
+	_go(_co.pay_point())
 
 
 func pays_cash() -> bool:

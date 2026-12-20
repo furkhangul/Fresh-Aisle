@@ -22,6 +22,12 @@ const VIEWS := [
 	# views below let the store run first so customers are inside
 	["10_customers_aisle", -1, Vector3(5.2, 1.7, 3.8), Vector3(-2.0, 0.9, -1.0)],
 	["11_customers_queue", -1, Vector3(4.4, 1.6, -0.2), Vector3(1.6, 1.0, 3.6)],
+	# v0.2 world: the 5th entry forces an expansion stage
+	["20_east_wall_closed", 640, Vector3(2.0, 1.65, 0.0), Vector3(6.0, 1.4, 0.0), 0],
+	["21_annex_opening", 640, Vector3(2.5, 1.65, 0.8), Vector3(10.0, 1.1, -1.0), 3],
+	["22_annex_chilled", 640, Vector3(8.4, 1.65, 0.6), Vector3(9.0, 1.0, -2.6), 3],
+	["23_lane2", 640, Vector3(6.6, 1.7, 0.9), Vector3(9.6, 0.9, 2.7), 3],
+	["24_annex_street", 640, Vector3(14.0, 1.7, 12.5), Vector3(9.0, 1.8, 4.0), 3],
 ]
 
 
@@ -49,6 +55,9 @@ func _apply(i: int) -> void:
 		Engine.time_scale = 4.0
 		_wait = 22.0
 		_running = true
+	if v.size() > 4:
+		(main.store["expansion"] as ExpansionView).force(int(v[4]))
+		Engine.time_scale = 1.0
 	var cam: Camera3D = main.player.camera
 	main.player.input_enabled = false
 	main.player.set_physics_process(false)

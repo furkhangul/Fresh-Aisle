@@ -21,6 +21,10 @@ const QUEUE_SPOTS := [
 ]
 ## Sales-floor interior (global x/z) that queue spots are clamped to.
 const FLOOR_RECT := Rect2(-5.6, -4.4, 11.2, 9.0)
+## Per-counter clamp for queue spots (the annex lane widens it).
+var floor_rect := FLOOR_RECT
+## 0 = the original lane, 1 = the lane added by the first expansion stage.
+var lane := 0
 
 ## Belt surface (local): derived from the GLB "belt" node when present.
 var belt_y := BELT_Y_FALLBACK
@@ -151,8 +155,8 @@ func _box(s: Vector3, p: Vector3, m: Material) -> MeshInstance3D:
 ## of the line are not used: those customers wait where they are (see queue_capacity()).
 func queue_point(i: int) -> Vector3:
 	var p := to_global(QUEUE_SPOTS[clampi(i, 0, QUEUE_SPOTS.size() - 1)])
-	p.x = clampf(p.x, FLOOR_RECT.position.x, FLOOR_RECT.end.x)
-	p.z = clampf(p.z, FLOOR_RECT.position.y, FLOOR_RECT.end.y)
+	p.x = clampf(p.x, floor_rect.position.x, floor_rect.end.x)
+	p.z = clampf(p.z, floor_rect.position.y, floor_rect.end.y)
 	return p
 
 
@@ -170,6 +174,26 @@ func pay_point() -> Vector3:
 
 func cashier_point() -> Vector3:
 	return to_global(Vector3(0.35, 0, -0.75))
+
+
+func is_staffed() -> bool:
+	return cashier != null or till_active
+
+
+## A lane takes customers when somebody can serve it. The first lane is always open (the player may walk up).
+func is_open() -> bool:
+	return lane == 0 or is_staffed()
+
+
+## Customers a new arrival would wait behind. Closed lanes count as very long; when some lane is staffed,
+## unstaffed ones do too (customers do not queue at an empty till).
+func lane_load() -> int:
+	var any_staffed := false
+	for c: CheckoutCounter in get_tree().get_nodes_in_group("checkouts"):
+		if c.is_staffed() and c.visible:
+			any_staffed = true
+	var closed := not is_open() or (any_staffed and not is_staffed())
+	return queue.size() + (1000 if closed else 0)
 
 
 func join_queue(c: Node) -> int:

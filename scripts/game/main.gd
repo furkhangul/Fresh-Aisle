@@ -61,6 +61,9 @@ func _ready() -> void:
 	Clock.store_closed.connect(_on_close)
 	Clock.hour_changed.connect(func(_h: int) -> void: _street_ambience())
 	Economy.level_up.connect(func(_l: int) -> void: _update_lock_labels())
+	(store["expansion"] as ExpansionView).stage_changed.connect(func(_s: int) -> void:
+		_update_lock_labels()
+		_refresh_fixtures())
 	Sim.new_game(1)
 	_register_fixtures()
 	Settings.load_all()
@@ -80,6 +83,7 @@ func _ready() -> void:
 
 
 func _register_fixtures() -> void:
+	(store["expansion"] as ExpansionView).sync()
 	for f: Fixture in store["fixtures"].values():
 		f.register_slots()
 
@@ -123,12 +127,13 @@ func _reset_session() -> void:
 	var co: CheckoutCounter = store["checkout"]
 	co.exit_till()
 	director.clear_all()
-	co._clear_belt()
-	co.queue.clear()
-	co._serving = null
-	co._paying = false
-	co._total = 0
-	co._set_display("WELCOME")
+	for lane: CheckoutCounter in (store["expansion"] as ExpansionView).all_lanes():
+		lane._clear_belt()
+		lane.queue.clear()
+		lane._serving = null
+		lane._paying = false
+		lane._total = 0
+		lane._set_display("WELCOME")
 	ui.close_all()
 	_drop_carried()
 
@@ -163,6 +168,7 @@ func _continue() -> void:
 		_to_menu()
 		ui.hud.toast("The save file could not be read, so it was left untouched. Start a new store or try again.", UIKit.RED, 8.0)
 		return
+	(store["expansion"] as ExpansionView).sync()
 	state.sync_cases()
 	_refresh_fixtures()
 	_update_lock_labels()
