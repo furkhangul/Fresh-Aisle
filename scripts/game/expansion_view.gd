@@ -216,6 +216,8 @@ func sync() -> void:
 	elif _lane2.cashier != null:
 		_lane2.set_cashier(false)
 	_store["checkouts"] = lanes
+	if changed and is_instance_valid(_store.get("state")):
+		(_store["state"] as StoreState)._staff_second_lane(false)
 	if changed:
 		_b.rebake()
 		if not _first_sync:
@@ -224,6 +226,10 @@ func sync() -> void:
 
 
 ## Every checkout counter, active or not (session resets clear all of them).
+func lane2() -> CheckoutCounter:
+	return _lane2
+
+
 func all_lanes() -> Array:
 	return [_store["checkout"], _lane2]
 

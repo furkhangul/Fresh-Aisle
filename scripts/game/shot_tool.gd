@@ -28,6 +28,8 @@ const VIEWS := [
 	["22_annex_chilled", 640, Vector3(8.4, 1.65, 0.6), Vector3(9.0, 1.0, -2.6), 3],
 	["23_lane2", 640, Vector3(6.6, 1.7, 0.9), Vector3(9.6, 0.9, 2.7), 3],
 	["24_annex_street", 640, Vector3(14.0, 1.7, 12.5), Vector3(9.0, 1.8, 4.0), 3],
+	["25_staff_spill", 640, Vector3(-2.6, 1.65, 4.4), Vector3(-2.6, 1.0, 0.6), 3, "staff"],
+	["26_flyer_tags", 640, Vector3(-3.3, 1.5, -2.2), Vector3(-3.3, 1.1, -1.5), 3, "flyer"],
 ]
 
 
@@ -58,6 +60,8 @@ func _apply(i: int) -> void:
 	if v.size() > 4:
 		(main.store["expansion"] as ExpansionView).force(int(v[4]))
 		Engine.time_scale = 1.0
+	if v.size() > 5:
+		_stage_scene(String(v[5]))
 	var cam: Camera3D = main.player.camera
 	main.player.input_enabled = false
 	main.player.set_physics_process(false)
@@ -67,6 +71,37 @@ func _apply(i: int) -> void:
 	if not _running:
 		_wait = 2.5 if i == 0 else 1.2
 	_running = false
+
+
+## Dress the set for a world shot: staff standing around, a spill, a flyer.
+func _stage_scene(what: String) -> void:
+	match what:
+		"staff":
+			Economy.cash_cents = 500000
+			for role in ["stocker", "cleaner", "guard"]:
+				Sim.staff.hire(role)
+			Sim.incidents.camera = true
+			main.staff_dir.sync()
+			var spots := {"stocker": Vector3(-1.8, 0, 1.6), "cleaner": Vector3(-3.1, 0, 1.4), "guard": Vector3(-2.2, 0, 2.7)}
+			for role: String in spots:
+				var b: StaffBody = main.staff_dir.bodies[role]
+				b.set_physics_process(false)
+				b.global_position = spots[role]
+				b.rotation.y = PI * 0.8 if role != "guard" else PI
+			Sim.incidents.spawn_spill(Vector3(-3.3, 0, 2.1))
+			main.incident_view._sync_spills()
+		"flyer":
+			var ids: Array = []
+			for sid: String in (main.store["fixtures"]["A2"] as Fixture).slot_ids():
+				var pid: String = Inventory.get_slot(sid).get("product_id", "")
+				if pid != "" and pid not in ids and ids.size() < 3:
+					ids.append(pid)
+			var d := {}
+			for id in ids:
+				d[id] = 20
+			Sim.promotions.publish(d)
+			main.incident_view._update_flyer()
+			main._refresh_fixtures()
 
 
 var _await_belt := false

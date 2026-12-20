@@ -38,6 +38,7 @@ func build(parent: Node3D) -> Dictionary:
 	refs["radio"] = Vector3(0, 2.9, 0)
 	refs["cleanliness"] = 1.0
 	refs["builder"] = self
+	refs["nav"] = nav
 	_bake_nav()
 	return refs
 

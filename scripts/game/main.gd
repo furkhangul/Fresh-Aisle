@@ -6,6 +6,8 @@ var store: Dictionary
 var ui: UIRoot
 var player: Player
 var director: CustomerDirector
+var staff_dir: StaffDirector
+var incident_view: IncidentView
 var state: StoreState
 var day_night: DayNight
 var sfx: Sfx
@@ -18,7 +20,7 @@ var objectives: Objectives
 func _ready() -> void:
 	InputSetup.setup()
 	var args := Array(OS.get_cmdline_user_args())
-	if args.has("--bot") or args.has("--itest") or args.any(func(a: String) -> bool: return a.begins_with("--shots") or a.begins_with("--cine")):
+	if args.has("--bot") or args.has("--itest") or args.has("--wtest") or args.any(func(a: String) -> bool: return a.begins_with("--shots") or a.begins_with("--cine")):
 		UIRoot.slot = 9
 	sfx = Sfx.new()
 	sfx.name = "Sfx"
@@ -30,10 +32,16 @@ func _ready() -> void:
 	director = CustomerDirector.new().setup(store)
 	director.name = "Customers"
 	add_child(director)
+	staff_dir = StaffDirector.new().setup(store)
+	add_child(staff_dir)
+	incident_view = IncidentView.new().setup(store, director, staff_dir)
+	add_child(incident_view)
+	incident_view.message.connect(func(t: String) -> void: ui.hud.toast(t, UIKit.GOLD, 5.0))
 	state = StoreState.new()
 	state.name = "StoreState"
 	add_child(state)
 	state.setup(store)
+	store["state"] = state
 	player = Player.new()
 	player.name = "Player"
 	add_child(player)
@@ -71,6 +79,8 @@ func _ready() -> void:
 		_new_game()
 		if OS.get_cmdline_user_args().has("--bot"):
 			add_child(DebugBot.new().setup(self, co))
+		if OS.get_cmdline_user_args().has("--wtest"):
+			add_child(WorldTest.new().setup(self))
 		if OS.get_cmdline_user_args().has("--itest"):
 			add_child(InteractionTest.new().setup(self))
 		for a in OS.get_cmdline_user_args():

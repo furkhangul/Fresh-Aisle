@@ -20,6 +20,9 @@ var expired_seen := 0
 var _list: Array = []
 var _cur: Dictionary = {}
 var _slot := ""
+var _pause_t := 0.0               # frozen for a moment (slipped, caught by the guard)
+var _theft_checked := false
+var _thief := false
 var _co: CheckoutCounter          # the lane this customer queues at (chosen when shopping ends)
 var _fixture: Fixture
 var _wait := 0.0
@@ -268,6 +271,11 @@ func _physics_process(delta: float) -> void:
 	if Clock.paused:
 		velocity = Vector3.ZERO
 		return
+	if _pause_t > 0.0:
+		_pause_t -= delta
+		_on_velocity(Vector3.ZERO)
+		_bubble_on = maxf(_bubble_on - delta, 0.0)
+		return
 	if not _agent.is_navigation_finished():
 		var next := _agent.get_next_path_position()
 		var dir := next - global_position
@@ -334,7 +342,8 @@ func _tick(delta: float) -> void:
 				_play("pick")
 			if _wait <= 0.0:
 				_pick_current()
-				_next_item()
+				if state == S.BROWSE:
+					_next_item()
 		S.TO_QUEUE, S.QUEUE:
 			_update_queue()
 		S.UNLOAD:
@@ -393,7 +402,36 @@ func _fixture_of(sid: String) -> Fixture:
 	return store["fixtures"].get(fname)
 
 
+## Slipped on a spill: a short stumble.
+func slip() -> void:
+	_pause_t = 1.4
+	say(tr("Whoa!"), 1.6)
+	Sfx.play("slip", global_position, -4.0)
+
+
+## Spotted by the guard or the camera: stands still for a moment, then carries on shopping honestly.
+func caught(by_guard: bool) -> void:
+	_pause_t = 3.0
+	say(tr("Oops... I was just looking.") if by_guard else tr("Is that a camera?!"), 2.6)
+
+
+## Pockets the item (the unit is already gone from the shelf) and walks out fast without paying.
+func _flee_with_loot() -> void:
+	_thief = true
+	for it: Dictionary in basket:
+		Inventory.return_unit(it["product_id"], int(it.get("expiry", 9999)))
+	basket.clear()
+	_list.clear()
+	_speed *= 1.5
+	_leave()
+
+
 func _pick_current() -> void:
+	if not _theft_checked:
+		_theft_checked = true
+		if Sim.incidents.try_theft(_vid(), _slot):
+			_flee_with_loot()
+			return
 	var pid: String = _cur["product_id"]
 	var qty: int = int(_cur.get("qty", 1))
 	var took := 0
@@ -410,6 +448,11 @@ func _pick_current() -> void:
 		reason = Market.pick_reason(visit, pid, price, days_left, int(visit.get("budget", 1 << 30)) - _basket_total())
 		if not reason.is_empty():
 			break
+		var fwd := global_transform.basis.z * 0.55
+		if Sim.incidents.try_spill(_slot, Vector3(global_position.x + fwd.x, 0.0, global_position.z + fwd.z)) > 0:
+			say(tr("Oops!"), 1.8)
+			took += 1
+			continue
 		var u := Inventory.take_front_unit(_slot)
 		if u.is_empty():
 			break
@@ -472,13 +515,15 @@ func _finish_shopping() -> void:
 
 
 ## The shortest open lane; ties go to the nearer counter.
-func _pick_lane() -> CheckoutCounter:
+func _pick_lane(from := Vector3.INF) -> CheckoutCounter:
+	if from == Vector3.INF:
+		from = global_position
 	var best: CheckoutCounter = store["checkout"]
 	var best_load := 1 << 30
 	var best_d := 1e9
 	for c: CheckoutCounter in store.get("checkouts", [best]):
 		var l := c.lane_load()
-		var d := global_position.distance_to(c.unload_point())
+		var d := from.distance_to(c.unload_point())
 		if l < best_load or (l == best_load and d < best_d):
 			best = c
 			best_load = l

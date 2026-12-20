@@ -41,6 +41,7 @@ var fixture_name: String = "shelf_A"
 var def: Dictionary
 var _mm: Dictionary = {}      # slot_id -> MultiMeshInstance3D
 var _tags: Dictionary = {}    # slot_id -> Label3D
+var _tag_bgs: Dictionary = {} # slot_id -> StandardMaterial3D of the tag card
 
 
 func setup(p_kind: String, p_name: String) -> Fixture:
@@ -85,10 +86,13 @@ func setup(p_kind: String, p_name: String) -> Fixture:
 		m.albedo_color = Color(1, 0.97, 0.82) if kind != "fridge" else Color(0.93, 0.97, 1)
 		m.roughness = 0.6
 		bg.material_override = m
+		_tag_bgs[sid] = m
 		bg.position = tag.position - Vector3(0, 0.026, 0.002)
 		add_child(bg)
 	Inventory.slot_changed.connect(_on_slot_changed)
 	Inventory.price_changed.connect(func(_id: String, _c: int) -> void: refresh_all())
+	Sim.promotions.flyer_published.connect(func(_d: Dictionary) -> void: refresh_all())
+	Sim.promotions.flyer_expired.connect(refresh_all)
 	return self
 
 
@@ -173,7 +177,8 @@ func _render_slot(sid: String) -> void:
 	var units: Array = data.get("units", [])
 	if pid == "" or units.is_empty():
 		mmi.multimesh.instance_count = 0
-		tag.text = "—" if pid == "" else "%s\n%s" % [Money.fmt(Inventory.get_price(pid)), _short(pid)]
+		tag.text = "—" if pid == "" else _tag_text(pid)
+		_style_tag(sid, pid)
 		return
 	var vis := ProductVisuals.get_visual(pid)
 	var s: Vector3 = vis["size"]
@@ -206,12 +211,27 @@ func _render_slot(sid: String) -> void:
 			y += st * -0.015
 		var t := Transform3D(Basis(Vector3.UP, sin(idx * 3.7) * 0.05), Vector3(x, y, z))
 		mm.set_instance_transform(idx, t * base)
-	tag.text = "%s\n%s" % [Money.fmt(Inventory.get_price(pid)), _short(pid)]
+	tag.text = _tag_text(pid)
+	_style_tag(sid, pid)
+
+
+func _tag_text(pid: String) -> String:
+	var pct: int = Sim.promotions.discount_percent(pid)
+	var price := Money.fmt(Inventory.get_price(pid))
+	return ("-%d%%  %s\n%s" % [pct, price, _short(pid)]) if pct > 0 else "%s\n%s" % [price, _short(pid)]
+
+
+## Sale tags turn red-and-yellow while a flyer discount runs.
+func _style_tag(sid: String, pid: String) -> void:
+	var m: StandardMaterial3D = _tag_bgs[sid]
+	var sale: bool = pid != "" and Sim.promotions.discount_percent(pid) > 0
+	m.albedo_color = Color(1.0, 0.86, 0.25) if sale else (Color(1, 0.97, 0.82) if kind != "fridge" else Color(0.93, 0.97, 1))
+	(_tags[sid] as Label3D).modulate = Color(0.7, 0.04, 0.04) if sale else Color(0.08, 0.08, 0.1)
 
 
 func _short(pid: String) -> String:
 	var p := ProductVisuals.product(pid)
-	var n: String = p.get("name", pid)
+	var n: String = tr(p.get("name", pid))
 	return n.substr(0, 18)
 
 

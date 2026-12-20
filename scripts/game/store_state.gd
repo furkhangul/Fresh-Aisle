@@ -35,6 +35,12 @@ func spawn_case(case_id: String, at: Vector3, rot := 0.0) -> CaseBox:
 	return c
 
 
+## The body of a case, or null.
+func case_node(case_id: String) -> CaseBox:
+	var n: Variant = _nodes.get(case_id)
+	return n if n != null and is_instance_valid(n) else null
+
+
 ## Position of dock cell i (fill order). Kept for callers that place a fresh game's cases in order.
 func dock_slot(i: int) -> Vector3:
 	_build_cells()
@@ -190,6 +196,7 @@ func to_save() -> Dictionary:
 func from_save(d: Dictionary) -> void:
 	_pending_pos = d.get("cases", {})
 	(store["checkout"] as CheckoutCounter).set_cashier(bool(d.get("cashier", false)))
+	_staff_second_lane(false)
 	if player and d.has("player"):
 		var a: Array = d["player"]
 		player.global_position = Vector3(a[0], a[1], a[2])
@@ -213,4 +220,20 @@ func _ready() -> void:
 			co.set_cashier(false)
 			if main_toast.is_valid():
 				main_toast.call("Not enough cash for your cashier's wage today. They stayed home.")
+		_staff_second_lane(true)
 	)
+
+
+## With the annex open, a hired cashier also works the second lane (a second wage, paid each morning).
+## Not derived from saves: lane 2 is staffed again on the next sync.
+func _staff_second_lane(pay: bool) -> void:
+	var view := store.get("expansion") as ExpansionView
+	if view == null:
+		return
+	var lane2 := view.lane2()
+	var want: bool = view.stage >= 1 and (store["checkout"] as CheckoutCounter).cashier != null
+	if want and pay and lane2.cashier == null and not Economy.pay_cashier(CheckoutCounter.CASHIER_WAGE):
+		want = false
+	elif want and pay and lane2.cashier != null:
+		want = Economy.pay_cashier(CheckoutCounter.CASHIER_WAGE)
+	lane2.set_cashier(want)
