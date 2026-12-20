@@ -410,6 +410,9 @@ func _attach_mop() -> void:
 	_mop = Node3D.new()
 	_mop.position = Vector3(0.2, 0.0, 0.45)
 	add_child(_mop)
+	if ResourceLoader.exists("res://assets/props/broom_mop.glb"):
+		_mop.add_child((load("res://assets/props/broom_mop.glb") as PackedScene).instantiate())
+		return
 	var handle := MeshInstance3D.new()
 	var cm := CylinderMesh.new()
 	cm.top_radius = 0.015

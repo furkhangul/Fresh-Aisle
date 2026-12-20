@@ -26,7 +26,9 @@ func setup(p_store: Dictionary, p_director: CustomerDirector, p_staff: StaffDire
 		_add_spill(id, pos)
 		Sfx.play("spill", pos, -2.0))
 	Sim.incidents.spill_cleaned.connect(_remove_spill)
-	Sim.promotions.flyer_published.connect(func(_d: Dictionary) -> void: _update_flyer())
+	Sim.promotions.flyer_published.connect(func(_d: Dictionary) -> void:
+		_update_flyer()
+		Sfx.play("flyer_rustle", Vector3(-5.0, 1.5, 4.9)))
 	Sim.promotions.flyer_expired.connect(_update_flyer)
 	_build_cameras()
 	_build_flyer()
@@ -66,6 +68,7 @@ func _add_spill(id: int, pos: Vector3) -> void:
 	n.name = "Spill_%d" % id
 	n.position = Vector3(pos.x, 0.0, pos.z)
 	add_child(n)
+	var puddle_glb := "res://assets/props/spill_puddle.glb"
 	var puddle := MeshInstance3D.new()
 	var cm := CylinderMesh.new()
 	cm.top_radius = 0.42
@@ -81,7 +84,13 @@ func _add_spill(id: int, pos: Vector3) -> void:
 	puddle.material_override = m
 	puddle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	puddle.scale = Vector3(1.0, 1.0, randf_range(0.7, 1.0))
-	n.add_child(puddle)
+	if ResourceLoader.exists(puddle_glb):
+		puddle.queue_free()
+		var pg := (load(puddle_glb) as PackedScene).instantiate() as Node3D
+		pg.rotation.y = randf() * TAU
+		n.add_child(pg)
+	else:
+		n.add_child(puddle)
 	var sign_path := "res://assets/props/wet_floor_sign.glb"
 	if ResourceLoader.exists(sign_path):
 		var sg := (load(sign_path) as PackedScene).instantiate() as Node3D
@@ -143,7 +152,7 @@ func _on_theft(visit_id: String, product_id: String, stopped: bool) -> void:
 		if g and c:
 			g.chase(c)
 	else:
-		Sfx.play("alarm", Vector3.INF, -6.0)
+		Sfx.play("shoplift_alarm", Vector3.INF, -2.0)
 		message.emit(tr("A shoplifter got away with %s!") % pname)
 
 

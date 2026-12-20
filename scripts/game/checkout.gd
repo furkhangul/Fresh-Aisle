@@ -25,6 +25,8 @@ const FLOOR_RECT := Rect2(-5.6, -4.4, 11.2, 9.0)
 var floor_rect := FLOOR_RECT
 ## 0 = the original lane, 1 = the lane added by the first expansion stage.
 var lane := 0
+## Counter model; the annex lane swaps in its own.
+var glb_path := "res://assets/props/checkout_counter.glb"
 
 ## Belt surface (local): derived from the GLB "belt" node when present.
 var belt_y := BELT_Y_FALLBACK
@@ -53,7 +55,7 @@ var _auto_t := 0.0
 
 func build() -> CheckoutCounter:
 	add_to_group("checkouts")
-	var glb := "res://assets/props/checkout_counter.glb"
+	var glb := glb_path
 	var body := StaticBody3D.new()
 	body.collision_layer = 1
 	var cs := CollisionShape3D.new()

@@ -12,10 +12,10 @@ const X0 := 6.1            # old east wall (the opening)
 const X1 := 12.1           # annex east wall
 ## Fixtures per stage: [kind, name, category, position, rotation_y]
 const STAGE_FIXTURES := {
-	1: [["wall_shelf", "N1", "dry", Vector3(7.5, 0, -4.8), 0.0],
-		["wall_shelf", "N2", "household", Vector3(10.3, 0, -4.8), 0.0],
-		["wall_shelf", "N3", "snacks", Vector3(11.8, 0, -1.5), -PI * 0.5],
-		["wall_shelf", "N4", "drinks", Vector3(11.8, 0, 1.2), -PI * 0.5]],
+	1: [["wall_shelf", "N1", "dry", Vector3(7.5, 0, -4.75), 0.0],
+		["wall_shelf", "N2", "household", Vector3(10.3, 0, -4.75), 0.0],
+		["wall_shelf", "N3", "snacks", Vector3(11.75, 0, -1.5), -PI * 0.5],
+		["wall_shelf", "N4", "drinks", Vector3(11.75, 0, 1.2), -PI * 0.5]],
 	2: [["meat_counter", "M1", "meat", Vector3(7.8, 0, -2.3), 0.0],
 		["deli_case", "D1", "deli", Vector3(10.2, 0, -2.3), 0.0]],
 	3: [["end_cap", "NE1", "snacks", Vector3(8.3, 0, -0.3), 0.0],
@@ -126,6 +126,7 @@ func _build_lane2() -> void:
 	_lane2 = CheckoutCounter.new()
 	_lane2.position = LANE2_POS
 	_lane2.lane = 1
+	_lane2.glb_path = "res://assets/props/checkout_counter_2.glb"
 	_lane2.floor_rect = Rect2(-5.6, -4.4, 17.2, 9.0)
 	(_groups[1] as Node3D).add_child(_lane2)
 	_lane2.build()

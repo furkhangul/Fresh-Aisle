@@ -70,6 +70,7 @@ func _ready() -> void:
 	Clock.hour_changed.connect(func(_h: int) -> void: _street_ambience())
 	Economy.level_up.connect(func(_l: int) -> void: _update_lock_labels())
 	(store["expansion"] as ExpansionView).stage_changed.connect(func(_s: int) -> void:
+		Sfx.play("extension_construction", Vector3(9.0, 1.5, 0.0))
 		_update_lock_labels()
 		_refresh_fixtures())
 	Sim.new_game(1)
