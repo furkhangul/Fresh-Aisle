@@ -24,6 +24,8 @@ DOUBLE_SIDED_ALLOW = {
     "fridge_glass",
     "freezer_glass",
     "door_glass",
+    "butcher_glass",
+    "deli_glass",
     "plant_leaf",
     "tag_white",
     "tag_accent",

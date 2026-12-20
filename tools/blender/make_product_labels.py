@@ -28,7 +28,24 @@ BRAND_NAMES = {
     "produce": "ORCHARD FRESH",
     "bakery": "CORNER OVEN",
     "household": "BRIGHT HOME",
+    "meat_fish": "HARBOR & PASTURE",
+    "deli_cheese": "MARKET DELI",
+    "personal_care": "PURE BOTANICAL",
+    "baby": "TINY SPROUT",
+    "pet": "HAPPY PAWS",
+    "home_stationery": "CRAFT & HOME",
+    "international": "WORLD PANTRY",
+    "seasonal": "SEASON TABLE",
 }
+
+CAT_DISPLAY = {
+    "meat_fish": "MEAT & FISH",
+    "deli_cheese": "DELI & CHEESE",
+    "personal_care": "PERSONAL CARE",
+    "home_stationery": "HOME & OFFICE",
+}
+
+NON_FOOD_CATS = {"household", "personal_care", "home_stationery"}
 
 
 def hex_to_rgb(h: str):
@@ -116,6 +133,52 @@ def draw_emblem(draw, cx, cy, r, category, color, accent):
         # Warm arch / sheaf
         draw.chord((cx - r, cy - int(r * 0.6), cx + r, cy + int(r * 1.1)), 180, 360, fill=accent, outline=color, width=3)
         draw.rectangle((cx - r, cy + int(r * 0.2), cx + r, cy + int(r * 0.55)), fill=color)
+    elif category == "meat_fish":
+        # Stylized emblem wave + butcher crest
+        draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=color, width=3)
+        pts = [(cx - int(r * 0.55), cy), (cx, cy - int(r * 0.35)), (cx + int(r * 0.45), cy), (cx, cy + int(r * 0.35))]
+        draw.polygon(pts, fill=accent)
+        draw.polygon([(cx + int(r * 0.35), cy), (cx + int(r * 0.68), cy - int(r * 0.28)), (cx + int(r * 0.68), cy + int(r * 0.28))], fill=accent)
+    elif category == "deli_cheese":
+        # Cheese wedge
+        draw.polygon([(cx - int(r * 0.7), cy + int(r * 0.45)), (cx + int(r * 0.7), cy + int(r * 0.45)), (cx + int(r * 0.35), cy - int(r * 0.5))], fill=accent, outline=color)
+        draw.ellipse((cx - 8, cy + 2, cx + 2, cy + 12), fill=color)
+        draw.ellipse((cx + 8, cy - 6, cx + 16, cy + 2), fill=color)
+    elif category == "personal_care":
+        # Soft leaf / botanical drop
+        draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=color, width=2)
+        draw.ellipse((cx - int(r * 0.42), cy - int(r * 0.62), cx + int(r * 0.42), cy + int(r * 0.58)), fill=accent)
+        draw.line((cx, cy - int(r * 0.4), cx, cy + int(r * 0.55)), fill=color, width=2)
+    elif category == "baby":
+        # Friendly star + crescent ring
+        draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=color, width=3)
+        for a in range(0, 360, 72):
+            rad = math.radians(a - 90)
+            draw.line((cx, cy, cx + math.cos(rad) * r * 0.62, cy + math.sin(rad) * r * 0.62), fill=accent, width=4)
+    elif category == "pet":
+        # Paw print
+        draw.ellipse((cx - int(r * 0.42), cy - int(r * 0.08), cx + int(r * 0.42), cy + int(r * 0.55)), fill=accent)
+        for ox, oy in [(-0.46, -0.32), (-0.16, -0.52), (0.16, -0.52), (0.46, -0.32)]:
+            tr = int(r * 0.18)
+            draw.ellipse((cx + int(r * ox) - tr, cy + int(r * oy) - tr, cx + int(r * ox) + tr, cy + int(r * oy) + tr), fill=accent)
+    elif category == "home_stationery":
+        # Crisscross ruler / pencil icon
+        draw.rectangle((cx - int(r * 0.65), cy - int(r * 0.22), cx + int(r * 0.65), cy + int(r * 0.22)), fill=accent, outline=color, width=2)
+        for tx in range(-int(r * 0.45), int(r * 0.5), 7):
+            draw.line((cx + tx, cy - int(r * 0.2), cx + tx, cy - int(r * 0.02)), fill=color, width=2)
+    elif category == "international":
+        # Minimalist globe
+        draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=color, width=3)
+        draw.ellipse((cx - int(r * 0.45), cy - r, cx + int(r * 0.45), cy + r), outline=accent, width=2)
+        draw.line((cx - r, cy, cx + r, cy), fill=accent, width=2)
+    elif category == "seasonal":
+        # Festive diamond starburst
+        pts = []
+        for i in range(12):
+            rad = math.radians(i * 30)
+            rr = r if i % 2 == 0 else r * 0.48
+            pts.append((cx + math.cos(rad) * rr, cy + math.sin(rad) * rr))
+        draw.polygon(pts, fill=accent, outline=color)
     else:
         # Diamond sparkle shield
         pts = [(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)]
@@ -247,7 +310,7 @@ def generate_packaging_texture(prod: dict, out_dir: str):
     draw.text((128 - (wb[2] - wb[0]) // 2, 408), f"NET {weight}", fill=(252, 250, 245), font=f_w)
 
     # Small category pill
-    cat_tag = cat.upper()
+    cat_tag = CAT_DISPLAY.get(cat, cat.replace("_", " ").upper())
     f_cat = ImageFont.truetype(FONT_BOLD, 12)
     cb = draw.textbbox((0, 0), cat_tag, font=f_cat)
     cw = cb[2] - cb[0]
@@ -264,7 +327,7 @@ def generate_packaging_texture(prod: dict, out_dir: str):
     f_nt = ImageFont.truetype(FONT_EXTRABOLD, 15)
     f_nr = ImageFont.truetype(FONT_REGULAR, 12)
     f_nb = ImageFont.truetype(FONT_BOLD, 12)
-    if cat == "household":
+    if cat in NON_FOOD_CATS:
         draw.text((284, 88), "PRODUCT INFORMATION", fill=(25, 25, 28), font=f_nt)
         draw.line((280, 110, 488, 110), fill=(35, 35, 38), width=2)
         rows = [
@@ -591,22 +654,29 @@ def generate_product_normal(pid: str, kind: str, out_dir: str, size: int = 512):
 
 
 def main():
-    out_dir = sys.argv[1] if len(sys.argv) > 1 else "/tmp/fresh_aisle_labels"
+    args = sys.argv[1:]
+    only_missing = "--only-missing" in args
+    pos_args = [a for a in args if not a.startswith("--")]
+    out_dir = pos_args[0] if len(pos_args) > 0 else "/tmp/fresh_aisle_labels"
+    prod_out_dir = os.path.join(REPO_ROOT, "assets", "products")
     with open(os.path.join(REPO_ROOT, "data", "products.json"), "r", encoding="utf-8") as f:
         prods = json.load(f)["products"]
     count = 0
     normal_count = 0
     for p in prods:
         pid = p["id"]
+        if only_missing and os.path.exists(os.path.join(prod_out_dir, f"{pid}.glb")):
+            continue
         kind = p["visual"]["kind"]
         if kind not in ("produce", "produce_big"):
             generate_packaging_texture(p, out_dir)
             count += 1
         generate_product_normal(pid, kind, out_dir)
         normal_count += 1
-    generate_potato_texture(out_dir)
-    generate_watermelon_texture(out_dir)
-    print(f"Generated {count} packaging textures + potato/watermelon textures + {normal_count} normal maps in {out_dir}")
+    if not only_missing:
+        generate_potato_texture(out_dir)
+        generate_watermelon_texture(out_dir)
+    print(f"Generated {count} packaging textures + {normal_count} normal maps in {out_dir}")
 
 
 if __name__ == "__main__":
