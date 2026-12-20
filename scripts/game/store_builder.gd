@@ -326,6 +326,18 @@ func _screen_mat() -> StandardMaterial3D:
 
 func _signage() -> void:
 	var sign_node := _glb("res://assets/building/store_sign.glb", Vector3(0, H + 0.05, 5.3), 0.0)
+	if sign_node:
+		# The imported neon letters glow at 5.5x and clip to a white bar at night: take over the
+		# emissive material so DayNight can cap it.
+		for mi: Node in sign_node.find_children("*", "MeshInstance3D", true, false):
+			var m3 := mi as MeshInstance3D
+			for si in m3.mesh.get_surface_count():
+				var sm := m3.get_active_material(si) as StandardMaterial3D
+				if sm and sm.emission_enabled:
+					var own := sm.duplicate() as StandardMaterial3D
+					own.emission_energy_multiplier = 0.6
+					m3.set_surface_override_material(si, own)
+					refs["sign_mats"] = refs.get("sign_mats", []) + [own]
 	if sign_node == null:
 		_solid(Vector3(5.0, 0.8, 0.15), Vector3(0, H + 0.45, 5.3), Mats.get_mat("brand"), null, false)
 		var l := Label3D.new()

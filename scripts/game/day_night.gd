@@ -114,12 +114,20 @@ func _process(_delta: float) -> void:
 	for sl: SpotLight3D in store.get("lights_street", []):
 		sl.light_energy = 2.2 if night else 0.0
 	var open := Clock.is_open()
-	var mins_today := Clock.minutes % 1440
-	var interior_on := open or (mins_today >= 360 and mins_today < 1380)
+	# Work lights: the store stays lit while the player is awake (sleeping skips to morning).
+	# After closing the panels drop to a cooler, dimmer work level instead of going dark.
+	var work := 1.0 if open else 0.75
 	for l: OmniLight3D in store.get("lights", []):
-		l.visible = interior_on
+		l.visible = true
+		if not l.has_meta("e0"):
+			l.set_meta("e0", l.light_energy)
+		l.light_energy = float(l.get_meta("e0")) * work
+		l.light_color = Color(1.0, 0.97, 0.92) if open else Color(0.92, 0.96, 1.0)
 	var neon_m := Mats.get_mat("neon") as StandardMaterial3D
 	neon_m.emission_energy_multiplier = 3.0 if night else 0.0
+	# Store sign: lit enough to read at night, below the glow threshold so letters stay crisp.
+	for sm: StandardMaterial3D in store.get("sign_mats", []):
+		sm.emission_energy_multiplier = lerpf(0.9, 0.35, day_k)
 	var sign_l: Label3D = store.get("sign_label")
 	if sign_l:
 		sign_l.modulate = Color(1, 0.98, 0.9) if not night else Color(1.6, 1.5, 1.2)

@@ -206,6 +206,8 @@ func _build_visual() -> void:
 	if ResourceLoader.exists(glb):
 		var inst := (load(glb) as PackedScene).instantiate()
 		add_child(inst)
+		if kind == "fridge":
+			_fridge_light()
 		return
 	var size: Vector3 = def["size"]
 	var steel := Mats.get_mat("steel_white")
@@ -216,12 +218,7 @@ func _build_visual() -> void:
 			_box(Vector3(size.x - 0.1, 0.03, 0.02), Vector3(0, size.y - 0.12, size.z * 0.5 - 0.06), Mats.get_mat("led"))
 			for lv: Dictionary in def["levels"]:
 				_box(Vector3(size.x - 0.1, 0.015, def["depth"]), Vector3(0, lv["y"] - 0.008, def["z_front"] - def["depth"] * 0.5), Mats.get_mat("wire"))
-			var light := OmniLight3D.new()
-			light.position = Vector3(0, size.y * 0.6, size.z * 0.3)
-			light.omni_range = 1.6
-			light.light_energy = 0.6
-			light.light_color = Color(0.85, 0.93, 1.0)
-			add_child(light)
+			_fridge_light()
 		"freezer":
 			_box(Vector3(size.x, 0.25, size.z), Vector3(0, 0.125, 0), Mats.get_mat("steel_white"))
 			_box(Vector3(size.x, size.y - 0.25, 0.05), Vector3(0, 0.25 + (size.y - 0.25) * 0.5, size.z * 0.5 - 0.025), steel)
@@ -246,6 +243,21 @@ func _build_visual() -> void:
 				_box(Vector3(size.x - 0.06, 0.05, 0.012), Vector3(0, lv["y"] - 0.025, def["z_front"] + 0.03), Mats.get_mat("rail"))
 			if kind == "shelf":
 				_box(Vector3(size.x, 0.18, 0.03), Vector3(0, size.y + 0.09, -size.z * 0.5 + 0.03), Mats.get_mat("brand"))
+
+
+## Cool interior light behind the glass (the LED strip mesh alone lights nothing).
+func _fridge_light() -> void:
+	var size: Vector3 = def["size"]
+	var light := OmniLight3D.new()
+	light.name = "FridgeLight"
+	light.position = Vector3(0, size.y * 0.62, size.z * 0.18)
+	light.omni_range = 1.5
+	light.omni_attenuation = 1.2
+	light.light_energy = 0.7
+	light.light_specular = 0.2
+	light.light_color = Color(0.85, 0.93, 1.0)
+	light.shadow_enabled = false
+	add_child(light)
 
 
 func _box(s: Vector3, p: Vector3, m: Material, _shadow := true) -> MeshInstance3D:
