@@ -80,14 +80,18 @@ func _today() -> Control:
 		else:
 			staff.add_child(UIKit.label("Stuck at the till? A cashier costs %s per day." % Money.fmt(CheckoutCounter.CASHIER_WAGE), 17))
 			staff.add_child(UIKit.button("Hire a cashier", func() -> void:
+				# Today's wage is paid up front (once per day); later days are paid each morning.
+				if not Economy.pay_cashier(CheckoutCounter.CASHIER_WAGE):
+					ui.hud.toast("Not enough cash to pay a cashier today (%s)." % Money.fmt(CheckoutCounter.CASHIER_WAGE), UIKit.RED, 4.0)
+					return
 				if co.till_active:
 					co.exit_till()
 				co.set_cashier(true)
 				ui.pop(self)
-				ui.hud.toast("Your new cashier starts right away. Wages are paid each morning.", UIKit.GREEN)))
+				ui.hud.toast("Your new cashier starts right away. Today's wage is paid; after that, wages are paid each morning.", UIKit.GREEN)))
 		v.add_child(staff)
 	v.add_child(UIKit.spacer())
-	var can_sleep := not Clock.is_open() and Population.in_store == 0 and (Clock.hour() >= 20 or Clock.hour() < 6)
+	var can_sleep := Clock.can_sleep()
 	var sl := UIKit.button("Lock up and sleep until morning  ☾", _sleep)
 	sl.custom_minimum_size.y = 50
 	sl.disabled = not can_sleep
@@ -108,7 +112,8 @@ func _sleep() -> void:
 	tw.tween_callback(func() -> void:
 		if Sfx.inst:
 			Sfx.inst.stop_radio()
-		Clock.sleep_until_morning())
+		if not Clock.try_sleep_until_morning():
+			ui.hud.toast("You can't sleep yet: wait until closing time and until every customer has left.", UIKit.GOLD, 4.0))
 	tw.tween_interval(0.6)
 	tw.tween_property(fade, "color:a", 0.0, 1.0)
 	tw.tween_callback(fade.queue_free)
@@ -167,10 +172,19 @@ func _stock() -> Control:
 	return v
 
 
-## Expired units of a product still on the shelves.
+## Shelf slots and cases that hold this product.
+func _containers(id: String) -> PackedStringArray:
+	var out := Inventory.slots_with(id)
+	for cid in Inventory.cases():
+		if str(Inventory.get_case(cid).get("product_id", "")) == id:
+			out.append(cid)
+	return out
+
+
+## Expired units of a product on shelves and in cases.
 func _expired(id: String) -> int:
 	var n := 0
-	for sid in Inventory.slots_with(id):
+	for sid in _containers(id):
 		n += Inventory.expired_count(sid)
 	return n
 
@@ -181,7 +195,7 @@ func _dispose(ids: PackedStringArray) -> void:
 		return
 	var n := 0
 	for id in ids:
-		for sid in Inventory.slots_with(id):
+		for sid in _containers(id):
 			if Inventory.expired_count(sid) > 0:
 				n += int(Inventory.call("dispose_expired", sid))
 	ui.pop(self)

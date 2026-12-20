@@ -168,7 +168,20 @@ func open_price_editor(pid: String) -> void:
 	var edit := LineEdit.new()
 	edit.placeholder_text = "Type a price, e.g. 2.49"
 	edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var err := UIKit.label("", 15, UIKit.RED)
+	err.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	err.visible = false
+	var apply := UIKit.button("Print label  ✓", func() -> void:
+		Inventory.set_price(pid, price[0])
+		Sfx.play("price_gun", Vector3.INF, -4.0, 0.0)
+		pop())
+	apply.custom_minimum_size.y = 46
+	var set_error := func(msg: String) -> void:
+		err.text = msg
+		err.visible = msg != ""
+		apply.disabled = msg != ""
 	var refresh := func() -> void:
+		set_error.call("")
 		big.text = Money.fmt(price[0])
 		var margin: float = (price[0] - cost) * 100.0 / maxf(1.0, float(price[0]))
 		var vs: float = price[0] * 100.0 / maxf(1.0, float(ref)) - 100.0
@@ -197,20 +210,26 @@ func open_price_editor(pid: String) -> void:
 		price[0] = int(round(cost * 1.3))
 		refresh.call()))
 	body.add_child(row2)
+	# Typed prices go through Money.parse_checked: an unclear amount is never printed.
 	edit.text_changed.connect(func(t: String) -> void:
-		var c := Money.parse(t)
-		if c > 0:
-			price[0] = c
+		if t.strip_edges() == "":
+			refresh.call()
+			return
+		var r := Money.parse_checked(t)
+		if not bool(r.get("ok", false)):
+			set_error.call(str(r.get("error", "That is not a price.")))
+		elif int(r.get("cents", 0)) <= 0:
+			set_error.call("A price must be more than $0.00.")
+		else:
+			price[0] = int(r["cents"])
 			refresh.call())
 	body.add_child(edit)
-	var apply := UIKit.button("Print label  ✓", func() -> void:
-		Inventory.set_price(pid, price[0])
-		Sfx.play("price_gun", Vector3.INF, -4.0, 0.0)
-		pop())
-	apply.custom_minimum_size.y = 46
+	body.add_child(err)
 	body.add_child(apply)
 	push(w["root"])
-	edit.text_submitted.connect(func(_t: String) -> void: apply.pressed.emit())
+	edit.text_submitted.connect(func(_t: String) -> void:
+		if not apply.disabled:
+			apply.pressed.emit())
 	price_editor_opened.emit(pid)
 
 
