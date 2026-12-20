@@ -20,6 +20,11 @@ var _profiles: Array
 var _names: Dictionary
 var _cfg: Dictionary
 var _feedback: Dictionary
+# The same assortment and trading conditions often last several days.
+# Cache only sampling weights, never visit decisions, times or baskets.
+var _conditions: Array = []
+var _products: Array[Dictionary] = []
+var _tables := {}
 var _month_stars: float
 var _month_days: int
 
@@ -35,6 +40,7 @@ func reset_new_game() -> void:
 	_cfg = Sim.config.population
 	_feedback = Sim.config.feedback
 	_profiles = Sim.read_data("archetypes")
+	_conditions.clear()
 	_names = Sim.read_data("names")
 	max_in_store = _cfg.max_in_store
 	in_store = 0
@@ -72,17 +78,36 @@ func _plan(day: int) -> void:
 	if day > 1:
 		for person: Dictionary in _people:
 			person.price_perception = lerpf(clampf(person.price_perception, 0.0, 2.0), 1.0, _cfg.price_decay)
-	var traffic := 1.0
-	for event: Dictionary in Market.active_events():
+	_schedule(day)
+
+
+## Refresh the plan before opening only. Never reschedule a shopper who has already visited.
+func on_flyer_published(_discounts: Dictionary) -> void:
+	var now := Clock.minutes % Clock.DAY
+	if now >= int(Sim.config.clock.day_start) and now < Clock.opening_minute_of_day(Clock.day()):
+		_schedule(Clock.day())
+
+
+func _schedule(day: int) -> void:
+	var traffic := Sim.promotions.traffic_multiplier()
+	var events := Market.active_events()
+	var season := Clock.season()
+	for event: Dictionary in events:
 		traffic *= event.get("traffic", 1.0)
-	var products: Array[Dictionary] = []
-	for id: String in Catalog.all_ids():
-		if Catalog.is_unlocked(id):
+	var opening := Clock.opening_minute_of_day(day)
+	var closing := Clock.closing_minute_of_day(day)
+	var conditions := [Economy.store_level, season, events, Sim.promotions.active(), opening, closing]
+	if _conditions != conditions:
+		_conditions = conditions
+		_products.clear()
+		for id: String in Catalog.all_ids():
 			var p := Catalog.get_product(id)
-			products.append({"id": id, "category": p.category,
-				"weight": p.popularity * Market.demand_multiplier(id)})
-	_queue = Planner.plan(_people, _homes, _profiles, products, day, Clock.opening_minute_of_day(day),
-		Clock.closing_minute_of_day(day), traffic, _cfg, Sim.rng("schedule"))
+			if p.licence <= Economy.store_level:
+				_products.append({"id": id, "category": p.category,
+					"weight": p.popularity * Market.product_demand(p, season, events)})
+		_tables = Planner.build_tables(_profiles, _products, opening, closing)
+	_queue = Planner.plan(_people, _homes, _profiles, _products, day, opening, closing,
+		traffic, _cfg, Sim.rng("schedule"), _tables)
 
 
 func _sample_stars(_day: int) -> void:
@@ -212,7 +237,7 @@ func report_visit(visit_id: String, outcome: Dictionary) -> void:
 		var ids: PackedStringArray = outcome.missing if not outcome.missing.is_empty() else outcome.too_expensive
 		var item: String = "" if ids.is_empty() else Catalog.get_product(ids[0]).get("name", ids[0])
 		Reputation.add_review({"day": Clock.day(), "minute": Clock.minutes, "name": visit.name,
-			"stars": maxi(1, roundi(score * 5.0)), "text": Writer.write(review, score, item, rng, _feedback)})
+			"stars": maxi(1, roundi(score * 5.0)), "text": Writer.choose(review, score, rng, _feedback), "item": item})
 
 
 func to_save() -> Dictionary:

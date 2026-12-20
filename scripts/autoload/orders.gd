@@ -30,17 +30,17 @@ func offers() -> Array[Dictionary]:
 
 func quote(lines: Array, express: bool) -> Dictionary:
 	var subtotal := 0
-	var error := "Empty order" if lines.is_empty() else ""
+	var error := tr("Empty order") if lines.is_empty() else ""
 	for line: Variant in lines:
 		if not line is Dictionary or not line.get("product_id") is String or not line.get("cases") is int:
-			error = "Invalid order line"
+			error = tr("Invalid order line")
 			break
 		if not Catalog.is_unlocked(line.product_id) or line.cases <= 0:
-			error = "Invalid or locked product or quantity"
+			error = tr("Invalid or locked product or quantity")
 			break
 		var cost := Market.case_cost(line.product_id)
 		if line.cases > (9223372036854775807 - subtotal - int(_cfg.express_fee) - int(_cfg.delivery_fee)) / cost:
-			error = "Quantity too large"
+			error = tr("Quantity too large")
 			break
 		subtotal += line.cases * cost
 	var fee: int = 0 if subtotal >= _cfg.free_at else int(_cfg.delivery_fee)
@@ -49,7 +49,7 @@ func quote(lines: Array, express: bool) -> Dictionary:
 		eta = Clock.minutes + int(_cfg.express_minutes)
 		fee += int(_cfg.express_fee)
 		if not Clock.is_open() or eta >= (Clock.day() - 1) * 1440 + Clock.closing_minute_of_day(Clock.day()):
-			error = "Express delivery must fit within store hours"
+			error = tr("Express delivery must fit within store hours")
 	var result := {"subtotal": subtotal, "delivery_fee": fee, "total": subtotal + fee, "eta_minute": eta}
 	if not error.is_empty():
 		result.error = error
@@ -63,7 +63,7 @@ func place_order(lines: Array, express: bool) -> Dictionary:
 	if not result.error.is_empty():
 		return result
 	if not Economy.can_afford(q.total):
-		result.error = "Insufficient funds"
+		result.error = tr("Insufficient funds")
 		return result
 	Economy.spend(q.subtotal, "stock")
 	Economy.spend(q.delivery_fee, "delivery")

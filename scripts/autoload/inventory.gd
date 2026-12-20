@@ -227,6 +227,10 @@ func cases() -> PackedStringArray:
 
 
 func get_price(product_id: String) -> int:
+	return Sim.promotions.price(product_id, regular_price(product_id))
+
+
+func regular_price(product_id: String) -> int:
 	if _prices.has(product_id):
 		return _prices[product_id]
 	return Market.reference_price(product_id)
@@ -235,7 +239,7 @@ func get_price(product_id: String) -> int:
 func set_price(product_id: String, cents: int) -> void:
 	if cents > 0 and not Catalog.get_product(product_id).is_empty():
 		_prices[product_id] = cents
-		price_changed.emit(product_id, cents)
+		price_changed.emit(product_id, get_price(product_id))
 
 
 func remove_expired(slot_id: String) -> int:

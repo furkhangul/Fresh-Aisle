@@ -19,13 +19,7 @@ static func price_factor(perception: float, cfg: Dictionary) -> float:
 	return maxf(cfg.min_retry, 1.0 - (perception - 1.0) * cfg.price_weight)
 
 
-static func plan(people: Array[Dictionary], homes: Array, profiles: Array, products: Array[Dictionary],
-		day: int, opening: int, closing: int, traffic: float, cfg: Dictionary,
-		rng: RandomNumberGenerator) -> Array[Dictionary]:
-	var payday := (day - 1) % int(cfg.payday_interval) == 0
-	traffic *= cfg.weekday[(day - 1) % 7] / 7.0
-	if payday and day != 1:
-		traffic *= cfg.payday_traffic
+static func build_tables(profiles: Array, products: Array[Dictionary], opening: int, closing: int) -> Dictionary:
 	var counts := {}
 	for item: Dictionary in products:
 		counts[item.category] = counts.get(item.category, 0) + 1
@@ -36,6 +30,18 @@ static func plan(people: Array[Dictionary], homes: Array, profiles: Array, produ
 			weights.append(p.basket[item.category] * item.weight / counts[item.category])
 		var hours := PackedFloat32Array(p.hours.slice(opening / 60 - 8, closing / 60 - 8))
 		tables[p.name] = {"profile": p, "weights": weights, "hours": hours}
+	return tables
+
+
+static func plan(people: Array[Dictionary], homes: Array, profiles: Array, products: Array[Dictionary],
+		day: int, opening: int, closing: int, traffic: float, cfg: Dictionary,
+		rng: RandomNumberGenerator, tables: Dictionary = {}) -> Array[Dictionary]:
+	if tables.is_empty():
+		tables = build_tables(profiles, products, opening, closing)
+	var payday := (day - 1) % int(cfg.payday_interval) == 0
+	traffic *= cfg.weekday[(day - 1) % 7] / 7.0
+	if payday and day != 1:
+		traffic *= cfg.payday_traffic
 	var queue: Array[Dictionary] = []
 	for person: Dictionary in people:
 		var chance: float = traffic * person.frequency * (cfg.loyalty_base + person.loyalty * cfg.loyalty_weight)

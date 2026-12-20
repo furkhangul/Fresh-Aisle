@@ -116,7 +116,7 @@ func format_time() -> String:
 
 
 func format_date() -> String:
-	return "%s · %s %d · Year %d" % [DAYS[weekday()], SEASONS[season()], day_of_season(), year()]
+	return tr("%s · %s %d · Year %d") % [tr(DAYS[weekday()]), tr(SEASONS[season()]), day_of_season(), year()]
 
 
 func advance(minutes: int) -> void:
