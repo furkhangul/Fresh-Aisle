@@ -11,7 +11,7 @@ static var player: Player
 static func load_all() -> void:
 	_loaded = true
 	var cf := ConfigFile.new()
-	if cf.load(PATH) == OK:
+	if cf.load(PATH) == OK and cf.has_section("s"):
 		for k in cf.get_section_keys("s"):
 			_v[k] = cf.get_value("s", k)
 	apply()
