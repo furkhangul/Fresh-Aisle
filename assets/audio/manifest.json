@@ -535,6 +535,46 @@
     "unit_size": 2.6,
     "max_distance": 12.0
   },
+  "slip": {
+    "path": "res://assets/audio/sfx/slip.ogg",
+    "loop": false,
+    "volume_db": -3.0,
+    "min_interval_ms": 150,
+    "unit_size": 2.8,
+    "max_distance": 15.0
+  },
+  "shoplift_alarm": {
+    "path": "res://assets/audio/sfx/shoplift_alarm.ogg",
+    "loop": false,
+    "volume_db": -5.0,
+    "min_interval_ms": 800,
+    "unit_size": 5.0,
+    "max_distance": 28.0
+  },
+  "achievement_jingle": {
+    "path": "res://assets/audio/sfx/achievement_jingle.ogg",
+    "loop": false,
+    "volume_db": -4.0,
+    "min_interval_ms": 500,
+    "unit_size": 0.0,
+    "max_distance": 0.0
+  },
+  "flyer_rustle": {
+    "path": "res://assets/audio/sfx/flyer_rustle.ogg",
+    "loop": false,
+    "volume_db": -6.0,
+    "min_interval_ms": 120,
+    "unit_size": 0.0,
+    "max_distance": 0.0
+  },
+  "extension_construction": {
+    "path": "res://assets/audio/sfx/extension_construction.ogg",
+    "loop": false,
+    "volume_db": -4.0,
+    "min_interval_ms": 500,
+    "unit_size": 0.0,
+    "max_distance": 0.0
+  },
   "store_hvac_loop": {
     "path": "res://assets/audio/amb/store_hvac_loop.ogg",
     "loop": true,

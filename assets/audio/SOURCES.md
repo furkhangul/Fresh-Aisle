@@ -90,6 +90,11 @@ All 86 audio assets in `assets/audio/` are real recordings, studio-recorded fole
 | Kenney — Interface Sounds (back_001.ogg) | Kenney | https://kenney.nl/assets/interface-sounds | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/ | `assets/audio/sfx/ui_back.ogg` |
 | Kenney — Interface Sounds (click_002.ogg; DC offset removed) | Kenney | https://kenney.nl/assets/interface-sounds | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/ | `assets/audio/sfx/ui_click.ogg` |
 | Kenney — UI Audio (rollover2.ogg) | Kenney | https://kenney.nl/assets/ui-audio | CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/ | `assets/audio/sfx/ui_hover.ogg` |
+| Wet rubber skid + quick floor thud/splash (~0.65 s, mono) | Fresh Aisle Team (procedural, tools/audio/build_v3_sfx.py) | Local repository (`tools/audio/build_v3_sfx.py`) | Project / CC0 | https://creativecommons.org/publicdomain/zero/1.0/ | `assets/audio/sfx/slip.ogg` |
+| Retail EAS anti-theft gate alarm: 3 dual-tone chirp pulses (2.4 / 3.2 kHz) with subtle store hall reflection (~1.37 s, mono) | Fresh Aisle Team (procedural, tools/audio/build_v3_sfx.py) | Local repository (`tools/audio/build_v3_sfx.py`) | Project / CC0 | https://creativecommons.org/publicdomain/zero/1.0/ | `assets/audio/sfx/shoplift_alarm.ogg` |
+| Warm uplifting 4-note Rhodes + glockenspiel harmonic chime fanfare (C5-E5-G5-C6, ~1.38 s, mono) | Fresh Aisle Team (procedural, tools/audio/build_v3_sfx.py) | Local repository (`tools/audio/build_v3_sfx.py`) | Project / CC0 | https://creativecommons.org/publicdomain/zero/1.0/ | `assets/audio/sfx/achievement_jingle.ogg` |
+| Crisp coated-paper promotional flyer unfold/snap (~0.50 s, mono) | Fresh Aisle Team (procedural, tools/audio/build_v3_sfx.py) | Local repository (`tools/audio/build_v3_sfx.py`) | Project / CC0 | https://creativecommons.org/publicdomain/zero/1.0/ | `assets/audio/sfx/flyer_rustle.ogg` |
+| Upbeat renovation montage: brief drill whirr + two rhythmic hammer knocks + bright completion chime (~2.40 s, mono) | Fresh Aisle Team (procedural, tools/audio/build_v3_sfx.py) | Local repository (`tools/audio/build_v3_sfx.py`) | Project / CC0 | https://creativecommons.org/publicdomain/zero/1.0/ | `assets/audio/sfx/extension_construction.ogg` |
 
 ## CC-BY 4.0 Attributions (Required for CREDITS.md)
 
