@@ -10,6 +10,9 @@
    extracted <glb_stem>_*.png sidecar files.
 """
 
+from __future__ import annotations
+
+import argparse
 import hashlib
 import json
 import os
@@ -35,6 +38,21 @@ DOUBLE_SIDED_ALLOW = {
     "facade_win_b",
     "tree_foliage",
     "tree_foliage_sun",
+    # V4 seasonal dressing thin/translucent materials
+    "banner_fabric",
+    "bunting_fabric",
+    "cobweb_mat",
+    "foliage_leaf",
+    "lantern_glass",
+    "poster_canvas",
+    "ribbon_thin",
+}
+
+SHARED_CHAR_NAME_MAP = {
+    "body_female_nrm": os.path.join("characters", "shared", "body_female_nrm.png"),
+    "body_female_rgh": os.path.join("characters", "shared", "body_female_rgh.png"),
+    "body_male_nrm": os.path.join("characters", "shared", "body_male_nrm.png"),
+    "body_male_rgh": os.path.join("characters", "shared", "body_male_rgh.png"),
 }
 
 
@@ -182,7 +200,7 @@ def optimize_glb(path: str, hmap: dict[str, str]) -> tuple[int, int, int, int]:
         else:
             m["doubleSided"] = False
 
-    # 2. Direct hash matching for embedded images
+    # 2. Direct hash matching for embedded images (plus canonical shared char name fallback)
     externalized = 0
     for img in images:
         if "bufferView" not in img:
@@ -190,8 +208,17 @@ def optimize_glb(path: str, hmap: dict[str, str]) -> tuple[int, int, int, int]:
         bv = bvs[img["bufferView"]]
         raw = bdata[bv.get("byteOffset", 0) : bv.get("byteOffset", 0) + bv["byteLength"]]
         h = hashlib.md5(raw).hexdigest()
-        if h in hmap:
-            rel = os.path.relpath(hmap[h], glb_dir).replace(os.sep, "/")
+        target_abs = hmap.get(h)
+        if target_abs is None:
+            iname = img.get("name", "")
+            for key, rel_shared in SHARED_CHAR_NAME_MAP.items():
+                if iname == key or iname.startswith(key + "."):
+                    cand = os.path.join(ASSETS_DIR, rel_shared)
+                    if os.path.isfile(cand):
+                        target_abs = cand
+                        break
+        if target_abs is not None:
+            rel = os.path.relpath(target_abs, glb_dir).replace(os.sep, "/")
             img.pop("bufferView", None)
             img.pop("mimeType", None)
             img["uri"] = rel
@@ -248,15 +275,40 @@ def optimize_glb(path: str, hmap: dict[str, str]) -> tuple[int, int, int, int]:
     return orig_size, new_size, externalized, ds_count
 
 
-def update_import_files_and_remove_sidecars() -> tuple[int, int]:
+def _iter_glb_dirs():
+    for sub in ("products", "props", "building", "characters", "seasonal"):
+        root = os.path.join(ASSETS_DIR, sub)
+        if not os.path.isdir(root):
+            continue
+        for dp, _dirs, _files in os.walk(root):
+            yield dp
+
+
+def update_import_files_and_remove_sidecars(only_paths: set[str] | None = None) -> tuple[int, int]:
     imp_updated = 0
     sidecars_removed = 0
-    for sub in ("products", "props", "building", "characters"):
-        d = os.path.join(ASSETS_DIR, sub)
-        stems = [f[:-4] for f in os.listdir(d) if f.endswith(".glb")]
+    only_dirs = {os.path.dirname(p) for p in only_paths} if only_paths else None
+    only_stems_by_dir: dict[str, set[str]] = {}
+    if only_paths:
+        for p in only_paths:
+            only_stems_by_dir.setdefault(os.path.dirname(p), set()).add(os.path.splitext(os.path.basename(p))[0])
+
+    for d in _iter_glb_dirs():
+        if only_dirs is not None and d not in only_dirs:
+            continue
+        stems = (
+            sorted(only_stems_by_dir.get(d, set()))
+            if only_paths is not None
+            else [f[:-4] for f in os.listdir(d) if f.endswith(".glb")]
+        )
         for f in sorted(os.listdir(d)):
             p = os.path.join(d, f)
+            if not os.path.isfile(p):
+                continue
             if f.endswith(".glb.import"):
+                glb_path = p[:-7]
+                if only_paths is not None and glb_path not in only_paths:
+                    continue
                 txt = open(p, "r", encoding="utf-8").read()
                 if "gltf/embedded_image_handling=1" in txt:
                     txt = txt.replace("gltf/embedded_image_handling=1", "gltf/embedded_image_handling=2")
@@ -272,41 +324,98 @@ def update_import_files_and_remove_sidecars() -> tuple[int, int]:
 
 
 def main() -> None:
-    build_metal_orm()
-    hmap = build_hash_map()
-    print(f"Indexed {len(hmap)} shared PNG hashes.")
+    parser = argparse.ArgumentParser(description="Optimize Fresh Aisle GLBs in-place")
+    parser.add_argument(
+        "--paths",
+        nargs="*",
+        default=None,
+        help="Optional list of specific GLB paths (repo-relative or absolute) to optimize instead of all GLBs",
+    )
+    parser.add_argument(
+        "--skip-orm",
+        action="store_true",
+        help="Do not regenerate assets/textures/metal_brushed/orm.png",
+    )
+    parser.add_argument(
+        "--imports-only",
+        action="store_true",
+        help="Only flip .glb.import embedded_image_handling=2 and delete extracted sidecar PNGs",
+    )
+    args = parser.parse_args()
 
-    tot_before = tot_after = tot_ext = tot_ds = tot_mats = tot_glbs = 0
-    for sub in ("products", "props", "building", "characters"):
-        d = os.path.join(ASSETS_DIR, sub)
-        sb = sa = se = sds = sc = 0
-        for f in sorted(os.listdir(d)):
-            if not f.endswith(".glb"):
-                continue
-            p = os.path.join(d, f)
-            orig, new, ext, ds = optimize_glb(p, hmap)
-            j, _ = read_glb(p)
-            tot_mats += len(j.get("materials", []))
-            sb += orig
-            sa += new
-            se += ext
-            sds += ds
-            sc += 1
-        tot_before += sb
-        tot_after += sa
-        tot_ext += se
-        tot_ds += sds
-        tot_glbs += sc
+    only_paths: set[str] | None = None
+    if args.paths:
+        only_paths = set()
+        for raw_p in args.paths:
+            abs_p = raw_p if os.path.isabs(raw_p) else os.path.join(REPO_ROOT, raw_p)
+            abs_p = os.path.abspath(abs_p)
+            if os.path.isdir(abs_p):
+                for dp, _, files in os.walk(abs_p):
+                    for fn in files:
+                        if fn.endswith(".glb"):
+                            only_paths.add(os.path.abspath(os.path.join(dp, fn)))
+            elif os.path.isfile(abs_p):
+                only_paths.add(abs_p)
+            else:
+                print(f"WARN: path not found: {raw_p}")
+
+    if not args.imports_only:
+        if not args.skip_orm and only_paths is None:
+            build_metal_orm()
+        hmap = build_hash_map()
+        print(f"Indexed {len(hmap)} shared PNG hashes.")
+
+        tot_before = tot_after = tot_ext = tot_ds = tot_mats = tot_glbs = 0
+        if only_paths is not None:
+            targets = sorted(only_paths)
+            for p in targets:
+                orig, new, ext, ds = optimize_glb(p, hmap)
+                j, _ = read_glb(p)
+                tot_mats += len(j.get("materials", []))
+                tot_before += orig
+                tot_after += new
+                tot_ext += ext
+                tot_ds += ds
+                tot_glbs += 1
+                print(
+                    f"  {os.path.relpath(p, REPO_ROOT):52s} | {orig/1048576:5.2f} -> {new/1048576:5.2f} MB "
+                    f"| ext={ext:2d} | ds={ds:2d}"
+                )
+        else:
+            for sub in ("products", "props", "building", "characters", "seasonal"):
+                sb = sa = se = sds = sc = 0
+                sub_root = os.path.join(ASSETS_DIR, sub)
+                if not os.path.isdir(sub_root):
+                    continue
+                for dp, _, files in os.walk(sub_root):
+                    for f in sorted(files):
+                        if not f.endswith(".glb"):
+                            continue
+                        p = os.path.join(dp, f)
+                        orig, new, ext, ds = optimize_glb(p, hmap)
+                        j, _ = read_glb(p)
+                        tot_mats += len(j.get("materials", []))
+                        sb += orig
+                        sa += new
+                        se += ext
+                        sds += ds
+                        sc += 1
+                tot_before += sb
+                tot_after += sa
+                tot_ext += se
+                tot_ds += sds
+                tot_glbs += sc
+                print(
+                    f"  {sub:12s}: {sc:3d} GLBs | {sb/1048576:6.2f} -> {sa/1048576:6.2f} MB "
+                    f"| externalized={se:3d} | doubleSided={sds:2d}"
+                )
+
         print(
-            f"  {sub:12s}: {sc:2d} GLBs | {sb/1048576:6.2f} -> {sa/1048576:6.2f} MB "
-            f"| externalized={se:2d} | doubleSided={sds:2d}"
+            f"TOTAL: {tot_glbs} GLBs | {tot_before/1048576:.2f} -> {tot_after/1048576:.2f} MB "
+            f"| externalized={tot_ext} | doubleSided={tot_ds}/{tot_mats}"
         )
 
-    imp_up, sc_rm = update_import_files_and_remove_sidecars()
-    print(
-        f"TOTAL: {tot_glbs} GLBs | {tot_before/1048576:.2f} -> {tot_after/1048576:.2f} MB "
-        f"| externalized={tot_ext} | doubleSided={tot_ds}/{tot_mats}"
-    )
+    imp_up, sc_rm = update_import_files_and_remove_sidecars(only_paths)
     print(f"Updated {imp_up} .glb.import files (embedded_image_handling=2); removed {sc_rm} sidecar PNGs.")
 
 
