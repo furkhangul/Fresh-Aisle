@@ -24,7 +24,7 @@ func _ready() -> void:
 
 func reset_new_game() -> void:
 	_cfg = Sim.config.economy
-	cash_cents = _cfg.start_cash
+	cash_cents = Sim.start_cash_cents
 	cold_appliances = _cfg.starting_appliances
 	store_level = 1
 	xp = 0
@@ -180,7 +180,7 @@ func _close_day(day: int) -> void:
 	# Mandatory bills can overdraw the account. Only discretionary spending is capped.
 	Sim.bank.charge_interest(day)
 	Sim.trade.close_day(day)
-	_charge(_cfg.rent, "rent")
+	_charge(roundi(_cfg.rent * Sim.bill_multiplier()), "rent")
 	var power: float = Sim.events.get(Weather.today().kind, {}).get("fridge_power", 1.0)
 	_charge(int(_cfg.utilities) + roundi(cold_appliances * _cfg.cold_appliance * power), "utilities")
 	_week_profit += _book.profit()

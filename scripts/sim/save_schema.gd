@@ -29,7 +29,8 @@ static func error(state: Variant) -> String:
 	for key: String in Sim.SYSTEMS:
 		if not s.get(key) is Dictionary:
 			return Sim.tr("Missing or invalid system %s.") % key
-	if not _fields(s.Sim, {"seed": TYPE_INT, "states": TYPE_DICTIONARY}) or not _integer_map(s.Sim.states, false):
+	if not _fields(s.Sim, {"seed": TYPE_INT, "states": TYPE_DICTIONARY}) \
+			or not _integer_map(s.Sim.states, false) or not Sim.validate_options(s.Sim):
 		return Sim.tr("Invalid simulation seed or random streams.")
 	if not _fields(s.Clock, {"minutes": TYPE_INT, "rate": TYPE_FLOAT, "paused": TYPE_BOOL,
 			"elapsed": TYPE_FLOAT}) or s.Clock.minutes < 0 or s.Clock.rate <= 0 or s.Clock.elapsed < 0:
