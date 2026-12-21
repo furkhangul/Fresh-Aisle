@@ -9,7 +9,7 @@ msgid "Baguette"
 msgstr "法棍面包"
 
 msgid "Baked Beans 400 g"
-msgstr "茄汁焗豆 400g"
+msgstr "茄汁烤豆 400g"
 
 msgid "Bananas (each)"
 msgstr "香蕉（按根）"
@@ -189,7 +189,7 @@ msgid "Tuna Chunks 160 g"
 msgstr "金枪鱼罐头 160g"
 
 msgid "Vanilla Ice Cream 1 L"
-msgstr "香草冰淇淋 1L"
+msgstr "香草冰激凌 1L"
 
 msgid "Watermelon"
 msgstr "西瓜"
@@ -711,7 +711,7 @@ msgid "Sesame Tahini 300 g"
 msgstr "芝麻酱 300g"
 
 msgid "Shower Gel 400 ml"
-msgstr "沐浴露 400ml"
+msgstr "洗浴露 400ml"
 
 msgid "Sirloin Steak 300 g"
 msgstr "西冷牛排 300g"
@@ -1254,7 +1254,7 @@ msgid "Home & stationery"
 msgstr "家居文具"
 
 msgid "Hot days sell cold drinks and ice cream. Rain sells umbrellas and soup. Paydays (1st & 15th) bring bigger baskets."
-msgstr "高温天冷饮和冰淇淋畅销，雨天雨伞和浓汤好卖。发薪日（每月 1 日和 15 日）顾客消费更多。"
+msgstr "高温天冷饮和冰激凌畅销，雨天雨伞和浓汤好卖。发薪日（每月 1 日和 15 日）顾客消费更多。"
 
 msgid "Household"
 msgstr "日用百货"

@@ -140,7 +140,7 @@ func _refresh() -> void:
 		var due := given - total
 		_sub.text = tr("Change due: count it out from the drawer.") if due > 0 else tr("Exact money, no change needed.")
 		_display.text = tr("Change  %s") % Money.fmt(_change)
-		_display.add_theme_color_override("font_color", UIKit.GREEN if _change <= due else UIKit.RED)
+		_display.add_theme_color_override("font_color", UIKit.good() if _change <= due else UIKit.bad())
 	else:
 		if _sub.text == "":
 			_sub.text = tr("Type the total on the terminal (cents, e.g. 1249 = $12.49).")

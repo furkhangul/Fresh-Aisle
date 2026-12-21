@@ -13,14 +13,13 @@ var day_night: DayNight
 var sfx: Sfx
 var menu_cam: Camera3D
 var _menu_t := 0.0
-var _tut := 0          # 0 = off; 1..5 first-day hints
 var objectives: Objectives
 
 
 func _ready() -> void:
 	InputSetup.setup()
 	var args := Array(OS.get_cmdline_user_args())
-	if args.has("--bot") or args.has("--itest") or args.has("--wtest") or args.any(func(a: String) -> bool: return a.begins_with("--shots") or a.begins_with("--cine")):
+	if args.has("--bot") or args.has("--itest") or args.has("--wtest") or args.any(func(a: String) -> bool: return a.begins_with("--shots") or a.begins_with("--cine") or a == "--layout"):
 		UIRoot.slot = 9
 	sfx = Sfx.new()
 	sfx.name = "Sfx"
@@ -54,6 +53,7 @@ func _ready() -> void:
 	ui = UIRoot.new()
 	add_child(ui)
 	ui.bind_player(player)
+	ui.attach_tutorial(store)
 	objectives = Objectives.new().setup(ui)
 	add_child(objectives)
 	ui.new_game_requested.connect(_new_game)
@@ -87,6 +87,8 @@ func _ready() -> void:
 		for a in OS.get_cmdline_user_args():
 			if a.begins_with("--cine="):
 				add_child(CineTool.new().setup(self, a.substr(7)))
+			if a == "--layout":
+				add_child(LayoutTool.new().setup(self, ""))
 			if a.begins_with("--shots="):
 				add_child(ShotTool.new().setup(self, a.substr(8)))
 	else:
@@ -117,12 +119,10 @@ func _to_menu() -> void:
 
 func _process(delta: float) -> void:
 	if ui.in_menu:
-		_menu_t += delta * 0.05
+		_menu_t += 0.0 if Settings.reduced_motion() else delta * 0.05
 		var a := sin(_menu_t) * 0.45
 		menu_cam.global_position = Vector3(sin(a) * 11.0 - 1.0, 2.2 + sin(_menu_t * 0.7) * 0.3, 15.5 + cos(a) * 1.5)
 		menu_cam.look_at(Vector3(-1.0, 2.0, 4.0))
-	elif _tut > 0:
-		_tutorial()
 
 
 func _enter_game() -> void:
@@ -162,8 +162,7 @@ func _new_game() -> void:
 	player.rotation.y = 0.0
 	_enter_game()
 	ui.hud.toast(tr("Welcome to Fresh Aisle! You have %s and a half-empty store. Doors open at 08:00.") % Money.fmt(Economy.cash_cents), UIKit.GREEN, 7.0)
-	_hint(tr("Your first cases are on the pallet ahead on your left, by the racks. Look at one and press [E] to pick it up."))
-	_tut = 1
+	ui.tutorial.start()
 	objectives.start()
 	SaveGame.save_game(UIRoot.slot)
 
@@ -183,8 +182,10 @@ func _continue() -> void:
 	state.sync_cases()
 	_refresh_fixtures()
 	_update_lock_labels()
-	_tut = 0
+	ui.tutorial.stop()
 	_enter_game()
+	if UIV4.bankrupt():
+		ui.open_game_over(UIV4.summary())
 
 
 ## Fixtures whose products are still locked show a card instead of looking broken.
@@ -298,30 +299,3 @@ func _street_ambience() -> void:
 	var night := Clock.hour() >= 21 or Clock.hour() < 6
 	Sfx.ambience("street_day_loop", -80.0 if night else -16.0, Vector3(-2.4, 1.5, 8.0))
 	Sfx.ambience("street_night_loop", -16.0 if night else -80.0, Vector3(-2.4, 1.5, 8.0))
-
-
-# ---------------- first-day hints ----------------
-func _hint(t: String) -> void:
-	ui.hud.toast(t, UIKit.GOLD, 9.0)
-
-
-func _tutorial() -> void:
-	match _tut:
-		1:
-			if player.carried:
-				_tut = 2
-				_hint(tr("Walk to a matching shelf and hold [E] to stock it. Right-click takes items back into the case."))
-		2:
-			if player.carried and player.carried.units_left() == 0:
-				_tut = 3
-				_hint(tr("Case empty! Throw it in the bin by the back-room door. Tip: look at a price tag and press [E] to change prices."))
-		3:
-			if Clock.is_open():
-				_tut = 4
-				_hint(tr("We're open. When customers queue, stand behind the till and press [E] to serve them."))
-		4:
-			if int(Economy.today().get("customers", 0)) >= 1:
-				_tut = 5
-				_hint(tr("First sale! Order stock on the back-office computer before midnight; it arrives at 07:00."))
-		5:
-			_tut = 0

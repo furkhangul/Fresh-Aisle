@@ -44,4 +44,17 @@ func all_keys() -> Array[String]:
 		tr("out of stock"), tr("too expensive"), tr("expired on shelf"), tr("gave up waiting"),
 		tr("Level %d · top level reached"), tr("Level %d → %d: %s to go"), tr(" · unlocks %s"), tr("new products"), tr(" & "),
 		tr("Mon"), tr("Tue"), tr("Wed"), tr("Thu"), tr("Fri"), tr("Sat"), tr("Sun"),
-		tr("Cashier"), tr("Stocker"), tr("Cleaner"), tr("Security guard")]
+		tr("Cashier"), tr("Stocker"), tr("Cleaner"), tr("Security guard"),
+		tr("Fills shelves from the back-room cases."), tr("Cleans up spills before anyone slips."), tr("Stops shoplifters."),
+		# first-day tutorial steps (TutorialOverlay)
+		tr("Your first cases are on the pallet ahead on your left, by the racks. Look at one and press [E] to pick it up."),
+		tr("Walk to a matching shelf and hold [E] to stock it. Right-click takes items back into the case."),
+		tr("Case empty! Throw it in the bin by the back-room door. Tip: look at a price tag and press [E] to change prices."),
+		tr("We're open. When customers queue, stand behind the till and press [E] to serve them."),
+		tr("First sale! Order stock on the back-office computer before midnight; it arrives at 07:00."),
+		# controls reference (ControlsScreen)
+		tr("Move forward"), tr("Move back"), tr("Move left"), tr("Move right"), tr("Sprint"), tr("Jump"),
+		tr("Use / pick up / stock"), tr("Drop the case"), tr("Rotate left"), tr("Rotate right"), tr("Phone"),
+		tr("Quick save"), tr("Quick load"), tr("Pause menu"), tr("Take items back"),
+		tr("Left stick"), tr("Move"), tr("A"), tr("X"), tr("Y"), tr("B"), tr("Back"), tr("Start"),
+		tr("Jump · back in menus"), tr("D-pad / A"), tr("Move around menus")]

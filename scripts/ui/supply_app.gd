@@ -213,7 +213,7 @@ func _offer_row(o: Dictionary) -> Control:
 	col.add_child(cap)
 	r.add_child(col)
 	var trend := int(o.trend)
-	var tl := UIKit.label("▲" if trend > 0 else ("▼" if trend < 0 else "•"), UIKit.T_BODY, UIKit.RED if trend > 0 else (UIKit.GREEN if trend < 0 else UIKit.MUTED), true)
+	var tl := UIKit.label("▲" if trend > 0 else ("▼" if trend < 0 else "•"), UIKit.T_BODY, UIKit.bad() if trend > 0 else (UIKit.good() if trend < 0 else UIKit.MUTED), true)
 	r.add_child(tl)
 	var price := UIKit.label(Money.fmt(int(o.case_cost)), UIKit.T_BODY, UIKit.INK, true)
 	price.custom_minimum_size.x = 84
