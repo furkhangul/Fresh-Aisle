@@ -61,7 +61,7 @@ func read_data(file: String) -> Variant:
 
 func _process(delta: float) -> void:
 	# Sleep, manual advances and the clock speed setting must not inflate playtime.
-	if not Clock.paused:
+	if not Clock.paused and not stats.bankrupt:
 		_playtime_seconds += delta
 
 

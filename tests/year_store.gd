@@ -42,6 +42,21 @@ func run() -> bool:
 	print("YEAR seed=42 days=%d customers=%d revenue=$%.2f profit=$%.2f cash=$%.2f waste=$%.2f stars=%.2f population=%d elapsed=%dms" % [
 		_days, _customers, _revenue / 100.0, _profit / 100.0, Economy.cash_cents / 100.0,
 		_waste / 100.0, Reputation.stars, Population.residents().size(), elapsed])
+	# Reconcile both chart rollups with the independently accumulated reports.
+	var totals := Sim.stats.summary()
+	var weeks := Sim.stats.weekly()
+	if Sim.stats.bankrupt or Sim.stats.daily().size() != 56 or weeks.size() != 8 \
+			or totals.revenue != _revenue or totals.profit != _profit or totals.waste != _waste \
+			or totals.customers != _customers or totals.cash_cents != Economy.cash_cents:
+		printerr("Year totals disagree with daily reports")
+		return false
+	for metric: String in ["revenue", "profit", "customers", "waste"]:
+		var sum := 0
+		for week: Dictionary in weeks:
+			sum += week[metric]
+		if sum != totals[metric]:
+			printerr("Weekly chart mismatch for ", metric)
+			return false
 	return _days == 56 and Economy.store_level >= 12 and _profit > 0 and elapsed < 60000
 
 
