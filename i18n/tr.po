@@ -1690,3 +1690,174 @@ msgstr ""
 
 msgid "⚠ %d sales lost to empty shelves today."
 msgstr ""
+
+msgid "%d ITEMS"
+msgstr ""
+
+msgid "%s  (%d)\n[E / hold LMB] Stock   [RMB] Take back   [G] Drop case"
+msgstr ""
+
+msgid "%s  ·  %d on shelf  ·  %s\n[E] Set price"
+msgstr ""
+
+msgid "%s  ·  %d units\n[E] Pick up"
+msgstr ""
+
+msgid "%s for %s? No."
+msgstr ""
+
+msgid "%s goes on a %s, not a %s."
+msgstr ""
+
+msgid "A customer slipped on a spill! Mop it up before it hurts your rating."
+msgstr ""
+
+msgid "A shoplifter got away with %s!"
+msgstr ""
+
+msgid "Bring an empty case here to throw it away."
+msgstr ""
+
+msgid "CASHIER"
+msgstr ""
+
+msgid "CHECKOUT 2"
+msgstr ""
+
+msgid "Case empty! Throw it in the bin by the back-room door. Tip: look at a price tag and press [E] to change prices."
+msgstr ""
+
+msgid "Coming soon\nunlocks at store level %d"
+msgstr ""
+
+msgid "Deli & Cheese"
+msgstr ""
+
+msgid "EMPTY\n(take to the bin)"
+msgstr ""
+
+msgid "Empty case"
+msgstr ""
+
+msgid "Empty slot (%s)"
+msgstr ""
+
+msgid "FRESH AISLE"
+msgstr ""
+
+msgid "First sale! Order stock on the back-office computer before midnight; it arrives at 07:00."
+msgstr ""
+
+msgid "Forget it, I'm leaving!"
+msgstr ""
+
+msgid "Hey! Put that back."
+msgstr ""
+
+msgid "Is that a camera?!"
+msgstr ""
+
+msgid "Meat & Fish"
+msgstr ""
+
+msgid "Mop up the spill"
+msgstr ""
+
+msgid "NEXT PLEASE"
+msgstr ""
+
+msgid "No %s?"
+msgstr ""
+
+msgid "No more room in this slot."
+msgstr ""
+
+msgid "Not enough cash for your cashier's wage today. They stayed home."
+msgstr ""
+
+msgid "Nothing I need here..."
+msgstr ""
+
+msgid "Oops!"
+msgstr ""
+
+msgid "Oops... I was just looking."
+msgstr ""
+
+msgid "Put the case down before working the till."
+msgstr ""
+
+msgid "Stop right there!"
+msgstr ""
+
+msgid "THANK YOU"
+msgstr ""
+
+msgid "TOTAL"
+msgstr ""
+
+msgid "Thanks!"
+msgstr ""
+
+msgid "That case still holds %d items. Put them on a shelf first."
+msgstr ""
+
+msgid "The dock is full: %d case(s) wait on the truck and are unloaded as room frees up."
+msgstr ""
+
+msgid "The save file could not be read, so it was left untouched. Start a new store or try again."
+msgstr ""
+
+msgid "This case is empty. Take it to the bin by the back door."
+msgstr ""
+
+msgid "This is expired!"
+msgstr ""
+
+msgid "This slot already holds %s."
+msgstr ""
+
+msgid "Throw away empty case"
+msgstr ""
+
+msgid "Use computer  (order stock)"
+msgstr ""
+
+msgid "WEEKLY DEALS"
+msgstr ""
+
+msgid "WELCOME"
+msgstr ""
+
+msgid "Walk to a matching shelf and hold [E] to stock it. Right-click takes items back into the case."
+msgstr ""
+
+msgid "We're open. When customers queue, stand behind the till and press [E] to serve them."
+msgstr ""
+
+msgid "Welcome to Fresh Aisle! You have %s and a half-empty store. Doors open at 08:00."
+msgstr ""
+
+msgid "Whoa!"
+msgstr ""
+
+msgid "Work the till"
+msgstr ""
+
+msgid "You owe me %s!"
+msgstr ""
+
+msgid "Your cashier is on shift. Let them go from the phone to work the till yourself."
+msgstr ""
+
+msgid "Your first cases are on the pallet ahead on your left, by the racks. Look at one and press [E] to pick it up."
+msgstr ""
+
+msgid "[G] Drop case"
+msgstr ""
+
+msgid "[G] Drop the case you carry first"
+msgstr ""
+
+msgid "groceries · fresh produce · bakery"
+msgstr ""
