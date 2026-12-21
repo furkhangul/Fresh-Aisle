@@ -8,6 +8,7 @@ const BUBBLE_MAX := 3
 
 var store: Dictionary
 var active: Array[Customer] = []
+var _qm_t := 0.0
 var _due: Array[Dictionary] = []   # visits waiting for a body (one body per frame)
 
 
@@ -59,6 +60,10 @@ func _process(delta: float) -> void:
 		return
 	if not _due.is_empty():
 		_spawn(_due.pop_front())
+	_qm_t -= delta
+	if _qm_t <= 0.0:
+		_qm_t = 3.0
+		_balance_lanes()
 	# automatic sliding doors open for anyone within 2.2 m
 	var bodies: Array = []
 	bodies.append_array(active)
@@ -104,3 +109,25 @@ func _update_bubbles() -> void:
 	speaking.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	for i in speaking.size():
 		(speaking[i][1] as Customer).set_bubble_visible(i < BUBBLE_MAX)
+
+
+## Queue manager: when one open lane is much longer than another, the last shopper in line moves over.
+func _balance_lanes() -> void:
+	var lanes: Array = store.get("checkouts", [])
+	if lanes.size() < 2:
+		return
+	var longest: CheckoutCounter = null
+	var shortest: CheckoutCounter = null
+	for c: CheckoutCounter in lanes:
+		if longest == null or c.lane_load() > longest.lane_load() and c.lane_load() < 1000:
+			longest = c
+		if shortest == null or c.lane_load() < shortest.lane_load():
+			shortest = c
+	if longest == null or shortest == null or longest == shortest:
+		return
+	if longest.queue.size() < 4 or shortest.lane_load() > longest.queue.size() - 3:
+		return
+	var mover: Customer = longest.queue[longest.queue.size() - 1] as Customer
+	if mover == null or not is_instance_valid(mover) or mover.state != Customer.S.QUEUE:
+		return
+	mover.switch_lane(shortest)

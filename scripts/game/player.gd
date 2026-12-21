@@ -192,6 +192,8 @@ func current_prompt() -> String:
 		if carried and not _cart_room():
 			return tr("[G] Drop the case you carry first") if tool == null else tr("The %s is full") % tr(tool._label())
 		return tr("%s  ·  %d units\n[E] Pick up") % [tr(ProductVisuals.product(c.product_id()).get("name", "Empty case")), c.units_left()]
+	if _target is Customer:
+		return tr("[E] Help the customer") if (_target as Customer).is_asking() else ""
 	if _target is Interactable:
 		return "[E] %s" % tr((_target as Interactable).prompt(self))
 	return ""
@@ -213,6 +215,8 @@ func _primary(repeat: bool = false) -> void:
 		return
 	if _target is CaseBox and (carried == null or _cart_room()):
 		pick_up(_target as CaseBox)
+	elif _target is Customer:
+		(_target as Customer).help()
 	elif _target is Interactable:
 		(_target as Interactable).interact(self)
 

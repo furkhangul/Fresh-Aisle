@@ -3,7 +3,7 @@ extends CharacterBody3D
 ## An in-store shopper driven by a Population visit (TECH §3.10). Walks with a NavigationAgent3D,
 ## picks products by price/expiry (Market.pick_reason per unit), queues, pays, and reports the outcome.
 
-enum S { ENTER, SHOP, BROWSE, TO_QUEUE, QUEUE, UNLOAD, WAIT_SCAN, PAY, LEAVE, DONE }
+enum S { ENTER, SHOP, BROWSE, TO_QUEUE, QUEUE, UNLOAD, WAIT_SCAN, PAY, LEAVE, DONE, ASK }
 
 static var _models: Array = []
 static var _anims: Dictionary = {}
@@ -48,6 +48,10 @@ var _hold := 0.0                    # seconds to stand still before retrying a b
 var _ghost := 0.0                   # seconds left walking without crowd avoidance (stuck recovery)
 const STUCK_SECONDS := 4.0
 var _bubble_on := 0.0               # seconds left on the current speech bubble
+var props: CustomerProps
+var _ask_t := 0.0                   # >0 while waiting for the player to help
+var _asked := false
+var _ask_retarget := 0.0
 
 
 func setup(p_visit: Dictionary, p_store: Dictionary) -> Customer:
@@ -83,6 +87,8 @@ func setup(p_visit: Dictionary, p_store: Dictionary) -> Customer:
 	_bubble.outline_size = 10
 	_bubble.modulate = Color(1, 1, 1, 0)
 	add_child(_bubble)
+	props = CustomerProps.new().setup(self)
+	add_child(props)
 	return self
 
 
@@ -299,6 +305,7 @@ func _physics_process(delta: float) -> void:
 			_agent.avoidance_enabled = true
 	_bubble_on = maxf(_bubble_on - delta, 0.0)
 	_hold = maxf(_hold - delta, 0.0)
+	props.tick(delta)
 	_tick(delta)
 	if state == S.DONE:
 		return
@@ -331,10 +338,15 @@ func _tick(delta: float) -> void:
 				Sfx.play("door_chime", global_position, -8.0, 0.0)
 				state = S.SHOP
 				_next_item()
+		S.ASK:
+			_tick_ask(delta)
 		S.SHOP:
 			if _arrived():
 				state = S.BROWSE
 				_wait = randf_range(1.0, 2.4)
+				if randf() < 0.2:
+					_wait += 1.6
+					say(tr("Hmm, let me compare prices..."), 2.2)
 				if _fixture:
 					var c := _fixture.slot_global_center(_slot)
 					rotation.y = atan2(c.x - global_position.x, c.z - global_position.z)
@@ -393,10 +405,64 @@ func _next_item() -> void:
 			continue
 		_slot = best
 		_fixture = best_f
+		var pl := get_tree().get_first_node_in_group("player") as Node3D
+		if not _asked and pl != null and randf() < 0.07 and global_position.distance_to(pl.global_position) < 14.0 and Clock.is_open():
+			_asked = true
+			state = S.ASK
+			_ask_t = 14.0
+			_ask_retarget = 0.0
+			return
 		_go(best_f.approach_point(best))
 		state = S.SHOP
 		return
 	_finish_shopping()
+
+
+## Walks up to the player and asks where a product is; [E] on the shopper helps (they buy one more).
+func _tick_ask(delta: float) -> void:
+	var pl := get_tree().get_first_node_in_group("player") as Node3D
+	if pl == null:
+		_end_ask(false)
+		return
+	var d := global_position.distance_to(pl.global_position)
+	if d > 2.0:
+		_ask_retarget -= delta
+		if _ask_retarget <= 0.0:
+			_ask_retarget = 0.8
+			_go(pl.global_position, true)
+		return
+	_go(global_position)
+	collision_layer = 2
+	var to := pl.global_position - global_position
+	rotation.y = lerp_angle(rotation.y, atan2(to.x, to.z), 0.2)
+	_play("talk")
+	_ask_t -= delta
+	if not is_speaking():
+		say(tr("Excuse me, where can I find %s?") % _short(String(_cur["product_id"])), 3.0)
+	if _ask_t <= 0.0:
+		_end_ask(false)
+
+
+func is_asking() -> bool:
+	return state == S.ASK and collision_layer == 2
+
+
+func help() -> void:
+	if state == S.ASK:
+		_end_ask(true)
+
+
+func _end_ask(helped: bool) -> void:
+	collision_layer = 0
+	_ask_t = 0.0
+	if helped:
+		_cur["qty"] = int(_cur.get("qty", 1)) + 1
+		say(tr("Thank you so much!"), 2.2)
+		Sfx.play_random("customer_happy", 2, global_position, -6.0)
+	else:
+		say(tr("Never mind, I'll look myself."), 2.0)
+	_go(_fixture.approach_point(_slot))
+	state = S.SHOP
 
 
 func _fixture_of(sid: String) -> Fixture:
@@ -512,6 +578,7 @@ func _finish_shopping() -> void:
 	var co := _co
 	co.join_queue(self)
 	_queue_start_min = Clock.minutes
+	props.sync_visibility(true)
 	state = S.QUEUE
 	_update_queue()
 
@@ -531,6 +598,15 @@ func _pick_lane(from := Vector3.INF) -> CheckoutCounter:
 			best_load = l
 			best_d = d
 	return best
+
+
+## Queue manager hook: leave this line and join a shorter one.
+func switch_lane(lane: CheckoutCounter) -> void:
+	_co.leave_queue(self)
+	_co = lane
+	lane.join_queue(self)
+	say(tr("I'll try the other till."), 2.0)
+	_hold = 0.0
 
 
 func _update_queue() -> void:
@@ -574,6 +650,7 @@ func _check_patience() -> void:
 
 ## Called by the checkout when the belt is empty.
 func go_pay() -> void:
+	props.sync_visibility(false)
 	state = S.PAY
 	_go(_co.pay_point())
 
