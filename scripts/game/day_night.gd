@@ -130,7 +130,8 @@ func _process(_delta: float) -> void:
 		sm.emission_energy_multiplier = lerpf(0.9, 0.35, day_k)
 	var sign_l: Label3D = store.get("sign_label")
 	if sign_l:
-		sign_l.modulate = Color(1, 0.98, 0.9) if not night else Color(1.6, 1.5, 1.2)
+		var base: Color = sign_l.get_meta("base", Color(1, 0.98, 0.9))
+		sign_l.modulate = base if not night else Color(base.r * 1.6, base.g * 1.55, base.b * 1.3)
 	for win: MeshInstance3D in store.get("neon", []):
 		var lit: float = win.get_meta("lit", 0.0)
 		win.material_override = _lit_window() if (night and lit > 0.45) else Mats.get_mat("window_glass")

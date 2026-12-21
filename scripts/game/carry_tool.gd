@@ -112,3 +112,9 @@ func park() -> void:
 	held = false
 	global_transform = home
 	collision_layer = 2
+
+
+## Never called: gives the string extractor the literals that are looked up dynamically above.
+func _i18n_keys() -> Array[String]:
+	return [tr("Take the trolley (carries 3 cases)"), tr("Take the pallet jack (carries 6 cases, slow)"), tr("Take the price-label gun"),
+			tr("trolley"), tr("pallet jack"), tr("price-label gun")]

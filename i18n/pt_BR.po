@@ -1861,3 +1861,147 @@ msgstr "[G] Solte primeiro a caixa que carrega"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "mercearia · hortifruti · padaria"
+
+msgid "%s  ·  %s\n[E] Label at market price %s   [RMB] Set price"
+msgstr "%s  ·  %s\n[E] Etiquetar pelo preço de mercado %s   [BOTÃO DIR] Definir preço"
+
+msgid "Changes are free and saved with your game."
+msgstr "As mudanças são gratuitas e salvas com o jogo."
+
+msgid "Decorate the store"
+msgstr "Decorar a loja"
+
+msgid "Excuse me, where can I find %s?"
+msgstr "Com licença, onde encontro %s?"
+
+msgid "Floor tiles"
+msgstr "Piso"
+
+msgid "Graphics: Performance"
+msgstr "Gráficos: Desempenho"
+
+msgid "Hmm, let me compare prices..."
+msgstr "Hmm, vou comparar os preços..."
+
+msgid "I'll try the other till."
+msgstr "Vou tentar o outro caixa."
+
+msgid "Labelled %s at %s"
+msgstr "%s etiquetado a %s"
+
+msgid "Never mind, I'll look myself."
+msgstr "Deixa, eu procuro sozinho."
+
+msgid "Park the %s"
+msgstr "Estacionar: %s"
+
+msgid "Park your %s first"
+msgstr "Estacione antes o seu %s"
+
+msgid "Park your %s first."
+msgstr "Estacione antes o seu %s."
+
+msgid "Poster by the entrance"
+msgstr "Pôster perto da entrada"
+
+msgid "Poster on the east wall"
+msgstr "Pôster na parede leste"
+
+msgid "Price-label gun ready: [E] on a shelf labels it at the market price, [RMB] opens the editor."
+msgstr "Etiquetadora pronta: [E] na prateleira etiqueta pelo preço de mercado, [BOTÃO DIR] abre o editor."
+
+msgid "Sign style"
+msgstr "Estilo da placa"
+
+msgid "Store name"
+msgstr "Nome da loja"
+
+msgid "Thank you so much!"
+msgstr "Muito obrigado!"
+
+msgid "The %s is full"
+msgstr "%s está cheio"
+
+msgid "The %s is full."
+msgstr "%s está cheio."
+
+msgid "Unload the %s first ([G] drops the selected case)."
+msgstr "Descarregue antes: %s ([G] solta a caixa escolhida)."
+
+msgid "Wall paint"
+msgstr "Tinta das paredes"
+
+msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
+msgstr "Você pegou: %s. [Roda / C] troca a caixa, [G] solta."
+
+msgid "[E] Help the customer"
+msgstr "[E] Ajudar o cliente"
+
+msgid "Charcoal & gold"
+msgstr "Grafite e dourado"
+
+msgid "Cherry"
+msgstr "Cereja"
+
+msgid "Classic white"
+msgstr "Branco clássico"
+
+msgid "Cream"
+msgstr "Creme"
+
+msgid "Fresh green"
+msgstr "Verde fresco"
+
+msgid "Fresh mint"
+msgstr "Menta fresca"
+
+msgid "Low prices"
+msgstr "Preços baixos"
+
+msgid "Mint"
+msgstr "Menta"
+
+msgid "Navy"
+msgstr "Azul-marinho"
+
+msgid "Peach"
+msgstr "Pêssego"
+
+msgid "Sand"
+msgstr "Areia"
+
+msgid "Sky"
+msgstr "Céu"
+
+msgid "Slate"
+msgstr "Ardósia"
+
+msgid "Soft grey"
+msgstr "Cinza suave"
+
+msgid "Take the pallet jack (carries 6 cases, slow)"
+msgstr "Pegar a paleteira (6 caixas, lenta)"
+
+msgid "Take the price-label gun"
+msgstr "Pegar a etiquetadora"
+
+msgid "Take the trolley (carries 3 cases)"
+msgstr "Pegar o carrinho (3 caixas)"
+
+msgid "Terracotta"
+msgstr "Terracota"
+
+msgid "Warm sand"
+msgstr "Areia quente"
+
+msgid "We're hiring"
+msgstr "Estamos contratando"
+
+msgid "pallet jack"
+msgstr "paleteira"
+
+msgid "price-label gun"
+msgstr "etiquetadora"
+
+msgid "trolley"
+msgstr "carrinho"

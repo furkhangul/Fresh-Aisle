@@ -142,6 +142,7 @@ func _run() -> void:
 	_ok(g.global_position.distance_to(p0) > 1.0, "guard patrols")
 	Engine.time_scale = 1.0
 	await _handling_checks()
+	await _living_checks()
 	print("[wtest] %d checks, %d failed" % [checks, fails])
 	get_tree().quit(fails)
 
@@ -196,3 +197,39 @@ func _handling_checks() -> void:
 			c.queue_free()
 	for id in ids:
 		Inventory.remove_case(id)
+
+
+## Decoration mode, seasonal dressing, photo mode and shopper props (V4 living store).
+func _living_checks() -> void:
+	var d: StoreDecor = main.decor
+	d.reset()
+	d.set_name_text("Corner Fresh")
+	d.wall = 2
+	d.floor_i = 3
+	d.sign_style = 1
+	d.poster_b = 4
+	d.apply()
+	var saved := d.to_save()
+	d.reset()
+	_ok(d.store_name == "Fresh Aisle" and d.wall == 0, "decor resets to defaults")
+	d.from_save(saved)
+	_ok(d.store_name == "Corner Fresh" and d.wall == 2 and d.floor_i == 3 and d.sign_style == 1 and d.poster_b == 4, "decor survives a save round-trip")
+	_ok(main.store["sign_label"] != null and (main.store["sign_label"] as Label3D).text == "CORNER FRESH", "custom store sign shows the name")
+	_ok((Mats.get_mat("wall_paint") as StandardMaterial3D).albedo_color.is_equal_approx(StoreDecor.WALLS[2][1]), "wall paint applied")
+	d.reset()
+	main.season.force("winter", "Christmas")
+	_ok(main.season.get_node_or_null("Dressing_winter") != null, "winter dressing appears")
+	main.season.force("")
+	await _wait(0.2)
+	_ok(main.season.get_node_or_null("Dressing_winter") == null, "dressing removed when the event ends")
+	# photo mode
+	var ph: PhotoMode = main.photo
+	ph.start()
+	_ok(ph.active and ph.cam.current and not main.ui.visible, "photo mode: free camera, UI hidden")
+	ph.capture()
+	_ok(FileAccess.file_exists(ph._last_path) or DisplayServer.get_name() == "headless", "photo mode writes a PNG")
+	ph.stop()
+	_ok(not ph.active and main.ui.visible and main.player.camera.current, "photo mode restores the game view")
+	# shopper props
+	var v1 := {"resident_id": 1, "list": [1, 2, 3, 4, 5, 6]}
+	_ok(CustomerProps.wants_cart(v1) and not CustomerProps.wants_cart({"list": [1]}), "long lists get a cart, short ones a basket")

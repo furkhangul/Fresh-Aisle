@@ -1861,3 +1861,147 @@ msgstr "先に [G] で持っている箱を置いてください"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "食料品 · 青果 · ベーカリー"
+
+msgid "%s  ·  %s\n[E] Label at market price %s   [RMB] Set price"
+msgstr "%s  ·  %s\n[E] 市場価格 %s でラベル付け   [右クリック] 価格設定"
+
+msgid "Changes are free and saved with your game."
+msgstr "変更は無料で、ゲームと一緒に保存されます。"
+
+msgid "Decorate the store"
+msgstr "店を飾る"
+
+msgid "Excuse me, where can I find %s?"
+msgstr "すみません、%s はどこですか？"
+
+msgid "Floor tiles"
+msgstr "床タイル"
+
+msgid "Graphics: Performance"
+msgstr "グラフィック: パフォーマンス"
+
+msgid "Hmm, let me compare prices..."
+msgstr "うーん、値段を比べてみよう…"
+
+msgid "I'll try the other till."
+msgstr "別のレジに行こう。"
+
+msgid "Labelled %s at %s"
+msgstr "%s を %s でラベル付けしました"
+
+msgid "Never mind, I'll look myself."
+msgstr "大丈夫です、自分で探します。"
+
+msgid "Park the %s"
+msgstr "%s を戻す"
+
+msgid "Park your %s first"
+msgstr "先に %s を戻してください"
+
+msgid "Park your %s first."
+msgstr "先に %s を戻してください。"
+
+msgid "Poster by the entrance"
+msgstr "入口のポスター"
+
+msgid "Poster on the east wall"
+msgstr "東の壁のポスター"
+
+msgid "Price-label gun ready: [E] on a shelf labels it at the market price, [RMB] opens the editor."
+msgstr "ラベルガン準備完了：棚で [E] を押すと市場価格でラベル付け、[右クリック] でエディターを開きます。"
+
+msgid "Sign style"
+msgstr "看板のスタイル"
+
+msgid "Store name"
+msgstr "店名"
+
+msgid "Thank you so much!"
+msgstr "ありがとうございます！"
+
+msgid "The %s is full"
+msgstr "%s はいっぱいです"
+
+msgid "The %s is full."
+msgstr "%s はいっぱいです。"
+
+msgid "Unload the %s first ([G] drops the selected case)."
+msgstr "先に %s を空にしてください（[G] で選択中の箱を置く）。"
+
+msgid "Wall paint"
+msgstr "壁の塗装"
+
+msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
+msgstr "%s を手に取った。[ホイール / C] で箱を切り替え、[G] で置く。"
+
+msgid "[E] Help the customer"
+msgstr "[E] お客さんを手伝う"
+
+msgid "Charcoal & gold"
+msgstr "チャコール＆ゴールド"
+
+msgid "Cherry"
+msgstr "チェリー"
+
+msgid "Classic white"
+msgstr "クラシックホワイト"
+
+msgid "Cream"
+msgstr "クリーム"
+
+msgid "Fresh green"
+msgstr "フレッシュグリーン"
+
+msgid "Fresh mint"
+msgstr "フレッシュミント"
+
+msgid "Low prices"
+msgstr "低価格"
+
+msgid "Mint"
+msgstr "ミント"
+
+msgid "Navy"
+msgstr "ネイビー"
+
+msgid "Peach"
+msgstr "ピーチ"
+
+msgid "Sand"
+msgstr "サンド"
+
+msgid "Sky"
+msgstr "スカイ"
+
+msgid "Slate"
+msgstr "スレート"
+
+msgid "Soft grey"
+msgstr "ソフトグレー"
+
+msgid "Take the pallet jack (carries 6 cases, slow)"
+msgstr "パレットジャッキを使う（6箱、低速）"
+
+msgid "Take the price-label gun"
+msgstr "ラベルガンを取る"
+
+msgid "Take the trolley (carries 3 cases)"
+msgstr "台車を使う（3箱）"
+
+msgid "Terracotta"
+msgstr "テラコッタ"
+
+msgid "Warm sand"
+msgstr "ウォームサンド"
+
+msgid "We're hiring"
+msgstr "スタッフ募集"
+
+msgid "pallet jack"
+msgstr "パレットジャッキ"
+
+msgid "price-label gun"
+msgstr "ラベルガン"
+
+msgid "trolley"
+msgstr "台車"

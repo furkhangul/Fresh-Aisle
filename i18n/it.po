@@ -1861,3 +1861,147 @@ msgstr "[G] Prima posa la scatola che hai in mano"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "alimentari · ortofrutta · panetteria"
+
+msgid "%s  ·  %s\n[E] Label at market price %s   [RMB] Set price"
+msgstr "%s  ·  %s\n[E] Etichetta al prezzo di mercato %s   [TASTO DX] Imposta prezzo"
+
+msgid "Changes are free and saved with your game."
+msgstr "Le modifiche sono gratuite e vengono salvate con la partita."
+
+msgid "Decorate the store"
+msgstr "Decora il negozio"
+
+msgid "Excuse me, where can I find %s?"
+msgstr "Scusi, dove trovo %s?"
+
+msgid "Floor tiles"
+msgstr "Piastrelle"
+
+msgid "Graphics: Performance"
+msgstr "Grafica: Prestazioni"
+
+msgid "Hmm, let me compare prices..."
+msgstr "Hmm, confronto un attimo i prezzi..."
+
+msgid "I'll try the other till."
+msgstr "Provo l'altra cassa."
+
+msgid "Labelled %s at %s"
+msgstr "%s etichettato a %s"
+
+msgid "Never mind, I'll look myself."
+msgstr "Fa niente, cerco da solo."
+
+msgid "Park the %s"
+msgstr "Parcheggia: %s"
+
+msgid "Park your %s first"
+msgstr "Parcheggia prima: %s"
+
+msgid "Park your %s first."
+msgstr "Parcheggia prima: %s."
+
+msgid "Poster by the entrance"
+msgstr "Poster vicino all'ingresso"
+
+msgid "Poster on the east wall"
+msgstr "Poster sulla parete est"
+
+msgid "Price-label gun ready: [E] on a shelf labels it at the market price, [RMB] opens the editor."
+msgstr "Etichettatrice pronta: [E] su uno scaffale etichetta al prezzo di mercato, [TASTO DX] apre l'editor."
+
+msgid "Sign style"
+msgstr "Stile dell'insegna"
+
+msgid "Store name"
+msgstr "Nome del negozio"
+
+msgid "Thank you so much!"
+msgstr "Grazie mille!"
+
+msgid "The %s is full"
+msgstr "%s è pieno"
+
+msgid "The %s is full."
+msgstr "%s è pieno."
+
+msgid "Unload the %s first ([G] drops the selected case)."
+msgstr "Scarica prima: %s ([G] posa la cassa scelta)."
+
+msgid "Wall paint"
+msgstr "Colore delle pareti"
+
+msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
+msgstr "Hai preso: %s. [Rotella / C] cambia cassa, [G] la posa."
+
+msgid "[E] Help the customer"
+msgstr "[E] Aiuta il cliente"
+
+msgid "Charcoal & gold"
+msgstr "Antracite e oro"
+
+msgid "Cherry"
+msgstr "Ciliegia"
+
+msgid "Classic white"
+msgstr "Bianco classico"
+
+msgid "Cream"
+msgstr "Crema"
+
+msgid "Fresh green"
+msgstr "Verde fresco"
+
+msgid "Fresh mint"
+msgstr "Menta fresca"
+
+msgid "Low prices"
+msgstr "Prezzi bassi"
+
+msgid "Mint"
+msgstr "Menta"
+
+msgid "Navy"
+msgstr "Blu navy"
+
+msgid "Peach"
+msgstr "Pesca"
+
+msgid "Sand"
+msgstr "Sabbia"
+
+msgid "Sky"
+msgstr "Cielo"
+
+msgid "Slate"
+msgstr "Ardesia"
+
+msgid "Soft grey"
+msgstr "Grigio tenue"
+
+msgid "Take the pallet jack (carries 6 cases, slow)"
+msgstr "Prendi il transpallet (6 casse, lento)"
+
+msgid "Take the price-label gun"
+msgstr "Prendi l'etichettatrice"
+
+msgid "Take the trolley (carries 3 cases)"
+msgstr "Prendi il carrello (3 casse)"
+
+msgid "Terracotta"
+msgstr "Terracotta"
+
+msgid "Warm sand"
+msgstr "Sabbia calda"
+
+msgid "We're hiring"
+msgstr "Cerchiamo personale"
+
+msgid "pallet jack"
+msgstr "transpallet"
+
+msgid "price-label gun"
+msgstr "etichettatrice"
+
+msgid "trolley"
+msgstr "carrello"

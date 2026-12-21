@@ -11,6 +11,9 @@ var incident_view: IncidentView
 var state: StoreState
 var day_night: DayNight
 var world_fx: WorldFx
+var decor: StoreDecor
+var season: SeasonDressing
+var photo: PhotoMode
 var sfx: Sfx
 var menu_cam: Camera3D
 var _menu_t := 0.0
@@ -55,8 +58,14 @@ func _ready() -> void:
 	menu_cam = Camera3D.new()
 	menu_cam.fov = 55
 	add_child(menu_cam)
+	decor = StoreDecor.new().setup(store)
+	add_child(decor)
+	season = SeasonDressing.new().setup()
+	add_child(season)
 	ui = UIRoot.new()
 	add_child(ui)
+	photo = PhotoMode.new().setup(self)
+	add_child(photo)
 	ui.bind_player(player)
 	objectives = Objectives.new().setup(ui)
 	add_child(objectives)
@@ -69,6 +78,7 @@ func _ready() -> void:
 	co.payment_requested.connect(func(total: int, cash: bool, given: int) -> void: ui.open_payment(co, total, cash, given))
 	(store["computer"] as Interactable).used.connect(func(_p: Node) -> void: ui.open_computer())
 	(store["trash"] as Interactable).used.connect(_on_trash)
+	(store["decor_board"] as Interactable).used.connect(func(_p: Node) -> void: DecorPanel.new().open(ui, decor))
 	Clock.store_opened.connect(_on_open)
 	Clock.store_closed.connect(_on_close)
 	Clock.hour_changed.connect(func(_h: int) -> void: _street_ambience())
@@ -164,6 +174,8 @@ func _new_game() -> void:
 	Sim.new_game(0)
 	_register_fixtures()
 	state.reset_new_game()
+	decor.reset()
+	season.refresh()
 	state.sync_cases()
 	_starter_stock()
 	_refresh_fixtures()
@@ -182,6 +194,7 @@ func _continue() -> void:
 	_reset_session()
 	Sim.new_game(1)
 	_register_fixtures()
+	decor.reset()
 	if not SaveGame.load_game(UIRoot.slot):
 		# Never overwrite a save we could not read: stay in the menu and say so.
 		Sim.new_game(1)
@@ -191,6 +204,8 @@ func _continue() -> void:
 		return
 	(store["expansion"] as ExpansionView).sync()
 	state.sync_cases()
+	decor.apply()
+	season.refresh()
 	_refresh_fixtures()
 	_update_lock_labels()
 	_tut = 0

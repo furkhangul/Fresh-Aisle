@@ -317,6 +317,13 @@ func _office() -> void:
 		tb.material_override = Mats.get_mat("counter")
 		bin.add_child(tb)
 	refs["trash"] = bin
+	# design board: opens the decoration catalogue (store name, paint, floor, posters)
+	var db := Interactable.new().setup("decor", tr("Decorate the store"), Vector3(0.12, 1.3, 1.0))
+	db.position = Vector3(0.0, 0, -8.2)
+	off.add_child(db)
+	_solid(Vector3(0.05, 1.3, 1.0), Vector3(0.05, 0.9, -8.2), Mats.get_mat("wood"), off, false)
+	_solid(Vector3(0.02, 1.1, 0.8), Vector3(0.09, 0.95, -8.2), Mats.get_mat("brand"), off, false)
+	refs["decor_board"] = db
 	# handling gear: trolley, pallet jack, price-label gun
 	refs["tools"] = []
 	for spec: Array in [["trolley", Vector3(4.4, 0, -5.8), PI], ["jack", Vector3(2.5, 0, -5.8), PI], ["gun", Vector3(3.5, 0, -5.4), 0.0]]:
@@ -357,6 +364,7 @@ func _screen_mat() -> StandardMaterial3D:
 
 func _signage() -> void:
 	var sign_node := _glb("res://assets/building/store_sign.glb", Vector3(0, H + 0.05, 5.3), 0.0)
+	refs["sign_node"] = sign_node
 	if sign_node:
 		# The imported neon letters glow at 5.5x and clip to a white bar at night: take over the
 		# emissive material so DayNight can cap it.
@@ -546,10 +554,13 @@ func _decor() -> void:
 	if staff:
 		_picture(staff, Vector2(1.05, 0.35), Vector3(4.5, 2.72, -4.98), 0.0, false, 0.3)
 	# posters
+	var pk := 0
 	for p: Array in [["poster_fresh", Vector3(5.98, 1.6, -2.6), -PI * 0.5], ["poster_lowprices", Vector3(-5.98, 1.55, 4.0), PI * 0.5]]:
 		var t := _art("res://assets/art/posters/%s.png" % p[0])
 		if t:
 			var pic := _picture(t, Vector2(0.7, 1.05), p[1], p[2])
+			refs["poster_" + ["a", "b"][pk]] = pic
+			pk += 1
 			if p[1].x > 5.0:
 				pic.reparent(refs["east_plug"])
 	var hiring := _art("res://assets/art/posters/poster_hiring.png")
