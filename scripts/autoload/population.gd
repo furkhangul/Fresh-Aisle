@@ -102,7 +102,7 @@ func _schedule(day: int) -> void:
 		_products.clear()
 		for id: String in Catalog.all_ids():
 			var p := Catalog.get_product(id)
-			if p.licence <= Economy.store_level:
+			if Catalog.is_available(id):
 				_products.append({"id": id, "category": p.category,
 					"weight": p.popularity * Market.product_demand(p, season, events)})
 		_tables = Planner.build_tables(_profiles, _products, opening, closing)

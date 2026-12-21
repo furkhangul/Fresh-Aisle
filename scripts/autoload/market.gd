@@ -1,6 +1,7 @@
 extends Node
 ## Prices change at week and season boundaries. Demand also reflects today's events.
 
+const CalendarModel := preload("res://scripts/sim/calendar_model.gd")
 const Demand := preload("res://scripts/sim/demand_model.gd")
 const Inflation := preload("res://scripts/sim/inflation_model.gd")
 
@@ -56,10 +57,7 @@ func cost_trend(id: String) -> int:
 
 func active_events() -> Array[Dictionary]:
 	var result: Array[Dictionary] = [Sim.events.get(Weather.today().kind, {})]
-	for key: String in ["fair", "lights"]:
-		var e: Dictionary = Sim.events[key]
-		if e.season == Clock.season() and e.day == Clock.day_of_season():
-			result.append(e)
+	result.append_array(calendar())
 	return result
 
 
@@ -112,9 +110,10 @@ func from_save(d: Dictionary) -> void:
 	_rate = d.rate
 
 
-func calendar(_day: int = 0) -> Array[Dictionary]:
-	return []
+func calendar(day: int = 0) -> Array[Dictionary]:
+	return CalendarModel.events(Sim.events, Clock.day() if day == 0 else day)
 
 
-func seasonal_available(id: String, _day: int = 0) -> bool:
-	return not Catalog.get_product(id).is_empty()
+func seasonal_available(id: String, day: int = 0) -> bool:
+	return not Catalog.get_product(id).is_empty() and CalendarModel.available(
+		Sim.events, id, Clock.day() if day == 0 else day)
