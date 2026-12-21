@@ -1862,14 +1862,71 @@ msgstr "[G] Сначала бросьте коробку"
 msgid "groceries · fresh produce · bakery"
 msgstr "продукты · овощи и фрукты · выпечка"
 
+msgid "A rival store opens today."
+msgstr "Сегодня открывается магазин конкурента."
+
+msgid "Back to school"
+msgstr "Снова в школу"
+
+msgid "Black Friday"
+msgstr "Чёрная пятница"
+
+msgid "Christmas"
+msgstr "Рождество"
+
+msgid "Contract Penalty"
+msgstr "Штраф по договору"
+
+msgid "Easter"
+msgstr "Пасха"
+
+msgid "Eid al-Fitr"
+msgstr "Ураза-байрам"
+
+msgid "Halloween"
+msgstr "Хэллоуин"
+
+msgid "Loyalty"
+msgstr "Скидки по карте"
+
+msgid "New Year"
+msgstr "Новый год"
+
+msgid "Online pickup due by %s"
+msgstr "Подготовьте интернет-заказ к %s"
+
+msgid "Phone pickup due by %s"
+msgstr "Подготовьте телефонный заказ к %s"
+
+msgid "Pickup window missed"
+msgstr "Срок выдачи заказа истёк"
+
+msgid "Price war: 10% off eight products"
+msgstr "Ценовая война — скидка 10 % на восемь товаров"
+
+msgid "Ramadan"
+msgstr "Рамадан"
+
+msgid "Rival sale: %s"
+msgstr "Акция у конкурента · %s"
+
+msgid "Supplier strike: %s unavailable"
+msgstr "Забастовка поставщиков — нет поставок в отдел «%s»"
+
+msgid "Valentine's Day"
+msgstr "День святого Валентина"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr "Оптовые цены · %s +8 %%, %s −8 %%"
+
+msgid "Tomorrow · %s"
+msgstr "Завтра · %s"
+
 msgid "A"
 msgstr "A"
 
 msgid "A game by furkhangul."
 msgstr "Игра от furkhangul."
-
-msgid "A rival store opens today."
-msgstr ""
 
 msgid "Accessibility"
 msgstr "Специальные возможности"
@@ -1880,9 +1937,6 @@ msgstr "B"
 msgid "Back"
 msgstr "Назад"
 
-msgid "Back to school"
-msgstr ""
-
 msgid "Bankrupt"
 msgstr "Банкротство"
 
@@ -1892,14 +1946,8 @@ msgstr "Предупреждение о банкротстве: %d плохих 
 msgid "Best sellers"
 msgstr "Хиты продаж"
 
-msgid "Black Friday"
-msgstr ""
-
 msgid "Choose a store to continue."
 msgstr "Выберите магазин, чтобы продолжить."
-
-msgid "Christmas"
-msgstr ""
 
 msgid "Cleans up spills before anyone slips."
 msgstr "Убирает пролитое, пока никто не поскользнулся."
@@ -1909,9 +1957,6 @@ msgstr "Нажмите на клавишу, затем новую клавишу
 
 msgid "Colour-blind safe colours"
 msgstr "Цвета для людей с дальтонизмом"
-
-msgid "Contract Penalty"
-msgstr ""
 
 msgid "Controls"
 msgstr "Управление"
@@ -1937,12 +1982,6 @@ msgstr "Сложность"
 msgid "Drop the case"
 msgstr "Бросить коробку"
 
-msgid "Easter"
-msgstr ""
-
-msgid "Eid al-Fitr"
-msgstr ""
-
 msgid "Empty slot"
 msgstr "Пустой слот"
 
@@ -1957,9 +1996,6 @@ msgstr "Выкладывает товар на полки из коробок с
 
 msgid "Gamepad"
 msgstr "Геймпад"
-
-msgid "Halloween"
-msgstr ""
 
 msgid "Hard"
 msgstr "Сложный"
@@ -1984,9 +2020,6 @@ msgstr "Левый стик"
 
 msgid "Less cash, 25% higher rent and bills."
 msgstr "Меньше денег, аренда и счета выше на 25 %."
-
-msgid "Loyalty"
-msgstr ""
 
 msgid "Main menu"
 msgstr "Главное меню"
@@ -2018,9 +2051,6 @@ msgstr "Вправо"
 msgid "Name your store"
 msgstr "Назовите магазин"
 
-msgid "New Year"
-msgstr ""
-
 msgid "Next goals"
 msgstr "Следующие цели"
 
@@ -2033,9 +2063,6 @@ msgstr "Нормальный"
 msgid "Nothing to chart yet. Close your first day and the numbers appear here."
 msgstr "Пока нечего показывать. Закройте первый день, и здесь появятся цифры."
 
-msgid "Online pickup due by %s"
-msgstr ""
-
 msgid "Open the store  →"
 msgstr "Открыть магазин  →"
 
@@ -2045,20 +2072,11 @@ msgstr "Меню паузы"
 msgid "Phone"
 msgstr "Телефон"
 
-msgid "Phone pickup due by %s"
-msgstr ""
-
 msgid "Photo mode: free camera, hides the interface"
 msgstr "Фоторежим: свободная камера, скрывает интерфейс"
 
-msgid "Pickup window missed"
-msgstr ""
-
 msgid "Press a key…"
 msgstr "Нажмите клавишу…"
-
-msgid "Price war: 10% off eight products"
-msgstr ""
 
 msgid "Profit"
 msgstr "Прибыль"
@@ -2068,9 +2086,6 @@ msgstr "Быстрая загрузка"
 
 msgid "Quick save"
 msgstr "Быстрое сохранение"
-
-msgid "Ramadan"
-msgstr ""
 
 msgid "Reduce motion"
 msgstr "Меньше анимации"
@@ -2086,9 +2101,6 @@ msgstr "Выручка и прибыль"
 
 msgid "Right click"
 msgstr "Правая кнопка"
-
-msgid "Rival sale: %s"
-msgstr ""
 
 msgid "Rotate left"
 msgstr "Повернуть влево"
@@ -2144,9 +2156,6 @@ msgstr "Название магазина"
 msgid "Suggest change"
 msgstr "Подсказать сдачу"
 
-msgid "Supplier strike: %s unavailable"
-msgstr ""
-
 msgid "Swapped with: %s"
 msgstr "Поменялось с: %s"
 
@@ -2174,17 +2183,11 @@ msgstr "Совет: нажмите [%s] для фоторежима — своб
 msgid "Use / pick up / stock"
 msgstr "Использовать / взять / выложить"
 
-msgid "Valentine's Day"
-msgstr ""
-
 msgid "Week"
 msgstr "Неделя"
 
 msgid "Weekly"
 msgstr "По неделям"
-
-msgid "Wholesale: %s up 8%%, %s down 8%%"
-msgstr ""
 
 msgid "X"
 msgstr "X"

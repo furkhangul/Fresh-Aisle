@@ -1862,14 +1862,71 @@ msgstr "[G] 先放下手中的货箱"
 msgid "groceries · fresh produce · bakery"
 msgstr "日用杂货 · 新鲜果蔬 · 现烤烘焙"
 
+msgid "A rival store opens today."
+msgstr "竞争对手的门店今天开业。"
+
+msgid "Back to school"
+msgstr "开学季"
+
+msgid "Black Friday"
+msgstr "黑色星期五"
+
+msgid "Christmas"
+msgstr "圣诞节"
+
+msgid "Contract Penalty"
+msgstr "违约金"
+
+msgid "Easter"
+msgstr "复活节"
+
+msgid "Eid al-Fitr"
+msgstr "开斋节"
+
+msgid "Halloween"
+msgstr "万圣夜"
+
+msgid "Loyalty"
+msgstr "会员折扣"
+
+msgid "New Year"
+msgstr "新年"
+
+msgid "Online pickup due by %s"
+msgstr "请在 %s 前备好网购自提订单"
+
+msgid "Phone pickup due by %s"
+msgstr "请在 %s 前备好电话自提订单"
+
+msgid "Pickup window missed"
+msgstr "已错过自提时间"
+
+msgid "Price war: 10% off eight products"
+msgstr "价格战打响，八款商品九折"
+
+msgid "Ramadan"
+msgstr "斋月"
+
+msgid "Rival sale: %s"
+msgstr "对手促销 · %s"
+
+msgid "Supplier strike: %s unavailable"
+msgstr "供应商罢工，%s 暂停供货"
+
+msgid "Valentine's Day"
+msgstr "情人节"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr "批发价 · %s 上涨 8%%，%s 下跌 8%%"
+
+msgid "Tomorrow · %s"
+msgstr "明天 · %s"
+
 msgid "A"
 msgstr "A"
 
 msgid "A game by furkhangul."
 msgstr "furkhangul 制作的游戏。"
-
-msgid "A rival store opens today."
-msgstr ""
 
 msgid "Accessibility"
 msgstr "辅助功能"
@@ -1880,9 +1937,6 @@ msgstr "B"
 msgid "Back"
 msgstr "返回键"
 
-msgid "Back to school"
-msgstr ""
-
 msgid "Bankrupt"
 msgstr "破产"
 
@@ -1892,14 +1946,8 @@ msgstr "破产警告：已连续 %d 天经营不善。再来一天，银行就�
 msgid "Best sellers"
 msgstr "畅销商品"
 
-msgid "Black Friday"
-msgstr ""
-
 msgid "Choose a store to continue."
 msgstr "选择要继续的商店。"
-
-msgid "Christmas"
-msgstr ""
 
 msgid "Cleans up spills before anyone slips."
 msgstr "在有人滑倒前清理洒落的东西。"
@@ -1909,9 +1957,6 @@ msgstr "点击一个按键，再按下新按键。按 Esc 取消。"
 
 msgid "Colour-blind safe colours"
 msgstr "色盲友好配色"
-
-msgid "Contract Penalty"
-msgstr ""
 
 msgid "Controls"
 msgstr "操作"
@@ -1937,12 +1982,6 @@ msgstr "难度"
 msgid "Drop the case"
 msgstr "放下箱子"
 
-msgid "Easter"
-msgstr ""
-
-msgid "Eid al-Fitr"
-msgstr ""
-
 msgid "Empty slot"
 msgstr "空存档位"
 
@@ -1957,9 +1996,6 @@ msgstr "用库房的箱子给货架补货。"
 
 msgid "Gamepad"
 msgstr "手柄"
-
-msgid "Halloween"
-msgstr ""
 
 msgid "Hard"
 msgstr "困难"
@@ -1984,9 +2020,6 @@ msgstr "左摇杆"
 
 msgid "Less cash, 25% higher rent and bills."
 msgstr "起始资金更少，租金和账单高 25%。"
-
-msgid "Loyalty"
-msgstr ""
 
 msgid "Main menu"
 msgstr "主菜单"
@@ -2018,9 +2051,6 @@ msgstr "向右移动"
 msgid "Name your store"
 msgstr "给你的商店起个名字"
 
-msgid "New Year"
-msgstr ""
-
 msgid "Next goals"
 msgstr "接下来的目标"
 
@@ -2033,9 +2063,6 @@ msgstr "普通"
 msgid "Nothing to chart yet. Close your first day and the numbers appear here."
 msgstr "暂时没有图表。结束第一天后，数据会出现在这里。"
 
-msgid "Online pickup due by %s"
-msgstr ""
-
 msgid "Open the store  →"
 msgstr "开业  →"
 
@@ -2045,20 +2072,11 @@ msgstr "暂停菜单"
 msgid "Phone"
 msgstr "手机"
 
-msgid "Phone pickup due by %s"
-msgstr ""
-
 msgid "Photo mode: free camera, hides the interface"
 msgstr "拍照模式：自由视角，隐藏界面"
 
-msgid "Pickup window missed"
-msgstr ""
-
 msgid "Press a key…"
 msgstr "请按键…"
-
-msgid "Price war: 10% off eight products"
-msgstr ""
 
 msgid "Profit"
 msgstr "利润"
@@ -2068,9 +2086,6 @@ msgstr "快速读取"
 
 msgid "Quick save"
 msgstr "快速存档"
-
-msgid "Ramadan"
-msgstr ""
 
 msgid "Reduce motion"
 msgstr "减少动态效果"
@@ -2086,9 +2101,6 @@ msgstr "收入与利润"
 
 msgid "Right click"
 msgstr "右键"
-
-msgid "Rival sale: %s"
-msgstr ""
 
 msgid "Rotate left"
 msgstr "向左旋转"
@@ -2144,9 +2156,6 @@ msgstr "商店名称"
 msgid "Suggest change"
 msgstr "建议找零"
 
-msgid "Supplier strike: %s unavailable"
-msgstr ""
-
 msgid "Swapped with: %s"
 msgstr "已与 %s 互换"
 
@@ -2174,17 +2183,11 @@ msgstr "提示：按 [%s] 进入拍照模式，自由视角且隐藏界面。"
 msgid "Use / pick up / stock"
 msgstr "使用 / 拾取 / 上架"
 
-msgid "Valentine's Day"
-msgstr ""
-
 msgid "Week"
 msgstr "周"
 
 msgid "Weekly"
 msgstr "每周"
-
-msgid "Wholesale: %s up 8%%, %s down 8%%"
-msgstr ""
 
 msgid "X"
 msgstr "X"

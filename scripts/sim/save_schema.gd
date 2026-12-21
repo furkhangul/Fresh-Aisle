@@ -62,6 +62,9 @@ static func error(state: Variant) -> String:
 		return Sim.tr("Invalid resident or shopping visit.")
 	# Check references against the incoming population and time, never the
 	# currently running store. Legacy bundles may omit all v4 services.
+	if s.SaveGame.has("Stats") and not Sim.stats.valid_session(s.SaveGame.Stats,
+			s.Clock.minutes, s.Sim.get("options", {}).get("sandbox", false)):
+		return Sim.tr("Invalid store services.")
 	if s.SaveGame.has("Trade") and not Sim.trade.validate_dates(s.SaveGame.Trade,
 			s.Clock.minutes, s.Economy.level):
 		return Sim.tr("Invalid store services.")

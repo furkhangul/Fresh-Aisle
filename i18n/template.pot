@@ -1241,11 +1241,11 @@ msgstr ""
 msgid "Invalid save file."
 msgstr ""
 
-#: scripts/sim/save_schema.gd:81
+#: scripts/sim/save_schema.gd:84
 msgid "Invalid save provider."
 msgstr ""
 
-#: scripts/sim/save_schema.gd:83
+#: scripts/sim/save_schema.gd:86
 msgid "Invalid scene data."
 msgstr ""
 
@@ -1257,7 +1257,7 @@ msgstr ""
 msgid "Invalid stock or prices."
 msgstr ""
 
-#: scripts/sim/save_schema.gd:56 scripts/sim/save_schema.gd:67 scripts/sim/save_schema.gd:71 scripts/sim/save_schema.gd:75 scripts/sim/save_schema.gd:78
+#: scripts/sim/save_schema.gd:56 scripts/sim/save_schema.gd:67 scripts/sim/save_schema.gd:70 scripts/sim/save_schema.gd:74 scripts/sim/save_schema.gd:78 scripts/sim/save_schema.gd:81
 msgid "Invalid store services."
 msgstr ""
 
@@ -2575,6 +2575,10 @@ msgstr ""
 
 #: data/products.json
 msgid "Tomatoes (each)"
+msgstr ""
+
+#: scripts/autoload/market.gd:111
+msgid "Tomorrow · %s"
 msgstr ""
 
 #: scripts/autoload/economy.gd:140

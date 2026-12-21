@@ -1862,14 +1862,71 @@ msgstr "[G] Önce elindeki koliyi bırak"
 msgid "groceries · fresh produce · bakery"
 msgstr "temel gıda · manav · fırın"
 
+msgid "A rival store opens today."
+msgstr "Bugün rakip bir market açılıyor."
+
+msgid "Back to school"
+msgstr "Okula dönüş"
+
+msgid "Black Friday"
+msgstr "Efsane Cuma"
+
+msgid "Christmas"
+msgstr "Noel"
+
+msgid "Contract Penalty"
+msgstr "Sözleşme cezası"
+
+msgid "Easter"
+msgstr "Paskalya"
+
+msgid "Eid al-Fitr"
+msgstr "Ramazan Bayramı"
+
+msgid "Halloween"
+msgstr "Cadılar Bayramı"
+
+msgid "Loyalty"
+msgstr "Sadakat indirimi"
+
+msgid "New Year"
+msgstr "Yılbaşı"
+
+msgid "Online pickup due by %s"
+msgstr "İnternet siparişi için son saat · %s"
+
+msgid "Phone pickup due by %s"
+msgstr "Telefon siparişi için son saat · %s"
+
+msgid "Pickup window missed"
+msgstr "Teslim alma süresi doldu"
+
+msgid "Price war: 10% off eight products"
+msgstr "Fiyat savaşı başladı, sekiz üründe %10 indirim"
+
+msgid "Ramadan"
+msgstr "Ramazan"
+
+msgid "Rival sale: %s"
+msgstr "Rakipte indirim · %s"
+
+msgid "Supplier strike: %s unavailable"
+msgstr "Tedarikçi grevi nedeniyle %s sipariş edilemiyor"
+
+msgid "Valentine's Day"
+msgstr "Sevgililer Günü"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr "Toptan fiyatlar · %s %%8 arttı, %s %%8 düştü"
+
+msgid "Tomorrow · %s"
+msgstr "Yarın · %s"
+
 msgid "A"
 msgstr "A"
 
 msgid "A game by furkhangul."
 msgstr "Furkhangul'un bir oyunu."
-
-msgid "A rival store opens today."
-msgstr ""
 
 msgid "Accessibility"
 msgstr "Erişilebilirlik"
@@ -1880,9 +1937,6 @@ msgstr "B"
 msgid "Back"
 msgstr "Geri"
 
-msgid "Back to school"
-msgstr ""
-
 msgid "Bankrupt"
 msgstr "İflas"
 
@@ -1892,14 +1946,8 @@ msgstr "İflas uyarısı: üst üste %d kötü gün. Bir tane daha olursa banka 
 msgid "Best sellers"
 msgstr "Çok satanlar"
 
-msgid "Black Friday"
-msgstr ""
-
 msgid "Choose a store to continue."
 msgstr "Devam etmek için bir mağaza seç."
-
-msgid "Christmas"
-msgstr ""
 
 msgid "Cleans up spills before anyone slips."
 msgstr "Kimse kaymadan dökülenleri temizler."
@@ -1909,9 +1957,6 @@ msgstr "Bir tuşa tıkla, sonra yeni tuşa bas. Esc iptal eder."
 
 msgid "Colour-blind safe colours"
 msgstr "Renk körlüğüne uygun renkler"
-
-msgid "Contract Penalty"
-msgstr ""
 
 msgid "Controls"
 msgstr "Kontroller"
@@ -1937,12 +1982,6 @@ msgstr "Zorluk"
 msgid "Drop the case"
 msgstr "Koliyi bırak"
 
-msgid "Easter"
-msgstr ""
-
-msgid "Eid al-Fitr"
-msgstr ""
-
 msgid "Empty slot"
 msgstr "Boş yuva"
 
@@ -1957,9 +1996,6 @@ msgstr "Depodaki kolilerle rafları doldurur."
 
 msgid "Gamepad"
 msgstr "Oyun kolu"
-
-msgid "Halloween"
-msgstr ""
 
 msgid "Hard"
 msgstr "Zor"
@@ -1984,9 +2020,6 @@ msgstr "Sol analog"
 
 msgid "Less cash, 25% higher rent and bills."
 msgstr "Daha az nakit, kira ve faturalar %25 daha yüksek."
-
-msgid "Loyalty"
-msgstr ""
 
 msgid "Main menu"
 msgstr "Ana menü"
@@ -2018,9 +2051,6 @@ msgstr "Sağa git"
 msgid "Name your store"
 msgstr "Mağazana bir ad ver"
 
-msgid "New Year"
-msgstr ""
-
 msgid "Next goals"
 msgstr "Sıradaki hedefler"
 
@@ -2033,9 +2063,6 @@ msgstr "Normal"
 msgid "Nothing to chart yet. Close your first day and the numbers appear here."
 msgstr "Henüz grafik yok. İlk günü kapat, rakamlar burada görünsün."
 
-msgid "Online pickup due by %s"
-msgstr ""
-
 msgid "Open the store  →"
 msgstr "Mağazayı aç  →"
 
@@ -2045,20 +2072,11 @@ msgstr "Duraklatma menüsü"
 msgid "Phone"
 msgstr "Telefon"
 
-msgid "Phone pickup due by %s"
-msgstr ""
-
 msgid "Photo mode: free camera, hides the interface"
 msgstr "Fotoğraf modu: serbest kamera, arayüzü gizler"
 
-msgid "Pickup window missed"
-msgstr ""
-
 msgid "Press a key…"
 msgstr "Bir tuşa bas…"
-
-msgid "Price war: 10% off eight products"
-msgstr ""
 
 msgid "Profit"
 msgstr "Kâr"
@@ -2068,9 +2086,6 @@ msgstr "Hızlı yükle"
 
 msgid "Quick save"
 msgstr "Hızlı kaydet"
-
-msgid "Ramadan"
-msgstr ""
 
 msgid "Reduce motion"
 msgstr "Hareketi azalt"
@@ -2086,9 +2101,6 @@ msgstr "Gelir ve kâr"
 
 msgid "Right click"
 msgstr "Sağ tık"
-
-msgid "Rival sale: %s"
-msgstr ""
 
 msgid "Rotate left"
 msgstr "Sola döndür"
@@ -2144,9 +2156,6 @@ msgstr "Mağaza adı"
 msgid "Suggest change"
 msgstr "Para üstünü öner"
 
-msgid "Supplier strike: %s unavailable"
-msgstr ""
-
 msgid "Swapped with: %s"
 msgstr "%s ile yer değiştirildi"
 
@@ -2174,17 +2183,11 @@ msgstr "İpucu: fotoğraf modu için [%s] tuşuna bas: arayüzü gizleyen serbes
 msgid "Use / pick up / stock"
 msgstr "Kullan / al / rafa diz"
 
-msgid "Valentine's Day"
-msgstr ""
-
 msgid "Week"
 msgstr "Hafta"
 
 msgid "Weekly"
 msgstr "Haftalık"
-
-msgid "Wholesale: %s up 8%%, %s down 8%%"
-msgstr ""
 
 msgid "X"
 msgstr "X"

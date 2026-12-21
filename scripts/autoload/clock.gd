@@ -31,7 +31,7 @@ func reset_new_game() -> void:
 
 
 func _process(delta: float) -> void:
-	if paused:
+	if paused or Sim.stats.bankrupt:
 		return
 	_elapsed += delta
 	var rate := clampf(seconds_per_minute, _cfg.min_rate, _cfg.max_rate)
@@ -88,7 +88,7 @@ func day_progress() -> float:
 ## Use this for the phone button and recheck after its fade.
 func can_sleep() -> bool:
 	var t := minutes % DAY
-	return not sleeping and Population.in_store == 0 and (
+	return not Sim.stats.bankrupt and not sleeping and Population.in_store == 0 and (
 		t >= closing_minute_of_day(day()) or t < _cfg.start_minute)
 
 
@@ -101,7 +101,7 @@ func try_sleep_until_morning() -> bool:
 
 ## Also used for deliberate full-day simulation, including a 07:00 start.
 func sleep_until_morning() -> void:
-	if sleeping:
+	if sleeping or Sim.stats.bankrupt:
 		return
 	var until_morning := int(_cfg.start_minute) - minutes % DAY
 	if until_morning <= 0:
@@ -136,6 +136,10 @@ func advance(minutes: int) -> void:
 		minute_tick.emit(self.minutes)
 		if t == DAY - 1:
 			day_ended.emit(day())
+			# Stop a sleep skip at the final report. Explicit advance() remains
+			# available for calendar simulations independent of real-time play.
+			if sleeping and Sim.stats.bankrupt:
+				break
 
 
 func to_save() -> Dictionary:

@@ -1862,14 +1862,71 @@ msgstr "先に [G] で持っている箱を置いてください"
 msgid "groceries · fresh produce · bakery"
 msgstr "食料品 · 青果 · ベーカリー"
 
+msgid "A rival store opens today."
+msgstr "今日、ライバル店が開店します。"
+
+msgid "Back to school"
+msgstr "新学期"
+
+msgid "Black Friday"
+msgstr "ブラックフライデー"
+
+msgid "Christmas"
+msgstr "クリスマス"
+
+msgid "Contract Penalty"
+msgstr "違約金"
+
+msgid "Easter"
+msgstr "イースター"
+
+msgid "Eid al-Fitr"
+msgstr "ラマダン明けの祭り"
+
+msgid "Halloween"
+msgstr "ハロウィン"
+
+msgid "Loyalty"
+msgstr "会員割引"
+
+msgid "New Year"
+msgstr "お正月"
+
+msgid "Online pickup due by %s"
+msgstr "ネット注文の受取期限は%sです"
+
+msgid "Phone pickup due by %s"
+msgstr "電話注文の受取期限は%sです"
+
+msgid "Pickup window missed"
+msgstr "受取期限を過ぎました"
+
+msgid "Price war: 10% off eight products"
+msgstr "価格競争で8品が10%引き"
+
+msgid "Ramadan"
+msgstr "ラマダン"
+
+msgid "Rival sale: %s"
+msgstr "ライバル店でセール中 · %s"
+
+msgid "Supplier strike: %s unavailable"
+msgstr "仕入先のストで「%s」が発注できません"
+
+msgid "Valentine's Day"
+msgstr "バレンタインデー"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr "仕入れ値 · %s は8%%上昇、%s は8%%下落"
+
+msgid "Tomorrow · %s"
+msgstr "明日 · %s"
+
 msgid "A"
 msgstr "A"
 
 msgid "A game by furkhangul."
 msgstr "furkhangul 制作のゲーム。"
-
-msgid "A rival store opens today."
-msgstr ""
 
 msgid "Accessibility"
 msgstr "アクセシビリティ"
@@ -1880,9 +1937,6 @@ msgstr "B"
 msgid "Back"
 msgstr "バック"
 
-msgid "Back to school"
-msgstr ""
-
 msgid "Bankrupt"
 msgstr "破産"
 
@@ -1892,14 +1946,8 @@ msgstr "破産警告：赤字の日が%d日連続です。あと1日で銀行が
 msgid "Best sellers"
 msgstr "ベストセラー"
 
-msgid "Black Friday"
-msgstr ""
-
 msgid "Choose a store to continue."
 msgstr "続きから遊ぶ店を選んでください。"
-
-msgid "Christmas"
-msgstr ""
 
 msgid "Cleans up spills before anyone slips."
 msgstr "誰かが滑る前にこぼれを掃除します。"
@@ -1909,9 +1957,6 @@ msgstr "キーをクリックして、新しいキーを押してください。
 
 msgid "Colour-blind safe colours"
 msgstr "色覚に配慮した配色"
-
-msgid "Contract Penalty"
-msgstr ""
 
 msgid "Controls"
 msgstr "操作"
@@ -1937,12 +1982,6 @@ msgstr "難易度"
 msgid "Drop the case"
 msgstr "箱を置く"
 
-msgid "Easter"
-msgstr ""
-
-msgid "Eid al-Fitr"
-msgstr ""
-
 msgid "Empty slot"
 msgstr "空きスロット"
 
@@ -1957,9 +1996,6 @@ msgstr "倉庫のケースから棚に補充します。"
 
 msgid "Gamepad"
 msgstr "ゲームパッド"
-
-msgid "Halloween"
-msgstr ""
 
 msgid "Hard"
 msgstr "ハード"
@@ -1984,9 +2020,6 @@ msgstr "左スティック"
 
 msgid "Less cash, 25% higher rent and bills."
 msgstr "初期資金が少なく、家賃と請求が25%高い。"
-
-msgid "Loyalty"
-msgstr ""
 
 msgid "Main menu"
 msgstr "メインメニュー"
@@ -2018,9 +2051,6 @@ msgstr "右へ移動"
 msgid "Name your store"
 msgstr "店の名前を入力"
 
-msgid "New Year"
-msgstr ""
-
 msgid "Next goals"
 msgstr "次の目標"
 
@@ -2033,9 +2063,6 @@ msgstr "ノーマル"
 msgid "Nothing to chart yet. Close your first day and the numbers appear here."
 msgstr "表示するデータはまだありません。最初の1日を終えると数字が表示されます。"
 
-msgid "Online pickup due by %s"
-msgstr ""
-
 msgid "Open the store  →"
 msgstr "店を開く  →"
 
@@ -2045,20 +2072,11 @@ msgstr "ポーズメニュー"
 msgid "Phone"
 msgstr "スマホ"
 
-msgid "Phone pickup due by %s"
-msgstr ""
-
 msgid "Photo mode: free camera, hides the interface"
 msgstr "フォトモード：フリーカメラ、UIを隠します"
 
-msgid "Pickup window missed"
-msgstr ""
-
 msgid "Press a key…"
 msgstr "キーを押してください…"
-
-msgid "Price war: 10% off eight products"
-msgstr ""
 
 msgid "Profit"
 msgstr "利益"
@@ -2068,9 +2086,6 @@ msgstr "クイックロード"
 
 msgid "Quick save"
 msgstr "クイックセーブ"
-
-msgid "Ramadan"
-msgstr ""
 
 msgid "Reduce motion"
 msgstr "モーションを減らす"
@@ -2086,9 +2101,6 @@ msgstr "売上と利益"
 
 msgid "Right click"
 msgstr "右クリック"
-
-msgid "Rival sale: %s"
-msgstr ""
 
 msgid "Rotate left"
 msgstr "左に回転"
@@ -2144,9 +2156,6 @@ msgstr "店名"
 msgid "Suggest change"
 msgstr "お釣りを提案"
 
-msgid "Supplier strike: %s unavailable"
-msgstr ""
-
 msgid "Swapped with: %s"
 msgstr "%s と入れ替えました"
 
@@ -2174,17 +2183,11 @@ msgstr "ヒント：[%s] でフォトモード（UIなしのフリーカメラ�
 msgid "Use / pick up / stock"
 msgstr "使う / 拾う / 陳列"
 
-msgid "Valentine's Day"
-msgstr ""
-
 msgid "Week"
 msgstr "週"
 
 msgid "Weekly"
 msgstr "週別"
-
-msgid "Wholesale: %s up 8%%, %s down 8%%"
-msgstr ""
 
 msgid "X"
 msgstr "X"

@@ -32,6 +32,11 @@ func test_annual_calendar_and_forecast_isolation() -> void:
 
 
 func test_live_event_demand_and_news() -> void:
+	Clock.minutes = 3 * Clock.DAY + 420
+	assert_true("Tomorrow · Valentine's Day" in Market.news())
+	Clock.minutes = 9 * Clock.DAY + 420
+	assert_true("Ramadan" in Market.news())
+	assert_true("Tomorrow · Ramadan" not in Market.news())
 	Clock.minutes = 4 * Clock.DAY + 420
 	var chocolate := Catalog.get_product("chocolate_bar")
 	assert_near(Market.demand_multiplier(chocolate.id), 3.0 * chocolate.season[0])

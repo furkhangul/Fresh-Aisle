@@ -99,9 +99,16 @@ func pick_reason(visit: Dictionary, id: String, shelf_price: int, days_to_expiry
 
 func news() -> PackedStringArray:
 	var lines := PackedStringArray([tr("Price index %.2f%%") % (inflation_index * 100.0)])
+	var current := {}
 	for event: Dictionary in active_events():
 		if event.has("name"):
 			lines.append(tr(event.name))
+			current[event.id] = true
+	# Standard deliveries arrive tomorrow. Announce each event once ahead of
+	# the first spike, without repeating the forecast on multi-day holidays.
+	for event: Dictionary in calendar(Clock.day() + 1):
+		if not current.has(event.id):
+			lines.append(tr("Tomorrow · %s") % tr(event.name))
 	lines.append_array(Sim.pickups.news())
 	lines.append_array(Sim.trade.news())
 	return lines

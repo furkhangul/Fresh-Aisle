@@ -17,6 +17,7 @@ func reset_new_game() -> void:
 
 
 func add_satisfaction(value: float) -> void:
+	Sim.stats.record_satisfaction(value)
 	stars = lerpf(stars, 5.0 * clampf(value, 0.0, 1.0), _cfg.smoothing)
 	changed.emit(stars)
 

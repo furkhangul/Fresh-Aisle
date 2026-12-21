@@ -1862,14 +1862,71 @@ msgstr "[G] 들고 있는 박스를 먼저 내려놓으세요"
 msgid "groceries · fresh produce · bakery"
 msgstr "식료품 · 신선 식품 · 베이커리"
 
+msgid "A rival store opens today."
+msgstr "오늘 경쟁 매장이 문을 엽니다."
+
+msgid "Back to school"
+msgstr "새 학기"
+
+msgid "Black Friday"
+msgstr "블랙 프라이데이"
+
+msgid "Christmas"
+msgstr "크리스마스"
+
+msgid "Contract Penalty"
+msgstr "계약 위약금"
+
+msgid "Easter"
+msgstr "부활절"
+
+msgid "Eid al-Fitr"
+msgstr "이드 알피트르"
+
+msgid "Halloween"
+msgstr "핼러윈"
+
+msgid "Loyalty"
+msgstr "회원 할인"
+
+msgid "New Year"
+msgstr "새해"
+
+msgid "Online pickup due by %s"
+msgstr "온라인 주문을 %s까지 준비하세요"
+
+msgid "Phone pickup due by %s"
+msgstr "전화 주문을 %s까지 준비하세요"
+
+msgid "Pickup window missed"
+msgstr "픽업 시간이 지났습니다"
+
+msgid "Price war: 10% off eight products"
+msgstr "가격 경쟁으로 상품 8종 10% 할인"
+
+msgid "Ramadan"
+msgstr "라마단"
+
+msgid "Rival sale: %s"
+msgstr "경쟁 매장 할인 · %s"
+
+msgid "Supplier strike: %s unavailable"
+msgstr "공급업체 파업으로 %s 주문 불가"
+
+msgid "Valentine's Day"
+msgstr "밸런타인데이"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr "도매가 · %s 8%% 상승, %s 8%% 하락"
+
+msgid "Tomorrow · %s"
+msgstr "내일 · %s"
+
 msgid "A"
 msgstr "A"
 
 msgid "A game by furkhangul."
 msgstr "furkhangul 제작 게임."
-
-msgid "A rival store opens today."
-msgstr ""
 
 msgid "Accessibility"
 msgstr "접근성"
@@ -1880,9 +1937,6 @@ msgstr "B"
 msgid "Back"
 msgstr "뒤로"
 
-msgid "Back to school"
-msgstr ""
-
 msgid "Bankrupt"
 msgstr "파산"
 
@@ -1892,14 +1946,8 @@ msgstr "파산 경고: 나쁜 날이 %d일 연속입니다. 하루만 더 지나
 msgid "Best sellers"
 msgstr "베스트셀러"
 
-msgid "Black Friday"
-msgstr ""
-
 msgid "Choose a store to continue."
 msgstr "이어서 할 가게를 선택하세요."
-
-msgid "Christmas"
-msgstr ""
 
 msgid "Cleans up spills before anyone slips."
 msgstr "누군가 미끄러지기 전에 흘린 것을 치웁니다."
@@ -1909,9 +1957,6 @@ msgstr "키를 클릭한 뒤 새 키를 누르세요. Esc로 취소합니다."
 
 msgid "Colour-blind safe colours"
 msgstr "색약 친화 색상"
-
-msgid "Contract Penalty"
-msgstr ""
 
 msgid "Controls"
 msgstr "조작"
@@ -1937,12 +1982,6 @@ msgstr "난이도"
 msgid "Drop the case"
 msgstr "상자 내려놓기"
 
-msgid "Easter"
-msgstr ""
-
-msgid "Eid al-Fitr"
-msgstr ""
-
 msgid "Empty slot"
 msgstr "빈 슬롯"
 
@@ -1957,9 +1996,6 @@ msgstr "창고 상자로 진열대를 채웁니다."
 
 msgid "Gamepad"
 msgstr "게임패드"
-
-msgid "Halloween"
-msgstr ""
 
 msgid "Hard"
 msgstr "어려움"
@@ -1984,9 +2020,6 @@ msgstr "왼쪽 스틱"
 
 msgid "Less cash, 25% higher rent and bills."
 msgstr "시작 자금이 적고 임대료와 공과금이 25% 높습니다."
-
-msgid "Loyalty"
-msgstr ""
 
 msgid "Main menu"
 msgstr "메인 메뉴"
@@ -2018,9 +2051,6 @@ msgstr "오른쪽으로 이동"
 msgid "Name your store"
 msgstr "가게 이름을 정하세요"
 
-msgid "New Year"
-msgstr ""
-
 msgid "Next goals"
 msgstr "다음 목표"
 
@@ -2033,9 +2063,6 @@ msgstr "보통"
 msgid "Nothing to chart yet. Close your first day and the numbers appear here."
 msgstr "아직 표시할 데이터가 없습니다. 첫날을 마치면 여기에 숫자가 나타납니다."
 
-msgid "Online pickup due by %s"
-msgstr ""
-
 msgid "Open the store  →"
 msgstr "가게 열기  →"
 
@@ -2045,20 +2072,11 @@ msgstr "일시정지 메뉴"
 msgid "Phone"
 msgstr "휴대폰"
 
-msgid "Phone pickup due by %s"
-msgstr ""
-
 msgid "Photo mode: free camera, hides the interface"
 msgstr "사진 모드: 자유 카메라, 인터페이스 숨김"
 
-msgid "Pickup window missed"
-msgstr ""
-
 msgid "Press a key…"
 msgstr "키를 누르세요…"
-
-msgid "Price war: 10% off eight products"
-msgstr ""
 
 msgid "Profit"
 msgstr "이익"
@@ -2068,9 +2086,6 @@ msgstr "빠른 불러오기"
 
 msgid "Quick save"
 msgstr "빠른 저장"
-
-msgid "Ramadan"
-msgstr ""
 
 msgid "Reduce motion"
 msgstr "모션 줄이기"
@@ -2086,9 +2101,6 @@ msgstr "매출과 이익"
 
 msgid "Right click"
 msgstr "오른쪽 클릭"
-
-msgid "Rival sale: %s"
-msgstr ""
 
 msgid "Rotate left"
 msgstr "왼쪽으로 회전"
@@ -2144,9 +2156,6 @@ msgstr "가게 이름"
 msgid "Suggest change"
 msgstr "거스름돈 제안"
 
-msgid "Supplier strike: %s unavailable"
-msgstr ""
-
 msgid "Swapped with: %s"
 msgstr "%s와(과) 교체됨"
 
@@ -2174,17 +2183,11 @@ msgstr "팁: [%s]을(를) 누르면 인터페이스 없는 자유 카메라 사�
 msgid "Use / pick up / stock"
 msgstr "사용 / 줍기 / 진열"
 
-msgid "Valentine's Day"
-msgstr ""
-
 msgid "Week"
 msgstr "주"
 
 msgid "Weekly"
 msgstr "주별"
-
-msgid "Wholesale: %s up 8%%, %s down 8%%"
-msgstr ""
 
 msgid "X"
 msgstr "X"
