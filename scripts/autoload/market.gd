@@ -40,7 +40,11 @@ func reference_price(id: String) -> int:
 
 func unit_cost(id: String) -> int:
 	var p := Catalog.get_product(id)
-	return maxi(1, roundi(p.cost * _factor(p, inflation_index, Clock.season())))
+	return _wholesale(p, inflation_index, Clock.season(), Clock.day())
+
+
+func _wholesale(p: Dictionary, index: float, season: int, day: int) -> int:
+	return maxi(1, roundi(p.cost * _factor(p, index, season) * Sim.trade.cost_multiplier(p.id, day)))
 
 
 func case_cost(id: String) -> int:
@@ -52,7 +56,7 @@ func cost_trend(id: String) -> int:
 		return 0
 	var season := (Clock.day() - 8) / int(Sim.config.clock.season_days) % 4
 	var p := Catalog.get_product(id)
-	return signi(unit_cost(id) - maxi(1, roundi(p.cost * _factor(p, _previous, season))))
+	return signi(unit_cost(id) - _wholesale(p, _previous, season, Clock.day() - 7))
 
 
 func active_events() -> Array[Dictionary]:
@@ -85,7 +89,8 @@ func pick_reason(visit: Dictionary, id: String, shelf_price: int, days_to_expiry
 	var ref := reference_price(id)
 	if not Demand.eligible(shelf_price, ref, days_to_expiry, _cfg):
 		return "freshness"
-	var chance := Demand.probability(float(shelf_price) / ref, visit.price_sensitivity,
+	var competing := Sim.trade.rival_price(id, ref)
+	var chance := Demand.probability(float(shelf_price) / competing, visit.price_sensitivity,
 		visit.get("popularity_mod", 1.0), _cfg)
 	var refused := Sim.rng("purchases").randf() >= chance
 	Economy.record_pick(shelf_price == ref, refused)
@@ -98,6 +103,7 @@ func news() -> PackedStringArray:
 		if event.has("name"):
 			lines.append(tr(event.name))
 	lines.append_array(Sim.pickups.news())
+	lines.append_array(Sim.trade.news())
 	return lines
 
 

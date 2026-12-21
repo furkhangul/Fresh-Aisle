@@ -22,6 +22,9 @@ func reset_new_game() -> void:
 func offers() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for id: String in Catalog.all_ids():
+		# Retain locked previews. Once licensed, show only suppliers taking orders.
+		if Catalog.is_unlocked(id) and not can_order(id):
+			continue
 		result.append({"product_id": id, "case_units": Catalog.get_product(id).case_units,
 			"case_cost": Market.case_cost(id), "trend": Market.cost_trend(id),
 			"unlocked": Catalog.is_unlocked(id)})
@@ -35,7 +38,7 @@ func quote(lines: Array, express: bool) -> Dictionary:
 		if not line is Dictionary or not line.get("product_id") is String or not line.get("cases") is int:
 			error = tr("Invalid order line")
 			break
-		if not Catalog.is_unlocked(line.product_id) or line.cases <= 0:
+		if not can_order(line.product_id) or line.cases <= 0:
 			error = tr("Invalid or locked product or quantity")
 			break
 		var cost := Market.case_cost(line.product_id)
@@ -104,4 +107,4 @@ func from_save(d: Dictionary) -> void:
 
 
 func can_order(id: String) -> bool:
-	return Catalog.is_unlocked(id)
+	return Catalog.is_available(id) and Sim.trade.disruption().get("category") != Catalog.get_product(id).category
