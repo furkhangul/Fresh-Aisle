@@ -42,6 +42,11 @@ func setup(p_main: Node, p_dir: String) -> ShotTool:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS   # keep shooting while a modal pauses the tree
+	if OS.get_cmdline_user_args().has("--uionly"):
+		_i = VIEWS.size() + 2   # skip the world views: language QA only needs the windows
+		_apply(0)
+		_apply_ui(2)
+		return
 	_apply(0)
 
 
