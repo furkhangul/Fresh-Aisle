@@ -21,6 +21,12 @@ const QUEUE_SPOTS := [
 ]
 ## Sales-floor interior (global x/z) that queue spots are clamped to.
 const FLOOR_RECT := Rect2(-5.6, -4.4, 11.2, 9.0)
+## Per-counter clamp for queue spots (the annex lane widens it).
+var floor_rect := FLOOR_RECT
+## 0 = the original lane, 1 = the lane added by the first expansion stage.
+var lane := 0
+## Counter model; the annex lane swaps in its own.
+var glb_path := "res://assets/props/checkout_counter.glb"
 
 ## Belt surface (local): derived from the GLB "belt" node when present.
 var belt_y := BELT_Y_FALLBACK
@@ -49,7 +55,7 @@ var _auto_t := 0.0
 
 func build() -> CheckoutCounter:
 	add_to_group("checkouts")
-	var glb := "res://assets/props/checkout_counter.glb"
+	var glb := glb_path
 	var body := StaticBody3D.new()
 	body.collision_layer = 1
 	var cs := CollisionShape3D.new()
@@ -84,7 +90,7 @@ func build() -> CheckoutCounter:
 		_box(Vector3(0.03, 0.36, 0.03), Vector3(0.7, 1.06, -0.28), Mats.get_mat("plastic_black"))
 	_box(Vector3(0.44, 0.24, 0.04), disp_pos, Mats.get_mat("plastic_black"))
 	display = Label3D.new()
-	display.text = "WELCOME"
+	display.text = tr("WELCOME")
 	display.font_size = 40
 	display.pixel_size = 0.001
 	display.modulate = Color(0.5, 1.0, 0.7)
@@ -97,7 +103,7 @@ func build() -> CheckoutCounter:
 	cust_disp.position = disp_pos + Vector3(0, 0, 0.025)
 	cust_disp.name = "CustomerDisplay"
 	add_child(cust_disp)
-	station = Interactable.new().setup("till", "Work the till", Vector3(0.9, 1.6, 0.6))
+	station = Interactable.new().setup("till", tr("Work the till"), Vector3(0.9, 1.6, 0.6))
 	station.position = Vector3(0.3, 0, -0.85)
 	station.collision_layer = 2  # interaction ray only: never a wall the player can get stuck in
 	station.used.connect(_on_station_used)
@@ -151,8 +157,8 @@ func _box(s: Vector3, p: Vector3, m: Material) -> MeshInstance3D:
 ## of the line are not used: those customers wait where they are (see queue_capacity()).
 func queue_point(i: int) -> Vector3:
 	var p := to_global(QUEUE_SPOTS[clampi(i, 0, QUEUE_SPOTS.size() - 1)])
-	p.x = clampf(p.x, FLOOR_RECT.position.x, FLOOR_RECT.end.x)
-	p.z = clampf(p.z, FLOOR_RECT.position.y, FLOOR_RECT.end.y)
+	p.x = clampf(p.x, floor_rect.position.x, floor_rect.end.x)
+	p.z = clampf(p.z, floor_rect.position.y, floor_rect.end.y)
 	return p
 
 
@@ -172,6 +178,26 @@ func cashier_point() -> Vector3:
 	return to_global(Vector3(0.35, 0, -0.75))
 
 
+func is_staffed() -> bool:
+	return cashier != null or till_active
+
+
+## A lane takes customers when somebody can serve it. The first lane is always open (the player may walk up).
+func is_open() -> bool:
+	return lane == 0 or is_staffed()
+
+
+## Customers a new arrival would wait behind. Closed lanes count as very long; when some lane is staffed,
+## unstaffed ones do too (customers do not queue at an empty till).
+func lane_load() -> int:
+	var any_staffed := false
+	for c: CheckoutCounter in get_tree().get_nodes_in_group("checkouts"):
+		if c.is_staffed() and c.visible:
+			any_staffed = true
+	var closed := not is_open() or (any_staffed and not is_staffed())
+	return queue.size() + (1000 if closed else 0)
+
+
 func join_queue(c: Node) -> int:
 	if c not in queue:
 		queue.append(c)
@@ -189,7 +215,7 @@ func leave_queue(c: Node) -> void:
 		_paying = false
 		_total = 0
 		if till_active:
-			_set_display("NEXT PLEASE")
+			_set_display(tr("NEXT PLEASE"))
 
 
 func position_in_queue(c: Node) -> int:
@@ -211,7 +237,7 @@ func start_unload(c: Node, basket: Array) -> void:
 			_put_on_belt(basket[i], i)
 		else:
 			_belt_pending.append(basket[i])
-	_set_display("%d ITEMS" % basket.size())
+	_set_display(tr("%d ITEMS") % basket.size())
 
 
 ## Local position of belt slot i: two rows of six, the scanner end first.
@@ -294,7 +320,7 @@ func set_cashier(on: bool) -> void:
 		body.material_override = Mats.get_mat("brand")
 		cashier.add_child(body)
 	var tag := Label3D.new()
-	tag.text = "CASHIER"
+	tag.text = tr("CASHIER")
 	tag.font_size = 28
 	tag.pixel_size = 0.003
 	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -386,7 +412,7 @@ func _scan(body: StaticBody3D) -> void:
 		nb.position = end + Vector3(-0.12, 0.06, 0)
 		create_tween().tween_property(nb, "position", end, 0.2)
 	scanned.emit(it["product_id"], int(it["price"]), _total)
-	_set_display("%s\n%s" % [ProductVisuals.product(it["product_id"]).get("name", "").substr(0, 16), Money.fmt(_total)])
+	_set_display("%s\n%s" % [tr(ProductVisuals.product(it["product_id"]).get("name", "")).substr(0, 16), Money.fmt(_total)])
 	if _belt_items.is_empty() and _serving != null:
 		_begin_payment()
 
@@ -400,7 +426,7 @@ func _begin_payment() -> void:
 		Sfx.play_random("notes", 2, pay_point() + Vector3(0, 1, 0), -6.0)
 	_pay_cash = pays_cash
 	_pay_given = given
-	_set_display("TOTAL\n%s" % Money.fmt(_total))
+	_set_display(tr("TOTAL") + "\n" + Money.fmt(_total))
 	_serving.call("go_pay")
 	_auto_t = 0.0
 	if till_active:
@@ -423,7 +449,7 @@ func complete_payment(change_error: int) -> void:
 	var c := _serving
 	Sfx.play("till_close" if c.call("pays_cash") else "card_approved", to_global(Vector3(0.7, 1.0, -0.2)), -4.0)
 	Sfx.play("receipt_print", to_global(Vector3(0.7, 1.0, -0.2)), -10.0)
-	_set_display("THANK YOU")
+	_set_display(tr("THANK YOU"))
 	_serving = null
 	_paying = false
 	queue.erase(c)
@@ -449,10 +475,10 @@ func _set_display(t: String) -> void:
 func _on_station_used(p: Node) -> void:
 	player = p as Player
 	if cashier:
-		player.message.emit("Your cashier is on shift. Let them go from the phone to work the till yourself.")
+		player.message.emit(tr("Your cashier is on shift. Let them go from the phone to work the till yourself."))
 		return
 	if player.carried:
-		player.message.emit("Put the case down before working the till.")
+		player.message.emit(tr("Put the case down before working the till."))
 		return
 	enter_till()
 

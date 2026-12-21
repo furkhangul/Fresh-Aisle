@@ -20,6 +20,10 @@ var expired_seen := 0
 var _list: Array = []
 var _cur: Dictionary = {}
 var _slot := ""
+var _pause_t := 0.0               # frozen for a moment (slipped, caught by the guard)
+var _theft_checked := false
+var _thief := false
+var _co: CheckoutCounter          # the lane this customer queues at (chosen when shopping ends)
 var _fixture: Fixture
 var _wait := 0.0
 var _queue_start_min := -1
@@ -83,6 +87,7 @@ func setup(p_visit: Dictionary, p_store: Dictionary) -> Customer:
 
 
 func _ready() -> void:
+	_co = store["checkout"]
 	_born_min = Clock.minutes
 	_go(store["entry"])
 
@@ -268,6 +273,11 @@ func _physics_process(delta: float) -> void:
 	if Clock.paused:
 		velocity = Vector3.ZERO
 		return
+	if _pause_t > 0.0:
+		_pause_t -= delta
+		_on_velocity(Vector3.ZERO)
+		_bubble_on = maxf(_bubble_on - delta, 0.0)
+		return
 	if not _agent.is_navigation_finished():
 		var next := _agent.get_next_path_position()
 		var dir := next - global_position
@@ -334,12 +344,13 @@ func _tick(delta: float) -> void:
 				_play("pick")
 			if _wait <= 0.0:
 				_pick_current()
-				_next_item()
+				if state == S.BROWSE:
+					_next_item()
 		S.TO_QUEUE, S.QUEUE:
 			_update_queue()
 		S.UNLOAD:
 			if _arrived():
-				var co: CheckoutCounter = store["checkout"]
+				var co := _co
 				if co.position_in_queue(self) == 0:
 					co.start_unload(self, basket)
 					state = S.WAIT_SCAN
@@ -378,7 +389,7 @@ func _next_item() -> void:
 			missing.append(pid)
 			Economy.record_lost_sale(pid, "stockout", _vid(), int(_cur.get("qty", 1)))
 			if randf() < 0.25:
-				say("No %s?" % _short(pid))
+				say(tr("No %s?") % _short(pid))
 			continue
 		_slot = best
 		_fixture = best_f
@@ -393,7 +404,36 @@ func _fixture_of(sid: String) -> Fixture:
 	return store["fixtures"].get(fname)
 
 
+## Slipped on a spill: a short stumble.
+func slip() -> void:
+	_pause_t = 1.4
+	say(tr("Whoa!"), 1.6)
+	Sfx.play("slip", global_position, -4.0)
+
+
+## Spotted by the guard or the camera: stands still for a moment, then carries on shopping honestly.
+func caught(by_guard: bool) -> void:
+	_pause_t = 3.0
+	say(tr("Oops... I was just looking.") if by_guard else tr("Is that a camera?!"), 2.6)
+
+
+## Pockets the item (the unit is already gone from the shelf) and walks out fast without paying.
+func _flee_with_loot() -> void:
+	_thief = true
+	for it: Dictionary in basket:
+		Inventory.return_unit(it["product_id"], int(it.get("expiry", 9999)))
+	basket.clear()
+	_list.clear()
+	_speed *= 1.5
+	_leave()
+
+
 func _pick_current() -> void:
+	if not _theft_checked:
+		_theft_checked = true
+		if Sim.incidents.try_theft(_vid(), _slot):
+			_flee_with_loot()
+			return
 	var pid: String = _cur["product_id"]
 	var qty: int = int(_cur.get("qty", 1))
 	var took := 0
@@ -410,6 +450,11 @@ func _pick_current() -> void:
 		reason = Market.pick_reason(visit, pid, price, days_left, int(visit.get("budget", 1 << 30)) - _basket_total())
 		if not reason.is_empty():
 			break
+		var fwd := global_transform.basis.z * 0.55
+		if Sim.incidents.try_spill(_slot, Vector3(global_position.x + fwd.x, 0.0, global_position.z + fwd.z)) > 0:
+			say(tr("Oops!"), 1.8)
+			took += 1
+			continue
 		var u := Inventory.take_front_unit(_slot)
 		if u.is_empty():
 			break
@@ -423,11 +468,11 @@ func _pick_current() -> void:
 	match reason:
 		"expired":
 			expired_seen += 1
-			say("This is expired!")
+			say(tr("This is expired!"))
 		"price", "budget", "freshness":
 			too_expensive.append(pid)
 			if randf() < 0.2:
-				say("%s for %s? No." % [Money.fmt(price), _short(pid)])
+				say(tr("%s for %s? No.") % [Money.fmt(price), _short(pid)])
 		_:
 			if took == 0:
 				missing.append(pid)
@@ -448,30 +493,48 @@ func _basket_total() -> int:
 func _short(pid: String) -> String:
 	var p := ProductVisuals.product(pid)
 	if p.has("short_name"):
-		return String(p["short_name"]).to_lower()
+		return tr(String(p["short_name"])).to_lower()
 	var words := PackedStringArray()
-	for w in String(p.get("name", pid)).split(" ", false):
+	for w in tr(String(p.get("name", pid))).split(" ", false):
 		if w.begins_with("(") or w.begins_with("×") or w[0].is_valid_int() or w in ["g", "kg", "ml", "L", "bags"]:
 			break
 		words.append(w)
-	return " ".join(words).to_lower() if not words.is_empty() else String(p.get("name", pid)).to_lower()
+	return " ".join(words).to_lower() if not words.is_empty() else tr(String(p.get("name", pid))).to_lower()
 
 
 func _finish_shopping() -> void:
 	if basket.is_empty():
 		if missing.size() > 0:
-			say("Nothing I need here...")
+			say(tr("Nothing I need here..."))
 		_leave()
 		return
-	var co: CheckoutCounter = store["checkout"]
+	_co = _pick_lane()
+	var co := _co
 	co.join_queue(self)
 	_queue_start_min = Clock.minutes
 	state = S.QUEUE
 	_update_queue()
 
 
+## The shortest open lane; ties go to the nearer counter.
+func _pick_lane(from := Vector3.INF) -> CheckoutCounter:
+	if from == Vector3.INF:
+		from = global_position
+	var best: CheckoutCounter = store["checkout"]
+	var best_load := 1 << 30
+	var best_d := 1e9
+	for c: CheckoutCounter in store.get("checkouts", [best]):
+		var l := c.lane_load()
+		var d := from.distance_to(c.unload_point())
+		if l < best_load or (l == best_load and d < best_d):
+			best = c
+			best_load = l
+			best_d = d
+	return best
+
+
 func _update_queue() -> void:
-	var co: CheckoutCounter = store["checkout"]
+	var co := _co
 	var i := co.position_in_queue(self)
 	if i < 0:
 		return
@@ -491,7 +554,7 @@ func _update_queue() -> void:
 func _check_patience() -> void:
 	if _queue_start_min < 0:
 		return
-	var co: CheckoutCounter = store["checkout"]
+	var co := _co
 	if co.is_serving(self) and (co.till_active or co.cashier != null):
 		return
 	_waited_s += get_physics_process_delta_time() / maxf(Clock.seconds_per_minute, 0.01)
@@ -499,7 +562,7 @@ func _check_patience() -> void:
 	if waited > float(visit.get("patience_min", 6.0)):
 		_left_angry = true
 		_queue_minutes = waited
-		say("Forget it, I'm leaving!")
+		say(tr("Forget it, I'm leaving!"))
 		Sfx.play_random("customer_angry", 2, global_position, -4.0)
 		for it: Dictionary in basket:
 			Economy.record_lost_sale(it["product_id"], "queue", _vid(), 1)
@@ -512,7 +575,7 @@ func _check_patience() -> void:
 ## Called by the checkout when the belt is empty.
 func go_pay() -> void:
 	state = S.PAY
-	_go((store["checkout"] as CheckoutCounter).pay_point())
+	_go(_co.pay_point())
 
 
 func pays_cash() -> bool:
@@ -523,9 +586,9 @@ func pays_cash() -> bool:
 func checkout_done(total: int, change_error: int) -> void:
 	SaleBook.commit(basket, total, change_error)
 	if change_error < 0:
-		say("You owe me %s!" % Money.fmt(-change_error))
+		say(tr("You owe me %s!") % Money.fmt(-change_error))
 	elif randf() < 0.3:
-		say("Thanks!")
+		say(tr("Thanks!"))
 		Sfx.play_random("customer_happy", 2, global_position, -8.0)
 	_report(total, change_error)
 	_leave(false)

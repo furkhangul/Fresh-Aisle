@@ -6,6 +6,8 @@ var store: Dictionary
 var ui: UIRoot
 var player: Player
 var director: CustomerDirector
+var staff_dir: StaffDirector
+var incident_view: IncidentView
 var state: StoreState
 var day_night: DayNight
 var sfx: Sfx
@@ -18,7 +20,7 @@ var objectives: Objectives
 func _ready() -> void:
 	InputSetup.setup()
 	var args := Array(OS.get_cmdline_user_args())
-	if args.has("--bot") or args.has("--itest") or args.any(func(a: String) -> bool: return a.begins_with("--shots") or a.begins_with("--cine")):
+	if args.has("--bot") or args.has("--itest") or args.has("--wtest") or args.any(func(a: String) -> bool: return a.begins_with("--shots") or a.begins_with("--cine")):
 		UIRoot.slot = 9
 	sfx = Sfx.new()
 	sfx.name = "Sfx"
@@ -30,10 +32,16 @@ func _ready() -> void:
 	director = CustomerDirector.new().setup(store)
 	director.name = "Customers"
 	add_child(director)
+	staff_dir = StaffDirector.new().setup(store)
+	add_child(staff_dir)
+	incident_view = IncidentView.new().setup(store, director, staff_dir)
+	add_child(incident_view)
+	incident_view.message.connect(func(t: String) -> void: ui.hud.toast(t, UIKit.GOLD, 5.0))
 	state = StoreState.new()
 	state.name = "StoreState"
 	add_child(state)
 	state.setup(store)
+	store["state"] = state
 	player = Player.new()
 	player.name = "Player"
 	add_child(player)
@@ -61,6 +69,10 @@ func _ready() -> void:
 	Clock.store_closed.connect(_on_close)
 	Clock.hour_changed.connect(func(_h: int) -> void: _street_ambience())
 	Economy.level_up.connect(func(_l: int) -> void: _update_lock_labels())
+	(store["expansion"] as ExpansionView).stage_changed.connect(func(_s: int) -> void:
+		Sfx.play("extension_construction", Vector3(9.0, 1.5, 0.0))
+		_update_lock_labels()
+		_refresh_fixtures())
 	Sim.new_game(1)
 	_register_fixtures()
 	Settings.load_all()
@@ -68,6 +80,8 @@ func _ready() -> void:
 		_new_game()
 		if OS.get_cmdline_user_args().has("--bot"):
 			add_child(DebugBot.new().setup(self, co))
+		if OS.get_cmdline_user_args().has("--wtest"):
+			add_child(WorldTest.new().setup(self))
 		if OS.get_cmdline_user_args().has("--itest"):
 			add_child(InteractionTest.new().setup(self))
 		for a in OS.get_cmdline_user_args():
@@ -80,6 +94,7 @@ func _ready() -> void:
 
 
 func _register_fixtures() -> void:
+	(store["expansion"] as ExpansionView).sync()
 	for f: Fixture in store["fixtures"].values():
 		f.register_slots()
 
@@ -123,12 +138,13 @@ func _reset_session() -> void:
 	var co: CheckoutCounter = store["checkout"]
 	co.exit_till()
 	director.clear_all()
-	co._clear_belt()
-	co.queue.clear()
-	co._serving = null
-	co._paying = false
-	co._total = 0
-	co._set_display("WELCOME")
+	for lane: CheckoutCounter in (store["expansion"] as ExpansionView).all_lanes():
+		lane._clear_belt()
+		lane.queue.clear()
+		lane._serving = null
+		lane._paying = false
+		lane._total = 0
+		lane._set_display(tr("WELCOME"))
 	ui.close_all()
 	_drop_carried()
 
@@ -145,8 +161,8 @@ func _new_game() -> void:
 	player.global_position = store["player_start"]
 	player.rotation.y = 0.0
 	_enter_game()
-	ui.hud.toast("Welcome to Fresh Aisle! You have %s and a half-empty store. Doors open at 08:00." % Money.fmt(Economy.cash_cents), UIKit.GREEN, 7.0)
-	_hint("Your first cases are on the pallet ahead on your left, by the racks. Look at one and press [E] to pick it up.")
+	ui.hud.toast(tr("Welcome to Fresh Aisle! You have %s and a half-empty store. Doors open at 08:00.") % Money.fmt(Economy.cash_cents), UIKit.GREEN, 7.0)
+	_hint(tr("Your first cases are on the pallet ahead on your left, by the racks. Look at one and press [E] to pick it up."))
 	_tut = 1
 	objectives.start()
 	SaveGame.save_game(UIRoot.slot)
@@ -161,8 +177,9 @@ func _continue() -> void:
 		Sim.new_game(1)
 		_register_fixtures()
 		_to_menu()
-		ui.hud.toast("The save file could not be read, so it was left untouched. Start a new store or try again.", UIKit.RED, 8.0)
+		ui.hud.toast(tr("The save file could not be read, so it was left untouched. Start a new store or try again."), UIKit.RED, 8.0)
 		return
+	(store["expansion"] as ExpansionView).sync()
 	state.sync_cases()
 	_refresh_fixtures()
 	_update_lock_labels()
@@ -194,7 +211,7 @@ func _update_lock_labels() -> void:
 			lab.position = Vector3(0, f.def["size"].y + 0.25, 0.1)
 			lab.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 			f.add_child(lab)
-		lab.text = "Coming soon\nunlocks at store level %d" % need
+		lab.text = tr("Coming soon\nunlocks at store level %d") % need
 
 
 func _drop_carried() -> void:
@@ -261,10 +278,10 @@ func _on_close() -> void:
 func _on_trash(p: Node) -> void:
 	var pl := p as Player
 	if pl.carried == null:
-		ui.hud.toast("Bring an empty case here to throw it away.", UIKit.GOLD, 3.0)
+		ui.hud.toast(tr("Bring an empty case here to throw it away."), UIKit.GOLD, 3.0)
 		return
 	if pl.carried.units_left() > 0:
-		ui.hud.toast("That case still holds %d items. Put them on a shelf first." % pl.carried.units_left(), UIKit.GOLD, 3.5)
+		ui.hud.toast(tr("That case still holds %d items. Put them on a shelf first.") % pl.carried.units_left(), UIKit.GOLD, 3.5)
 		return
 	pl.discard_carried()
 
@@ -293,18 +310,18 @@ func _tutorial() -> void:
 		1:
 			if player.carried:
 				_tut = 2
-				_hint("Walk to a matching shelf and hold [E] to stock it. Right-click takes items back into the case.")
+				_hint(tr("Walk to a matching shelf and hold [E] to stock it. Right-click takes items back into the case."))
 		2:
 			if player.carried and player.carried.units_left() == 0:
 				_tut = 3
-				_hint("Case empty! Throw it in the bin by the back-room door. Tip: look at a price tag and press [E] to change prices.")
+				_hint(tr("Case empty! Throw it in the bin by the back-room door. Tip: look at a price tag and press [E] to change prices."))
 		3:
 			if Clock.is_open():
 				_tut = 4
-				_hint("We're open. When customers queue, stand behind the till and press [E] to serve them.")
+				_hint(tr("We're open. When customers queue, stand behind the till and press [E] to serve them."))
 		4:
 			if int(Economy.today().get("customers", 0)) >= 1:
 				_tut = 5
-				_hint("First sale! Order stock on the back-office computer before midnight; it arrives at 07:00.")
+				_hint(tr("First sale! Order stock on the back-office computer before midnight; it arrives at 07:00."))
 		5:
 			_tut = 0

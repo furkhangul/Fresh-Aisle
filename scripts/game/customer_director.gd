@@ -38,6 +38,13 @@ func _exit_tree() -> void:
 	Customer.release_models()
 
 
+func find_visit(visit_id: String) -> Customer:
+	for c in active:
+		if is_instance_valid(c) and str(c.visit.get("visit_id", "")) == visit_id:
+			return c
+	return null
+
+
 func clear_all() -> void:
 	_due.clear()
 	for c in active.duplicate():
