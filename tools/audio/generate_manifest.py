@@ -87,6 +87,11 @@ EXPECTED_SFX: List[str] = [
     "customer_happy_2",
     "customer_angry_1",
     "customer_angry_2",
+    "slip",
+    "shoplift_alarm",
+    "achievement_jingle",
+    "flyer_rustle",
+    "extension_construction",
 ]
 
 EXPECTED_AMB: List[str] = [
@@ -190,6 +195,12 @@ VOLUME_DB: Dict[str, float] = {
     "customer_happy_2": -6.0,
     "customer_angry_1": -5.0,
     "customer_angry_2": -5.0,
+    # V3 SFX
+    "slip": -3.0,
+    "shoplift_alarm": -5.0,
+    "achievement_jingle": -4.0,
+    "flyer_rustle": -6.0,
+    "extension_construction": -4.0,
     # Ambience loops
     "store_hvac_loop": -16.0,
     "fluorescent_hum_loop": -22.0,
@@ -252,8 +263,14 @@ def get_spatial_hints(name: str, category: str) -> Tuple[int, float, float]:
         return (90, 3.0, 16.0)
     if name.startswith("item_"):
         return (65, 2.2, 12.0)
-    if name in {"basket_pickup", "mop", "spill"}:
-        return (120, 2.8, 15.0)
+    if name in {"basket_pickup", "mop", "spill", "slip"}:
+        return (150 if name == "slip" else 120, 2.8, 15.0)
+    if name == "shoplift_alarm":
+        return (800, 5.0, 28.0)
+    if name in {"achievement_jingle", "extension_construction"}:
+        return (500, 0.0, 0.0)
+    if name == "flyer_rustle":
+        return (120, 0.0, 0.0)
     if name == "cart_roll_loop":
         return (0, 2.5, 14.0)
     if name in {"truck_arrive", "truck_reverse_beep"}:

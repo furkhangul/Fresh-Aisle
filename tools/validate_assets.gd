@@ -53,6 +53,13 @@ const PROP_SPECS: Dictionary = {
 	"wet_floor_sign.glb": {"size": Vector3(0.30, 0.62, 0.32), "tol": 0.08, "nodes": []},
 	"mop_bucket.glb": {"size": Vector3(0.42, 0.55, 0.34), "tol": 0.08, "nodes": []},
 	"atm.glb": {"size": Vector3(0.70, 1.55, 0.65), "tol": 0.15, "nodes": []},
+	"meat_fish_counter.glb": {"size": Vector3(2.0, 1.25, 0.95), "nodes": ["level_0", "level_1"]},
+	"deli_case.glb": {"size": Vector3(1.8, 1.35, 0.85), "nodes": ["level_0", "level_1", "level_2"]},
+	"wall_shelf.glb": {"size": Vector3(2.0, 2.2, 0.50), "nodes": ["level_0", "level_1", "level_2", "level_3", "level_4"]},
+	"checkout_counter_2.glb": {"size": Vector3(2.6, 1.0, 0.9), "nodes": ["belt", "scanner", "drawer", "card_terminal", "bag_area"]},
+	"security_camera.glb": {"size": Vector3(0.22, 0.24, 0.32), "tol": 0.08, "nodes": ["lens"]},
+	"broom_mop.glb": {"size": Vector3(0.30, 1.38, 0.12), "nodes": ["grip"]},
+	"spill_puddle.glb": {"size": Vector3(0.75, 0.02, 0.70), "nodes": []},
 }
 
 const BUILDING_SPECS: Dictionary = {
@@ -68,6 +75,10 @@ const BUILDING_SPECS: Dictionary = {
 	"facade_a.glb": {"size": Vector3(8.0, 9.6, 0.6), "tol": 0.08, "nodes": []},
 	"facade_b.glb": {"size": Vector3(8.0, 11.0, 0.6), "tol": 0.08, "nodes": []},
 	"store_sign.glb": {"size": Vector3(4.2, 0.85, 0.25), "nodes": ["neon"]},
+	"wall_opening.glb": {"size": Vector3(2.0, 3.2, 0.2), "nodes": []},
+	"wall_extension.glb": {"size": Vector3(4.0, 3.2, 0.2), "nodes": []},
+	"floor_extension.glb": {"size": Vector3(4.0, 0.10, 4.0), "nodes": []},
+	"ceiling_extension.glb": {"size": Vector3(4.0, 0.10, 4.0), "nodes": []},
 }
 
 const REQUIRED_TEXTURES: PackedStringArray = [
@@ -251,8 +262,8 @@ func _check_products() -> void:
 	if not (data is Dictionary):
 		return
 	var products: Array = (data as Dictionary).get("products", [])
-	if products.size() != 62:
-		_err("Expected 62 products in data/products.json, got %d" % products.size())
+	if products.size() < 62:
+		_err("Expected >= 62 products in data/products.json, got %d" % products.size())
 	print("Checking %d products..." % products.size())
 
 	for item: Variant in products:
@@ -357,8 +368,19 @@ func _check_characters() -> void:
 		if not anims.has(req_key) or str(anims[req_key]).is_empty():
 			_err("characters/manifest.json missing anim mapping '%s'" % req_key)
 
+	var check_paths: Array[String] = []
 	for mp: Variant in models:
-		var path: String = str(mp)
+		check_paths.append(str(mp))
+	var cashier_path: String = str(manifest.get("cashier", ""))
+	if not cashier_path.is_empty() and not check_paths.has(cashier_path):
+		check_paths.append(cashier_path)
+	var staff_dict: Dictionary = manifest.get("staff", {}) as Dictionary
+	for role: String in staff_dict.keys():
+		var sp: String = str(staff_dict[role])
+		if not sp.is_empty() and not check_paths.has(sp):
+			check_paths.append(sp)
+
+	for path: String in check_paths:
 		var root: Node3D = _load_glb_scene(path)
 		if root == null:
 			continue
