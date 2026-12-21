@@ -1861,3 +1861,63 @@ msgstr "[G] Suelta primero la caja que llevas"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "alimentación · fruta y verdura · panadería"
+
+msgid "A rival store opens today."
+msgstr "Hoy abre una tienda rival."
+
+msgid "Back to school"
+msgstr "Vuelta al cole"
+
+msgid "Black Friday"
+msgstr "Black Friday"
+
+msgid "Christmas"
+msgstr "Navidad"
+
+msgid "Contract Penalty"
+msgstr "Penalización contractual"
+
+msgid "Easter"
+msgstr "Pascua"
+
+msgid "Eid al-Fitr"
+msgstr "Fiesta del Fin del Ayuno"
+
+msgid "Halloween"
+msgstr "Halloween"
+
+msgid "Loyalty"
+msgstr "Descuentos de fidelidad"
+
+msgid "New Year"
+msgstr "Año Nuevo"
+
+msgid "Online pickup due by %s"
+msgstr "Prepara el pedido en línea antes de las %s"
+
+msgid "Phone pickup due by %s"
+msgstr "Prepara el pedido telefónico antes de las %s"
+
+msgid "Pickup window missed"
+msgstr "Ha vencido el plazo de recogida"
+
+msgid "Price war: 10% off eight products"
+msgstr "Guerra de precios, un 10 % menos en ocho productos"
+
+msgid "Ramadan"
+msgstr "Ramadán"
+
+msgid "Rival sale: %s"
+msgstr "Oferta de la competencia · %s"
+
+msgid "Supplier strike: %s unavailable"
+msgstr "Huelga de proveedores – %s no disponible"
+
+msgid "Valentine's Day"
+msgstr "San Valentín"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr "Precios al por mayor · %s +8 %%, %s −8 %%"
+
+msgid "Tomorrow · %s"
+msgstr "Mañana · %s"

@@ -1861,3 +1861,63 @@ msgstr "[G] Erst den Karton abstellen"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "Lebensmittel · Obst & Gemüse · Backwaren"
+
+msgid "A rival store opens today."
+msgstr "Heute eröffnet ein Konkurrenzmarkt."
+
+msgid "Back to school"
+msgstr "Schulanfang"
+
+msgid "Black Friday"
+msgstr "Black Friday"
+
+msgid "Christmas"
+msgstr "Weihnachten"
+
+msgid "Contract Penalty"
+msgstr "Vertragsstrafe"
+
+msgid "Easter"
+msgstr "Ostern"
+
+msgid "Eid al-Fitr"
+msgstr "Fest des Fastenbrechens"
+
+msgid "Halloween"
+msgstr "Halloween"
+
+msgid "Loyalty"
+msgstr "Treuerabatt"
+
+msgid "New Year"
+msgstr "Neujahr"
+
+msgid "Online pickup due by %s"
+msgstr "Onlinebestellung bis %s zur Abholung bereitstellen"
+
+msgid "Phone pickup due by %s"
+msgstr "Telefonbestellung bis %s zur Abholung bereitstellen"
+
+msgid "Pickup window missed"
+msgstr "Abholfrist verpasst"
+
+msgid "Price war: 10% off eight products"
+msgstr "Preiskampf – 10 % Rabatt auf acht Artikel"
+
+msgid "Ramadan"
+msgstr "Ramadan"
+
+msgid "Rival sale: %s"
+msgstr "Angebot der Konkurrenz · %s"
+
+msgid "Supplier strike: %s unavailable"
+msgstr "Lieferstreik – %s nicht verfügbar"
+
+msgid "Valentine's Day"
+msgstr "Valentinstag"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr "Einkaufspreise · %s +8 %%, %s −8 %%"
+
+msgid "Tomorrow · %s"
+msgstr "Morgen · %s"

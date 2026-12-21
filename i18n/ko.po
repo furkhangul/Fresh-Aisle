@@ -1861,3 +1861,63 @@ msgstr "[G] 들고 있는 박스를 먼저 내려놓으세요"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "식료품 · 신선 식품 · 베이커리"
+
+msgid "A rival store opens today."
+msgstr "오늘 경쟁 매장이 문을 엽니다."
+
+msgid "Back to school"
+msgstr "새 학기"
+
+msgid "Black Friday"
+msgstr "블랙 프라이데이"
+
+msgid "Christmas"
+msgstr "크리스마스"
+
+msgid "Contract Penalty"
+msgstr "계약 위약금"
+
+msgid "Easter"
+msgstr "부활절"
+
+msgid "Eid al-Fitr"
+msgstr "이드 알피트르"
+
+msgid "Halloween"
+msgstr "핼러윈"
+
+msgid "Loyalty"
+msgstr "회원 할인"
+
+msgid "New Year"
+msgstr "새해"
+
+msgid "Online pickup due by %s"
+msgstr "온라인 주문을 %s까지 준비하세요"
+
+msgid "Phone pickup due by %s"
+msgstr "전화 주문을 %s까지 준비하세요"
+
+msgid "Pickup window missed"
+msgstr "픽업 시간이 지났습니다"
+
+msgid "Price war: 10% off eight products"
+msgstr "가격 경쟁으로 상품 8종 10% 할인"
+
+msgid "Ramadan"
+msgstr "라마단"
+
+msgid "Rival sale: %s"
+msgstr "경쟁 매장 할인 · %s"
+
+msgid "Supplier strike: %s unavailable"
+msgstr "공급업체 파업으로 %s 주문 불가"
+
+msgid "Valentine's Day"
+msgstr "밸런타인데이"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr "도매가 · %s 8%% 상승, %s 8%% 하락"
+
+msgid "Tomorrow · %s"
+msgstr "내일 · %s"

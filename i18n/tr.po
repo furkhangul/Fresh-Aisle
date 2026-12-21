@@ -1861,3 +1861,63 @@ msgstr "[G] Önce elindeki koliyi bırak"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "temel gıda · manav · fırın"
+
+msgid "A rival store opens today."
+msgstr "Bugün rakip bir market açılıyor."
+
+msgid "Back to school"
+msgstr "Okula dönüş"
+
+msgid "Black Friday"
+msgstr "Efsane Cuma"
+
+msgid "Christmas"
+msgstr "Noel"
+
+msgid "Contract Penalty"
+msgstr "Sözleşme cezası"
+
+msgid "Easter"
+msgstr "Paskalya"
+
+msgid "Eid al-Fitr"
+msgstr "Ramazan Bayramı"
+
+msgid "Halloween"
+msgstr "Cadılar Bayramı"
+
+msgid "Loyalty"
+msgstr "Sadakat indirimi"
+
+msgid "New Year"
+msgstr "Yılbaşı"
+
+msgid "Online pickup due by %s"
+msgstr "İnternet siparişini %s’e kadar hazırla"
+
+msgid "Phone pickup due by %s"
+msgstr "Telefon siparişini %s’e kadar hazırla"
+
+msgid "Pickup window missed"
+msgstr "Teslim alma süresi doldu"
+
+msgid "Price war: 10% off eight products"
+msgstr "Fiyat savaşı başladı, sekiz üründe %10 indirim"
+
+msgid "Ramadan"
+msgstr "Ramazan"
+
+msgid "Rival sale: %s"
+msgstr "Rakipte indirim · %s"
+
+msgid "Supplier strike: %s unavailable"
+msgstr "Tedarikçi grevi nedeniyle %s sipariş edilemiyor"
+
+msgid "Valentine's Day"
+msgstr "Sevgililer Günü"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr "Toptan fiyatlar · %s %%8 arttı, %s %%8 düştü"
+
+msgid "Tomorrow · %s"
+msgstr "Yarın · %s"

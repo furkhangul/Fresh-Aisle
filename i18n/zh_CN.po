@@ -1861,3 +1861,63 @@ msgstr "[G] 先放下手中的货箱"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "日用杂货 · 新鲜果蔬 · 现烤烘焙"
+
+msgid "A rival store opens today."
+msgstr "竞争对手的门店今天开业。"
+
+msgid "Back to school"
+msgstr "开学季"
+
+msgid "Black Friday"
+msgstr "黑色星期五"
+
+msgid "Christmas"
+msgstr "圣诞节"
+
+msgid "Contract Penalty"
+msgstr "违约金"
+
+msgid "Easter"
+msgstr "复活节"
+
+msgid "Eid al-Fitr"
+msgstr "开斋节"
+
+msgid "Halloween"
+msgstr "万圣夜"
+
+msgid "Loyalty"
+msgstr "会员折扣"
+
+msgid "New Year"
+msgstr "新年"
+
+msgid "Online pickup due by %s"
+msgstr "请在 %s 前备好网购自提订单"
+
+msgid "Phone pickup due by %s"
+msgstr "请在 %s 前备好电话自提订单"
+
+msgid "Pickup window missed"
+msgstr "已错过自提时间"
+
+msgid "Price war: 10% off eight products"
+msgstr "价格战打响，八款商品九折"
+
+msgid "Ramadan"
+msgstr "斋月"
+
+msgid "Rival sale: %s"
+msgstr "对手促销 · %s"
+
+msgid "Supplier strike: %s unavailable"
+msgstr "供应商罢工，%s 暂停供货"
+
+msgid "Valentine's Day"
+msgstr "情人节"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr "批发价 · %s 上涨 8%%，%s 下跌 8%%"
+
+msgid "Tomorrow · %s"
+msgstr "明天 · %s"

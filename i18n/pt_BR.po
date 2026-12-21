@@ -1861,3 +1861,63 @@ msgstr "[G] Solte primeiro a caixa que carrega"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "mercearia · hortifruti · padaria"
+
+msgid "A rival store opens today."
+msgstr "Uma loja concorrente abre hoje."
+
+msgid "Back to school"
+msgstr "Volta às aulas"
+
+msgid "Black Friday"
+msgstr "Black Friday"
+
+msgid "Christmas"
+msgstr "Natal"
+
+msgid "Contract Penalty"
+msgstr "Multa contratual"
+
+msgid "Easter"
+msgstr "Páscoa"
+
+msgid "Eid al-Fitr"
+msgstr "Festa do Fim do Ramadã"
+
+msgid "Halloween"
+msgstr "Halloween"
+
+msgid "Loyalty"
+msgstr "Descontos de fidelidade"
+
+msgid "New Year"
+msgstr "Ano-Novo"
+
+msgid "Online pickup due by %s"
+msgstr "Prepare o pedido online até %s"
+
+msgid "Phone pickup due by %s"
+msgstr "Prepare o pedido por telefone até %s"
+
+msgid "Pickup window missed"
+msgstr "Prazo de retirada encerrado"
+
+msgid "Price war: 10% off eight products"
+msgstr "Guerra de preços, 10% de desconto em oito produtos"
+
+msgid "Ramadan"
+msgstr "Ramadã"
+
+msgid "Rival sale: %s"
+msgstr "Promoção da concorrência · %s"
+
+msgid "Supplier strike: %s unavailable"
+msgstr "Greve de fornecedores – %s indisponível"
+
+msgid "Valentine's Day"
+msgstr "Dia dos Namorados"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr "Atacado · %s +8%%, %s −8%%"
+
+msgid "Tomorrow · %s"
+msgstr "Amanhã · %s"

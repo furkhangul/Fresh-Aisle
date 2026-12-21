@@ -1861,3 +1861,63 @@ msgstr "先に [G] で持っている箱を置いてください"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "食料品 · 青果 · ベーカリー"
+
+msgid "A rival store opens today."
+msgstr "今日、ライバル店が開店します。"
+
+msgid "Back to school"
+msgstr "新学期"
+
+msgid "Black Friday"
+msgstr "ブラックフライデー"
+
+msgid "Christmas"
+msgstr "クリスマス"
+
+msgid "Contract Penalty"
+msgstr "違約金"
+
+msgid "Easter"
+msgstr "イースター"
+
+msgid "Eid al-Fitr"
+msgstr "ラマダン明けの祭り"
+
+msgid "Halloween"
+msgstr "ハロウィン"
+
+msgid "Loyalty"
+msgstr "会員割引"
+
+msgid "New Year"
+msgstr "お正月"
+
+msgid "Online pickup due by %s"
+msgstr "ネット注文の受取期限は%sです"
+
+msgid "Phone pickup due by %s"
+msgstr "電話注文の受取期限は%sです"
+
+msgid "Pickup window missed"
+msgstr "受取期限を過ぎました"
+
+msgid "Price war: 10% off eight products"
+msgstr "価格競争で8品が10%引き"
+
+msgid "Ramadan"
+msgstr "ラマダン"
+
+msgid "Rival sale: %s"
+msgstr "ライバル店でセール中 · %s"
+
+msgid "Supplier strike: %s unavailable"
+msgstr "仕入先のストで「%s」が発注できません"
+
+msgid "Valentine's Day"
+msgstr "バレンタインデー"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr "仕入れ値 · %s は8%%上昇、%s は8%%下落"
+
+msgid "Tomorrow · %s"
+msgstr "明日 · %s"

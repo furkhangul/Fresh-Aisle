@@ -1861,3 +1861,63 @@ msgstr "[G] Сначала бросьте коробку"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "продукты · овощи и фрукты · выпечка"
+
+msgid "A rival store opens today."
+msgstr "Сегодня открывается магазин конкурента."
+
+msgid "Back to school"
+msgstr "Снова в школу"
+
+msgid "Black Friday"
+msgstr "Чёрная пятница"
+
+msgid "Christmas"
+msgstr "Рождество"
+
+msgid "Contract Penalty"
+msgstr "Штраф по договору"
+
+msgid "Easter"
+msgstr "Пасха"
+
+msgid "Eid al-Fitr"
+msgstr "Ураза-байрам"
+
+msgid "Halloween"
+msgstr "Хэллоуин"
+
+msgid "Loyalty"
+msgstr "Скидки по карте"
+
+msgid "New Year"
+msgstr "Новый год"
+
+msgid "Online pickup due by %s"
+msgstr "Подготовьте интернет-заказ к %s"
+
+msgid "Phone pickup due by %s"
+msgstr "Подготовьте телефонный заказ к %s"
+
+msgid "Pickup window missed"
+msgstr "Срок выдачи заказа истёк"
+
+msgid "Price war: 10% off eight products"
+msgstr "Ценовая война — скидка 10 % на восемь товаров"
+
+msgid "Ramadan"
+msgstr "Рамадан"
+
+msgid "Rival sale: %s"
+msgstr "Акция у конкурента · %s"
+
+msgid "Supplier strike: %s unavailable"
+msgstr "Забастовка поставщиков — нет поставок в отдел «%s»"
+
+msgid "Valentine's Day"
+msgstr "День святого Валентина"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr "Оптовые цены · %s +8 %%, %s −8 %%"
+
+msgid "Tomorrow · %s"
+msgstr "Завтра · %s"
