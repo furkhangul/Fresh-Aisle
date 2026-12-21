@@ -1,0 +1,211 @@
+{
+  "version": 4,
+  "wall_paints": [
+    {
+      "id": "warm_cream",
+      "label": "Warm Cream",
+      "hex": "#F2EADF",
+      "albedo": "res://assets/textures/wall_paint_warm_cream/albedo.png",
+      "normal": "res://assets/textures/wall_paint_warm_cream/normal.png",
+      "roughness": "res://assets/textures/wall_paint_warm_cream/roughness.png",
+      "ao": "res://assets/textures/wall_paint_warm_cream/ao.png"
+    },
+    {
+      "id": "sage_green",
+      "label": "Sage Green",
+      "hex": "#7F9A84",
+      "albedo": "res://assets/textures/wall_paint_sage_green/albedo.png",
+      "normal": "res://assets/textures/wall_paint_sage_green/normal.png",
+      "roughness": "res://assets/textures/wall_paint_sage_green/roughness.png",
+      "ao": "res://assets/textures/wall_paint_sage_green/ao.png"
+    },
+    {
+      "id": "terracotta",
+      "label": "Terracotta",
+      "hex": "#C16C52",
+      "albedo": "res://assets/textures/wall_paint_terracotta/albedo.png",
+      "normal": "res://assets/textures/wall_paint_terracotta/normal.png",
+      "roughness": "res://assets/textures/wall_paint_terracotta/roughness.png",
+      "ao": "res://assets/textures/wall_paint_terracotta/ao.png"
+    },
+    {
+      "id": "slate_blue",
+      "label": "Slate Blue",
+      "hex": "#5A748A",
+      "albedo": "res://assets/textures/wall_paint_slate_blue/albedo.png",
+      "normal": "res://assets/textures/wall_paint_slate_blue/normal.png",
+      "roughness": "res://assets/textures/wall_paint_slate_blue/roughness.png",
+      "ao": "res://assets/textures/wall_paint_slate_blue/ao.png"
+    },
+    {
+      "id": "butter_yellow",
+      "label": "Butter Yellow",
+      "hex": "#EED88E",
+      "albedo": "res://assets/textures/wall_paint_butter_yellow/albedo.png",
+      "normal": "res://assets/textures/wall_paint_butter_yellow/normal.png",
+      "roughness": "res://assets/textures/wall_paint_butter_yellow/roughness.png",
+      "ao": "res://assets/textures/wall_paint_butter_yellow/ao.png"
+    },
+    {
+      "id": "charcoal_accent",
+      "label": "Charcoal Accent",
+      "hex": "#3B4046",
+      "albedo": "res://assets/textures/wall_paint_charcoal_accent/albedo.png",
+      "normal": "res://assets/textures/wall_paint_charcoal_accent/normal.png",
+      "roughness": "res://assets/textures/wall_paint_charcoal_accent/roughness.png",
+      "ao": "res://assets/textures/wall_paint_charcoal_accent/ao.png"
+    }
+  ],
+  "floor_tiles": [
+    {
+      "id": "terrazzo",
+      "label": "Polished Terrazzo",
+      "albedo": "res://assets/textures/floor_tile_terrazzo/albedo.png",
+      "normal": "res://assets/textures/floor_tile_terrazzo/normal.png",
+      "roughness": "res://assets/textures/floor_tile_terrazzo/roughness.png",
+      "ao": "res://assets/textures/floor_tile_terrazzo/ao.png"
+    },
+    {
+      "id": "checkerboard",
+      "label": "Classic Checkerboard",
+      "albedo": "res://assets/textures/floor_tile_checkerboard/albedo.png",
+      "normal": "res://assets/textures/floor_tile_checkerboard/normal.png",
+      "roughness": "res://assets/textures/floor_tile_checkerboard/roughness.png",
+      "ao": "res://assets/textures/floor_tile_checkerboard/ao.png"
+    },
+    {
+      "id": "wood_plank",
+      "label": "Natural Oak Plank",
+      "albedo": "res://assets/textures/floor_tile_wood_plank/albedo.png",
+      "normal": "res://assets/textures/floor_tile_wood_plank/normal.png",
+      "roughness": "res://assets/textures/floor_tile_wood_plank/roughness.png",
+      "ao": "res://assets/textures/floor_tile_wood_plank/ao.png"
+    },
+    {
+      "id": "slate_grey",
+      "label": "Slate Grey Stone",
+      "albedo": "res://assets/textures/floor_tile_slate_grey/albedo.png",
+      "normal": "res://assets/textures/floor_tile_slate_grey/normal.png",
+      "roughness": "res://assets/textures/floor_tile_slate_grey/roughness.png",
+      "ao": "res://assets/textures/floor_tile_slate_grey/ao.png"
+    },
+    {
+      "id": "warm_stone",
+      "label": "Warm Travertine Stone",
+      "albedo": "res://assets/textures/floor_tile_warm_stone/albedo.png",
+      "normal": "res://assets/textures/floor_tile_warm_stone/normal.png",
+      "roughness": "res://assets/textures/floor_tile_warm_stone/roughness.png",
+      "ao": "res://assets/textures/floor_tile_warm_stone/ao.png"
+    },
+    {
+      "id": "herringbone",
+      "label": "Honey Oak Herringbone",
+      "albedo": "res://assets/textures/floor_tile_herringbone/albedo.png",
+      "normal": "res://assets/textures/floor_tile_herringbone/normal.png",
+      "roughness": "res://assets/textures/floor_tile_herringbone/roughness.png",
+      "ao": "res://assets/textures/floor_tile_herringbone/ao.png"
+    }
+  ],
+  "sign_styles": [
+    {
+      "id": "modern",
+      "label": "Modern Matte Black",
+      "path": "res://assets/building/store_sign_modern.glb",
+      "size": [4.2, 0.85, 0.25],
+      "nodes": {
+        "neon": "emissive mesh"
+      }
+    },
+    {
+      "id": "rustic",
+      "label": "Rustic Reclaimed Wood",
+      "path": "res://assets/building/store_sign_rustic.glb",
+      "size": [4.2, 0.85, 0.25],
+      "nodes": {
+        "neon": "emissive mesh"
+      }
+    },
+    {
+      "id": "retro",
+      "label": "Retro Market Marquee",
+      "path": "res://assets/building/store_sign_retro.glb",
+      "size": [4.2, 0.85, 0.25],
+      "nodes": {
+        "neon": "emissive mesh"
+      }
+    },
+    {
+      "id": "boutique",
+      "label": "Boutique Emerald & Gold",
+      "path": "res://assets/building/store_sign_boutique.glb",
+      "size": [4.2, 0.85, 0.25],
+      "nodes": {
+        "neon": "emissive mesh"
+      }
+    }
+  ],
+  "posters": [
+    {
+      "id": "organic",
+      "label": "Fresh & Organic",
+      "subtitle": "Local Farms Daily",
+      "path": "res://assets/decorations/posters/deco_poster_organic.png",
+      "size_px": [1024, 1536]
+    },
+    {
+      "id": "bakery",
+      "label": "Warm Bakery",
+      "subtitle": "Baked Every Morning",
+      "path": "res://assets/decorations/posters/deco_poster_bakery.png",
+      "size_px": [1024, 1536]
+    },
+    {
+      "id": "coffee",
+      "label": "Coffee Corner",
+      "subtitle": "Roast & Relax",
+      "path": "res://assets/decorations/posters/deco_poster_coffee.png",
+      "size_px": [1024, 1536]
+    },
+    {
+      "id": "loyalty",
+      "label": "Fresh Club",
+      "subtitle": "Collect Points, Save More",
+      "path": "res://assets/decorations/posters/deco_poster_loyalty.png",
+      "size_px": [1024, 1536]
+    }
+  ],
+  "handling_props": [
+    {
+      "id": "stocking_trolley",
+      "label": "Stocking Trolley",
+      "path": "res://assets/props/stocking_trolley.glb",
+      "size": [0.62, 1.02, 1.1],
+      "nodes": {
+        "handle": [0.0, 0.98, -0.5],
+        "slot_0": [0.0, 0.19, 0.24],
+        "slot_1": [0.0, 0.19, -0.2],
+        "slot_2": [0.0, 0.5, 0.02]
+      }
+    },
+    {
+      "id": "pallet_jack",
+      "label": "Hydraulic Pallet Jack",
+      "path": "res://assets/props/pallet_jack.glb",
+      "size": [0.56, 1.2, 1.48],
+      "nodes": {
+        "handle": [0.0, 1.05, -0.56],
+        "fork_center": [0.0, 0.09, 0.2]
+      }
+    },
+    {
+      "id": "price_gun",
+      "label": "Retail Price Gun",
+      "path": "res://assets/props/price_gun.glb",
+      "size": [0.065, 0.155, 0.235],
+      "nodes": {
+        "grip": [0.0, 0.055, -0.055],
+        "muzzle": [0.0, 0.088, 0.115]
+      }
+    }
+  ]
+}

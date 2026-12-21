@@ -1,0 +1,217 @@
+{
+  "winter_christmas": {
+    "label": "Winter & Christmas",
+    "poster": "res://assets/seasonal/posters/poster_winter_christmas.png",
+    "poster_frame": "res://assets/seasonal/poster_frame.glb",
+    "props": [
+      {
+        "path": "res://assets/seasonal/winter/winter_tree.glb",
+        "placement": "floor",
+        "size": [
+          1.1,
+          2.1,
+          1.1
+        ]
+      },
+      {
+        "path": "res://assets/seasonal/winter/winter_wreath.glb",
+        "placement": "wall",
+        "size": [
+          0.65,
+          0.65,
+          0.14
+        ]
+      },
+      {
+        "path": "res://assets/seasonal/winter/winter_garland.glb",
+        "placement": "ceiling_2m",
+        "size": [
+          2,
+          0.38,
+          0.18
+        ]
+      },
+      {
+        "path": "res://assets/seasonal/winter/winter_gift_stack.glb",
+        "placement": "floor",
+        "size": [
+          0.75,
+          0.65,
+          0.6
+        ]
+      }
+    ]
+  },
+  "spring_easter": {
+    "label": "Spring & Easter",
+    "poster": "res://assets/seasonal/posters/poster_spring_easter.png",
+    "poster_frame": "res://assets/seasonal/poster_frame.glb",
+    "props": [
+      {
+        "path": "res://assets/seasonal/spring/spring_flower_arch.glb",
+        "placement": "floor",
+        "size": [
+          2,
+          2.5,
+          0.35
+        ]
+      },
+      {
+        "path": "res://assets/seasonal/spring/spring_planter.glb",
+        "placement": "floor",
+        "size": [
+          0.9,
+          0.75,
+          0.42
+        ]
+      },
+      {
+        "path": "res://assets/seasonal/spring/spring_bunting.glb",
+        "placement": "ceiling_2m",
+        "size": [
+          2,
+          0.36,
+          0.08
+        ]
+      },
+      {
+        "path": "res://assets/seasonal/spring/spring_easter_display.glb",
+        "placement": "floor",
+        "size": [
+          0.7,
+          0.85,
+          0.55
+        ]
+      }
+    ]
+  },
+  "halloween": {
+    "label": "Halloween",
+    "poster": "res://assets/seasonal/posters/poster_halloween.png",
+    "poster_frame": "res://assets/seasonal/poster_frame.glb",
+    "props": [
+      {
+        "path": "res://assets/seasonal/halloween/halloween_pumpkin_cluster.glb",
+        "placement": "floor",
+        "size": [
+          0.85,
+          0.58,
+          0.7
+        ]
+      },
+      {
+        "path": "res://assets/seasonal/halloween/halloween_bunting.glb",
+        "placement": "ceiling_2m",
+        "size": [
+          2,
+          0.4,
+          0.08
+        ]
+      },
+      {
+        "path": "res://assets/seasonal/halloween/halloween_arch_pillar.glb",
+        "placement": "floor",
+        "size": [
+          0.55,
+          1.85,
+          0.55
+        ]
+      },
+      {
+        "path": "res://assets/seasonal/halloween/halloween_cobweb_corner.glb",
+        "placement": "wall",
+        "size": [
+          0.75,
+          0.75,
+          0.06
+        ]
+      }
+    ]
+  },
+  "eid_ramadan": {
+    "label": "Eid & Ramadan",
+    "poster": "res://assets/seasonal/posters/poster_eid_ramadan.png",
+    "poster_frame": "res://assets/seasonal/poster_frame.glb",
+    "props": [
+      {
+        "path": "res://assets/seasonal/eid_ramadan/eid_lantern_hanging.glb",
+        "placement": "ceiling_2m",
+        "size": [
+          0.32,
+          0.68,
+          0.32
+        ]
+      },
+      {
+        "path": "res://assets/seasonal/eid_ramadan/eid_lantern_stand.glb",
+        "placement": "floor",
+        "size": [
+          0.42,
+          1.25,
+          0.42
+        ]
+      },
+      {
+        "path": "res://assets/seasonal/eid_ramadan/eid_crescent_garland.glb",
+        "placement": "ceiling_2m",
+        "size": [
+          2,
+          0.44,
+          0.1
+        ]
+      },
+      {
+        "path": "res://assets/seasonal/eid_ramadan/eid_arch_banner.glb",
+        "placement": "ceiling_2m",
+        "size": [
+          2,
+          0.52,
+          0.12
+        ]
+      }
+    ]
+  },
+  "back_to_school": {
+    "label": "Back to School",
+    "poster": "res://assets/seasonal/posters/poster_back_to_school.png",
+    "poster_frame": "res://assets/seasonal/poster_frame.glb",
+    "props": [
+      {
+        "path": "res://assets/seasonal/back_to_school/school_pencil_display.glb",
+        "placement": "floor",
+        "size": [
+          0.65,
+          1.65,
+          0.65
+        ]
+      },
+      {
+        "path": "res://assets/seasonal/back_to_school/school_chalkboard_easel.glb",
+        "placement": "floor",
+        "size": [
+          0.72,
+          1.22,
+          0.58
+        ]
+      },
+      {
+        "path": "res://assets/seasonal/back_to_school/school_bunting.glb",
+        "placement": "ceiling_2m",
+        "size": [
+          2,
+          0.38,
+          0.08
+        ]
+      },
+      {
+        "path": "res://assets/seasonal/back_to_school/school_apple_books.glb",
+        "placement": "counter",
+        "size": [
+          0.52,
+          0.5,
+          0.42
+        ]
+      }
+    ]
+  }
+}

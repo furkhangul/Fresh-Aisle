@@ -575,6 +575,290 @@
     "unit_size": 0.0,
     "max_distance": 0.0
   },
+  "footstep_wood_1": {
+    "path": "res://assets/audio/sfx/footstep_wood_1.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "wood"
+  },
+  "footstep_wood_2": {
+    "path": "res://assets/audio/sfx/footstep_wood_2.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "wood"
+  },
+  "footstep_wood_3": {
+    "path": "res://assets/audio/sfx/footstep_wood_3.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "wood"
+  },
+  "footstep_wood_4": {
+    "path": "res://assets/audio/sfx/footstep_wood_4.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "wood"
+  },
+  "footstep_wood_5": {
+    "path": "res://assets/audio/sfx/footstep_wood_5.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "wood"
+  },
+  "footstep_asphalt_1": {
+    "path": "res://assets/audio/sfx/footstep_asphalt_1.ogg",
+    "loop": false,
+    "volume_db": -10.5,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "asphalt"
+  },
+  "footstep_asphalt_2": {
+    "path": "res://assets/audio/sfx/footstep_asphalt_2.ogg",
+    "loop": false,
+    "volume_db": -10.5,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "asphalt"
+  },
+  "footstep_asphalt_3": {
+    "path": "res://assets/audio/sfx/footstep_asphalt_3.ogg",
+    "loop": false,
+    "volume_db": -10.5,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "asphalt"
+  },
+  "footstep_asphalt_4": {
+    "path": "res://assets/audio/sfx/footstep_asphalt_4.ogg",
+    "loop": false,
+    "volume_db": -10.5,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "asphalt"
+  },
+  "footstep_asphalt_5": {
+    "path": "res://assets/audio/sfx/footstep_asphalt_5.ogg",
+    "loop": false,
+    "volume_db": -10.5,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "asphalt"
+  },
+  "footstep_wet_1": {
+    "path": "res://assets/audio/sfx/footstep_wet_1.ogg",
+    "loop": false,
+    "volume_db": -10.5,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "wet"
+  },
+  "footstep_wet_2": {
+    "path": "res://assets/audio/sfx/footstep_wet_2.ogg",
+    "loop": false,
+    "volume_db": -10.5,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "wet"
+  },
+  "footstep_wet_3": {
+    "path": "res://assets/audio/sfx/footstep_wet_3.ogg",
+    "loop": false,
+    "volume_db": -10.5,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "wet"
+  },
+  "footstep_wet_4": {
+    "path": "res://assets/audio/sfx/footstep_wet_4.ogg",
+    "loop": false,
+    "volume_db": -10.5,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "wet"
+  },
+  "footstep_wet_5": {
+    "path": "res://assets/audio/sfx/footstep_wet_5.ogg",
+    "loop": false,
+    "volume_db": -10.5,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "wet"
+  },
+  "footstep_carpet_1": {
+    "path": "res://assets/audio/sfx/footstep_carpet_1.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "carpet"
+  },
+  "footstep_carpet_2": {
+    "path": "res://assets/audio/sfx/footstep_carpet_2.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "carpet"
+  },
+  "footstep_carpet_3": {
+    "path": "res://assets/audio/sfx/footstep_carpet_3.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "carpet"
+  },
+  "footstep_carpet_4": {
+    "path": "res://assets/audio/sfx/footstep_carpet_4.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "carpet"
+  },
+  "footstep_carpet_5": {
+    "path": "res://assets/audio/sfx/footstep_carpet_5.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 180,
+    "unit_size": 2.2,
+    "max_distance": 12.0,
+    "surface": "carpet"
+  },
+  "ui_confirm": {
+    "path": "res://assets/audio/sfx/ui_confirm.ogg",
+    "loop": false,
+    "volume_db": -6.5,
+    "min_interval_ms": 70,
+    "unit_size": 0.0,
+    "max_distance": 0.0
+  },
+  "ui_tab": {
+    "path": "res://assets/audio/sfx/ui_tab.ogg",
+    "loop": false,
+    "volume_db": -9.5,
+    "min_interval_ms": 55,
+    "unit_size": 0.0,
+    "max_distance": 0.0
+  },
+  "ui_toggle_on": {
+    "path": "res://assets/audio/sfx/ui_toggle_on.ogg",
+    "loop": false,
+    "volume_db": -8.0,
+    "min_interval_ms": 60,
+    "unit_size": 0.0,
+    "max_distance": 0.0
+  },
+  "ui_toggle_off": {
+    "path": "res://assets/audio/sfx/ui_toggle_off.ogg",
+    "loop": false,
+    "volume_db": -8.5,
+    "min_interval_ms": 60,
+    "unit_size": 0.0,
+    "max_distance": 0.0
+  },
+  "ui_slider_tick": {
+    "path": "res://assets/audio/sfx/ui_slider_tick.ogg",
+    "loop": false,
+    "volume_db": -12.0,
+    "min_interval_ms": 35,
+    "unit_size": 0.0,
+    "max_distance": 0.0
+  },
+  "ui_photo_shutter": {
+    "path": "res://assets/audio/sfx/ui_photo_shutter.ogg",
+    "loop": false,
+    "volume_db": -6.0,
+    "min_interval_ms": 200,
+    "unit_size": 0.0,
+    "max_distance": 0.0
+  },
+  "deco_apply": {
+    "path": "res://assets/audio/sfx/deco_apply.ogg",
+    "loop": false,
+    "volume_db": -6.0,
+    "min_interval_ms": 150,
+    "unit_size": 0.0,
+    "max_distance": 0.0
+  },
+  "stock_snap": {
+    "path": "res://assets/audio/sfx/stock_snap.ogg",
+    "loop": false,
+    "volume_db": -6.5,
+    "min_interval_ms": 60,
+    "unit_size": 2.2,
+    "max_distance": 12.0
+  },
+  "loyalty_scan": {
+    "path": "res://assets/audio/sfx/loyalty_scan.ogg",
+    "loop": false,
+    "volume_db": -5.5,
+    "min_interval_ms": 120,
+    "unit_size": 2.5,
+    "max_distance": 14.0
+  },
+  "online_order_chime": {
+    "path": "res://assets/audio/sfx/online_order_chime.ogg",
+    "loop": false,
+    "volume_db": -5.0,
+    "min_interval_ms": 400,
+    "unit_size": 0.0,
+    "max_distance": 0.0
+  },
+  "pallet_jack_pump": {
+    "path": "res://assets/audio/sfx/pallet_jack_pump.ogg",
+    "loop": false,
+    "volume_db": -6.0,
+    "min_interval_ms": 250,
+    "unit_size": 3.0,
+    "max_distance": 16.0
+  },
+  "trolley_roll_loop": {
+    "path": "res://assets/audio/sfx/trolley_roll_loop.ogg",
+    "loop": true,
+    "volume_db": -10.5,
+    "min_interval_ms": 0,
+    "unit_size": 2.5,
+    "max_distance": 14.0
+  },
+  "pallet_jack_roll_loop": {
+    "path": "res://assets/audio/sfx/pallet_jack_roll_loop.ogg",
+    "loop": true,
+    "volume_db": -10.0,
+    "min_interval_ms": 0,
+    "unit_size": 3.0,
+    "max_distance": 16.0
+  },
   "store_hvac_loop": {
     "path": "res://assets/audio/amb/store_hvac_loop.ogg",
     "loop": true,
@@ -726,5 +1010,113 @@
     "min_interval_ms": 0,
     "unit_size": 0.0,
     "max_distance": 0.0
+  },
+  "music_morning_01": {
+    "path": "res://assets/audio/music/music_morning_01.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 0,
+    "unit_size": 0.0,
+    "max_distance": 0.0,
+    "mood": "morning"
+  },
+  "music_morning_02": {
+    "path": "res://assets/audio/music/music_morning_02.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 0,
+    "unit_size": 0.0,
+    "max_distance": 0.0,
+    "mood": "morning"
+  },
+  "music_morning_03": {
+    "path": "res://assets/audio/music/music_morning_03.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 0,
+    "unit_size": 0.0,
+    "max_distance": 0.0,
+    "mood": "morning"
+  },
+  "music_morning_04": {
+    "path": "res://assets/audio/music/music_morning_04.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 0,
+    "unit_size": 0.0,
+    "max_distance": 0.0,
+    "mood": "morning"
+  },
+  "music_midday_01": {
+    "path": "res://assets/audio/music/music_midday_01.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 0,
+    "unit_size": 0.0,
+    "max_distance": 0.0,
+    "mood": "midday"
+  },
+  "music_midday_02": {
+    "path": "res://assets/audio/music/music_midday_02.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 0,
+    "unit_size": 0.0,
+    "max_distance": 0.0,
+    "mood": "midday"
+  },
+  "music_midday_03": {
+    "path": "res://assets/audio/music/music_midday_03.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 0,
+    "unit_size": 0.0,
+    "max_distance": 0.0,
+    "mood": "midday"
+  },
+  "music_midday_04": {
+    "path": "res://assets/audio/music/music_midday_04.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 0,
+    "unit_size": 0.0,
+    "max_distance": 0.0,
+    "mood": "midday"
+  },
+  "music_evening_01": {
+    "path": "res://assets/audio/music/music_evening_01.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 0,
+    "unit_size": 0.0,
+    "max_distance": 0.0,
+    "mood": "evening"
+  },
+  "music_evening_02": {
+    "path": "res://assets/audio/music/music_evening_02.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 0,
+    "unit_size": 0.0,
+    "max_distance": 0.0,
+    "mood": "evening"
+  },
+  "music_evening_03": {
+    "path": "res://assets/audio/music/music_evening_03.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 0,
+    "unit_size": 0.0,
+    "max_distance": 0.0,
+    "mood": "evening"
+  },
+  "music_evening_04": {
+    "path": "res://assets/audio/music/music_evening_04.ogg",
+    "loop": false,
+    "volume_db": -10.0,
+    "min_interval_ms": 0,
+    "unit_size": 0.0,
+    "max_distance": 0.0,
+    "mood": "evening"
   }
 }

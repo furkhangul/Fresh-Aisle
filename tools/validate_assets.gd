@@ -60,6 +60,13 @@ const PROP_SPECS: Dictionary = {
 	"security_camera.glb": {"size": Vector3(0.22, 0.24, 0.32), "tol": 0.08, "nodes": ["lens"]},
 	"broom_mop.glb": {"size": Vector3(0.30, 1.38, 0.12), "nodes": ["grip"]},
 	"spill_puddle.glb": {"size": Vector3(0.75, 0.02, 0.70), "nodes": []},
+	"basket_hand.glb": {"size": Vector3(0.42, 0.36, 0.30), "nodes": ["grip", "contents"]},
+	"basket_full.glb": {"size": Vector3(0.42, 0.36, 0.30), "nodes": ["grip"]},
+	"trolley_shopper.glb": {"size": Vector3(0.58, 0.98, 0.90), "nodes": ["handle_l", "handle_r", "contents"]},
+	"trolley_mini.glb": {"size": Vector3(0.44, 0.72, 0.62), "nodes": ["handle_l", "handle_r", "contents"]},
+	"stocking_trolley.glb": {"size": Vector3(0.62, 1.02, 1.10), "nodes": ["handle", "slot_0", "slot_1", "slot_2"]},
+	"pallet_jack.glb": {"size": Vector3(0.56, 1.20, 1.48), "nodes": ["handle", "fork_center"]},
+	"price_gun.glb": {"size": Vector3(0.065, 0.155, 0.235), "nodes": ["grip", "muzzle"]},
 }
 
 const BUILDING_SPECS: Dictionary = {
@@ -79,6 +86,10 @@ const BUILDING_SPECS: Dictionary = {
 	"wall_extension.glb": {"size": Vector3(4.0, 3.2, 0.2), "nodes": []},
 	"floor_extension.glb": {"size": Vector3(4.0, 0.10, 4.0), "nodes": []},
 	"ceiling_extension.glb": {"size": Vector3(4.0, 0.10, 4.0), "nodes": []},
+	"store_sign_modern.glb": {"size": Vector3(4.2, 0.85, 0.25), "nodes": ["neon"]},
+	"store_sign_rustic.glb": {"size": Vector3(4.2, 0.85, 0.25), "nodes": ["neon"]},
+	"store_sign_retro.glb": {"size": Vector3(4.2, 0.85, 0.25), "nodes": ["neon"]},
+	"store_sign_boutique.glb": {"size": Vector3(4.2, 0.85, 0.25), "nodes": ["neon"]},
 }
 
 const REQUIRED_TEXTURES: PackedStringArray = [
@@ -91,6 +102,21 @@ const REQUIRED_TEXTURES: PackedStringArray = [
 	"asphalt",
 	"sidewalk",
 	"brick",
+]
+
+const V4_DECO_TEXTURES: PackedStringArray = [
+	"wall_paint_warm_cream",
+	"wall_paint_sage_green",
+	"wall_paint_terracotta",
+	"wall_paint_slate_blue",
+	"wall_paint_butter_yellow",
+	"wall_paint_charcoal_accent",
+	"floor_tile_terrazzo",
+	"floor_tile_checkerboard",
+	"floor_tile_wood_plank",
+	"floor_tile_slate_grey",
+	"floor_tile_warm_stone",
+	"floor_tile_herringbone",
 ]
 
 const REQUIRED_HDRIS: PackedStringArray = [
@@ -112,6 +138,8 @@ func _init() -> void:
 	_check_textures()
 	_check_hdris()
 	_check_characters()
+	_check_seasonal()
+	_check_decorations()
 	_check_sources_coverage()
 
 	print("")
@@ -333,12 +361,17 @@ func _check_gltf_set(base_dir: String, specs: Dictionary, tag: String) -> void:
 
 
 func _check_textures() -> void:
-	print("Checking %d PBR texture sets..." % REQUIRED_TEXTURES.size())
+	print("Checking %d PBR texture sets (%d V4 deco)..." % [REQUIRED_TEXTURES.size() + V4_DECO_TEXTURES.size(), V4_DECO_TEXTURES.size()])
 	for name: String in REQUIRED_TEXTURES:
 		for ch: String in ["albedo.png", "normal.png", "roughness.png"]:
 			var p: String = "res://assets/textures/%s/%s" % [name, ch]
 			if not FileAccess.file_exists(p):
 				_err("Missing required texture: %s" % p)
+	for name: String in V4_DECO_TEXTURES:
+		for ch: String in ["albedo.png", "normal.png", "roughness.png", "ao.png"]:
+			var p: String = "res://assets/textures/%s/%s" % [name, ch]
+			if not FileAccess.file_exists(p):
+				_err("Missing V4 decoration texture: %s" % p)
 
 
 func _check_hdris() -> void:
@@ -360,6 +393,7 @@ func _check_characters() -> void:
 	var manifest: Dictionary = m as Dictionary
 	var models: Array = manifest.get("models", []) as Array
 	var anims: Dictionary = manifest.get("anims", {}) as Dictionary
+	var heights: Dictionary = manifest.get("heights", {}) as Dictionary
 	var expected_h: float = float(manifest.get("height_m", 1.75))
 
 	if models.size() < 6:
@@ -399,9 +433,69 @@ func _check_characters() -> void:
 				if not aname.is_empty() and not anim_list.has(aname):
 					_err("character %s AnimationPlayer missing '%s' (has: %s)" % [path, aname, str(anim_list)])
 		var act_h: float = (st["size"] as Vector3).y
-		if absf(act_h - expected_h) / expected_h > TOLERANCE:
-			_err("character %s height %.3f m differs from %.3f m by > 5%%" % [path, act_h, expected_h])
+		var char_exp_h: float = float(heights.get(path, expected_h))
+		if absf(act_h - char_exp_h) / char_exp_h > TOLERANCE:
+			_err("character %s height %.3f m differs from %.3f m by > 5%%" % [path, act_h, char_exp_h])
 		root.free()
+
+
+func _check_seasonal() -> void:
+	print("Checking seasonal dressing manifest, GLBs, and posters...")
+	var m: Variant = _load_json("res://assets/seasonal/manifest.json")
+	if not (m is Dictionary):
+		return
+	var manifest: Dictionary = m as Dictionary
+	var checked_frames: Dictionary = {}
+	for season_key: String in manifest.keys():
+		var entry: Dictionary = manifest[season_key] as Dictionary
+		var poster_path: String = str(entry.get("poster", ""))
+		if poster_path.is_empty() or not FileAccess.file_exists(poster_path):
+			_err("seasonal:%s missing poster: %s" % [season_key, poster_path])
+		var frame_path: String = str(entry.get("poster_frame", ""))
+		if not frame_path.is_empty() and not checked_frames.has(frame_path):
+			checked_frames[frame_path] = true
+			var froot: Node3D = _load_glb_scene(frame_path)
+			if froot != null:
+				var fst: Dictionary = _collect_stats(froot)
+				froot.free()
+				_check_dims("seasonal:poster_frame", fst["size"] as Vector3, Vector3(0.76, 1.12, 0.05), TOLERANCE)
+				if absf((fst["min"] as Vector3).y) > 0.02:
+					_err("seasonal:poster_frame origin not at bottom centre (minY=%.4f)" % (fst["min"] as Vector3).y)
+				if not (fst["nodes"] as Dictionary).has("canvas"):
+					_err("seasonal:poster_frame missing child node 'canvas'")
+		for prop_v: Variant in (entry.get("props", []) as Array):
+			var prop: Dictionary = prop_v as Dictionary
+			var ppath: String = str(prop.get("path", ""))
+			var sz_arr: Array = prop.get("size", []) as Array
+			var root: Node3D = _load_glb_scene(ppath)
+			if root == null:
+				continue
+			var st: Dictionary = _collect_stats(root)
+			root.free()
+			if not (st["has_aabb"] as bool):
+				_err("seasonal:%s has empty geometry" % ppath)
+				continue
+			if sz_arr.size() == 3:
+				_check_dims("seasonal:%s" % ppath, st["size"] as Vector3, Vector3(float(sz_arr[0]), float(sz_arr[1]), float(sz_arr[2])), TOLERANCE)
+			if absf((st["min"] as Vector3).y) > 0.02:
+				_err("seasonal:%s origin not at bottom centre (minY=%.4f)" % [ppath, (st["min"] as Vector3).y])
+			if int(st["mat_count"]) > PROP_MAX_MATS:
+				_err("seasonal:%s material count %d > %d" % [ppath, int(st["mat_count"]), PROP_MAX_MATS])
+			if int(st["max_tex"]) > PROP_MAX_TEX_PX:
+				_err("seasonal:%s texture dimension %d > %d px" % [ppath, int(st["max_tex"]), PROP_MAX_TEX_PX])
+
+
+func _check_decorations() -> void:
+	print("Checking decorations manifest and posters...")
+	var m: Variant = _load_json("res://assets/decorations/manifest.json")
+	if not (m is Dictionary):
+		return
+	var manifest: Dictionary = m as Dictionary
+	for poster_v: Variant in (manifest.get("posters", []) as Array):
+		var poster: Dictionary = poster_v as Dictionary
+		var ppath: String = str(poster.get("path", ""))
+		if ppath.is_empty() or not FileAccess.file_exists(ppath):
+			_err("decoration poster missing: %s" % ppath)
 
 
 func _list_files_recursive(dir_path: String, out: PackedStringArray) -> void:

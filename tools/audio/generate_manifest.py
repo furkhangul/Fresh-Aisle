@@ -1,4 +1,4 @@
-"""Generate assets/audio/manifest.json, optionally SOURCES.md, and audit all 86 audio files."""
+"""Generate assets/audio/manifest.json, optionally SOURCES.md, and audit all 136 audio files."""
 
 from __future__ import annotations
 
@@ -92,6 +92,41 @@ EXPECTED_SFX: List[str] = [
     "achievement_jingle",
     "flyer_rustle",
     "extension_construction",
+    # V4 surface footsteps
+    "footstep_wood_1",
+    "footstep_wood_2",
+    "footstep_wood_3",
+    "footstep_wood_4",
+    "footstep_wood_5",
+    "footstep_asphalt_1",
+    "footstep_asphalt_2",
+    "footstep_asphalt_3",
+    "footstep_asphalt_4",
+    "footstep_asphalt_5",
+    "footstep_wet_1",
+    "footstep_wet_2",
+    "footstep_wet_3",
+    "footstep_wet_4",
+    "footstep_wet_5",
+    "footstep_carpet_1",
+    "footstep_carpet_2",
+    "footstep_carpet_3",
+    "footstep_carpet_4",
+    "footstep_carpet_5",
+    # V4 UI polish & tool/feedback SFX
+    "ui_confirm",
+    "ui_tab",
+    "ui_toggle_on",
+    "ui_toggle_off",
+    "ui_slider_tick",
+    "ui_photo_shutter",
+    "deco_apply",
+    "stock_snap",
+    "loyalty_scan",
+    "online_order_chime",
+    "pallet_jack_pump",
+    "trolley_roll_loop",
+    "pallet_jack_roll_loop",
 ]
 
 EXPECTED_AMB: List[str] = [
@@ -117,7 +152,34 @@ EXPECTED_MUSIC: List[str] = [
     "radio_08",
     "radio_jingle",
     "menu_theme",
+    # V4 adaptive music tracks
+    "music_morning_01",
+    "music_morning_02",
+    "music_morning_03",
+    "music_morning_04",
+    "music_midday_01",
+    "music_midday_02",
+    "music_midday_03",
+    "music_midday_04",
+    "music_evening_01",
+    "music_evening_02",
+    "music_evening_03",
+    "music_evening_04",
 ]
+
+V4_LOOPING_SFX = {"trolley_roll_loop", "pallet_jack_roll_loop"}
+
+V4_FOOTSTEP_SURFACE: Dict[str, str] = {
+    f"footstep_{surf}_{i}": surf
+    for surf in ("wood", "asphalt", "wet", "carpet")
+    for i in range(1, 6)
+}
+
+V4_MUSIC_MOOD: Dict[str, str] = {
+    f"music_{mood}_0{i}": mood
+    for mood in ("morning", "midday", "evening")
+    for i in range(1, 5)
+}
 
 # Default mix volume_db in manifest.json (tuned for balanced in-game supermarket mix)
 VOLUME_DB: Dict[str, float] = {
@@ -201,6 +263,41 @@ VOLUME_DB: Dict[str, float] = {
     "achievement_jingle": -4.0,
     "flyer_rustle": -6.0,
     "extension_construction": -4.0,
+    # V4 surface footsteps
+    "footstep_wood_1": -10.0,
+    "footstep_wood_2": -10.0,
+    "footstep_wood_3": -10.0,
+    "footstep_wood_4": -10.0,
+    "footstep_wood_5": -10.0,
+    "footstep_asphalt_1": -10.5,
+    "footstep_asphalt_2": -10.5,
+    "footstep_asphalt_3": -10.5,
+    "footstep_asphalt_4": -10.5,
+    "footstep_asphalt_5": -10.5,
+    "footstep_wet_1": -10.5,
+    "footstep_wet_2": -10.5,
+    "footstep_wet_3": -10.5,
+    "footstep_wet_4": -10.5,
+    "footstep_wet_5": -10.5,
+    "footstep_carpet_1": -10.0,
+    "footstep_carpet_2": -10.0,
+    "footstep_carpet_3": -10.0,
+    "footstep_carpet_4": -10.0,
+    "footstep_carpet_5": -10.0,
+    # V4 UI polish & tool/feedback SFX
+    "ui_confirm": -6.5,
+    "ui_tab": -9.5,
+    "ui_toggle_on": -8.0,
+    "ui_toggle_off": -8.5,
+    "ui_slider_tick": -12.0,
+    "ui_photo_shutter": -6.0,
+    "deco_apply": -6.0,
+    "stock_snap": -6.5,
+    "loyalty_scan": -5.5,
+    "online_order_chime": -5.0,
+    "pallet_jack_pump": -6.0,
+    "trolley_roll_loop": -10.5,
+    "pallet_jack_roll_loop": -10.0,
     # Ambience loops
     "store_hvac_loop": -16.0,
     "fluorescent_hum_loop": -22.0,
@@ -222,6 +319,19 @@ VOLUME_DB: Dict[str, float] = {
     "radio_08": -10.0,
     "radio_jingle": -8.0,
     "menu_theme": -6.0,
+    # V4 adaptive music tracks
+    "music_morning_01": -10.0,
+    "music_morning_02": -10.0,
+    "music_morning_03": -10.0,
+    "music_morning_04": -10.0,
+    "music_midday_01": -10.0,
+    "music_midday_02": -10.0,
+    "music_midday_03": -10.0,
+    "music_midday_04": -10.0,
+    "music_evening_01": -10.0,
+    "music_evening_02": -10.0,
+    "music_evening_03": -10.0,
+    "music_evening_04": -10.0,
 }
 
 
@@ -273,6 +383,30 @@ def get_spatial_hints(name: str, category: str) -> Tuple[int, float, float]:
         return (120, 0.0, 0.0)
     if name == "cart_roll_loop":
         return (0, 2.5, 14.0)
+    if name == "trolley_roll_loop":
+        return (0, 2.5, 14.0)
+    if name == "pallet_jack_roll_loop":
+        return (0, 3.0, 16.0)
+    if name == "ui_slider_tick":
+        return (35, 0.0, 0.0)
+    if name == "ui_tab":
+        return (55, 0.0, 0.0)
+    if name in {"ui_toggle_on", "ui_toggle_off"}:
+        return (60, 0.0, 0.0)
+    if name == "ui_confirm":
+        return (70, 0.0, 0.0)
+    if name == "ui_photo_shutter":
+        return (200, 0.0, 0.0)
+    if name == "deco_apply":
+        return (150, 0.0, 0.0)
+    if name == "online_order_chime":
+        return (400, 0.0, 0.0)
+    if name == "stock_snap":
+        return (60, 2.2, 12.0)
+    if name == "loyalty_scan":
+        return (120, 2.5, 14.0)
+    if name == "pallet_jack_pump":
+        return (250, 3.0, 16.0)
     if name in {"truck_arrive", "truck_reverse_beep"}:
         return (400, 7.0, 40.0)
     if name.startswith("customer_"):
@@ -284,14 +418,17 @@ def build_manifest() -> dict:
     manifest: dict = {}
     for name in EXPECTED_SFX:
         min_ms, unit_size, max_dist = get_spatial_hints(name, "sfx")
-        manifest[name] = {
+        entry = {
             "path": f"res://assets/audio/sfx/{name}.ogg",
-            "loop": name == "cart_roll_loop",
+            "loop": name == "cart_roll_loop" or name in V4_LOOPING_SFX,
             "volume_db": VOLUME_DB[name],
             "min_interval_ms": min_ms,
             "unit_size": unit_size,
             "max_distance": max_dist,
         }
+        if name in V4_FOOTSTEP_SURFACE:
+            entry["surface"] = V4_FOOTSTEP_SURFACE[name]
+        manifest[name] = entry
     for name in EXPECTED_AMB:
         min_ms, unit_size, max_dist = get_spatial_hints(name, "amb")
         manifest[name] = {
@@ -304,7 +441,7 @@ def build_manifest() -> dict:
         }
     for name in EXPECTED_MUSIC:
         min_ms, unit_size, max_dist = get_spatial_hints(name, "music")
-        manifest[name] = {
+        entry = {
             "path": f"res://assets/audio/music/{name}.ogg",
             "loop": name == "menu_theme",
             "volume_db": VOLUME_DB[name],
@@ -312,6 +449,9 @@ def build_manifest() -> dict:
             "unit_size": unit_size,
             "max_distance": max_dist,
         }
+        if name in V4_MUSIC_MOOD:
+            entry["mood"] = V4_MUSIC_MOOD[name]
+        manifest[name] = entry
     return manifest
 
 
@@ -397,6 +537,9 @@ def audit_audio(manifest: dict) -> bool:
             if name.startswith("radio_") and name != "radio_jingle":
                 if not (115.0 <= dur <= 245.0):
                     errors.append(f"RADIO TRACK DURATION OUT OF 2-4 MIN ({dur:.1f}s): {rel}")
+            if name.startswith("music_"):
+                if not (80.0 <= dur <= 420.0):
+                    errors.append(f"ADAPTIVE MUSIC TRACK DURATION OUT OF RANGE ({dur:.1f}s): {rel}")
 
     # Check no stray unmanifested .ogg files exist
     expected_paths = {REPO_ROOT / e["path"].replace("res://", "") for e in manifest.values()}
