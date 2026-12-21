@@ -17,6 +17,7 @@ var _assertions := 0
 
 
 func _initialize() -> void:
+	TranslationServer.set_locale("en")  # tests assert English text, whatever the OS language is
 	OS.add_logger(_counter)
 	call_deferred("_run")
 

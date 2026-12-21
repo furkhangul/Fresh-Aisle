@@ -48,6 +48,14 @@ static func language() -> String:
 		if TranslationServer.get_loaded_locales().find("xx") < 0:
 			PseudoLocale.install()
 		return "xx"
+	var args := OS.get_cmdline_user_args()
+	for a: String in args:
+		if a.begins_with("--lang=") and _supported(a.substr(7)):
+			return a.substr(7)
+	# Automated runs (tests, bot, tours, trailer shots) default to English so they are reproducible.
+	for a: String in args:
+		if a in ["--itest", "--bot", "--wtest"] or a.begins_with("--cine=") or a.begins_with("--shots="):
+			return "en"
 	var saved := str(get_v("lang", ""))
 	if saved != "" and _supported(saved):
 		return saved
