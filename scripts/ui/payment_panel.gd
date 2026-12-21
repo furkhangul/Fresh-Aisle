@@ -39,16 +39,17 @@ func _ready() -> void:
 	add_child(panel)
 	var v := UIKit.vbox(10)
 	panel.add_child(v)
-	v.add_child(UIKit.label("CASH PAYMENT" if pays_cash else "CARD PAYMENT", 24, UIKit.GREEN_D, true))
-	var tot := UIKit.label("Total  %s" % Money.fmt(total), 30, UIKit.INK, true)
+	v.add_child(UIKit.label(tr("CASH PAYMENT") if pays_cash else tr("CARD PAYMENT"), 24, UIKit.GREEN_D, true))
+	var tot := UIKit.label(tr("Total  %s") % Money.fmt(total), 30, UIKit.INK, true)
 	v.add_child(tot)
 	_display = UIKit.label("", 40, UIKit.GREEN, true)
 	_display.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_sub = UIKit.label("", 17, UIKit.MUTED)
 	_sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_sub.custom_minimum_size.x = 380
 	if pays_cash:
 		Sfx.play("till_open", co.global_position, -4.0, 0.0)
-		v.add_child(UIKit.label("Customer gave  %s" % Money.fmt(given), 22, UIKit.INK))
+		v.add_child(UIKit.label(tr("Customer gave  %s") % Money.fmt(given), 22, UIKit.INK))
 		v.add_child(_sub)
 		v.add_child(_display)
 		var grid := GridContainer.new()
@@ -66,11 +67,11 @@ func _ready() -> void:
 			grid.add_child(b)
 		v.add_child(grid)
 		var r := UIKit.hbox()
-		r.add_child(UIKit.button("Clear", func() -> void:
+		r.add_child(UIKit.button(tr("Clear"), func() -> void:
 			_change = 0
 			_refresh()))
 		r.add_child(UIKit.spacer())
-		r.add_child(UIKit.button("Give change  ✓", _finish_cash, 200))
+		r.add_child(UIKit.button(tr("Give change  ✓"), _finish_cash, 200))
 		v.add_child(r)
 	else:
 		v.add_child(_sub)
@@ -125,7 +126,7 @@ func _key(k: String) -> void:
 				_done(0)
 				return
 			Sfx.play("card_declined", Vector3.INF, -6.0, 0.0)
-			_sub.text = "Amount doesn't match the total. Try again."
+			_sub.text = tr("Amount doesn't match the total. Try again.")
 			_sub.add_theme_color_override("font_color", UIKit.RED)
 			_entry = ""
 		_:
@@ -137,12 +138,12 @@ func _key(k: String) -> void:
 func _refresh() -> void:
 	if pays_cash:
 		var due := given - total
-		_sub.text = "Change due: count it out from the drawer." if due > 0 else "Exact money, no change needed."
-		_display.text = "Change  %s" % Money.fmt(_change)
+		_sub.text = tr("Change due: count it out from the drawer.") if due > 0 else tr("Exact money, no change needed.")
+		_display.text = tr("Change  %s") % Money.fmt(_change)
 		_display.add_theme_color_override("font_color", UIKit.GREEN if _change <= due else UIKit.RED)
 	else:
 		if _sub.text == "":
-			_sub.text = "Type the total on the terminal (cents, e.g. 1249 = $12.49)."
+			_sub.text = tr("Type the total on the terminal (cents, e.g. 1249 = $12.49).")
 		_display.text = Money.fmt(int(_entry) if _entry != "" else 0)
 
 
@@ -153,6 +154,6 @@ func _finish_cash() -> void:
 
 func _done(change_error: int) -> void:
 	if change_error != 0:
-		ui.hud.toast("Change was off by %s." % Money.fmt(absi(change_error)), UIKit.RED, 3.5)
+		ui.hud.toast(tr("Change was off by %s.") % Money.fmt(absi(change_error)), UIKit.RED, 3.5)
 	co.complete_payment(change_error)
 	ui.pop(self)

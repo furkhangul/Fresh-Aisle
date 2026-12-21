@@ -40,7 +40,7 @@ def script_keys(source, filename=""):
             elif call["string"] and tokens[index + 1][0] != ":":
                 yield ast.literal_eval(call[0]), source.count("\n", 0, call.start()) + 1
             continue
-        if call[0] != "tr" or index + 3 >= len(tokens) or tokens[index + 1][0] != "(":
+        if call[0] not in ("tr", "translate") or index + 3 >= len(tokens) or tokens[index + 1][0] != "(":
             continue
         arg = index + 2
         if tokens[arg][0] == "&":  # Godot StringName literal.

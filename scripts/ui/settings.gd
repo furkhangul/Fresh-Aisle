@@ -5,7 +5,14 @@ extends RefCounted
 const PATH := "user://settings.cfg"
 static var _v: Dictionary = {}
 static var _loaded := false
+static var _applied_lang := ""
 static var player: Player
+
+## The eleven game languages, each written in its own language: [locale, name].
+const LANGUAGES := [["en", "English"], ["tr", "Türkçe"], ["de", "Deutsch"], ["fr", "Français"], ["es", "Español"],
+	["it", "Italiano"], ["pt_BR", "Português (Brasil)"], ["ru", "Русский"], ["ja", "日本語"], ["zh_CN", "简体中文"], ["ko", "한국어"]]
+const UI_SCALE_MIN := 0.8
+const UI_SCALE_MAX := 1.5
 
 
 static func load_all() -> void:
@@ -35,7 +42,55 @@ static func save() -> void:
 	cf.save(PATH)
 
 
+## The game language for this player: the saved one, else the OS language when supported, else English.
+static func language() -> String:
+	if OS.get_cmdline_user_args().has("--pseudo"):
+		if TranslationServer.get_loaded_locales().find("xx") < 0:
+			PseudoLocale.install()
+		return "xx"
+	var saved := str(get_v("lang", ""))
+	if saved != "" and _supported(saved):
+		return saved
+	return from_os_locale(OS.get_locale())
+
+
+static func _supported(code: String) -> bool:
+	for l: Array in LANGUAGES:
+		if l[0] == code:
+			return true
+	return false
+
+
+## "tr_TR" -> "tr", "pt_PT" -> "pt_BR", "zh_Hans_CN" -> "zh_CN", unknown -> "en".
+static func from_os_locale(loc: String) -> String:
+	var code := loc.replace("-", "_")
+	if _supported(code):
+		return code
+	var base := code.get_slice("_", 0).to_lower()
+	if base == "pt":
+		return "pt_BR"
+	if base == "zh":
+		return "zh_CN"
+	return base if _supported(base) else "en"
+
+
+static func subtitles() -> bool:
+	return bool(get_v("subtitles", true))
+
+
+static func ui_scale() -> float:
+	return clampf(float(get_v("ui_scale", 1.0)), UI_SCALE_MIN, UI_SCALE_MAX)
+
+
 static func apply() -> void:
+	var lang := language()
+	if lang != _applied_lang:
+		_applied_lang = lang
+		TranslationServer.set_locale(lang)
+		UIKit.set_language(lang)
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree and tree.root:
+		tree.root.content_scale_factor = ui_scale()
 	_bus("Master", float(_v.get("master", 0.9)))
 	_bus("Music", float(_v.get("music", 0.6)))
 	_bus("SFX", float(_v.get("sfx", 0.9)))

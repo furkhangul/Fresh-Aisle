@@ -9,27 +9,94 @@ const INK := Color("1f2421")
 const MUTED := Color("6b706c")
 const RED := Color("c8452f")
 const GOLD := Color("e6a93a")
+const CARD := Color("fffdf8")
+const LINE := Color("e0dac9")
+const GREEN_L := Color("dcebe1")
+
+# Spacing grid (px) and type scale. Every panel uses these, nothing ad hoc.
+const S1 := 4
+const S2 := 8
+const S3 := 12
+const S4 := 16
+const S5 := 24
+const T_CAPTION := 14
+const T_BODY := 17
+const T_LEAD := 20
+const T_H2 := 24
+const T_H1 := 32
+const T_DISPLAY := 54
 
 static var _theme: Theme
 static var _fonts := {}
+static var _lang := "en"
 
 ## Poppins ships in assets/fonts (game) with a copy in tools/blender/fonts (label baking).
 const FONT_DIRS := ["res://assets/fonts/", "res://tools/blender/fonts/"]
+## Keyword in a Noto file name that should win for a language (Han glyphs differ per language).
+const LANG_FONT_KEY := {"ja": "JP", "zh_CN": "SC", "ko": "KR"}
 
 
-## Loads a Poppins weight ("Regular", "SemiBold", "Bold"...) or returns null (engine default).
+## Poppins weight ("Regular", "SemiBold"...) as one persistent FontVariation whose fallbacks
+## (Noto, for Cyrillic / Greek / CJK) follow the current language. Null when Poppins is missing.
 static func _font(weight: String) -> Font:
 	if _fonts.has(weight):
 		return _fonts[weight]
-	var f: Font = null
+	var base: Font = null
 	for d: String in FONT_DIRS:
 		var p := d + "Poppins-%s.ttf" % weight
 		if ResourceLoader.exists(p):
-			f = load(p) as Font
-			if f:
+			base = load(p) as Font
+			if base:
 				break
+	var f: FontVariation = null
+	if base:
+		f = FontVariation.new()
+		f.base_font = base
+		f.fallbacks = _fallback_fonts(weight)
 	_fonts[weight] = f
 	return f
+
+
+## Noto files found in assets/fonts (any name starting with "Noto"), the language's own first.
+static func _fallback_fonts(weight: String) -> Array[Font]:
+	var out: Array[Font] = []
+	var files: Array[String] = []
+	var da := DirAccess.open("res://assets/fonts")
+	if da:
+		for fn in da.get_files():
+			var n := fn.trim_suffix(".import")
+			if n.begins_with("Noto") and (n.ends_with(".ttf") or n.ends_with(".otf") or n.ends_with(".ttc")) and not files.has(n):
+				files.append(n)
+	files.sort()
+	var key: String = LANG_FONT_KEY.get(_lang, "")
+	var want_bold := weight != "Regular"
+	var rank := func(n: String) -> int:
+		var r := 0
+		if key != "" and key in n:
+			r -= 20
+		if want_bold == ("Bold" in n or "SemiBold" in n):
+			r -= 5
+		if "Sans" in n and not ("JP" in n or "SC" in n or "KR" in n):
+			r -= 1
+		return r
+	files.sort_custom(func(a: String, b: String) -> bool: return rank.call(a) < rank.call(b))
+	for n in files:
+		var path := "res://assets/fonts/" + n
+		if ResourceLoader.exists(path):
+			var f := load(path) as Font
+			if f:
+				out.append(f)
+	return out
+
+
+## Switches font fallbacks for a language ("ja" gets Japanese Han first...). Live: the same
+## font objects are reused, so every label updates.
+static func set_language(lang: String) -> void:
+	_lang = lang
+	for w: String in _fonts:
+		var f := _fonts[w] as FontVariation
+		if f:
+			f.fallbacks = _fallback_fonts(w)
 
 
 static func font_regular() -> Font:
@@ -39,6 +106,63 @@ static func font_regular() -> Font:
 static func font_bold() -> Font:
 	var f := _font("SemiBold")
 	return f if f else _font("Bold")
+
+
+## Viewport size in UI units (shrinks when the UI scale grows).
+static func view_size() -> Vector2:
+	var tree := Engine.get_main_loop() as SceneTree
+	return tree.root.get_visible_rect().size if tree else Vector2(1920, 1080)
+
+
+static func _flat(bg: Color, radius := 9, border := Color(0, 0, 0, 0), bw := 0) -> StyleBoxFlat:
+	var b := StyleBoxFlat.new()
+	b.bg_color = bg
+	b.set_corner_radius_all(radius)
+	if bw > 0:
+		b.border_color = border
+		b.set_border_width_all(bw)
+	return b
+
+
+static func _btn_styles(t: Theme, type: String, base: String, bg: Color, hover: Color, press: Color, fg: Color, radius := 9, border := Color(0, 0, 0, 0), bw := 0) -> void:
+	t.set_type_variation(type, base)
+	for st in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
+		var b := _flat(bg, radius, border, bw)
+		b.content_margin_left = S3 + 2
+		b.content_margin_right = S3 + 2
+		b.content_margin_top = 7
+		b.content_margin_bottom = 7
+		match st:
+			"hover", "hover_pressed": b.bg_color = hover
+			"pressed": b.bg_color = press
+			"disabled":
+				b.bg_color = bg.lerp(Color(0.8, 0.8, 0.78), 0.55)
+				b.border_color = border.lerp(Color(0.8, 0.8, 0.78), 0.5)
+		t.set_stylebox(st, type, b)
+	var fb := _flat(Color(0, 0, 0, 0), radius, GOLD, 3)
+	fb.draw_center = false
+	fb.content_margin_left = S3 + 2
+	fb.content_margin_right = S3 + 2
+	fb.content_margin_top = 7
+	fb.content_margin_bottom = 7
+	t.set_stylebox("focus", type, fb)
+	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
+		t.set_color(c, type, fg)
+	t.set_color("font_disabled_color", type, fg.lerp(Color(0.55, 0.57, 0.55), 0.55))
+
+
+static func _dot_icon(d: int, col: Color, ring: Color) -> ImageTexture:
+	var img := Image.create(d, d, false, Image.FORMAT_RGBA8)
+	var c := Vector2(d, d) * 0.5
+	for y in d:
+		for x in d:
+			var r := Vector2(x + 0.5, y + 0.5).distance_to(c)
+			var cover := clampf(d * 0.5 - r, 0.0, 1.0)
+			if cover > 0.0:
+				var col2 := col if r < d * 0.5 - 2.5 else ring
+				col2.a *= cover
+				img.set_pixel(x, y, col2)
+	return ImageTexture.create_from_image(img)
 
 
 static func theme() -> Theme:
@@ -53,50 +177,40 @@ static func theme() -> Theme:
 		_theme.set_font("font", "Button", bold)
 		_theme.set_font("font", "TabBar", bold)
 		_theme.set_font("font", "CheckBox", font)
-	_theme.default_font_size = 18
-	var panel := StyleBoxFlat.new()
-	panel.bg_color = CREAM
-	panel.set_corner_radius_all(14)
-	panel.set_content_margin_all(18)
+	_theme.default_font_size = T_BODY + 1
+	var panel := _flat(CREAM, 18)
+	panel.set_content_margin_all(S5 - 4)
 	panel.shadow_color = Color(0, 0, 0, 0.35)
 	panel.shadow_size = 18
 	_theme.set_stylebox("panel", "PanelContainer", panel)
 	_theme.set_color("font_color", "Label", INK)
-	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
-		var b := StyleBoxFlat.new()
-		b.set_corner_radius_all(9)
-		b.content_margin_left = 14
-		b.content_margin_right = 14
-		b.content_margin_top = 7
-		b.content_margin_bottom = 7
-		match st:
-			"normal": b.bg_color = GREEN
-			"hover": b.bg_color = GREEN.lightened(0.12)
-			"pressed": b.bg_color = GREEN_D
-			"disabled": b.bg_color = Color(0.6, 0.63, 0.61)
-			"focus":
-				b.bg_color = Color(0, 0, 0, 0)
-				b.draw_center = false
-				b.border_color = GOLD
-				b.set_border_width_all(2)
-		_theme.set_stylebox(st, "Button", b)
-	_theme.set_color("font_color", "Button", Color.WHITE)
-	_theme.set_color("font_hover_color", "Button", Color.WHITE)
-	_theme.set_color("font_pressed_color", "Button", Color.WHITE)
+	# Primary button (green) plus variations: secondary (outlined), danger, nav (list), nav-on.
+	_btn_styles(_theme, "Button", "", GREEN, GREEN.lightened(0.12), GREEN_D, Color.WHITE)
 	_theme.set_color("font_disabled_color", "Button", Color(1, 1, 1, 0.88))
-	var le := StyleBoxFlat.new()
-	le.bg_color = Color.WHITE
-	le.border_color = Color(0.8, 0.8, 0.78)
-	le.set_border_width_all(1)
-	le.set_corner_radius_all(7)
-	le.set_content_margin_all(8)
-	_theme.set_stylebox("normal", "LineEdit", le)
+	_btn_styles(_theme, "SecondaryButton", "Button", CARD, GREEN_L, GREEN_L.darkened(0.08), GREEN_D, 9, LINE.darkened(0.1), 1)
+	_btn_styles(_theme, "DangerButton", "Button", RED, RED.lightened(0.12), RED.darkened(0.2), Color.WHITE)
+	_btn_styles(_theme, "NavButton", "Button", Color(0, 0, 0, 0), GREEN_L, GREEN_L.darkened(0.06), INK, 9)
+	_btn_styles(_theme, "NavButtonOn", "Button", GREEN, GREEN.lightened(0.08), GREEN_D, Color.WHITE, 9)
+	_btn_styles(_theme, "IconButton", "Button", CARD, GREEN_L, GREEN_L.darkened(0.08), GREEN_D, 17, LINE.darkened(0.1), 1)
+	for nv in ["NavButton", "NavButtonOn"]:
+		for stn in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
+			(_theme.get_stylebox(stn, nv) as StyleBoxFlat).content_margin_top = 6
+			(_theme.get_stylebox(stn, nv) as StyleBoxFlat).content_margin_bottom = 6
+		_theme.set_constant("h_separation", nv, 8)
 	_theme.set_color("font_color", "LineEdit", INK)
+	var le := _flat(Color.WHITE, 8, LINE.darkened(0.12), 1)
+	le.set_content_margin_all(S2)
+	_theme.set_stylebox("normal", "LineEdit", le)
+	var lef := _flat(Color.WHITE, 8, GREEN, 2)
+	lef.set_content_margin_all(S2)
+	_theme.set_stylebox("focus", "LineEdit", lef)
+	_theme.set_color("font_placeholder_color", "LineEdit", MUTED)
+	_theme.set_color("caret_color", "LineEdit", GREEN_D)
+	_theme.set_color("selection_color", "LineEdit", Color(GREEN, 0.3))
+	# Check boxes
 	_theme.set_color("font_color", "CheckBox", INK)
-	_theme.set_color("font_hover_color", "CheckBox", INK)
-	_theme.set_color("font_pressed_color", "CheckBox", INK)
-	_theme.set_color("font_hover_pressed_color", "CheckBox", INK)
-	_theme.set_color("font_focus_color", "CheckBox", INK)
+	for c in ["font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
+		_theme.set_color(c, "CheckBox", INK)
 	_theme.set_color("font_disabled_color", "CheckBox", MUTED)
 	_theme.set_icon("checked", "CheckBox", _check_icon(true, false))
 	_theme.set_icon("unchecked", "CheckBox", _check_icon(false, false))
@@ -107,21 +221,43 @@ static func theme() -> Theme:
 		var cb := StyleBoxEmpty.new()
 		cb.set_content_margin_all(4)
 		_theme.set_stylebox(st, "CheckBox", cb)
-	var cbh := StyleBoxFlat.new()
-	cbh.bg_color = Color(GREEN, 0.10)
-	cbh.set_corner_radius_all(6)
+	var cbh := _flat(Color(GREEN, 0.10), 6)
 	cbh.set_content_margin_all(4)
 	_theme.set_stylebox("hover", "CheckBox", cbh)
-	var cbf := StyleBoxFlat.new()
+	var cbf := _flat(Color(0, 0, 0, 0), 6, GOLD, 2)
 	cbf.draw_center = false
-	cbf.border_color = GOLD
-	cbf.set_border_width_all(2)
-	cbf.set_corner_radius_all(6)
 	_theme.set_stylebox("focus", "CheckBox", cbf)
-	_theme.set_color("font_placeholder_color", "LineEdit", MUTED)
-	var tab_sel := StyleBoxFlat.new()
-	tab_sel.bg_color = GREEN
-	tab_sel.set_corner_radius_all(8)
+	# Sliders and progress bars
+	var track := _flat(Color(0.86, 0.85, 0.8), 4)
+	track.content_margin_top = 4
+	track.content_margin_bottom = 4
+	_theme.set_stylebox("slider", "HSlider", track)
+	_theme.set_stylebox("grabber_area", "HSlider", _flat(GREEN, 4))
+	_theme.set_stylebox("grabber_area_highlight", "HSlider", _flat(GREEN.lightened(0.1), 4))
+	_theme.set_icon("grabber", "HSlider", _dot_icon(24, GREEN_D, Color.WHITE))
+	_theme.set_icon("grabber_highlight", "HSlider", _dot_icon(24, GOLD, Color.WHITE))
+	_theme.set_icon("grabber_disabled", "HSlider", _dot_icon(24, MUTED, Color.WHITE))
+	_theme.set_stylebox("background", "ProgressBar", _flat(Color(0.86, 0.85, 0.8), 7))
+	_theme.set_stylebox("fill", "ProgressBar", _flat(GOLD, 7))
+	# Dropdown popup (language, graphics)
+	var pop := _flat(CARD, 10, LINE.darkened(0.15), 1)
+	pop.set_content_margin_all(S2)
+	_theme.set_stylebox("panel", "PopupMenu", pop)
+	_theme.set_stylebox("hover", "PopupMenu", _flat(GREEN_L, 6))
+	_theme.set_color("font_color", "PopupMenu", INK)
+	_theme.set_color("font_hover_color", "PopupMenu", GREEN_D)
+	_theme.set_color("font_disabled_color", "PopupMenu", MUTED)
+	_theme.set_constant("v_separation", "PopupMenu", 8)
+	_theme.set_constant("item_start_padding", "PopupMenu", 8)
+	_theme.set_constant("item_end_padding", "PopupMenu", 8)
+	# Scroll bars: slim
+	for sb in ["VScrollBar", "HScrollBar"]:
+		_theme.set_stylebox("scroll", sb, _flat(Color(0, 0, 0, 0.05), 6))
+		_theme.set_stylebox("grabber", sb, _flat(Color(GREEN, 0.45), 6))
+		_theme.set_stylebox("grabber_highlight", sb, _flat(GREEN, 6))
+		_theme.set_stylebox("grabber_pressed", sb, _flat(GREEN_D, 6))
+	# Tabs
+	var tab_sel := _flat(GREEN, 8)
 	tab_sel.set_content_margin_all(8)
 	tab_sel.content_margin_left = 16
 	tab_sel.content_margin_right = 16
@@ -141,10 +277,91 @@ static func theme() -> Theme:
 			_theme.set_font("font", tt, bold)
 	_theme.set_constant("side_margin", "TabContainer", 0)
 	_theme.set_constant("h_separation", "TabContainer", 6)
-	var tc_panel := StyleBoxFlat.new()
-	tc_panel.bg_color = Color(0, 0, 0, 0)
-	_theme.set_stylebox("panel", "TabContainer", tc_panel)
+	_theme.set_stylebox("panel", "TabContainer", StyleBoxEmpty.new())
 	return _theme
+
+
+## A light "card" panel: the one surface used for grouped content inside windows.
+static func card(pad := S3, bg := CARD) -> PanelContainer:
+	var p := PanelContainer.new()
+	var sb := _flat(bg, 12, LINE, 1)
+	sb.set_content_margin_all(pad)
+	p.add_theme_stylebox_override("panel", sb)
+	return p
+
+
+## Rounded tag, e.g. "OPEN", "Level 3", "Hired".
+static func chip(text: String, bg := GREEN_L, fg := GREEN_D, size := T_CAPTION) -> PanelContainer:
+	var p := PanelContainer.new()
+	var sb := _flat(bg, 20)
+	sb.content_margin_left = 10
+	sb.content_margin_right = 10
+	sb.content_margin_top = 2
+	sb.content_margin_bottom = 2
+	p.add_theme_stylebox_override("panel", sb)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_child(label(text, size, fg, true))
+	return p
+
+
+## Wraps long text instead of growing the window (survives +40 % longer languages).
+static func wrapl(l: Label, min_w := 0) -> Label:
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if min_w > 0:
+		l.custom_minimum_size.x = min_w
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return l
+
+
+static func heading(text: String, size := T_LEAD, color := GREEN_D) -> Label:
+	return label(text, size, color, true)
+
+
+static func muted(text: String, size := T_CAPTION + 1) -> Label:
+	return wrapl(label(text, size, MUTED))
+
+
+## Label + value on one row ("Cash      $120.00"); the label wraps, the value stays on the right.
+static func kv(k: String, v: String, vcol := INK, strong := false) -> HBoxContainer:
+	var r := hbox(S3)
+	var kl := wrapl(label(k, T_BODY, INK if strong else MUTED, strong))
+	r.add_child(kl)
+	var vl := label(v, T_BODY, vcol, true)
+	vl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	r.add_child(vl)
+	return r
+
+
+## Big number with a caption above it: used for stat tiles.
+static func stat(title: String, value: String, vcol := INK) -> PanelContainer:
+	var c := card(S3)
+	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var v := vbox(0)
+	c.add_child(v)
+	var t := label(title, T_CAPTION, MUTED)
+	t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	t.clip_text = true
+	v.add_child(t)
+	var val := label(value, T_LEAD, vcol, true)
+	val.clip_text = true
+	val.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	v.add_child(val)
+	return c
+
+
+static func progress(frac: float, h := 10, color := GOLD) -> ProgressBar:
+	var bar := ProgressBar.new()
+	bar.show_percentage = false
+	bar.max_value = 1.0
+	bar.step = 0.001
+	bar.value = frac
+	bar.custom_minimum_size = Vector2(120, h)
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.add_theme_stylebox_override("fill", _flat(color, h / 2))
+	bar.add_theme_stylebox_override("background", _flat(Color(0.86, 0.85, 0.8), h / 2))
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return bar
 
 
 static func label(text: String, size := 18, color := INK, bold := false) -> Label:
@@ -225,15 +442,35 @@ static func _check_icon(on: bool, disabled: bool) -> ImageTexture:
 	return ImageTexture.create_from_image(img)
 
 
-static func button(text: String, cb: Callable, min_w := 0) -> Button:
+## kind: "" primary, "secondary", "danger", "nav", "nav_on", "icon".
+static func button(text: String, cb: Callable, min_w := 0, kind := "") -> Button:
 	var b := Button.new()
 	b.text = text
 	b.focus_mode = Control.FOCUS_ALL
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	match kind:
+		"secondary": b.theme_type_variation = "SecondaryButton"
+		"danger": b.theme_type_variation = "DangerButton"
+		"nav": b.theme_type_variation = "NavButton"
+		"nav_on": b.theme_type_variation = "NavButtonOn"
+		"icon": b.theme_type_variation = "IconButton"
 	if min_w > 0:
 		b.custom_minimum_size.x = min_w
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # width is known, so long words wrap
 	b.pressed.connect(func() -> void:
 		Sfx.play("ui_click", Vector3.INF, -8.0, 0.0)
 		cb.call())
+	return b
+
+
+## Single-line button that trims with an ellipsis instead of growing (lists, sidebars).
+static func slim_button(text: String, cb: Callable, kind := "secondary", min_w := 0) -> Button:
+	var b := button(text, cb, 0, kind)
+	b.clip_text = true
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	b.tooltip_text = text
+	if min_w > 0:
+		b.custom_minimum_size.x = min_w
 	return b
 
 
@@ -255,12 +492,19 @@ static func spacer() -> Control:
 	return c
 
 
+static func spacer_v() -> Control:
+	var c := Control.new()
+	c.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	return c
+
+
 static func clear(n: Node) -> void:
 	for c in n.get_children():
 		c.queue_free()
 
 
-## A centred modal window with a title and a close button. Returns {root, body}.
+## A centred modal window with a title and a close button. Returns {root, body, panel}.
+## The window never grows past the screen: its minimum is clamped to the viewport.
 static func window(title: String, min_size: Vector2, on_close: Callable) -> Dictionary:
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -273,16 +517,19 @@ static func window(title: String, min_size: Vector2, on_close: Callable) -> Dict
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(center)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = min_size
+	var vs := view_size()
+	panel.custom_minimum_size = Vector2(minf(min_size.x, vs.x - 48), minf(min_size.y, vs.y - 48))
 	center.add_child(panel)
-	var v := vbox(14)
+	var v := vbox(S3 + 2)
 	panel.add_child(v)
-	var head := hbox()
-	head.add_child(label(title, 26, GREEN_D, true))
-	head.add_child(spacer())
-	head.add_child(button("Close  [Esc]", on_close))
+	var head := hbox(S3)
+	var tl := label(title, T_H2 + 2, GREEN_D, true)
+	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(tl)
+	head.add_child(button("%s  [Esc]" % TranslationServer.translate("Close"), on_close, 0, "secondary"))
 	v.add_child(head)
-	var body := vbox(10)
+	var body := vbox(S3 - 2)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(body)
 	return {"root": root, "body": body, "panel": panel}

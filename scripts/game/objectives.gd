@@ -14,8 +14,11 @@ const STEPS := [
 	["order", "Order stock on the computer"],
 	["sleep", "Sleep from your phone  [Tab]"],
 ]
-const DEPARTMENTS := {"dry": "Pantry", "snacks": "Snacks", "drinks": "Drinks", "dairy": "Dairy & fridge",
-	"produce": "Fresh produce", "bakery": "Bakery", "frozen": "Frozen food", "household": "Household"}
+## Same texts through tr() so the extractor sees them; STEPS keeps them as keys.
+func _step_texts() -> Array[String]:
+	return [tr("Stock a shelf from a case"), tr("Check a price tag  [E]"), tr("Serve customers at the till"),
+		tr("Order stock on the computer"), tr("Sleep from your phone  [Tab]")]
+
 
 var ui: UIRoot
 var active := false
@@ -85,7 +88,7 @@ func tick(id: String) -> void:
 	if done.size() >= STEPS.size():
 		active = false
 		if ui:
-			ui.hud.toast("First-day checklist complete. The store is yours!", UIKit.GREEN, 5.0)
+			ui.hud.toast(tr("First-day checklist complete. The store is yours!"), UIKit.GREEN, 5.0)
 	_publish()
 
 
@@ -122,7 +125,7 @@ func _publish() -> void:
 func rows() -> Array:
 	var out := []
 	for s: Array in STEPS:
-		var t: String = s[1]
+		var t: String = tr(s[1])
 		if s[0] == "serve":
 			t += "  %d/%d" % [mini(served, SERVE_GOAL), SERVE_GOAL]
 		out.append({"text": t, "done": done.has(s[0])})
@@ -171,22 +174,27 @@ static func departments_at(level: int) -> String:
 		var p := Catalog.get_product(id)
 		var cat: String = p.get("category", "")
 		if int(p.get("licence", 1)) == level and not old.has(cat):
-			var n: String = DEPARTMENTS.get(cat, cat.capitalize())
+			var n: String = UIStrings.category(cat)
 			if not fresh.has(n):
 				fresh.append(n)
 	if fresh.is_empty():
 		for id in Catalog.all_ids():
 			if int(Catalog.get_product(id).get("licence", 1)) == level:
-				return "new products"
-	return " & ".join(fresh)
+				return TranslationServer.translate("new products")
+	return TranslationServer.translate(" & ").join(fresh)
 
 
 ## "Level 1 → 2: $2,500 to go · unlocks Dairy & fridge"
 static func level_text() -> String:
 	var lp := level_progress()
 	if lp["max"]:
-		return "Level %d · top level reached" % int(lp["level"])
-	var t := "Level %d → %d: %s to go" % [int(lp["level"]), int(lp["level"]) + 1, UIKit.dollars(int(lp["to_go"]))]
+		return TranslationServer.translate("Level %d · top level reached") % int(lp["level"])
+	var t := TranslationServer.translate("Level %d → %d: %s to go") % [int(lp["level"]), int(lp["level"]) + 1, UIKit.dollars(int(lp["to_go"]))]
 	if str(lp["unlocks"]) != "":
-		t += " · unlocks " + str(lp["unlocks"])
+		t += TranslationServer.translate(" · unlocks %s") % str(lp["unlocks"])
 	return t
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and ui and ui.hud:
+		_publish()

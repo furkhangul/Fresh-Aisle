@@ -91,7 +91,8 @@ func _process(delta: float) -> void:
 	_apply(_i)
 
 
-const UI_SHOTS := ["17_till", "18_till_payment", "12_phone", "13_supply_order", "14_price_editor", "15_day_report", "16_main_menu"]
+const UI_SHOTS := ["17_till", "18_till_payment", "12_phone", "13_supply_order", "14_price_editor", "15_day_report", "16_main_menu",
+		"19_phone_stock", "20_phone_prices", "21_phone_staff", "22_phone_finance", "23_phone_reviews", "24_phone_news", "25_settings", "26_pause", "27_phone_promos", "28_phone_achievements"]
 
 
 func _shot_name(i: int) -> String:
@@ -105,6 +106,8 @@ func _apply_ui(k: int) -> void:
 	var co: CheckoutCounter = main.store["checkout"]
 	if k >= 2 and co.till_active:
 		co.exit_till()
+	if k >= 7 and ui.in_menu:
+		ui.leave_menu()
 	match k:
 		0:
 			main.player.camera.position = Vector3(0, 1.62, 0)
@@ -125,4 +128,14 @@ func _apply_ui(k: int) -> void:
 		4: ui.open_price_editor("pasta_500")
 		5: ui.open_day_report(Economy.today())
 		6: ui.show_main_menu()
+		7: ui.open_phone(1)
+		8: ui.open_phone(2)
+		9: ui.open_phone(3)
+		10: ui.open_phone(5)
+		11: ui.open_phone(7)
+		12: ui.open_phone(8)
+		13: ui.open_settings()
+		14: ui.open_pause()
+		15: ui.open_phone(4)
+		16: ui.open_phone(6)
 	_wait = 1.0

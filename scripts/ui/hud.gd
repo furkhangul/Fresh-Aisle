@@ -1,10 +1,13 @@
 class_name HUD
 extends Control
-## Always-on overlay: date/time/cash/stars bar, crosshair, interaction prompt, toasts.
+## Always-on overlay: status card (time, weather, cash, stars, level), staff chips, promotion
+## banner, loan reminder, crosshair, interaction prompt, checklist and toasts.
 
 var player: Player
 var _date: Label
 var _time: Label
+var _open_chip: PanelContainer
+var _open_lbl: Label
 var _cash: Label
 var _stars: Label
 var _weather: Label
@@ -20,7 +23,16 @@ var _right: VBoxContainer
 var _goals: PanelContainer
 var _goal_list: VBoxContainer
 var _goal_head: Label
+var _goal_rows: Array = []
+var _staff_row: HBoxContainer
+var _staff_key := ""
+var _promo: PanelContainer
+var _promo_lbl: Label
+var _loan: PanelContainer
+var _loan_lbl: Label
 var _cash_shown := -1
+var _till_on := false
+var _slow := 0.0
 
 
 func _init() -> void:
@@ -30,54 +42,78 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	var left := UIKit.vbox(UIKit.S2)
+	left.position = Vector2(24, 20)
+	left.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(left)
 	var bar := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.07, 0.1, 0.09, 0.72)
-	sb.set_corner_radius_all(12)
+	var sb := UIKit.dark_pill(0.74, 14)
 	sb.content_margin_left = 18
 	sb.content_margin_right = 18
-	sb.content_margin_top = 8
-	sb.content_margin_bottom = 8
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 10
 	bar.add_theme_stylebox_override("panel", sb)
-	bar.position = Vector2(24, 20)
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bar)
-	var h := UIKit.hbox(26)
-	var bar_v := UIKit.vbox(6)
+	left.add_child(bar)
+	var h := UIKit.hbox(UIKit.S5)
+	var bar_v := UIKit.vbox(UIKit.S2)
 	bar.add_child(bar_v)
 	bar_v.add_child(h)
 	_time = UIKit.label("07:00", 30, Color.WHITE, true)
-	_date = UIKit.label("", 17, Color(0.85, 0.9, 0.87))
+	_date = UIKit.label("", UIKit.T_CAPTION + 1, Color(0.85, 0.9, 0.87))
 	var tcol := UIKit.vbox(0)
-	tcol.add_child(_time)
+	var trow := UIKit.hbox(UIKit.S2)
+	trow.add_child(_time)
+	_open_chip = UIKit.chip("", Color("2f8f63"), Color.WHITE, UIKit.T_CAPTION - 2)
+	_open_lbl = _open_chip.get_child(0) as Label
+	_open_chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	trow.add_child(_open_chip)
+	tcol.add_child(trow)
 	tcol.add_child(_date)
 	h.add_child(tcol)
-	_weather = UIKit.label("", 17, Color(0.85, 0.9, 0.87))
+	_weather = UIKit.label("", UIKit.T_BODY, Color(0.85, 0.9, 0.87))
 	h.add_child(_weather)
 	_cash = UIKit.label("$0.00", 28, Color("9be3b8"), true)
 	h.add_child(_cash)
-	_stars = UIKit.label("", 22, UIKit.GOLD)
+	_stars = UIKit.label("", UIKit.T_LEAD, UIKit.GOLD)
 	h.add_child(_stars)
-	var lv := UIKit.hbox(10)
-	_level_bar = ProgressBar.new()
-	_level_bar.show_percentage = false
+	var lv := UIKit.hbox(UIKit.S3)
+	_level_bar = UIKit.progress(0.0, 8)
 	_level_bar.custom_minimum_size = Vector2(120, 8)
-	_level_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_level_bar.max_value = 1.0
-	_level_bar.step = 0.001
-	_level_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color(1, 1, 1, 0.15)
-	bg.set_corner_radius_all(4)
-	var fg := StyleBoxFlat.new()
-	fg.bg_color = UIKit.GOLD
-	fg.set_corner_radius_all(4)
-	_level_bar.add_theme_stylebox_override("background", bg)
-	_level_bar.add_theme_stylebox_override("fill", fg)
+	_level_bar.size_flags_horizontal = Control.SIZE_FILL
+	_level_bar.add_theme_stylebox_override("background", UIKit._flat(Color(1, 1, 1, 0.15), 4))
 	lv.add_child(_level_bar)
-	_level = UIKit.label("", 15, Color(0.92, 0.94, 0.9))
+	_level = UIKit.wrapl(UIKit.label("", UIKit.T_CAPTION + 1, Color(0.92, 0.94, 0.9)), 380)
 	lv.add_child(_level)
 	bar_v.add_child(lv)
+	# staff chips + loan reminder under the status card
+	_staff_row = UIKit.hbox(UIKit.S2)
+	_staff_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	left.add_child(_staff_row)
+	_loan = PanelContainer.new()
+	_loan.add_theme_stylebox_override("panel", UIKit.dark_pill(0.74, 12))
+	_loan.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_loan.visible = false
+	_loan_lbl = UIKit.wrapl(UIKit.label("", UIKit.T_CAPTION + 1, Color("ffd9a0")), 300)
+	_loan.add_child(_loan_lbl)
+	left.add_child(_loan)
+	# promotion banner, top centre
+	_promo = PanelContainer.new()
+	var psb := UIKit._flat(Color(UIKit.GOLD, 0.95), 14)
+	psb.content_margin_left = 20
+	psb.content_margin_right = 20
+	psb.content_margin_top = 8
+	psb.content_margin_bottom = 8
+	_promo.add_theme_stylebox_override("panel", psb)
+	_promo.anchor_left = 0.5
+	_promo.anchor_right = 0.5
+	_promo.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_promo.offset_top = 16
+	_promo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_promo.visible = false
+	_promo_lbl = UIKit.label("", UIKit.T_BODY, UIKit.INK, true)
+	_promo.add_child(_promo_lbl)
+	add_child(_promo)
 	_cross = Control.new()
 	_cross.set_anchors_preset(Control.PRESET_CENTER)
 	_cross.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -105,7 +141,7 @@ func _ready() -> void:
 	_right.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_right)
 	_goals = PanelContainer.new()
-	var gsb := UIKit.dark_pill(0.72, 12)
+	var gsb := UIKit.dark_pill(0.74, 14)
 	gsb.content_margin_left = 16
 	gsb.content_margin_right = 16
 	gsb.content_margin_top = 10
@@ -116,7 +152,7 @@ func _ready() -> void:
 	_right.add_child(_goals)
 	var gv := UIKit.vbox(4)
 	_goals.add_child(gv)
-	_goal_head = UIKit.label("First day", 17, UIKit.GOLD, true)
+	_goal_head = UIKit.label("", UIKit.T_BODY, UIKit.GOLD, true)
 	gv.add_child(_goal_head)
 	_goal_list = UIKit.vbox(3)
 	gv.add_child(_goal_list)
@@ -133,31 +169,48 @@ func _ready() -> void:
 	_hint_pill.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_hint_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_hint_pill)
-	_hint = UIKit.label("", 18, Color(1, 1, 1, 0.95))
+	_hint = UIKit.wrapl(UIKit.label("", UIKit.T_BODY, Color(1, 1, 1, 0.95)), 820)
+	_hint.size_flags_horizontal = Control.SIZE_FILL
 	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hint_pill.add_child(_hint)
 	set_till_mode(false)
 	Economy.cash_changed.connect(_on_cash)
 	Orders.delivery_arrived.connect(func(_o: String, ids: PackedStringArray) -> void:
-		toast("Delivery arrived: %d cases on the back-room pallet." % ids.size(), UIKit.GREEN))
-	Clock.store_opened.connect(func() -> void: toast("The store is open! Customers are on their way.", UIKit.GREEN))
-	Clock.store_closed.connect(func() -> void: toast("Closing time. Serve the last customers, then sleep from your phone [Tab].", UIKit.GOLD))
+		toast(tr("Delivery arrived: %d cases on the back-room pallet.") % ids.size(), UIKit.GREEN))
+	Clock.store_opened.connect(func() -> void: toast(tr("The store is open! Customers are on their way."), UIKit.GREEN))
+	Clock.store_closed.connect(func() -> void: toast(tr("Closing time. Serve the last customers, then sleep from your phone [Tab]."), UIKit.GOLD))
 	Economy.level_up.connect(func(l: int) -> void:
 		Sfx.play("level_up", Vector3.INF, -4.0, 0.0)
-		toast("Store level %d! New products unlocked in SupplyNet." % l, UIKit.GOLD))
+		toast(tr("Store level %d! New products unlocked in SupplyNet.") % l, UIKit.GOLD))
+	var ach := UIData.sys("Achievements")
+	if ach and ach.has_signal("achievement_unlocked"):
+		ach.connect("achievement_unlocked", _on_achievement)
+	_slow = 0.0
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		set_till_mode(_till_on)
+		set_objectives(_goal_rows)
+		_level_key = ""
+		_staff_key = ""
 
 
 func set_till_mode(on: bool) -> void:
+	_till_on = on
 	_cross.visible = not on
-	_hint.text = "[Click] Scan items on the belt    [Esc] Leave the till" if on else \
-		"[Tab] Phone    [E] Use / stock    [RMB] Take back    [G] Drop case    [Esc] Menu"
+	_hint.text = tr("[Click] Scan items on the belt    [Esc] Leave the till") if on else \
+		tr("[Tab] Phone    [E] Use / stock    [RMB] Take back    [G] Drop case    [Esc] Menu")
 
 
-func _process(_d: float) -> void:
-	_time.text = Clock.format_time() + ("   OPEN" if Clock.is_open() else "   CLOSED")
+func _process(d: float) -> void:
+	_time.text = Clock.format_time()
+	var open := Clock.is_open()
+	_open_lbl.text = tr("OPEN") if open else tr("CLOSED")
+	(_open_chip.get_theme_stylebox("panel") as StyleBoxFlat).bg_color = Color("2f8f63") if open else Color("a2473a")
 	_date.text = Clock.format_date()
 	var w := Weather.today()
-	_weather.text = "%s  %d°C" % [String(w.get("kind", "")).capitalize(), int(w.get("temp_c", 0))]
+	_weather.text = "%s  %d°C" % [UIStrings.weather(String(w.get("kind", ""))), int(w.get("temp_c", 0))]
 	var s := Reputation.stars
 	var full := clampi(int(round(s)), 0, 5)
 	_stars.text = "★".repeat(full) + "☆".repeat(5 - full) + "  %.1f" % s
@@ -174,6 +227,30 @@ func _process(_d: float) -> void:
 		_prompt.text = player.current_prompt()
 	else:
 		_prompt.text = ""
+	_slow -= d
+	if _slow <= 0.0:
+		_slow = 0.5
+		_refresh_status()
+
+
+## Staff chips, promotion banner and loan reminder (changes slowly, so twice a second).
+func _refresh_status() -> void:
+	var rows := UIData.staff_status(get_tree())
+	var key := str(rows)
+	if key != _staff_key:
+		_staff_key = key
+		UIKit.clear(_staff_row)
+		for r: Dictionary in rows:
+			var on: bool = r.get("on", false)
+			var c := UIKit.chip(tr(str(r.get("name", ""))) + ("" if on else "  ·  " + tr("off")),
+				Color(0.07, 0.1, 0.09, 0.74), Color("9be3b8") if on else Color(1, 1, 1, 0.5))
+			_staff_row.add_child(c)
+	var pt := UIData.promo_banner()
+	_promo.visible = pt != ""
+	_promo_lbl.text = pt
+	var lt := UIData.loan_reminder()
+	_loan.visible = lt != ""
+	_loan_lbl.text = lt
 
 
 func _on_cash(_c: int, delta: int, reason: String) -> void:
@@ -187,6 +264,7 @@ func _on_cash(_c: int, delta: int, reason: String) -> void:
 func set_objectives(rows: Array) -> void:
 	if _goals == null:
 		return
+	_goal_rows = rows
 	_goals.visible = not rows.is_empty()
 	UIKit.clear(_goal_list)
 	var n := 0
@@ -195,28 +273,37 @@ func set_objectives(rows: Array) -> void:
 		if ok:
 			n += 1
 		var row := UIKit.hbox(8)
-		var box := UIKit.label("✓" if ok else "○", 17, Color("9be3b8") if ok else Color(1, 1, 1, 0.7), true)
+		var box := UIKit.label("✓" if ok else "○", UIKit.T_BODY, Color("9be3b8") if ok else Color(1, 1, 1, 0.7), true)
 		box.custom_minimum_size.x = 18
+		box.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		row.add_child(box)
-		row.add_child(UIKit.label(str(r.get("text", "")), 16, Color(1, 1, 1, 0.55) if ok else Color.WHITE))
+		row.add_child(UIKit.wrapl(UIKit.label(str(r.get("text", "")), UIKit.T_BODY - 1, Color(1, 1, 1, 0.55) if ok else Color.WHITE), 300))
 		_goal_list.add_child(row)
-	_goal_head.text = "First day  ·  %d/%d" % [n, rows.size()]
+	_goal_head.text = tr("First day  ·  %d/%d") % [n, rows.size()]
 
 
-func toast(text: String, color: Color = UIKit.GREEN, secs := 4.5) -> void:
+func _on_achievement(id: Variant) -> void:
+	var info := {}
+	for r: Dictionary in UIData.achievements():
+		if r.get("id", "") == str(id):
+			info = r
+	toast("%s\n%s" % [tr(str(info.get("name", str(id)))), tr(str(info.get("description", "")))], UIKit.GOLD, 6.0, tr("Achievement unlocked"))
+	Sfx.play("level_up", Vector3.INF, -4.0, 0.0)
+
+
+func toast(text: String, color: Color = UIKit.GREEN, secs := 4.5, title := "") -> void:
 	var p := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.08, 0.1, 0.09, 0.85)
+	var sb := UIKit._flat(Color(0.08, 0.1, 0.09, 0.88), 10)
 	sb.border_color = color
 	sb.border_width_left = 5
-	sb.set_corner_radius_all(8)
 	sb.set_content_margin_all(12)
 	p.add_theme_stylebox_override("panel", sb)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var l := UIKit.label(text, 17, Color.WHITE)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size.x = 380
-	p.add_child(l)
+	var col := UIKit.vbox(2)
+	if title != "":
+		col.add_child(UIKit.wrapl(UIKit.label(title, UIKit.T_CAPTION, color, true), 380))
+	col.add_child(UIKit.wrapl(UIKit.label(text, UIKit.T_BODY, Color.WHITE), 380))
+	p.add_child(col)
 	_toasts.add_child(p)
 	Sfx.play("notification", Vector3.INF, -14.0, 0.0)
 	while _toasts.get_child_count() > 5:
