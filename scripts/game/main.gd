@@ -225,6 +225,15 @@ func _update_lock_labels() -> void:
 
 
 func _drop_carried() -> void:
+	for c: CaseBox in player.cart:
+		if is_instance_valid(c) and c != player.carried:
+			c.queue_free()
+	player.cart.clear()
+	player.has_gun = false
+	player.tool = null
+	for t: CarryTool in store.get("tools", []):
+		t.park()
+		t.model.visible = true
 	if player.carried:
 		player.carried.queue_free()
 		player.carried = null

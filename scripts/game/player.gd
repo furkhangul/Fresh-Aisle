@@ -23,6 +23,13 @@ var _step_dist := 0.0
 var _target: Object = null
 var _target_slot := ""
 var highlight: MeshInstance3D
+var tool: CarryTool = null            # trolley or pallet jack in hand
+var has_gun := false                  # price-label gun equipped
+var cart: Array[CaseBox] = []         # cases on the trolley / jack; `carried` is the selected one
+var _sel := 0
+var _bob_amp := 1.0
+var _pulse := 0.0
+var _pulse_col := Color(0.5, 1.0, 0.6)
 
 
 func _ready() -> void:
@@ -80,6 +87,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_place_timer = 0.35
 	elif event.is_action_pressed("drop"):
 		drop_case()
+	elif event is InputEventMouseButton and event.pressed and (event.button_index == MOUSE_BUTTON_WHEEL_UP or event.button_index == MOUSE_BUTTON_WHEEL_DOWN):
+		cycle_case(1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -1)
+	elif event.is_action_pressed("cycle_case"):
+		cycle_case(1)
 
 
 func _physics_process(delta: float) -> void:
@@ -95,7 +106,8 @@ func _physics_process(delta: float) -> void:
 			rotate_y(-look.x * delta * 2.6)
 			camera.rotate_x(-look.y * delta * 2.0)
 			camera.rotation.x = clampf(camera.rotation.x, -1.45, 1.45)
-	var speed := SPRINT if Input.is_action_pressed("sprint") and carried == null else WALK
+	var speed := SPRINT if Input.is_action_pressed("sprint") and carried == null and tool == null else WALK
+	speed *= carry_speed_factor()
 	velocity.x = lerpf(velocity.x, dir.x * speed, minf(1.0, delta * 12.0))
 	velocity.z = lerpf(velocity.z, dir.z * speed, minf(1.0, delta * 12.0))
 	if is_on_floor():
@@ -111,7 +123,9 @@ func _physics_process(delta: float) -> void:
 	var hspeed := Vector2(velocity.x, velocity.z).length()
 	if is_on_floor() and hspeed > 0.5:
 		_step_dist += hspeed * delta
-		camera.position.y = 1.62 + sin(_step_dist * 4.2) * 0.018
+		var load_k := 1.0 + 0.35 * float(carry_load())
+		camera.position.y = 1.62 + sin(_step_dist * 4.2) * 0.018 * load_k
+		camera.rotation.z = lerpf(camera.rotation.z, sin(_step_dist * 2.1) * 0.004 * load_k, minf(1.0, delta * 8.0))
 		if _step_dist > 0.75:
 			_step_dist = 0.0
 			Sfx.play_random("footstep_tile", 5, global_position, -10.0)
@@ -127,8 +141,15 @@ func _physics_process(delta: float) -> void:
 				_place_timer = PLACE_REPEAT
 			else:
 				_place_timer = 0.0
-	if carried:
-		carried.global_transform = carried.global_transform.interpolate_with(hold.global_transform, minf(1.0, delta * 20.0))
+	if tool != null:
+		_update_tool(delta)
+	elif carried:
+		var tgt := hold.global_transform
+		tgt.origin += Vector3(0, -0.05 * minf(_pulse, 1.0) * 0.0 - _pulse * 0.04, 0)
+		carried.global_transform = carried.global_transform.interpolate_with(tgt, minf(1.0, delta * 20.0))
+	if _pulse > 0.0:
+		_pulse = maxf(0.0, _pulse - delta * 5.0)
+		(highlight.material_override as StandardMaterial3D).albedo_color = Color(1, 0.95, 0.5, 0.16).lerp(Color(_pulse_col.r, _pulse_col.g, _pulse_col.b, 0.5), _pulse)
 
 
 func _update_target() -> void:
@@ -163,11 +184,13 @@ func current_prompt() -> String:
 			return tr("%s  (%d)\n[E / hold LMB] Stock   [RMB] Take back   [G] Drop case") % [pname, n]
 		if pid == "":
 			return tr("Empty slot (%s)") % tr((_target as Fixture).def["shelf_type"])
+		if has_gun:
+			return tr("%s  ·  %s\n[E] Label at market price %s   [RMB] Set price") % [pname, Money.fmt(Inventory.get_price(pid)), Money.fmt(Market.reference_price(pid))]
 		return tr("%s  ·  %d on shelf  ·  %s\n[E] Set price") % [pname, n, Money.fmt(Inventory.get_price(pid))]
 	if _target is CaseBox:
 		var c := _target as CaseBox
-		if carried:
-			return tr("[G] Drop the case you carry first")
+		if carried and not _cart_room():
+			return tr("[G] Drop the case you carry first") if tool == null else tr("The %s is full") % tr(tool._label())
 		return tr("%s  ·  %d units\n[E] Pick up") % [tr(ProductVisuals.product(c.product_id()).get("name", "Empty case")), c.units_left()]
 	if _target is Interactable:
 		return "[E] %s" % tr((_target as Interactable).prompt(self))
@@ -181,17 +204,25 @@ func _primary(repeat: bool = false) -> void:
 		elif not repeat:
 			var pid: String = Inventory.get_slot(_target_slot).get("product_id", "")
 			if pid != "":
-				request_price_editor.emit(pid)
+				if has_gun:
+					_gun_label(pid)
+				else:
+					request_price_editor.emit(pid)
 		return
 	if repeat:
 		return
-	if _target is CaseBox and carried == null:
+	if _target is CaseBox and (carried == null or _cart_room()):
 		pick_up(_target as CaseBox)
 	elif _target is Interactable:
 		(_target as Interactable).interact(self)
 
 
 func _secondary(_repeat: bool = false) -> void:
+	if has_gun and carried == null and _target is Fixture and _target_slot != "":
+		var gpid: String = Inventory.get_slot(_target_slot).get("product_id", "")
+		if gpid != "":
+			request_price_editor.emit(gpid)
+		return
 	if carried and _target is Fixture and _target_slot != "":
 		var got := Inventory.take_from_slot_to_case(_target_slot, carried.case_id, 1)
 		if got > 0:
@@ -212,6 +243,8 @@ func _stock_one(repeat: bool) -> void:
 		if not repeat:
 			message.emit(tr("%s goes on a %s, not a %s.") % [tr(prod.get("name", pid)), tr(prod.get("shelf_type", "")), tr(f.def["shelf_type"])])
 			Sfx.play("error_buzz", Vector3.INF, -12.0)
+			_pulse = 1.0
+			_pulse_col = Color(1.0, 0.35, 0.3)
 		return
 	var spid: String = slot.get("product_id", "")
 	if spid != "" and spid != pid and not (slot.get("units", []) as Array).is_empty():
@@ -224,22 +257,133 @@ func _stock_one(repeat: bool) -> void:
 		var snd := "item_place_1" if kind.begins_with("can") else ("item_place_2" if kind.begins_with("bottle") else ("item_place_4" if kind == "bag" else "item_place_3"))
 		Sfx.play(snd, f.slot_global_center(_target_slot), -4.0)
 		carried.refresh()
+		_pulse = 1.0
+		_pulse_col = Color(0.5, 1.0, 0.6)
+		if repeat == false:
+			camera.position.y -= 0.012
 	elif not repeat:
 		message.emit(tr("No more room in this slot."))
 
 
 func pick_up(c: CaseBox) -> void:
+	if carried and tool != null:
+		if not _cart_room():
+			message.emit(tr("The %s is full.") % tr(tool._label()))
+			return
 	carried = c
 	c.set_carried(true)
 	c.reparent(get_tree().current_scene)
+	if tool != null:
+		cart.append(c)
+		_sel = cart.size() - 1
 	Sfx.play_random("box_pickup", 2, c.global_position, -4.0)
+	_pulse = 1.0
+	_pulse_col = Color(0.6, 0.9, 1.0)
+
+
+# ---------------- handling gear ----------------
+func carry_load() -> int:
+	if tool != null:
+		return cart.size()
+	return 1 if carried else 0
+
+
+## Heavier loads slow you down: one case in hand -12%, a full trolley about -20% on top of its wheels.
+func carry_speed_factor() -> float:
+	var k := 1.0
+	if tool != null:
+		k = tool.speed_factor() - 0.03 * float(cart.size())
+	elif carried:
+		k = 0.88
+	if carried and carried.units_left() > 0:
+		k -= 0.02 * float(carry_load())
+	return maxf(k, 0.45)
+
+
+func _cart_room() -> bool:
+	return tool != null and cart.size() < tool.capacity()
+
+
+func cycle_case(dir: int) -> void:
+	if tool == null or cart.size() < 2:
+		return
+	_sel = posmod(_sel + dir, cart.size())
+	carried = cart[_sel]
+	Sfx.play("item_pick_1", global_position, -10.0)
+	_pulse = 1.0
+	_pulse_col = Color(1.0, 0.95, 0.5)
+
+
+func take_tool(t: CarryTool) -> void:
+	if t.tool_kind == "gun":
+		has_gun = true
+		t.held = true
+		t.model.visible = false
+		Sfx.play("price_gun", global_position, -4.0)
+		message.emit(tr("Price-label gun ready: [E] on a shelf labels it at the market price, [RMB] opens the editor."))
+		return
+	if tool != null:
+		message.emit(tr("Park your %s first.") % tr(tool._label()))
+		return
+	tool = t
+	t.held = true
+	t.collision_layer = 0
+	cart.clear()
+	if carried:
+		cart.append(carried)
+		_sel = 0
+	Sfx.play("basket_pickup", global_position, -4.0)
+	message.emit(tr("You took the %s. [Wheel / C] switches the case in use, [G] drops it.") % tr(t._label()))
+
+
+func release_tool(t: CarryTool) -> void:
+	if t.tool_kind == "gun":
+		has_gun = false
+		t.held = false
+		t.model.visible = true
+		return
+	if t != tool:
+		return
+	if not cart.is_empty():
+		message.emit(tr("Unload the %s first ([G] drops the selected case).") % tr(t._label()))
+		return
+	tool = null
+	t.park()
+	Sfx.play("basket_pickup", global_position, -8.0)
+
+
+func _update_tool(delta: float) -> void:
+	var yaw := Basis(Vector3.UP, rotation.y)
+	var want := Transform3D(yaw, global_position + yaw * Vector3(0, 0, -0.95))
+	tool.global_transform = tool.global_transform.interpolate_with(want, minf(1.0, delta * 14.0))
+	for i in cart.size():
+		var c := cart[i]
+		var local := tool.slot_xf(i)
+		if i == _sel:
+			local.origin.y += 0.04 + _pulse * 0.05
+		c.global_transform = c.global_transform.interpolate_with(tool.global_transform * local, minf(1.0, delta * 18.0))
+
+
+func _gun_label(pid: String) -> void:
+	var cents := Market.reference_price(pid)
+	Inventory.set_price(pid, cents)
+	Sfx.play("price_gun", global_position, -2.0)
+	_pulse = 1.0
+	_pulse_col = Color(0.5, 1.0, 0.6)
+	message.emit(tr("Labelled %s at %s") % [tr(ProductVisuals.product(pid).get("name", pid)), Money.fmt(cents)])
+
+
+func _forget_case(c: CaseBox) -> void:
+	cart.erase(c)
+	_sel = clampi(_sel, 0, maxi(cart.size() - 1, 0))
+	carried = cart[_sel] if (tool != null and not cart.is_empty()) else null
 
 
 func drop_case() -> void:
 	if carried == null:
 		return
 	var c := carried
-	carried = null
+	_forget_case(c)
 	var space := get_world_3d().direct_space_state
 	var from := global_position + (-global_transform.basis.z) * 0.9 + Vector3(0, 1.2, 0)
 	var q := PhysicsRayQueryParameters3D.create(from, from + Vector3(0, -3, 0), 1)
@@ -255,7 +399,8 @@ func discard_carried() -> void:
 	if carried == null:
 		return
 	var id := carried.case_id
-	carried.queue_free()
-	carried = null
+	var old := carried
+	_forget_case(old)
+	old.queue_free()
 	Inventory.remove_case(id)
 	Sfx.play("box_flatten", global_position, -4.0)

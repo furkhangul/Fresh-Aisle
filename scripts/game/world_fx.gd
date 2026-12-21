@@ -110,7 +110,7 @@ func _update_shafts(day_k: float) -> void:
 		clear = 0.15
 	var inward := clampf((-dir.z - 0.1) * 3.0, 0.0, 1.0)  # light must travel into the store (-Z)
 	var amount := day_k * clear * inward * (1.0 if Quality.fancy() else 0.0)
-	_shaft_mat.albedo_color.a = 0.11 * amount
+	_shaft_mat.albedo_color.a = 0.08 * amount
 	for mi in _shafts:
 		mi.visible = amount > 0.02
 		if not mi.visible:

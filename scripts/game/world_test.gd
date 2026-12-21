@@ -141,5 +141,58 @@ func _run() -> void:
 	await _wait(6.0)
 	_ok(g.global_position.distance_to(p0) > 1.0, "guard patrols")
 	Engine.time_scale = 1.0
+	await _handling_checks()
 	print("[wtest] %d checks, %d failed" % [checks, fails])
 	get_tree().quit(fails)
+
+
+## Trolley, pallet jack and price gun (V4 handling).
+func _handling_checks() -> void:
+	var pl: Player = main.player
+	var tools: Array = main.store["tools"]
+	_ok(tools.size() == 3, "three handling tools exist")
+	var by := {}
+	for t: CarryTool in tools:
+		by[t.tool_kind] = t
+	pl.global_position = Vector3(3.0, 0, -6.0)
+	var ids: Array[String] = []
+	for i in 4:
+		ids.append(Inventory.create_case("pasta_500", 6, "floor"))
+	var bodies: Array[CaseBox] = []
+	for id in ids:
+		var cb := CaseBox.new().setup(id)
+		main.add_child(cb)
+		bodies.append(cb)
+	var base := pl.carry_speed_factor()
+	pl.take_tool(by["trolley"])
+	_ok(pl.tool == by["trolley"], "player takes the trolley")
+	for i in 3:
+		pl.pick_up(bodies[i])
+	_ok(pl.cart.size() == 3, "trolley holds 3 cases")
+	pl.pick_up(bodies[3])
+	_ok(pl.cart.size() == 3 and pl.carried == bodies[2], "a 4th case does not fit")
+	pl.cycle_case(1)
+	_ok(pl.carried == bodies[0], "cycling selects the next case")
+	_ok(pl.carry_speed_factor() < 1.0 and pl.carry_speed_factor() < base, "a loaded trolley slows the player")
+	pl.drop_case()
+	_ok(pl.cart.size() == 2 and pl.carried != null, "dropping leaves the others on the trolley")
+	for c: CaseBox in pl.cart.duplicate():
+		pl.carried = c
+		pl.drop_case()
+	_ok(pl.cart.is_empty() and pl.carried == null, "trolley emptied")
+	pl.release_tool(by["trolley"])
+	_ok(pl.tool == null, "trolley parked")
+	pl.take_tool(by["jack"])
+	_ok((by["jack"] as CarryTool).capacity() == 6, "pallet jack carries 6")
+	pl.release_tool(by["jack"])
+	pl.take_tool(by["gun"])
+	var pid := "pasta_500"
+	Inventory.set_price(pid, 12345)
+	pl._gun_label(pid)
+	_ok(Inventory.regular_price(pid) == Market.reference_price(pid), "price gun labels at market price")
+	pl.release_tool(by["gun"])
+	for c in bodies:
+		if is_instance_valid(c):
+			c.queue_free()
+	for id in ids:
+		Inventory.remove_case(id)

@@ -15,6 +15,8 @@ const KEYS := {
 	"pause": [KEY_ESCAPE],
 	"rotate_left": [KEY_Q],
 	"rotate_right": [KEY_R],
+	"cycle_case": [KEY_C],
+	"photo_mode": [KEY_F2],
 	"quick_save": [KEY_F5],
 	"quick_load": [KEY_F9],
 }

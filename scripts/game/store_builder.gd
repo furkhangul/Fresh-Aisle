@@ -317,6 +317,12 @@ func _office() -> void:
 		tb.material_override = Mats.get_mat("counter")
 		bin.add_child(tb)
 	refs["trash"] = bin
+	# handling gear: trolley, pallet jack, price-label gun
+	refs["tools"] = []
+	for spec: Array in [["trolley", Vector3(4.4, 0, -5.8), PI], ["jack", Vector3(2.5, 0, -5.8), PI], ["gun", Vector3(3.5, 0, -5.4), 0.0]]:
+		var ct := CarryTool.new().build(spec[0], spec[1], spec[2])
+		off.add_child(ct)
+		refs["tools"].append(ct)
 	# storage racks and pallet for deliveries; StoreState fills rack levels when the pallet is full
 	refs["dock_racks"] = []
 	for i in 2:
