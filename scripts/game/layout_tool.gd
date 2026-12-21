@@ -17,10 +17,12 @@ var _settle := 0.0
 var _issues: Array[String] = []
 var _seen := {}
 var _views_checked := 0
+var _orig := {}   # settings this tool touches, restored at the end so a QA run never changes the player's file
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_orig = {"ui_scale": Settings.get_v("ui_scale", null)}
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--uiscale="):
 			Settings.set_v("ui_scale", float(a.substr(10)))
@@ -55,6 +57,11 @@ func _process(delta: float) -> void:
 
 
 func _finish() -> void:
+	if _orig["ui_scale"] == null:
+		Settings._v.erase("ui_scale")
+	else:
+		Settings._v["ui_scale"] = _orig["ui_scale"]
+	Settings.save()
 	var f := FileAccess.open("user://layout_report.txt", FileAccess.WRITE)
 	for line in _issues:
 		print(line)

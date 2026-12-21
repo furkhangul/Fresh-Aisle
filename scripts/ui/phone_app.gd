@@ -615,6 +615,7 @@ func _news() -> Control:
 		c.add_child(col)
 		var dn := UIKit.label(tr("Today") if i == 0 else tr(str(Clock.DAYS[(Clock.weekday() + i) % 7])), UIKit.T_CAPTION - 1, UIKit.MUTED)
 		dn.clip_text = true
+		dn.tooltip_text = dn.text
 		col.add_child(dn)
 		col.add_child(UIKit.label(icons.get(d.get("kind", ""), "?"), 28))
 		col.add_child(UIKit.label("%d°" % int(d.get("temp_c", 0)), UIKit.T_BODY - 1, UIKit.INK, true))

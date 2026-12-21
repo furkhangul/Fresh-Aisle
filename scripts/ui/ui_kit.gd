@@ -359,9 +359,7 @@ static func stat(title: String, value: String, vcol := INK) -> PanelContainer:
 	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var v := vbox(0)
 	c.add_child(v)
-	var t := label(title, T_CAPTION, MUTED)
-	t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	t.clip_text = true
+	var t := wrapl(label(title, T_CAPTION, MUTED))   # long captions wrap instead of being cut
 	v.add_child(t)
 	var val := label(value, T_LEAD, vcol, true)
 	val.clip_text = true
