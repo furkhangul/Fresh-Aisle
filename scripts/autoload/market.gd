@@ -110,3 +110,11 @@ func from_save(d: Dictionary) -> void:
 	inflation_index = d.index
 	_previous = d.previous
 	_rate = d.rate
+
+
+func calendar(_day: int = 0) -> Array[Dictionary]:
+	return []
+
+
+func seasonal_available(id: String, _day: int = 0) -> bool:
+	return not Catalog.get_product(id).is_empty()

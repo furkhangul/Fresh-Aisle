@@ -174,6 +174,8 @@ func validate_services(state: Dictionary, minutes: int, level: int) -> bool:
 	if state.is_empty():
 		return true
 	for key: String in Sim.services:
+		if key in ["Trade", "Loyalty", "Pickups", "Stats"] and not state.has(key):
+			continue  # Pre-v4 service bundle.
 		if not state.get(key) is Dictionary or not Sim.services[key].validate_save(state[key]):
 			return false
 	var day := minutes / Clock.DAY + 1
@@ -201,3 +203,12 @@ func from_save(d: Dictionary) -> void:
 			Sim.services[key].from_save(d[key])
 		else:
 			Sim.services[key].reset_new_game()
+
+
+func slot_info(slot: int) -> Dictionary:
+	return {"slot": slot, "exists": has_save(slot), "valid": false, "day": 0, "cash_cents": 0,
+		"level": 0, "playtime_seconds": 0, "difficulty": "normal", "sandbox": false, "store_name": ""}
+
+
+func slots() -> Array[Dictionary]:
+	return [slot_info(0), slot_info(1), slot_info(2)]

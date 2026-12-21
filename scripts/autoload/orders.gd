@@ -101,3 +101,7 @@ func to_save() -> Dictionary:
 func from_save(d: Dictionary) -> void:
 	_pending.assign(d.pending.duplicate(true))
 	_next_id = d.next
+
+
+func can_order(id: String) -> bool:
+	return Catalog.is_unlocked(id)

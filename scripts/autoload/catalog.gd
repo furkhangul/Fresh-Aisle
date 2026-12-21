@@ -54,6 +54,12 @@ func is_unlocked(id: String) -> bool:
 	return _products.has(id) and _products[id].licence <= Economy.store_level
 
 
+## Licences are permanent. The assortment varies without invalidating stock
+## bought in a previous season, prices, saved deliveries or fixture contents.
+func is_available(id: String) -> bool:
+	return is_unlocked(id) and Market.seasonal_available(id)
+
+
 func to_save() -> Dictionary:
 	return {}
 

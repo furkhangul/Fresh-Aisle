@@ -18,9 +18,14 @@ var bank := preload("res://scripts/autoload/bank.gd").new()
 var promotions := preload("res://scripts/autoload/promotions.gd").new()
 var expansion := preload("res://scripts/autoload/expansion.gd").new()
 var achievements := preload("res://scripts/autoload/achievements.gd").new()
+var trade := preload("res://scripts/autoload/trade.gd").new()
+var loyalty := preload("res://scripts/autoload/loyalty.gd").new()
+var pickups := preload("res://scripts/autoload/pickups.gd").new()
+var stats := preload("res://scripts/autoload/stats.gd").new()
 var services: Dictionary = {
 	"Staff": staff, "Incidents": incidents, "Bank": bank,
-	"Promotions": promotions, "Expansion": expansion, "Achievements": achievements
+	"Promotions": promotions, "Expansion": expansion, "Achievements": achievements,
+	"Trade": trade, "Loyalty": loyalty, "Pickups": pickups, "Stats": stats
 }
 
 
@@ -39,7 +44,24 @@ func read_data(file: String) -> Variant:
 	return JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % file))
 
 
-func new_game(seed: int = 0) -> void:
+var difficulty := "normal"
+var sandbox := false
+var store_name := "Fresh Aisle"
+var start_cash_cents := 500000
+var _pending_options := {}
+
+
+func configure_new_game(options: Dictionary) -> void:
+	_pending_options = options.duplicate()
+
+
+func new_game(seed: int = 0, options: Dictionary = {}) -> void:
+	var settings := _pending_options if options.is_empty() else options
+	_pending_options = {}
+	difficulty = settings.get("difficulty", "normal")
+	sandbox = settings.get("sandbox", false)
+	store_name = settings.get("store_name", "Fresh Aisle")
+	start_cash_cents = settings.get("start_cash_cents", config.economy.start_cash)
 	if seed == 0:
 		var source := RandomNumberGenerator.new()
 		source.randomize()
