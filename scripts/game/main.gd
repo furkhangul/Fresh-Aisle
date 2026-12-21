@@ -20,7 +20,7 @@ var objectives: Objectives
 func _ready() -> void:
 	InputSetup.setup()
 	var args := Array(OS.get_cmdline_user_args())
-	if args.has("--bot") or args.has("--itest") or args.has("--wtest") or args.any(func(a: String) -> bool: return a.begins_with("--shots") or a.begins_with("--cine")):
+	if args.has("--autostart") or args.has("--bot") or args.has("--itest") or args.has("--wtest") or args.any(func(a: String) -> bool: return a.begins_with("--shots") or a.begins_with("--cine")):
 		UIRoot.slot = 9
 	sfx = Sfx.new()
 	sfx.name = "Sfx"
