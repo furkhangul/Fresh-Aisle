@@ -298,12 +298,12 @@ func _office() -> void:
 		_solid(Vector3(0.06, 0.4, 0.62), Vector3(5.75, 1.0, -6.6), Mats.get_mat("plastic_black"), off, false)
 		var scr := _solid(Vector3(0.01, 0.34, 0.56), Vector3(5.715, 1.0, -6.6), Mats.get_mat("led"), off, false)
 		scr.material_override = _screen_mat()
-	var comp := Interactable.new().setup("computer", tr("Use computer  (order stock)"), Vector3(0.8, 1.4, 1.4))
+	var comp := Interactable.new().setup("computer", "Use computer  (order stock)", Vector3(0.8, 1.4, 1.4))
 	comp.position = Vector3(5.55, 0, -6.6)
 	off.add_child(comp)
 	refs["computer"] = comp
 	# trash bin
-	var bin := Interactable.new().setup("trash", tr("Throw away empty case"), Vector3(0.6, 0.9, 0.6))
+	var bin := Interactable.new().setup("trash", "Throw away empty case", Vector3(0.6, 0.9, 0.6))
 	bin.position = Vector3(0.6, 0, -5.7)
 	off.add_child(bin)
 	if _glb("res://assets/props/trash_bin.glb", Vector3.ZERO, 0.0, bin) == null:

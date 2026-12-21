@@ -1861,3 +1861,342 @@ msgstr "[G] Önce elindeki koliyi bırak"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "temel gıda · manav · fırın"
+
+msgid "A"
+msgstr "A"
+
+msgid "A game by furkhangul."
+msgstr "Furkhangul'un bir oyunu."
+
+msgid "A rival store opens today."
+msgstr ""
+
+msgid "Accessibility"
+msgstr "Erişilebilirlik"
+
+msgid "B"
+msgstr "B"
+
+msgid "Back"
+msgstr "Geri"
+
+msgid "Back to school"
+msgstr ""
+
+msgid "Bankrupt"
+msgstr "İflas"
+
+msgid "Bankruptcy warning: %d bad days in a row. One more and the bank closes your store."
+msgstr "İflas uyarısı: üst üste %d kötü gün. Bir tane daha olursa banka mağazanı kapatacak."
+
+msgid "Best sellers"
+msgstr "Çok satanlar"
+
+msgid "Black Friday"
+msgstr ""
+
+msgid "Choose a store to continue."
+msgstr "Devam etmek için bir mağaza seç."
+
+msgid "Christmas"
+msgstr ""
+
+msgid "Cleans up spills before anyone slips."
+msgstr "Kimse kaymadan dökülenleri temizler."
+
+msgid "Click a key, then press the new key. Esc cancels."
+msgstr "Bir tuşa tıkla, sonra yeni tuşa bas. Esc iptal eder."
+
+msgid "Colour-blind safe colours"
+msgstr "Renk körlüğüne uygun renkler"
+
+msgid "Contract Penalty"
+msgstr ""
+
+msgid "Controls"
+msgstr "Kontroller"
+
+msgid "D-pad / A"
+msgstr "Yön tuşları / A"
+
+msgid "Daily"
+msgstr "Günlük"
+
+msgid "Day"
+msgstr "Gün"
+
+msgid "Day %d"
+msgstr "Gün %d"
+
+msgid "Days survived"
+msgstr "Hayatta kalınan gün"
+
+msgid "Difficulty"
+msgstr "Zorluk"
+
+msgid "Drop the case"
+msgstr "Koliyi bırak"
+
+msgid "Easter"
+msgstr ""
+
+msgid "Eid al-Fitr"
+msgstr ""
+
+msgid "Empty slot"
+msgstr "Boş yuva"
+
+msgid "Extra large"
+msgstr "Çok büyük"
+
+msgid "Fill the total"
+msgstr "Tutarı doldur"
+
+msgid "Fills shelves from the back-room cases."
+msgstr "Depodaki kolilerle rafları doldurur."
+
+msgid "Gamepad"
+msgstr "Oyun kolu"
+
+msgid "Halloween"
+msgstr ""
+
+msgid "Hard"
+msgstr "Zor"
+
+msgid "Jump"
+msgstr "Zıpla"
+
+msgid "Jump · back in menus"
+msgstr "Zıpla · menülerde geri"
+
+msgid "Languages"
+msgstr "Diller"
+
+msgid "Large"
+msgstr "Büyük"
+
+msgid "Left click"
+msgstr "Sol tık"
+
+msgid "Left stick"
+msgstr "Sol analog"
+
+msgid "Less cash, 25% higher rent and bills."
+msgstr "Daha az nakit, kira ve faturalar %25 daha yüksek."
+
+msgid "Loyalty"
+msgstr ""
+
+msgid "Main menu"
+msgstr "Ana menü"
+
+msgid "More starting cash, 25% lower rent and bills."
+msgstr "Daha fazla başlangıç nakdi, kira ve faturalar %25 daha düşük."
+
+msgid "Mouse and extras"
+msgstr "Fare ve ekstralar"
+
+msgid "Move"
+msgstr "Hareket"
+
+msgid "Move around menus"
+msgstr "Menülerde gezin"
+
+msgid "Move back"
+msgstr "Geri git"
+
+msgid "Move forward"
+msgstr "İleri git"
+
+msgid "Move left"
+msgstr "Sola git"
+
+msgid "Move right"
+msgstr "Sağa git"
+
+msgid "Name your store"
+msgstr "Mağazana bir ad ver"
+
+msgid "New Year"
+msgstr ""
+
+msgid "Next goals"
+msgstr "Sıradaki hedefler"
+
+msgid "No data yet"
+msgstr "Henüz veri yok"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Nothing to chart yet. Close your first day and the numbers appear here."
+msgstr "Henüz grafik yok. İlk günü kapat, rakamlar burada görünsün."
+
+msgid "Online pickup due by %s"
+msgstr ""
+
+msgid "Open the store  →"
+msgstr "Mağazayı aç  →"
+
+msgid "Pause menu"
+msgstr "Duraklatma menüsü"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Phone pickup due by %s"
+msgstr ""
+
+msgid "Photo mode: free camera, hides the interface"
+msgstr "Fotoğraf modu: serbest kamera, arayüzü gizler"
+
+msgid "Pickup window missed"
+msgstr ""
+
+msgid "Press a key…"
+msgstr "Bir tuşa bas…"
+
+msgid "Price war: 10% off eight products"
+msgstr ""
+
+msgid "Profit"
+msgstr "Kâr"
+
+msgid "Quick load"
+msgstr "Hızlı yükle"
+
+msgid "Quick save"
+msgstr "Hızlı kaydet"
+
+msgid "Ramadan"
+msgstr ""
+
+msgid "Reduce motion"
+msgstr "Hareketi azalt"
+
+msgid "Relaxed"
+msgstr "Rahat"
+
+msgid "Reset to defaults"
+msgstr "Varsayılana sıfırla"
+
+msgid "Revenue & profit"
+msgstr "Gelir ve kâr"
+
+msgid "Right click"
+msgstr "Sağ tık"
+
+msgid "Rival sale: %s"
+msgstr ""
+
+msgid "Rotate left"
+msgstr "Sola döndür"
+
+msgid "Rotate right"
+msgstr "Sağa döndür"
+
+msgid "Sandbox"
+msgstr "Serbest mod"
+
+msgid "Sandbox: you cannot go bankrupt"
+msgstr "Serbest mod: iflas edemezsin"
+
+msgid "Satisfaction"
+msgstr "Memnuniyet"
+
+msgid "Save file damaged"
+msgstr "Kayıt dosyası bozuk"
+
+msgid "Save slot"
+msgstr "Kayıt yuvası"
+
+msgid "Show tutorial tips"
+msgstr "Eğitim ipuçlarını göster"
+
+msgid "Slot %d"
+msgstr "Yuva %d"
+
+msgid "Sprint"
+msgstr "Koş"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Start a new store"
+msgstr "Yeni mağaza başlat"
+
+msgid "Start cash"
+msgstr "Başlangıç nakdi"
+
+msgid "Statistics"
+msgstr "İstatistikler"
+
+msgid "Statistics  →"
+msgstr "İstatistikler  →"
+
+msgid "Stops shoplifters."
+msgstr "Hırsızları durdurur."
+
+msgid "Store name"
+msgstr "Mağaza adı"
+
+msgid "Suggest change"
+msgstr "Para üstünü öner"
+
+msgid "Supplier strike: %s unavailable"
+msgstr ""
+
+msgid "Swapped with: %s"
+msgstr "%s ile yer değiştirildi"
+
+msgid "Take items back"
+msgstr "Ürünleri geri al"
+
+msgid "Text size"
+msgstr "Yazı boyutu"
+
+msgid "The bank has closed your store. Every run teaches something: here is how this one went."
+msgstr "Banka mağazanı kapattı. Her oyun bir şey öğretir: bu seferin özeti burada."
+
+msgid "The intended experience."
+msgstr "Tasarlanan deneyim."
+
+msgid "This slot already has a store. Starting here will replace it."
+msgstr "Bu yuvada zaten bir mağaza var. Burada başlamak onu değiştirir."
+
+msgid "Tip  %d / %d"
+msgstr "İpucu  %d / %d"
+
+msgid "Tip: press [%s] for photo mode: a free camera that hides the interface."
+msgstr "İpucu: fotoğraf modu için [%s] tuşuna bas: arayüzü gizleyen serbest bir kamera."
+
+msgid "Use / pick up / stock"
+msgstr "Kullan / al / rafa diz"
+
+msgid "Valentine's Day"
+msgstr ""
+
+msgid "Week"
+msgstr "Hafta"
+
+msgid "Weekly"
+msgstr "Haftalık"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr ""
+
+msgid "X"
+msgstr "X"
+
+msgid "Y"
+msgstr "Y"
+
+msgid "You start with %s."
+msgstr "%s ile başlıyorsun."
+
+msgid "[Enter] fills the total, [Enter] again confirms."
+msgstr "[Enter] tutarı doldurur, tekrar [Enter] onaylar."
+
+msgid "[F1] hides the tips"
+msgstr "[F1] ipuçlarını gizler"

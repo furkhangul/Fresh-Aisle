@@ -18,6 +18,7 @@ var objectives: Objectives
 
 func _ready() -> void:
 	InputSetup.setup()
+	Settings.load_all()   # language first: every tr() while the store is built must already use it
 	var args := Array(OS.get_cmdline_user_args())
 	if args.has("--autostart") or args.has("--bot") or args.has("--itest") or args.has("--wtest") or args.any(func(a: String) -> bool: return a.begins_with("--shots") or a.begins_with("--cine") or a == "--layout"):
 		UIRoot.slot = 9

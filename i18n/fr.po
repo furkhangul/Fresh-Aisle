@@ -1861,3 +1861,342 @@ msgstr "[G] Pose d’abord le carton que tu portes"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "épicerie · fruits et légumes · boulangerie"
+
+msgid "A"
+msgstr "A"
+
+msgid "A game by furkhangul."
+msgstr "Un jeu de furkhangul."
+
+msgid "A rival store opens today."
+msgstr ""
+
+msgid "Accessibility"
+msgstr "Accessibilité"
+
+msgid "B"
+msgstr "B"
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Back to school"
+msgstr ""
+
+msgid "Bankrupt"
+msgstr "Faillite"
+
+msgid "Bankruptcy warning: %d bad days in a row. One more and the bank closes your store."
+msgstr "Alerte faillite : %d mauvais jours de suite. Un de plus et la banque ferme votre magasin."
+
+msgid "Best sellers"
+msgstr "Meilleures ventes"
+
+msgid "Black Friday"
+msgstr ""
+
+msgid "Choose a store to continue."
+msgstr "Choisissez un magasin à reprendre."
+
+msgid "Christmas"
+msgstr ""
+
+msgid "Cleans up spills before anyone slips."
+msgstr "Nettoie les dégâts avant que quelqu'un ne glisse."
+
+msgid "Click a key, then press the new key. Esc cancels."
+msgstr "Cliquez sur une touche, puis appuyez sur la nouvelle. Échap annule."
+
+msgid "Colour-blind safe colours"
+msgstr "Couleurs adaptées au daltonisme"
+
+msgid "Contract Penalty"
+msgstr ""
+
+msgid "Controls"
+msgstr "Commandes"
+
+msgid "D-pad / A"
+msgstr "Croix directionnelle / A"
+
+msgid "Daily"
+msgstr "Quotidien"
+
+msgid "Day"
+msgstr "Jour"
+
+msgid "Day %d"
+msgstr "Jour %d"
+
+msgid "Days survived"
+msgstr "Jours tenus"
+
+msgid "Difficulty"
+msgstr "Difficulté"
+
+msgid "Drop the case"
+msgstr "Poser le carton"
+
+msgid "Easter"
+msgstr ""
+
+msgid "Eid al-Fitr"
+msgstr ""
+
+msgid "Empty slot"
+msgstr "Emplacement vide"
+
+msgid "Extra large"
+msgstr "Très grand"
+
+msgid "Fill the total"
+msgstr "Saisir le total"
+
+msgid "Fills shelves from the back-room cases."
+msgstr "Remplit les rayons avec les cartons de la réserve."
+
+msgid "Gamepad"
+msgstr "Manette"
+
+msgid "Halloween"
+msgstr ""
+
+msgid "Hard"
+msgstr "Difficile"
+
+msgid "Jump"
+msgstr "Sauter"
+
+msgid "Jump · back in menus"
+msgstr "Sauter · retour dans les menus"
+
+msgid "Languages"
+msgstr "Langues"
+
+msgid "Large"
+msgstr "Grand"
+
+msgid "Left click"
+msgstr "Clic gauche"
+
+msgid "Left stick"
+msgstr "Stick gauche"
+
+msgid "Less cash, 25% higher rent and bills."
+msgstr "Moins de trésorerie, loyer et factures +25 %."
+
+msgid "Loyalty"
+msgstr ""
+
+msgid "Main menu"
+msgstr "Menu principal"
+
+msgid "More starting cash, 25% lower rent and bills."
+msgstr "Plus de trésorerie au départ, loyer et factures −25 %."
+
+msgid "Mouse and extras"
+msgstr "Souris et extras"
+
+msgid "Move"
+msgstr "Se déplacer"
+
+msgid "Move around menus"
+msgstr "Naviguer dans les menus"
+
+msgid "Move back"
+msgstr "Reculer"
+
+msgid "Move forward"
+msgstr "Avancer"
+
+msgid "Move left"
+msgstr "Aller à gauche"
+
+msgid "Move right"
+msgstr "Aller à droite"
+
+msgid "Name your store"
+msgstr "Nommez votre magasin"
+
+msgid "New Year"
+msgstr ""
+
+msgid "Next goals"
+msgstr "Prochains objectifs"
+
+msgid "No data yet"
+msgstr "Pas encore de données"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Nothing to chart yet. Close your first day and the numbers appear here."
+msgstr "Rien à afficher pour l'instant. Terminez votre première journée et les chiffres apparaîtront ici."
+
+msgid "Online pickup due by %s"
+msgstr ""
+
+msgid "Open the store  →"
+msgstr "Ouvrir le magasin  →"
+
+msgid "Pause menu"
+msgstr "Menu pause"
+
+msgid "Phone"
+msgstr "Téléphone"
+
+msgid "Phone pickup due by %s"
+msgstr ""
+
+msgid "Photo mode: free camera, hides the interface"
+msgstr "Mode photo : caméra libre, masque l'interface"
+
+msgid "Pickup window missed"
+msgstr ""
+
+msgid "Press a key…"
+msgstr "Appuyez sur une touche…"
+
+msgid "Price war: 10% off eight products"
+msgstr ""
+
+msgid "Profit"
+msgstr "Bénéfice"
+
+msgid "Quick load"
+msgstr "Chargement rapide"
+
+msgid "Quick save"
+msgstr "Sauvegarde rapide"
+
+msgid "Ramadan"
+msgstr ""
+
+msgid "Reduce motion"
+msgstr "Réduire les animations"
+
+msgid "Relaxed"
+msgstr "Détendu"
+
+msgid "Reset to defaults"
+msgstr "Rétablir les valeurs par défaut"
+
+msgid "Revenue & profit"
+msgstr "Chiffre d'affaires et bénéfice"
+
+msgid "Right click"
+msgstr "Clic droit"
+
+msgid "Rival sale: %s"
+msgstr ""
+
+msgid "Rotate left"
+msgstr "Pivoter à gauche"
+
+msgid "Rotate right"
+msgstr "Pivoter à droite"
+
+msgid "Sandbox"
+msgstr "Mode bac à sable"
+
+msgid "Sandbox: you cannot go bankrupt"
+msgstr "Bac à sable : pas de faillite possible"
+
+msgid "Satisfaction"
+msgstr "Satisfaction"
+
+msgid "Save file damaged"
+msgstr "Sauvegarde endommagée"
+
+msgid "Save slot"
+msgstr "Emplacement de sauvegarde"
+
+msgid "Show tutorial tips"
+msgstr "Afficher les conseils du tutoriel"
+
+msgid "Slot %d"
+msgstr "Emplacement %d"
+
+msgid "Sprint"
+msgstr "Courir"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Start a new store"
+msgstr "Ouvrir un nouveau magasin"
+
+msgid "Start cash"
+msgstr "Trésorerie de départ"
+
+msgid "Statistics"
+msgstr "Statistiques"
+
+msgid "Statistics  →"
+msgstr "Statistiques  →"
+
+msgid "Stops shoplifters."
+msgstr "Arrête les voleurs à l'étalage."
+
+msgid "Store name"
+msgstr "Nom du magasin"
+
+msgid "Suggest change"
+msgstr "Suggérer la monnaie"
+
+msgid "Supplier strike: %s unavailable"
+msgstr ""
+
+msgid "Swapped with: %s"
+msgstr "Échangé avec : %s"
+
+msgid "Take items back"
+msgstr "Reprendre des articles"
+
+msgid "Text size"
+msgstr "Taille du texte"
+
+msgid "The bank has closed your store. Every run teaches something: here is how this one went."
+msgstr "La banque a fermé votre magasin. Chaque partie apprend quelque chose : voici le bilan de celle-ci."
+
+msgid "The intended experience."
+msgstr "L'expérience prévue."
+
+msgid "This slot already has a store. Starting here will replace it."
+msgstr "Cet emplacement contient déjà un magasin. Commencer ici le remplacera."
+
+msgid "Tip  %d / %d"
+msgstr "Astuce  %d / %d"
+
+msgid "Tip: press [%s] for photo mode: a free camera that hides the interface."
+msgstr "Astuce : appuyez sur [%s] pour le mode photo : une caméra libre sans interface."
+
+msgid "Use / pick up / stock"
+msgstr "Utiliser / prendre / ranger"
+
+msgid "Valentine's Day"
+msgstr ""
+
+msgid "Week"
+msgstr "Semaine"
+
+msgid "Weekly"
+msgstr "Hebdomadaire"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr ""
+
+msgid "X"
+msgstr "X"
+
+msgid "Y"
+msgstr "Y"
+
+msgid "You start with %s."
+msgstr "Vous démarrez avec %s."
+
+msgid "[Enter] fills the total, [Enter] again confirms."
+msgstr "[Entrée] saisit le total, [Entrée] à nouveau valide."
+
+msgid "[F1] hides the tips"
+msgstr "[F1] masque les conseils"

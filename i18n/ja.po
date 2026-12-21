@@ -1861,3 +1861,342 @@ msgstr "先に [G] で持っている箱を置いてください"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "食料品 · 青果 · ベーカリー"
+
+msgid "A"
+msgstr "A"
+
+msgid "A game by furkhangul."
+msgstr "furkhangul 制作のゲーム。"
+
+msgid "A rival store opens today."
+msgstr ""
+
+msgid "Accessibility"
+msgstr "アクセシビリティ"
+
+msgid "B"
+msgstr "B"
+
+msgid "Back"
+msgstr "バック"
+
+msgid "Back to school"
+msgstr ""
+
+msgid "Bankrupt"
+msgstr "破産"
+
+msgid "Bankruptcy warning: %d bad days in a row. One more and the bank closes your store."
+msgstr "破産警告：赤字の日が%d日連続です。あと1日で銀行が店を閉鎖します。"
+
+msgid "Best sellers"
+msgstr "ベストセラー"
+
+msgid "Black Friday"
+msgstr ""
+
+msgid "Choose a store to continue."
+msgstr "続きから遊ぶ店を選んでください。"
+
+msgid "Christmas"
+msgstr ""
+
+msgid "Cleans up spills before anyone slips."
+msgstr "誰かが滑る前にこぼれを掃除します。"
+
+msgid "Click a key, then press the new key. Esc cancels."
+msgstr "キーをクリックして、新しいキーを押してください。Escでキャンセル。"
+
+msgid "Colour-blind safe colours"
+msgstr "色覚に配慮した配色"
+
+msgid "Contract Penalty"
+msgstr ""
+
+msgid "Controls"
+msgstr "操作"
+
+msgid "D-pad / A"
+msgstr "十字キー / A"
+
+msgid "Daily"
+msgstr "日別"
+
+msgid "Day"
+msgstr "日"
+
+msgid "Day %d"
+msgstr "%d日目"
+
+msgid "Days survived"
+msgstr "生き残った日数"
+
+msgid "Difficulty"
+msgstr "難易度"
+
+msgid "Drop the case"
+msgstr "箱を置く"
+
+msgid "Easter"
+msgstr ""
+
+msgid "Eid al-Fitr"
+msgstr ""
+
+msgid "Empty slot"
+msgstr "空きスロット"
+
+msgid "Extra large"
+msgstr "特大"
+
+msgid "Fill the total"
+msgstr "合計を入力"
+
+msgid "Fills shelves from the back-room cases."
+msgstr "倉庫のケースから棚に補充します。"
+
+msgid "Gamepad"
+msgstr "ゲームパッド"
+
+msgid "Halloween"
+msgstr ""
+
+msgid "Hard"
+msgstr "ハード"
+
+msgid "Jump"
+msgstr "ジャンプ"
+
+msgid "Jump · back in menus"
+msgstr "ジャンプ・メニューで戻る"
+
+msgid "Languages"
+msgstr "言語"
+
+msgid "Large"
+msgstr "大"
+
+msgid "Left click"
+msgstr "左クリック"
+
+msgid "Left stick"
+msgstr "左スティック"
+
+msgid "Less cash, 25% higher rent and bills."
+msgstr "初期資金が少なく、家賃と請求が25%高い。"
+
+msgid "Loyalty"
+msgstr ""
+
+msgid "Main menu"
+msgstr "メインメニュー"
+
+msgid "More starting cash, 25% lower rent and bills."
+msgstr "初期資金が多く、家賃と請求が25%安い。"
+
+msgid "Mouse and extras"
+msgstr "マウスとその他"
+
+msgid "Move"
+msgstr "移動"
+
+msgid "Move around menus"
+msgstr "メニュー内を移動"
+
+msgid "Move back"
+msgstr "後退"
+
+msgid "Move forward"
+msgstr "前進"
+
+msgid "Move left"
+msgstr "左へ移動"
+
+msgid "Move right"
+msgstr "右へ移動"
+
+msgid "Name your store"
+msgstr "店の名前を入力"
+
+msgid "New Year"
+msgstr ""
+
+msgid "Next goals"
+msgstr "次の目標"
+
+msgid "No data yet"
+msgstr "まだデータがありません"
+
+msgid "Normal"
+msgstr "ノーマル"
+
+msgid "Nothing to chart yet. Close your first day and the numbers appear here."
+msgstr "表示するデータはまだありません。最初の1日を終えると数字が表示されます。"
+
+msgid "Online pickup due by %s"
+msgstr ""
+
+msgid "Open the store  →"
+msgstr "店を開く  →"
+
+msgid "Pause menu"
+msgstr "ポーズメニュー"
+
+msgid "Phone"
+msgstr "スマホ"
+
+msgid "Phone pickup due by %s"
+msgstr ""
+
+msgid "Photo mode: free camera, hides the interface"
+msgstr "フォトモード：フリーカメラ、UIを隠します"
+
+msgid "Pickup window missed"
+msgstr ""
+
+msgid "Press a key…"
+msgstr "キーを押してください…"
+
+msgid "Price war: 10% off eight products"
+msgstr ""
+
+msgid "Profit"
+msgstr "利益"
+
+msgid "Quick load"
+msgstr "クイックロード"
+
+msgid "Quick save"
+msgstr "クイックセーブ"
+
+msgid "Ramadan"
+msgstr ""
+
+msgid "Reduce motion"
+msgstr "モーションを減らす"
+
+msgid "Relaxed"
+msgstr "イージー"
+
+msgid "Reset to defaults"
+msgstr "初期設定に戻す"
+
+msgid "Revenue & profit"
+msgstr "売上と利益"
+
+msgid "Right click"
+msgstr "右クリック"
+
+msgid "Rival sale: %s"
+msgstr ""
+
+msgid "Rotate left"
+msgstr "左に回転"
+
+msgid "Rotate right"
+msgstr "右に回転"
+
+msgid "Sandbox"
+msgstr "サンドボックス"
+
+msgid "Sandbox: you cannot go bankrupt"
+msgstr "サンドボックス：破産しません"
+
+msgid "Satisfaction"
+msgstr "満足度"
+
+msgid "Save file damaged"
+msgstr "セーブデータが破損しています"
+
+msgid "Save slot"
+msgstr "セーブスロット"
+
+msgid "Show tutorial tips"
+msgstr "チュートリアルのヒントを表示"
+
+msgid "Slot %d"
+msgstr "スロット%d"
+
+msgid "Sprint"
+msgstr "ダッシュ"
+
+msgid "Start"
+msgstr "スタート"
+
+msgid "Start a new store"
+msgstr "新しい店を始める"
+
+msgid "Start cash"
+msgstr "初期資金"
+
+msgid "Statistics"
+msgstr "統計"
+
+msgid "Statistics  →"
+msgstr "統計  →"
+
+msgid "Stops shoplifters."
+msgstr "万引きを防ぎます。"
+
+msgid "Store name"
+msgstr "店名"
+
+msgid "Suggest change"
+msgstr "お釣りを提案"
+
+msgid "Supplier strike: %s unavailable"
+msgstr ""
+
+msgid "Swapped with: %s"
+msgstr "%s と入れ替えました"
+
+msgid "Take items back"
+msgstr "商品を戻す"
+
+msgid "Text size"
+msgstr "文字サイズ"
+
+msgid "The bank has closed your store. Every run teaches something: here is how this one went."
+msgstr "銀行が店を閉鎖しました。どのプレイにも学びがあります。今回の結果はこちら。"
+
+msgid "The intended experience."
+msgstr "想定された標準の難易度。"
+
+msgid "This slot already has a store. Starting here will replace it."
+msgstr "このスロットには既に店があります。ここで始めると上書きされます。"
+
+msgid "Tip  %d / %d"
+msgstr "ヒント  %d / %d"
+
+msgid "Tip: press [%s] for photo mode: a free camera that hides the interface."
+msgstr "ヒント：[%s] でフォトモード（UIなしのフリーカメラ）。"
+
+msgid "Use / pick up / stock"
+msgstr "使う / 拾う / 陳列"
+
+msgid "Valentine's Day"
+msgstr ""
+
+msgid "Week"
+msgstr "週"
+
+msgid "Weekly"
+msgstr "週別"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr ""
+
+msgid "X"
+msgstr "X"
+
+msgid "Y"
+msgstr "Y"
+
+msgid "You start with %s."
+msgstr "開始時の資金は %s です。"
+
+msgid "[Enter] fills the total, [Enter] again confirms."
+msgstr "[Enter] で合計を入力、もう一度 [Enter] で確定。"
+
+msgid "[F1] hides the tips"
+msgstr "[F1] でヒントを隠す"

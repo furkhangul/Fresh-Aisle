@@ -180,6 +180,16 @@ func _today() -> Control:
 	lv.add_child(UIKit.progress(float(lp["frac"]), 12))
 	lv.add_child(UIKit.wrapl(UIKit.label(Objectives.level_text(), UIKit.T_BODY - 1, UIKit.GREEN_D, true)))
 	v.add_child(lc)
+	# next goals: the open first-day steps, then the achievements closest to done
+	var todo: Array = (ui.hud._goal_rows as Array).filter(func(r: Dictionary) -> bool: return not bool(r.get("done", false)))
+	if not todo.is_empty():
+		var gc := UIKit.card()
+		var gv := UIKit.vbox(UIKit.S1 + 1)
+		gc.add_child(gv)
+		gv.add_child(UIKit.heading(tr("Next goals"), UIKit.T_BODY))
+		for r: Dictionary in todo.slice(0, 3):
+			gv.add_child(UIKit.wrapl(UIKit.label("○  " + str(r.get("text", "")), UIKit.T_BODY - 1, UIKit.INK)))
+		v.add_child(gc)
 	var lost: Dictionary = r.get("lost_sales", {})
 	if int(lost.get("stockout", 0)) > 0:
 		v.add_child(UIKit.wrapl(UIKit.label(tr("⚠ %d sales lost to empty shelves today.") % int(lost.stockout), UIKit.T_BODY - 1, UIKit.RED)))
@@ -198,21 +208,9 @@ func _today() -> Control:
 
 
 func _sleep() -> void:
-	ui.pop(self)
-	var fade := ColorRect.new()
-	fade.color = Color(0, 0, 0, 0)
-	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	ui.add_child(fade)
-	var tw := fade.create_tween()
-	tw.tween_property(fade, "color:a", 1.0, 0.8)
-	tw.tween_callback(func() -> void:
-		if Sfx.inst:
-			Sfx.inst.stop_radio()
-		if not Clock.try_sleep_until_morning():
-			ui.hud.toast(tr("You can't sleep yet: wait until closing time and until every customer has left."), UIKit.GOLD, 4.0))
-	tw.tween_interval(0.6)
-	tw.tween_property(fade, "color:a", 0.0, 1.0)
-	tw.tween_callback(fade.queue_free)
+	var u := ui
+	u.pop(self)
+	u.start_sleep()
 
 
 # ---------------- Stock ----------------

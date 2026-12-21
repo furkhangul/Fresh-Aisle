@@ -340,6 +340,30 @@ func open_pause() -> void:
 	push(w["root"], true, open_pause)
 
 
+## Fade out, sleep until morning, fade in. Lives here (not in the phone) because the phone is
+## freed the moment it closes, and a tween callback bound to a freed window never runs.
+func start_sleep() -> void:
+	var fade := ColorRect.new()
+	fade.color = Color(0, 0, 0, 0)
+	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(fade)
+	var tw := fade.create_tween()
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.tween_property(fade, "color:a", 1.0, 0.8)
+	tw.tween_callback(_do_sleep)
+	tw.tween_interval(0.6)
+	tw.tween_property(fade, "color:a", 0.0, 1.0)
+	tw.tween_callback(fade.queue_free)
+
+
+func _do_sleep() -> void:
+	if Sfx.inst:
+		Sfx.inst.stop_radio()
+	if not Clock.try_sleep_until_morning():
+		hud.toast(tr("You can't sleep yet: wait until closing time and until every customer has left."), UIKit.GOLD, 4.0)
+
+
 func _save() -> void:
 	if SaveGame.save_game(UIRoot.slot):
 		hud.toast(tr("Game saved."), UIKit.GREEN, 2.0)

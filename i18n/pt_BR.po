@@ -1861,3 +1861,342 @@ msgstr "[G] Solte primeiro a caixa que carrega"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "mercearia · hortifruti · padaria"
+
+msgid "A"
+msgstr "A"
+
+msgid "A game by furkhangul."
+msgstr "Um jogo de furkhangul."
+
+msgid "A rival store opens today."
+msgstr ""
+
+msgid "Accessibility"
+msgstr "Acessibilidade"
+
+msgid "B"
+msgstr "B"
+
+msgid "Back"
+msgstr "Voltar"
+
+msgid "Back to school"
+msgstr ""
+
+msgid "Bankrupt"
+msgstr "Falência"
+
+msgid "Bankruptcy warning: %d bad days in a row. One more and the bank closes your store."
+msgstr "Aviso de falência: %d dias ruins seguidos. Mais um e o banco fecha sua loja."
+
+msgid "Best sellers"
+msgstr "Mais vendidos"
+
+msgid "Black Friday"
+msgstr ""
+
+msgid "Choose a store to continue."
+msgstr "Escolha uma loja para continuar."
+
+msgid "Christmas"
+msgstr ""
+
+msgid "Cleans up spills before anyone slips."
+msgstr "Limpa derramamentos antes que alguém escorregue."
+
+msgid "Click a key, then press the new key. Esc cancels."
+msgstr "Clique em uma tecla e pressione a nova. Esc cancela."
+
+msgid "Colour-blind safe colours"
+msgstr "Cores para daltonismo"
+
+msgid "Contract Penalty"
+msgstr ""
+
+msgid "Controls"
+msgstr "Controles"
+
+msgid "D-pad / A"
+msgstr "Direcional / A"
+
+msgid "Daily"
+msgstr "Diário"
+
+msgid "Day"
+msgstr "Dia"
+
+msgid "Day %d"
+msgstr "Dia %d"
+
+msgid "Days survived"
+msgstr "Dias sobrevividos"
+
+msgid "Difficulty"
+msgstr "Dificuldade"
+
+msgid "Drop the case"
+msgstr "Soltar a caixa"
+
+msgid "Easter"
+msgstr ""
+
+msgid "Eid al-Fitr"
+msgstr ""
+
+msgid "Empty slot"
+msgstr "Slot vazio"
+
+msgid "Extra large"
+msgstr "Muito grande"
+
+msgid "Fill the total"
+msgstr "Preencher o total"
+
+msgid "Fills shelves from the back-room cases."
+msgstr "Abastece as prateleiras com as caixas do estoque."
+
+msgid "Gamepad"
+msgstr "Controle"
+
+msgid "Halloween"
+msgstr ""
+
+msgid "Hard"
+msgstr "Difícil"
+
+msgid "Jump"
+msgstr "Pular"
+
+msgid "Jump · back in menus"
+msgstr "Pular · voltar nos menus"
+
+msgid "Languages"
+msgstr "Idiomas"
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Left click"
+msgstr "Clique esquerdo"
+
+msgid "Left stick"
+msgstr "Analógico esquerdo"
+
+msgid "Less cash, 25% higher rent and bills."
+msgstr "Menos dinheiro, aluguel e contas 25% mais altos."
+
+msgid "Loyalty"
+msgstr ""
+
+msgid "Main menu"
+msgstr "Menu principal"
+
+msgid "More starting cash, 25% lower rent and bills."
+msgstr "Mais dinheiro inicial, aluguel e contas 25% mais baixos."
+
+msgid "Mouse and extras"
+msgstr "Mouse e extras"
+
+msgid "Move"
+msgstr "Mover"
+
+msgid "Move around menus"
+msgstr "Navegar pelos menus"
+
+msgid "Move back"
+msgstr "Andar para trás"
+
+msgid "Move forward"
+msgstr "Andar para frente"
+
+msgid "Move left"
+msgstr "Ir para a esquerda"
+
+msgid "Move right"
+msgstr "Ir para a direita"
+
+msgid "Name your store"
+msgstr "Dê um nome à sua loja"
+
+msgid "New Year"
+msgstr ""
+
+msgid "Next goals"
+msgstr "Próximas metas"
+
+msgid "No data yet"
+msgstr "Ainda sem dados"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Nothing to chart yet. Close your first day and the numbers appear here."
+msgstr "Nada para mostrar ainda. Feche seu primeiro dia e os números aparecerão aqui."
+
+msgid "Online pickup due by %s"
+msgstr ""
+
+msgid "Open the store  →"
+msgstr "Abrir a loja  →"
+
+msgid "Pause menu"
+msgstr "Menu de pausa"
+
+msgid "Phone"
+msgstr "Celular"
+
+msgid "Phone pickup due by %s"
+msgstr ""
+
+msgid "Photo mode: free camera, hides the interface"
+msgstr "Modo foto: câmera livre, oculta a interface"
+
+msgid "Pickup window missed"
+msgstr ""
+
+msgid "Press a key…"
+msgstr "Pressione uma tecla…"
+
+msgid "Price war: 10% off eight products"
+msgstr ""
+
+msgid "Profit"
+msgstr "Lucro"
+
+msgid "Quick load"
+msgstr "Carga rápida"
+
+msgid "Quick save"
+msgstr "Salvamento rápido"
+
+msgid "Ramadan"
+msgstr ""
+
+msgid "Reduce motion"
+msgstr "Reduzir movimento"
+
+msgid "Relaxed"
+msgstr "Tranquilo"
+
+msgid "Reset to defaults"
+msgstr "Restaurar padrão"
+
+msgid "Revenue & profit"
+msgstr "Receita e lucro"
+
+msgid "Right click"
+msgstr "Clique direito"
+
+msgid "Rival sale: %s"
+msgstr ""
+
+msgid "Rotate left"
+msgstr "Girar para a esquerda"
+
+msgid "Rotate right"
+msgstr "Girar para a direita"
+
+msgid "Sandbox"
+msgstr "Modo livre"
+
+msgid "Sandbox: you cannot go bankrupt"
+msgstr "Modo livre: você não pode falir"
+
+msgid "Satisfaction"
+msgstr "Satisfação"
+
+msgid "Save file damaged"
+msgstr "Arquivo de save danificado"
+
+msgid "Save slot"
+msgstr "Slot de save"
+
+msgid "Show tutorial tips"
+msgstr "Mostrar dicas do tutorial"
+
+msgid "Slot %d"
+msgstr "Slot %d"
+
+msgid "Sprint"
+msgstr "Correr"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Start a new store"
+msgstr "Começar uma nova loja"
+
+msgid "Start cash"
+msgstr "Dinheiro inicial"
+
+msgid "Statistics"
+msgstr "Estatísticas"
+
+msgid "Statistics  →"
+msgstr "Estatísticas  →"
+
+msgid "Stops shoplifters."
+msgstr "Impede furtos."
+
+msgid "Store name"
+msgstr "Nome da loja"
+
+msgid "Suggest change"
+msgstr "Sugerir troco"
+
+msgid "Supplier strike: %s unavailable"
+msgstr ""
+
+msgid "Swapped with: %s"
+msgstr "Trocado com: %s"
+
+msgid "Take items back"
+msgstr "Pegar itens de volta"
+
+msgid "Text size"
+msgstr "Tamanho do texto"
+
+msgid "The bank has closed your store. Every run teaches something: here is how this one went."
+msgstr "O banco fechou sua loja. Cada partida ensina algo: veja como foi esta."
+
+msgid "The intended experience."
+msgstr "A experiência pretendida."
+
+msgid "This slot already has a store. Starting here will replace it."
+msgstr "Este slot já tem uma loja. Começar aqui vai substituí-la."
+
+msgid "Tip  %d / %d"
+msgstr "Dica  %d / %d"
+
+msgid "Tip: press [%s] for photo mode: a free camera that hides the interface."
+msgstr "Dica: pressione [%s] para o modo foto: uma câmera livre sem interface."
+
+msgid "Use / pick up / stock"
+msgstr "Usar / pegar / repor"
+
+msgid "Valentine's Day"
+msgstr ""
+
+msgid "Week"
+msgstr "Semana"
+
+msgid "Weekly"
+msgstr "Semanal"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr ""
+
+msgid "X"
+msgstr "X"
+
+msgid "Y"
+msgstr "Y"
+
+msgid "You start with %s."
+msgstr "Você começa com %s."
+
+msgid "[Enter] fills the total, [Enter] again confirms."
+msgstr "[Enter] preenche o total, [Enter] de novo confirma."
+
+msgid "[F1] hides the tips"
+msgstr "[F1] oculta as dicas"

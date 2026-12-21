@@ -1861,3 +1861,342 @@ msgstr "[G] 先放下手中的货箱"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "日用杂货 · 新鲜果蔬 · 现烤烘焙"
+
+msgid "A"
+msgstr "A"
+
+msgid "A game by furkhangul."
+msgstr "furkhangul 制作的游戏。"
+
+msgid "A rival store opens today."
+msgstr ""
+
+msgid "Accessibility"
+msgstr "辅助功能"
+
+msgid "B"
+msgstr "B"
+
+msgid "Back"
+msgstr "返回键"
+
+msgid "Back to school"
+msgstr ""
+
+msgid "Bankrupt"
+msgstr "破产"
+
+msgid "Bankruptcy warning: %d bad days in a row. One more and the bank closes your store."
+msgstr "破产警告：已连续 %d 天经营不善。再来一天，银行就会关闭你的商店。"
+
+msgid "Best sellers"
+msgstr "畅销商品"
+
+msgid "Black Friday"
+msgstr ""
+
+msgid "Choose a store to continue."
+msgstr "选择要继续的商店。"
+
+msgid "Christmas"
+msgstr ""
+
+msgid "Cleans up spills before anyone slips."
+msgstr "在有人滑倒前清理洒落的东西。"
+
+msgid "Click a key, then press the new key. Esc cancels."
+msgstr "点击一个按键，再按下新按键。按 Esc 取消。"
+
+msgid "Colour-blind safe colours"
+msgstr "色盲友好配色"
+
+msgid "Contract Penalty"
+msgstr ""
+
+msgid "Controls"
+msgstr "操作"
+
+msgid "D-pad / A"
+msgstr "方向键 / A"
+
+msgid "Daily"
+msgstr "每日"
+
+msgid "Day"
+msgstr "天"
+
+msgid "Day %d"
+msgstr "第 %d 天"
+
+msgid "Days survived"
+msgstr "坚持的天数"
+
+msgid "Difficulty"
+msgstr "难度"
+
+msgid "Drop the case"
+msgstr "放下箱子"
+
+msgid "Easter"
+msgstr ""
+
+msgid "Eid al-Fitr"
+msgstr ""
+
+msgid "Empty slot"
+msgstr "空存档位"
+
+msgid "Extra large"
+msgstr "特大"
+
+msgid "Fill the total"
+msgstr "填入总额"
+
+msgid "Fills shelves from the back-room cases."
+msgstr "用库房的箱子给货架补货。"
+
+msgid "Gamepad"
+msgstr "手柄"
+
+msgid "Halloween"
+msgstr ""
+
+msgid "Hard"
+msgstr "困难"
+
+msgid "Jump"
+msgstr "跳跃"
+
+msgid "Jump · back in menus"
+msgstr "跳跃 · 菜单中返回"
+
+msgid "Languages"
+msgstr "语言"
+
+msgid "Large"
+msgstr "大"
+
+msgid "Left click"
+msgstr "左键"
+
+msgid "Left stick"
+msgstr "左摇杆"
+
+msgid "Less cash, 25% higher rent and bills."
+msgstr "起始资金更少，租金和账单高 25%。"
+
+msgid "Loyalty"
+msgstr ""
+
+msgid "Main menu"
+msgstr "主菜单"
+
+msgid "More starting cash, 25% lower rent and bills."
+msgstr "起始资金更多，租金和账单低 25%。"
+
+msgid "Mouse and extras"
+msgstr "鼠标与其他"
+
+msgid "Move"
+msgstr "移动"
+
+msgid "Move around menus"
+msgstr "在菜单中移动"
+
+msgid "Move back"
+msgstr "后退"
+
+msgid "Move forward"
+msgstr "前进"
+
+msgid "Move left"
+msgstr "向左移动"
+
+msgid "Move right"
+msgstr "向右移动"
+
+msgid "Name your store"
+msgstr "给你的商店起个名字"
+
+msgid "New Year"
+msgstr ""
+
+msgid "Next goals"
+msgstr "接下来的目标"
+
+msgid "No data yet"
+msgstr "暂无数据"
+
+msgid "Normal"
+msgstr "普通"
+
+msgid "Nothing to chart yet. Close your first day and the numbers appear here."
+msgstr "暂时没有图表。结束第一天后，数据会出现在这里。"
+
+msgid "Online pickup due by %s"
+msgstr ""
+
+msgid "Open the store  →"
+msgstr "开业  →"
+
+msgid "Pause menu"
+msgstr "暂停菜单"
+
+msgid "Phone"
+msgstr "手机"
+
+msgid "Phone pickup due by %s"
+msgstr ""
+
+msgid "Photo mode: free camera, hides the interface"
+msgstr "拍照模式：自由视角，隐藏界面"
+
+msgid "Pickup window missed"
+msgstr ""
+
+msgid "Press a key…"
+msgstr "请按键…"
+
+msgid "Price war: 10% off eight products"
+msgstr ""
+
+msgid "Profit"
+msgstr "利润"
+
+msgid "Quick load"
+msgstr "快速读取"
+
+msgid "Quick save"
+msgstr "快速存档"
+
+msgid "Ramadan"
+msgstr ""
+
+msgid "Reduce motion"
+msgstr "减少动态效果"
+
+msgid "Relaxed"
+msgstr "轻松"
+
+msgid "Reset to defaults"
+msgstr "恢复默认"
+
+msgid "Revenue & profit"
+msgstr "收入与利润"
+
+msgid "Right click"
+msgstr "右键"
+
+msgid "Rival sale: %s"
+msgstr ""
+
+msgid "Rotate left"
+msgstr "向左旋转"
+
+msgid "Rotate right"
+msgstr "向右旋转"
+
+msgid "Sandbox"
+msgstr "沙盒"
+
+msgid "Sandbox: you cannot go bankrupt"
+msgstr "沙盒：不会破产"
+
+msgid "Satisfaction"
+msgstr "满意度"
+
+msgid "Save file damaged"
+msgstr "存档已损坏"
+
+msgid "Save slot"
+msgstr "存档位"
+
+msgid "Show tutorial tips"
+msgstr "显示教程提示"
+
+msgid "Slot %d"
+msgstr "存档位 %d"
+
+msgid "Sprint"
+msgstr "冲刺"
+
+msgid "Start"
+msgstr "开始键"
+
+msgid "Start a new store"
+msgstr "开一家新店"
+
+msgid "Start cash"
+msgstr "起始资金"
+
+msgid "Statistics"
+msgstr "统计"
+
+msgid "Statistics  →"
+msgstr "统计  →"
+
+msgid "Stops shoplifters."
+msgstr "阻止商店扒手。"
+
+msgid "Store name"
+msgstr "商店名称"
+
+msgid "Suggest change"
+msgstr "建议找零"
+
+msgid "Supplier strike: %s unavailable"
+msgstr ""
+
+msgid "Swapped with: %s"
+msgstr "已与 %s 互换"
+
+msgid "Take items back"
+msgstr "取回商品"
+
+msgid "Text size"
+msgstr "文字大小"
+
+msgid "The bank has closed your store. Every run teaches something: here is how this one went."
+msgstr "银行关闭了你的商店。每一局都有收获，这是本局的总结。"
+
+msgid "The intended experience."
+msgstr "原汁原味的标准体验。"
+
+msgid "This slot already has a store. Starting here will replace it."
+msgstr "此存档位已有商店，在此开始将覆盖它。"
+
+msgid "Tip  %d / %d"
+msgstr "提示  %d / %d"
+
+msgid "Tip: press [%s] for photo mode: a free camera that hides the interface."
+msgstr "提示：按 [%s] 进入拍照模式，自由视角且隐藏界面。"
+
+msgid "Use / pick up / stock"
+msgstr "使用 / 拾取 / 上架"
+
+msgid "Valentine's Day"
+msgstr ""
+
+msgid "Week"
+msgstr "周"
+
+msgid "Weekly"
+msgstr "每周"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr ""
+
+msgid "X"
+msgstr "X"
+
+msgid "Y"
+msgstr "Y"
+
+msgid "You start with %s."
+msgstr "你的起始资金是 %s。"
+
+msgid "[Enter] fills the total, [Enter] again confirms."
+msgstr "[Enter] 填入总额，再按一次 [Enter] 确认。"
+
+msgid "[F1] hides the tips"
+msgstr "[F1] 隐藏提示"

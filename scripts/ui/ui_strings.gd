@@ -46,6 +46,8 @@ func all_keys() -> Array[String]:
 		tr("Mon"), tr("Tue"), tr("Wed"), tr("Thu"), tr("Fri"), tr("Sat"), tr("Sun"),
 		tr("Cashier"), tr("Stocker"), tr("Cleaner"), tr("Security guard"),
 		tr("Fills shelves from the back-room cases."), tr("Cleans up spills before anyone slips."), tr("Stops shoplifters."),
+		# world prompts: Interactable stores the English text, the player translates it when shown
+		tr("Use computer  (order stock)"), tr("Throw away empty case"), tr("Work the till"), tr("Mop up the spill"),
 		# first-day tutorial steps (TutorialOverlay)
 		tr("Your first cases are on the pallet ahead on your left, by the racks. Look at one and press [E] to pick it up."),
 		tr("Walk to a matching shelf and hold [E] to stock it. Right-click takes items back into the case."),

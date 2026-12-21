@@ -1861,3 +1861,342 @@ msgstr "[G] Сначала бросьте коробку"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "продукты · овощи и фрукты · выпечка"
+
+msgid "A"
+msgstr "A"
+
+msgid "A game by furkhangul."
+msgstr "Игра от furkhangul."
+
+msgid "A rival store opens today."
+msgstr ""
+
+msgid "Accessibility"
+msgstr "Специальные возможности"
+
+msgid "B"
+msgstr "B"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Back to school"
+msgstr ""
+
+msgid "Bankrupt"
+msgstr "Банкротство"
+
+msgid "Bankruptcy warning: %d bad days in a row. One more and the bank closes your store."
+msgstr "Предупреждение о банкротстве: %d плохих дней подряд. Ещё один — и банк закроет ваш магазин."
+
+msgid "Best sellers"
+msgstr "Хиты продаж"
+
+msgid "Black Friday"
+msgstr ""
+
+msgid "Choose a store to continue."
+msgstr "Выберите магазин, чтобы продолжить."
+
+msgid "Christmas"
+msgstr ""
+
+msgid "Cleans up spills before anyone slips."
+msgstr "Убирает пролитое, пока никто не поскользнулся."
+
+msgid "Click a key, then press the new key. Esc cancels."
+msgstr "Нажмите на клавишу, затем новую клавишу. Esc — отмена."
+
+msgid "Colour-blind safe colours"
+msgstr "Цвета для людей с дальтонизмом"
+
+msgid "Contract Penalty"
+msgstr ""
+
+msgid "Controls"
+msgstr "Управление"
+
+msgid "D-pad / A"
+msgstr "Крестовина / A"
+
+msgid "Daily"
+msgstr "По дням"
+
+msgid "Day"
+msgstr "День"
+
+msgid "Day %d"
+msgstr "День %d"
+
+msgid "Days survived"
+msgstr "Дней продержались"
+
+msgid "Difficulty"
+msgstr "Сложность"
+
+msgid "Drop the case"
+msgstr "Бросить коробку"
+
+msgid "Easter"
+msgstr ""
+
+msgid "Eid al-Fitr"
+msgstr ""
+
+msgid "Empty slot"
+msgstr "Пустой слот"
+
+msgid "Extra large"
+msgstr "Очень крупный"
+
+msgid "Fill the total"
+msgstr "Ввести сумму"
+
+msgid "Fills shelves from the back-room cases."
+msgstr "Выкладывает товар на полки из коробок со склада."
+
+msgid "Gamepad"
+msgstr "Геймпад"
+
+msgid "Halloween"
+msgstr ""
+
+msgid "Hard"
+msgstr "Сложный"
+
+msgid "Jump"
+msgstr "Прыжок"
+
+msgid "Jump · back in menus"
+msgstr "Прыжок · назад в меню"
+
+msgid "Languages"
+msgstr "Языки"
+
+msgid "Large"
+msgstr "Крупный"
+
+msgid "Left click"
+msgstr "Левая кнопка"
+
+msgid "Left stick"
+msgstr "Левый стик"
+
+msgid "Less cash, 25% higher rent and bills."
+msgstr "Меньше денег, аренда и счета выше на 25 %."
+
+msgid "Loyalty"
+msgstr ""
+
+msgid "Main menu"
+msgstr "Главное меню"
+
+msgid "More starting cash, 25% lower rent and bills."
+msgstr "Больше стартовых денег, аренда и счета ниже на 25 %."
+
+msgid "Mouse and extras"
+msgstr "Мышь и прочее"
+
+msgid "Move"
+msgstr "Движение"
+
+msgid "Move around menus"
+msgstr "Навигация по меню"
+
+msgid "Move back"
+msgstr "Назад"
+
+msgid "Move forward"
+msgstr "Вперёд"
+
+msgid "Move left"
+msgstr "Влево"
+
+msgid "Move right"
+msgstr "Вправо"
+
+msgid "Name your store"
+msgstr "Назовите магазин"
+
+msgid "New Year"
+msgstr ""
+
+msgid "Next goals"
+msgstr "Следующие цели"
+
+msgid "No data yet"
+msgstr "Данных пока нет"
+
+msgid "Normal"
+msgstr "Нормальный"
+
+msgid "Nothing to chart yet. Close your first day and the numbers appear here."
+msgstr "Пока нечего показывать. Закройте первый день, и здесь появятся цифры."
+
+msgid "Online pickup due by %s"
+msgstr ""
+
+msgid "Open the store  →"
+msgstr "Открыть магазин  →"
+
+msgid "Pause menu"
+msgstr "Меню паузы"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "Phone pickup due by %s"
+msgstr ""
+
+msgid "Photo mode: free camera, hides the interface"
+msgstr "Фоторежим: свободная камера, скрывает интерфейс"
+
+msgid "Pickup window missed"
+msgstr ""
+
+msgid "Press a key…"
+msgstr "Нажмите клавишу…"
+
+msgid "Price war: 10% off eight products"
+msgstr ""
+
+msgid "Profit"
+msgstr "Прибыль"
+
+msgid "Quick load"
+msgstr "Быстрая загрузка"
+
+msgid "Quick save"
+msgstr "Быстрое сохранение"
+
+msgid "Ramadan"
+msgstr ""
+
+msgid "Reduce motion"
+msgstr "Меньше анимации"
+
+msgid "Relaxed"
+msgstr "Спокойный"
+
+msgid "Reset to defaults"
+msgstr "Сбросить по умолчанию"
+
+msgid "Revenue & profit"
+msgstr "Выручка и прибыль"
+
+msgid "Right click"
+msgstr "Правая кнопка"
+
+msgid "Rival sale: %s"
+msgstr ""
+
+msgid "Rotate left"
+msgstr "Повернуть влево"
+
+msgid "Rotate right"
+msgstr "Повернуть вправо"
+
+msgid "Sandbox"
+msgstr "Песочница"
+
+msgid "Sandbox: you cannot go bankrupt"
+msgstr "Песочница: обанкротиться нельзя"
+
+msgid "Satisfaction"
+msgstr "Удовлетворённость"
+
+msgid "Save file damaged"
+msgstr "Файл сохранения повреждён"
+
+msgid "Save slot"
+msgstr "Слот сохранения"
+
+msgid "Show tutorial tips"
+msgstr "Показывать подсказки обучения"
+
+msgid "Slot %d"
+msgstr "Слот %d"
+
+msgid "Sprint"
+msgstr "Бег"
+
+msgid "Start"
+msgstr "Старт"
+
+msgid "Start a new store"
+msgstr "Начать новый магазин"
+
+msgid "Start cash"
+msgstr "Стартовые деньги"
+
+msgid "Statistics"
+msgstr "Статистика"
+
+msgid "Statistics  →"
+msgstr "Статистика  →"
+
+msgid "Stops shoplifters."
+msgstr "Останавливает воришек."
+
+msgid "Store name"
+msgstr "Название магазина"
+
+msgid "Suggest change"
+msgstr "Подсказать сдачу"
+
+msgid "Supplier strike: %s unavailable"
+msgstr ""
+
+msgid "Swapped with: %s"
+msgstr "Поменялось с: %s"
+
+msgid "Take items back"
+msgstr "Забрать товары обратно"
+
+msgid "Text size"
+msgstr "Размер текста"
+
+msgid "The bank has closed your store. Every run teaches something: here is how this one went."
+msgstr "Банк закрыл ваш магазин. Каждая партия чему-то учит: вот как прошла эта."
+
+msgid "The intended experience."
+msgstr "Задуманный игровой опыт."
+
+msgid "This slot already has a store. Starting here will replace it."
+msgstr "В этом слоте уже есть магазин. Новая игра заменит его."
+
+msgid "Tip  %d / %d"
+msgstr "Подсказка  %d / %d"
+
+msgid "Tip: press [%s] for photo mode: a free camera that hides the interface."
+msgstr "Совет: нажмите [%s] для фоторежима — свободной камеры без интерфейса."
+
+msgid "Use / pick up / stock"
+msgstr "Использовать / взять / выложить"
+
+msgid "Valentine's Day"
+msgstr ""
+
+msgid "Week"
+msgstr "Неделя"
+
+msgid "Weekly"
+msgstr "По неделям"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr ""
+
+msgid "X"
+msgstr "X"
+
+msgid "Y"
+msgstr "Y"
+
+msgid "You start with %s."
+msgstr "Вы начинаете с %s."
+
+msgid "[Enter] fills the total, [Enter] again confirms."
+msgstr "[Enter] вводит сумму, повторный [Enter] подтверждает."
+
+msgid "[F1] hides the tips"
+msgstr "[F1] скрывает подсказки"

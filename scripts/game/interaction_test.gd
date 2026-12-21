@@ -171,6 +171,10 @@ func _run() -> void:
 			break
 	_ok(fake2.done_total == sale_price and Economy.cash_cents - cash1 == sale_price, "cashier collected the flyer price once")
 	_ok(ui.find_children("*", "PaymentPanel", true, false).is_empty(), "no payment UI while the cashier works")
+	await _sleep_test(ui)
+	if fails > 0:
+		_finish()
+		return
 	# --- save and load round trip keeps cash and loose cases
 	var cash_before := Economy.cash_cents
 	_ok(SaveGame.save_game(UIRoot.slot), "save")
@@ -184,6 +188,27 @@ func _run() -> void:
 	_ok(Sim.promotions.discount_percent("pasta_500") == 20 and Inventory.get_price("pasta_500") == sale_price,
 		"active flyer and discounted price survive load")
 	_finish()
+
+
+## The real phone button: after closing time with an empty store, "Lock up and sleep" must move the clock to the next morning.
+func _sleep_test(ui: UIRoot) -> void:
+	main.director.clear_all()
+	Population.in_store = 0
+	var day0 := Clock.day()
+	Clock.minutes = (day0 - 1) * 1440 + Clock.closing_minute_of_day(day0) + 30
+	ui.close_all()
+	ui.open_phone(0)
+	await _frames(5)
+	var phone: Control = ui._stack.back()
+	_ok(Clock.can_sleep(), "can sleep after closing")
+	_button(phone, tr("Lock up and sleep until morning  ☾").replace("  ☾", ""))
+	for i in 60:
+		await get_tree().create_timer(0.1).timeout
+		if Clock.day() > day0:
+			break
+	_ok(Clock.day() == day0 + 1, "sleep button advances to the next day")
+	await _frames(5)
+	ui.close_all()
 
 
 func _hire_and_promote(ui: UIRoot, co: CheckoutCounter) -> void:
@@ -338,15 +363,17 @@ func _checkout(co: CheckoutCounter, p: Player, ui: UIRoot, cash: bool, full_belt
 	await get_tree().process_frame
 	_ok(panel.pays_cash == cash and panel.total == 378 and panel.given == given, "re-entry preserves total and tender")
 	if cash:
-		var due := given - 378
-		for denomination: int in PaymentPanel.DENOMS:
-			while due >= denomination:
-				_button(panel, Money.fmt(denomination).replace(".00", ""))
-				due -= denomination
+		# two inputs: let the drawer suggest the change, then hand it over
+		_button(panel, tr("Suggest change"))
+		await _frames(1)
 		_button(panel, tr("Give change  ✓"))
-	else:
-		for digit: String in "378":
+	elif full_belt:
+		for digit: String in "378":   # typing the total still works
 			_button(panel, digit)
+		_button(panel, "OK")
+	else:
+		_button(panel, tr("Fill the total"))   # card in two inputs
+		await _frames(1)
 		_button(panel, "OK")
 	await _frames(3)
 	_ok(shopper.done_total == 378 and shopper.change_error == 0, "%s payment by click, exact change" % ("cash" if cash else "card"))

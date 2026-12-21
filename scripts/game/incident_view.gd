@@ -109,7 +109,7 @@ func _add_spill(id: int, pos: Vector3) -> void:
 		cm2.albedo_color = Color(1.0, 0.85, 0.1)
 		cone.material_override = cm2
 		n.add_child(cone)
-	var it := Interactable.new().setup("spill", tr("Mop up the spill"), Vector3(0.9, 0.4, 0.9))
+	var it := Interactable.new().setup("spill", "Mop up the spill", Vector3(0.9, 0.4, 0.9))
 	it.collision_layer = 2   # interaction ray only: a puddle is never a wall
 	it.used.connect(func(_p: Node) -> void:
 		if Sim.incidents.clean_spill(id):

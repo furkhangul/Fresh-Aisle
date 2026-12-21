@@ -103,7 +103,7 @@ func build() -> CheckoutCounter:
 	cust_disp.position = disp_pos + Vector3(0, 0, 0.025)
 	cust_disp.name = "CustomerDisplay"
 	add_child(cust_disp)
-	station = Interactable.new().setup("till", tr("Work the till"), Vector3(0.9, 1.6, 0.6))
+	station = Interactable.new().setup("till", "Work the till", Vector3(0.9, 1.6, 0.6))
 	station.position = Vector3(0.3, 0, -0.85)
 	station.collision_layer = 2  # interaction ray only: never a wall the player can get stuck in
 	station.used.connect(_on_station_used)

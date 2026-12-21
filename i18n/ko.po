@@ -1861,3 +1861,342 @@ msgstr "[G] 들고 있는 박스를 먼저 내려놓으세요"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "식료품 · 신선 식품 · 베이커리"
+
+msgid "A"
+msgstr "A"
+
+msgid "A game by furkhangul."
+msgstr "furkhangul 제작 게임."
+
+msgid "A rival store opens today."
+msgstr ""
+
+msgid "Accessibility"
+msgstr "접근성"
+
+msgid "B"
+msgstr "B"
+
+msgid "Back"
+msgstr "뒤로"
+
+msgid "Back to school"
+msgstr ""
+
+msgid "Bankrupt"
+msgstr "파산"
+
+msgid "Bankruptcy warning: %d bad days in a row. One more and the bank closes your store."
+msgstr "파산 경고: 나쁜 날이 %d일 연속입니다. 하루만 더 지나면 은행이 가게를 폐쇄합니다."
+
+msgid "Best sellers"
+msgstr "베스트셀러"
+
+msgid "Black Friday"
+msgstr ""
+
+msgid "Choose a store to continue."
+msgstr "이어서 할 가게를 선택하세요."
+
+msgid "Christmas"
+msgstr ""
+
+msgid "Cleans up spills before anyone slips."
+msgstr "누군가 미끄러지기 전에 흘린 것을 치웁니다."
+
+msgid "Click a key, then press the new key. Esc cancels."
+msgstr "키를 클릭한 뒤 새 키를 누르세요. Esc로 취소합니다."
+
+msgid "Colour-blind safe colours"
+msgstr "색약 친화 색상"
+
+msgid "Contract Penalty"
+msgstr ""
+
+msgid "Controls"
+msgstr "조작"
+
+msgid "D-pad / A"
+msgstr "방향 패드 / A"
+
+msgid "Daily"
+msgstr "일별"
+
+msgid "Day"
+msgstr "일"
+
+msgid "Day %d"
+msgstr "%d일차"
+
+msgid "Days survived"
+msgstr "버틴 일수"
+
+msgid "Difficulty"
+msgstr "난이도"
+
+msgid "Drop the case"
+msgstr "상자 내려놓기"
+
+msgid "Easter"
+msgstr ""
+
+msgid "Eid al-Fitr"
+msgstr ""
+
+msgid "Empty slot"
+msgstr "빈 슬롯"
+
+msgid "Extra large"
+msgstr "매우 크게"
+
+msgid "Fill the total"
+msgstr "합계 입력"
+
+msgid "Fills shelves from the back-room cases."
+msgstr "창고 상자로 진열대를 채웁니다."
+
+msgid "Gamepad"
+msgstr "게임패드"
+
+msgid "Halloween"
+msgstr ""
+
+msgid "Hard"
+msgstr "어려움"
+
+msgid "Jump"
+msgstr "점프"
+
+msgid "Jump · back in menus"
+msgstr "점프 · 메뉴에서 뒤로"
+
+msgid "Languages"
+msgstr "언어"
+
+msgid "Large"
+msgstr "크게"
+
+msgid "Left click"
+msgstr "왼쪽 클릭"
+
+msgid "Left stick"
+msgstr "왼쪽 스틱"
+
+msgid "Less cash, 25% higher rent and bills."
+msgstr "시작 자금이 적고 임대료와 공과금이 25% 높습니다."
+
+msgid "Loyalty"
+msgstr ""
+
+msgid "Main menu"
+msgstr "메인 메뉴"
+
+msgid "More starting cash, 25% lower rent and bills."
+msgstr "시작 자금이 많고 임대료와 공과금이 25% 낮습니다."
+
+msgid "Mouse and extras"
+msgstr "마우스 및 기타"
+
+msgid "Move"
+msgstr "이동"
+
+msgid "Move around menus"
+msgstr "메뉴 이동"
+
+msgid "Move back"
+msgstr "뒤로 이동"
+
+msgid "Move forward"
+msgstr "앞으로 이동"
+
+msgid "Move left"
+msgstr "왼쪽으로 이동"
+
+msgid "Move right"
+msgstr "오른쪽으로 이동"
+
+msgid "Name your store"
+msgstr "가게 이름을 정하세요"
+
+msgid "New Year"
+msgstr ""
+
+msgid "Next goals"
+msgstr "다음 목표"
+
+msgid "No data yet"
+msgstr "아직 데이터가 없습니다"
+
+msgid "Normal"
+msgstr "보통"
+
+msgid "Nothing to chart yet. Close your first day and the numbers appear here."
+msgstr "아직 표시할 데이터가 없습니다. 첫날을 마치면 여기에 숫자가 나타납니다."
+
+msgid "Online pickup due by %s"
+msgstr ""
+
+msgid "Open the store  →"
+msgstr "가게 열기  →"
+
+msgid "Pause menu"
+msgstr "일시정지 메뉴"
+
+msgid "Phone"
+msgstr "휴대폰"
+
+msgid "Phone pickup due by %s"
+msgstr ""
+
+msgid "Photo mode: free camera, hides the interface"
+msgstr "사진 모드: 자유 카메라, 인터페이스 숨김"
+
+msgid "Pickup window missed"
+msgstr ""
+
+msgid "Press a key…"
+msgstr "키를 누르세요…"
+
+msgid "Price war: 10% off eight products"
+msgstr ""
+
+msgid "Profit"
+msgstr "이익"
+
+msgid "Quick load"
+msgstr "빠른 불러오기"
+
+msgid "Quick save"
+msgstr "빠른 저장"
+
+msgid "Ramadan"
+msgstr ""
+
+msgid "Reduce motion"
+msgstr "모션 줄이기"
+
+msgid "Relaxed"
+msgstr "편안함"
+
+msgid "Reset to defaults"
+msgstr "기본값으로 되돌리기"
+
+msgid "Revenue & profit"
+msgstr "매출과 이익"
+
+msgid "Right click"
+msgstr "오른쪽 클릭"
+
+msgid "Rival sale: %s"
+msgstr ""
+
+msgid "Rotate left"
+msgstr "왼쪽으로 회전"
+
+msgid "Rotate right"
+msgstr "오른쪽으로 회전"
+
+msgid "Sandbox"
+msgstr "샌드박스"
+
+msgid "Sandbox: you cannot go bankrupt"
+msgstr "샌드박스: 파산하지 않습니다"
+
+msgid "Satisfaction"
+msgstr "만족도"
+
+msgid "Save file damaged"
+msgstr "저장 파일이 손상되었습니다"
+
+msgid "Save slot"
+msgstr "저장 슬롯"
+
+msgid "Show tutorial tips"
+msgstr "튜토리얼 팁 표시"
+
+msgid "Slot %d"
+msgstr "슬롯 %d"
+
+msgid "Sprint"
+msgstr "달리기"
+
+msgid "Start"
+msgstr "스타트"
+
+msgid "Start a new store"
+msgstr "새 가게 시작"
+
+msgid "Start cash"
+msgstr "시작 자금"
+
+msgid "Statistics"
+msgstr "통계"
+
+msgid "Statistics  →"
+msgstr "통계  →"
+
+msgid "Stops shoplifters."
+msgstr "좀도둑을 막습니다."
+
+msgid "Store name"
+msgstr "가게 이름"
+
+msgid "Suggest change"
+msgstr "거스름돈 제안"
+
+msgid "Supplier strike: %s unavailable"
+msgstr ""
+
+msgid "Swapped with: %s"
+msgstr "%s와(과) 교체됨"
+
+msgid "Take items back"
+msgstr "물건 되가져오기"
+
+msgid "Text size"
+msgstr "글자 크기"
+
+msgid "The bank has closed your store. Every run teaches something: here is how this one went."
+msgstr "은행이 가게를 폐쇄했습니다. 매번 배우는 것이 있습니다. 이번 결과는 다음과 같습니다."
+
+msgid "The intended experience."
+msgstr "의도된 기본 난이도입니다."
+
+msgid "This slot already has a store. Starting here will replace it."
+msgstr "이 슬롯에는 이미 가게가 있습니다. 여기서 시작하면 덮어씁니다."
+
+msgid "Tip  %d / %d"
+msgstr "팁  %d / %d"
+
+msgid "Tip: press [%s] for photo mode: a free camera that hides the interface."
+msgstr "팁: [%s]을(를) 누르면 인터페이스 없는 자유 카메라 사진 모드가 됩니다."
+
+msgid "Use / pick up / stock"
+msgstr "사용 / 줍기 / 진열"
+
+msgid "Valentine's Day"
+msgstr ""
+
+msgid "Week"
+msgstr "주"
+
+msgid "Weekly"
+msgstr "주별"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr ""
+
+msgid "X"
+msgstr "X"
+
+msgid "Y"
+msgstr "Y"
+
+msgid "You start with %s."
+msgstr "%s(으)로 시작합니다."
+
+msgid "[Enter] fills the total, [Enter] again confirms."
+msgstr "[Enter]로 합계를 입력하고 다시 [Enter]로 확정합니다."
+
+msgid "[F1] hides the tips"
+msgstr "[F1] 팁 숨기기"
