@@ -1861,3 +1861,147 @@ msgstr "[G] Сначала бросьте коробку"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "продукты · овощи и фрукты · выпечка"
+
+msgid "%s  ·  %s\n[E] Label at market price %s   [RMB] Set price"
+msgstr "%s  ·  %s\n[E] Наклеить рыночную цену %s   [ПКМ] Задать цену"
+
+msgid "Changes are free and saved with your game."
+msgstr "Изменения бесплатны и сохраняются вместе с игрой."
+
+msgid "Decorate the store"
+msgstr "Оформить магазин"
+
+msgid "Excuse me, where can I find %s?"
+msgstr "Извините, где найти %s?"
+
+msgid "Floor tiles"
+msgstr "Напольная плитка"
+
+msgid "Graphics: Performance"
+msgstr "Графика: Производительность"
+
+msgid "Hmm, let me compare prices..."
+msgstr "Хм, сравню цены..."
+
+msgid "I'll try the other till."
+msgstr "Попробую другую кассу."
+
+msgid "Labelled %s at %s"
+msgstr "%s: ценник %s"
+
+msgid "Never mind, I'll look myself."
+msgstr "Ладно, поищу сам."
+
+msgid "Park the %s"
+msgstr "Поставить: %s"
+
+msgid "Park your %s first"
+msgstr "Сначала поставьте: %s"
+
+msgid "Park your %s first."
+msgstr "Сначала поставьте: %s."
+
+msgid "Poster by the entrance"
+msgstr "Плакат у входа"
+
+msgid "Poster on the east wall"
+msgstr "Плакат на восточной стене"
+
+msgid "Price-label gun ready: [E] on a shelf labels it at the market price, [RMB] opens the editor."
+msgstr "Этикет-пистолет готов: [E] на полке ставит рыночную цену, [ПКМ] открывает редактор."
+
+msgid "Sign style"
+msgstr "Стиль вывески"
+
+msgid "Store name"
+msgstr "Название магазина"
+
+msgid "Thank you so much!"
+msgstr "Огромное спасибо!"
+
+msgid "The %s is full"
+msgstr "%s заполнена"
+
+msgid "The %s is full."
+msgstr "%s заполнена."
+
+msgid "Unload the %s first ([G] drops the selected case)."
+msgstr "Сначала разгрузите: %s ([G] ставит выбранный ящик)."
+
+msgid "Wall paint"
+msgstr "Цвет стен"
+
+msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
+msgstr "Вы взяли: %s. [Колесо / C] меняет ящик, [G] ставит его."
+
+msgid "[E] Help the customer"
+msgstr "[E] Помочь покупателю"
+
+msgid "Charcoal & gold"
+msgstr "Графит и золото"
+
+msgid "Cherry"
+msgstr "Вишнёвый"
+
+msgid "Classic white"
+msgstr "Классический белый"
+
+msgid "Cream"
+msgstr "Кремовый"
+
+msgid "Fresh green"
+msgstr "Свежий зелёный"
+
+msgid "Fresh mint"
+msgstr "Свежая мята"
+
+msgid "Low prices"
+msgstr "Низкие цены"
+
+msgid "Mint"
+msgstr "Мятный"
+
+msgid "Navy"
+msgstr "Тёмно-синий"
+
+msgid "Peach"
+msgstr "Персиковый"
+
+msgid "Sand"
+msgstr "Песочный"
+
+msgid "Sky"
+msgstr "Небесный"
+
+msgid "Slate"
+msgstr "Сланцевый"
+
+msgid "Soft grey"
+msgstr "Мягкий серый"
+
+msgid "Take the pallet jack (carries 6 cases, slow)"
+msgstr "Взять гидравлическую тележку (6 ящиков, медленно)"
+
+msgid "Take the price-label gun"
+msgstr "Взять этикет-пистолет"
+
+msgid "Take the trolley (carries 3 cases)"
+msgstr "Взять тележку (3 ящика)"
+
+msgid "Terracotta"
+msgstr "Терракотовый"
+
+msgid "Warm sand"
+msgstr "Тёплый песок"
+
+msgid "We're hiring"
+msgstr "Мы набираем персонал"
+
+msgid "pallet jack"
+msgstr "гидравлическая тележка"
+
+msgid "price-label gun"
+msgstr "этикет-пистолет"
+
+msgid "trolley"
+msgstr "тележка"

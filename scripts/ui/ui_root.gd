@@ -383,10 +383,10 @@ func open_settings() -> void:
 	fs.toggled.connect(func(on: bool) -> void: Settings.set_v("fullscreen", on))
 	gfx.add_child(fs)
 	var q := OptionButton.new()
-	for t in [tr("Graphics: Low"), tr("Graphics: Medium"), tr("Graphics: High")]:
+	for t in [tr("Graphics: Performance"), tr("Graphics: Low"), tr("Graphics: Medium"), tr("Graphics: High")]:
 		q.add_item(t)
-	q.selected = int(Settings.get_v("quality", 2))
-	q.item_selected.connect(func(i: int) -> void: Settings.set_v("quality", i))
+	q.selected = Quality.ORDER.find(clampi(int(Settings.get_v("quality", 2)), 0, 3))
+	q.item_selected.connect(func(i: int) -> void: Settings.set_v("quality", Quality.ORDER[i]))
 	gfx.add_child(q)
 	push(w["root"], true, open_settings)
 

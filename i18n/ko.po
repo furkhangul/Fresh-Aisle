@@ -1861,3 +1861,147 @@ msgstr "[G] 들고 있는 박스를 먼저 내려놓으세요"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "식료품 · 신선 식품 · 베이커리"
+
+msgid "%s  ·  %s\n[E] Label at market price %s   [RMB] Set price"
+msgstr "%s  ·  %s\n[E] 시장가 %s로 라벨 부착   [우클릭] 가격 설정"
+
+msgid "Changes are free and saved with your game."
+msgstr "변경은 무료이며 게임과 함께 저장됩니다."
+
+msgid "Decorate the store"
+msgstr "매장 꾸미기"
+
+msgid "Excuse me, where can I find %s?"
+msgstr "실례합니다, %s 어디 있나요?"
+
+msgid "Floor tiles"
+msgstr "바닥 타일"
+
+msgid "Graphics: Performance"
+msgstr "그래픽: 성능"
+
+msgid "Hmm, let me compare prices..."
+msgstr "음, 가격을 비교해 볼게요..."
+
+msgid "I'll try the other till."
+msgstr "다른 계산대로 갈게요."
+
+msgid "Labelled %s at %s"
+msgstr "%s 라벨을 %s로 부착했습니다"
+
+msgid "Never mind, I'll look myself."
+msgstr "괜찮아요, 제가 찾아볼게요."
+
+msgid "Park the %s"
+msgstr "%s 세워 두기"
+
+msgid "Park your %s first"
+msgstr "먼저 %s을(를) 세워 두세요"
+
+msgid "Park your %s first."
+msgstr "먼저 %s을(를) 세워 두세요."
+
+msgid "Poster by the entrance"
+msgstr "입구 포스터"
+
+msgid "Poster on the east wall"
+msgstr "동쪽 벽 포스터"
+
+msgid "Price-label gun ready: [E] on a shelf labels it at the market price, [RMB] opens the editor."
+msgstr "라벨 건 준비 완료: 선반에서 [E]로 시장가 라벨 부착, [우클릭]으로 편집기 열기."
+
+msgid "Sign style"
+msgstr "간판 스타일"
+
+msgid "Store name"
+msgstr "매장 이름"
+
+msgid "Thank you so much!"
+msgstr "정말 감사합니다!"
+
+msgid "The %s is full"
+msgstr "%s이(가) 가득 찼습니다"
+
+msgid "The %s is full."
+msgstr "%s이(가) 가득 찼습니다."
+
+msgid "Unload the %s first ([G] drops the selected case)."
+msgstr "먼저 %s을(를) 비우세요 ([G]로 선택한 상자 내려놓기)."
+
+msgid "Wall paint"
+msgstr "벽 페인트"
+
+msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
+msgstr "%s을(를) 잡았습니다. [휠 / C]로 상자 전환, [G]로 내려놓기."
+
+msgid "[E] Help the customer"
+msgstr "[E] 손님 돕기"
+
+msgid "Charcoal & gold"
+msgstr "차콜 & 골드"
+
+msgid "Cherry"
+msgstr "체리"
+
+msgid "Classic white"
+msgstr "클래식 화이트"
+
+msgid "Cream"
+msgstr "크림"
+
+msgid "Fresh green"
+msgstr "프레시 그린"
+
+msgid "Fresh mint"
+msgstr "프레시 민트"
+
+msgid "Low prices"
+msgstr "저렴한 가격"
+
+msgid "Mint"
+msgstr "민트"
+
+msgid "Navy"
+msgstr "네이비"
+
+msgid "Peach"
+msgstr "피치"
+
+msgid "Sand"
+msgstr "샌드"
+
+msgid "Sky"
+msgstr "하늘색"
+
+msgid "Slate"
+msgstr "슬레이트"
+
+msgid "Soft grey"
+msgstr "소프트 그레이"
+
+msgid "Take the pallet jack (carries 6 cases, slow)"
+msgstr "팰릿 잭 사용 (6상자, 느림)"
+
+msgid "Take the price-label gun"
+msgstr "라벨 건 들기"
+
+msgid "Take the trolley (carries 3 cases)"
+msgstr "카트 사용 (3상자)"
+
+msgid "Terracotta"
+msgstr "테라코타"
+
+msgid "Warm sand"
+msgstr "따뜻한 샌드"
+
+msgid "We're hiring"
+msgstr "직원 모집"
+
+msgid "pallet jack"
+msgstr "팰릿 잭"
+
+msgid "price-label gun"
+msgstr "라벨 건"
+
+msgid "trolley"
+msgstr "카트"

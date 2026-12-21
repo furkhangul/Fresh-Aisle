@@ -1861,3 +1861,147 @@ msgstr "[G] Önce elindeki koliyi bırak"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "temel gıda · manav · fırın"
+
+msgid "%s  ·  %s\n[E] Label at market price %s   [RMB] Set price"
+msgstr "%s  ·  %s\n[E] Piyasa fiyatıyla etiketle %s   [SAĞ TIK] Fiyat belirle"
+
+msgid "Changes are free and saved with your game."
+msgstr "Değişiklikler ücretsizdir ve oyunla birlikte kaydedilir."
+
+msgid "Decorate the store"
+msgstr "Mağazayı dekore et"
+
+msgid "Excuse me, where can I find %s?"
+msgstr "Affedersiniz, %s nerede bulabilirim?"
+
+msgid "Floor tiles"
+msgstr "Yer karoları"
+
+msgid "Graphics: Performance"
+msgstr "Grafik: Performans"
+
+msgid "Hmm, let me compare prices..."
+msgstr "Hmm, fiyatları karşılaştırayım..."
+
+msgid "I'll try the other till."
+msgstr "Diğer kasayı deneyeyim."
+
+msgid "Labelled %s at %s"
+msgstr "%s %s fiyatıyla etiketlendi"
+
+msgid "Never mind, I'll look myself."
+msgstr "Boş verin, kendim bakarım."
+
+msgid "Park the %s"
+msgstr "%s park et"
+
+msgid "Park your %s first"
+msgstr "Önce %s park et"
+
+msgid "Park your %s first."
+msgstr "Önce %s park et."
+
+msgid "Poster by the entrance"
+msgstr "Girişteki poster"
+
+msgid "Poster on the east wall"
+msgstr "Doğu duvarındaki poster"
+
+msgid "Price-label gun ready: [E] on a shelf labels it at the market price, [RMB] opens the editor."
+msgstr "Fiyat etiketi tabancası hazır: rafta [E] piyasa fiyatıyla etiketler, [SAĞ TIK] düzenleyiciyi açar."
+
+msgid "Sign style"
+msgstr "Tabela stili"
+
+msgid "Store name"
+msgstr "Mağaza adı"
+
+msgid "Thank you so much!"
+msgstr "Çok teşekkürler!"
+
+msgid "The %s is full"
+msgstr "%s dolu"
+
+msgid "The %s is full."
+msgstr "%s dolu."
+
+msgid "Unload the %s first ([G] drops the selected case)."
+msgstr "Önce %s boşalt ([G] seçili koliyi bırakır)."
+
+msgid "Wall paint"
+msgstr "Duvar boyası"
+
+msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
+msgstr "%s aldın. [Fare tekerleği / C] kullanılan koliyi değiştirir, [G] bırakır."
+
+msgid "[E] Help the customer"
+msgstr "[E] Müşteriye yardım et"
+
+msgid "Charcoal & gold"
+msgstr "Antrasit ve altın"
+
+msgid "Cherry"
+msgstr "Vişne"
+
+msgid "Classic white"
+msgstr "Klasik beyaz"
+
+msgid "Cream"
+msgstr "Krem"
+
+msgid "Fresh green"
+msgstr "Ferah yeşil"
+
+msgid "Fresh mint"
+msgstr "Ferah nane"
+
+msgid "Low prices"
+msgstr "Düşük fiyatlar"
+
+msgid "Mint"
+msgstr "Nane"
+
+msgid "Navy"
+msgstr "Lacivert"
+
+msgid "Peach"
+msgstr "Şeftali"
+
+msgid "Sand"
+msgstr "Kum"
+
+msgid "Sky"
+msgstr "Gökyüzü"
+
+msgid "Slate"
+msgstr "Arduvaz"
+
+msgid "Soft grey"
+msgstr "Yumuşak gri"
+
+msgid "Take the pallet jack (carries 6 cases, slow)"
+msgstr "Transpalet al (6 koli taşır, yavaş)"
+
+msgid "Take the price-label gun"
+msgstr "Fiyat etiketi tabancasını al"
+
+msgid "Take the trolley (carries 3 cases)"
+msgstr "Arabayı al (3 koli taşır)"
+
+msgid "Terracotta"
+msgstr "Teracota"
+
+msgid "Warm sand"
+msgstr "Sıcak kum"
+
+msgid "We're hiring"
+msgstr "Eleman arıyoruz"
+
+msgid "pallet jack"
+msgstr "transpalet"
+
+msgid "price-label gun"
+msgstr "fiyat etiketi tabancası"
+
+msgid "trolley"
+msgstr "alışveriş arabası"

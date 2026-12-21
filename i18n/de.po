@@ -1861,3 +1861,147 @@ msgstr "[G] Erst den Karton abstellen"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "Lebensmittel · Obst & Gemüse · Backwaren"
+
+msgid "%s  ·  %s\n[E] Label at market price %s   [RMB] Set price"
+msgstr "%s  ·  %s\n[E] Zum Marktpreis %s auszeichnen   [RMT] Preis festlegen"
+
+msgid "Changes are free and saved with your game."
+msgstr "Änderungen sind kostenlos und werden mit dem Spiel gespeichert."
+
+msgid "Decorate the store"
+msgstr "Laden dekorieren"
+
+msgid "Excuse me, where can I find %s?"
+msgstr "Entschuldigung, wo finde ich %s?"
+
+msgid "Floor tiles"
+msgstr "Bodenfliesen"
+
+msgid "Graphics: Performance"
+msgstr "Grafik: Leistung"
+
+msgid "Hmm, let me compare prices..."
+msgstr "Hmm, ich vergleiche mal die Preise..."
+
+msgid "I'll try the other till."
+msgstr "Ich probiere die andere Kasse."
+
+msgid "Labelled %s at %s"
+msgstr "%s mit %s ausgezeichnet"
+
+msgid "Never mind, I'll look myself."
+msgstr "Schon gut, ich suche selbst."
+
+msgid "Park the %s"
+msgstr "%s abstellen"
+
+msgid "Park your %s first"
+msgstr "Stelle zuerst dein %s ab"
+
+msgid "Park your %s first."
+msgstr "Stelle zuerst dein %s ab."
+
+msgid "Poster by the entrance"
+msgstr "Poster am Eingang"
+
+msgid "Poster on the east wall"
+msgstr "Poster an der Ostwand"
+
+msgid "Price-label gun ready: [E] on a shelf labels it at the market price, [RMB] opens the editor."
+msgstr "Preisauszeichner bereit: [E] am Regal zeichnet zum Marktpreis aus, [RMT] öffnet den Editor."
+
+msgid "Sign style"
+msgstr "Schildstil"
+
+msgid "Store name"
+msgstr "Name des Ladens"
+
+msgid "Thank you so much!"
+msgstr "Vielen Dank!"
+
+msgid "The %s is full"
+msgstr "%s ist voll"
+
+msgid "The %s is full."
+msgstr "%s ist voll."
+
+msgid "Unload the %s first ([G] drops the selected case)."
+msgstr "Leere zuerst den/die/das %s ([G] legt die gewählte Kiste ab)."
+
+msgid "Wall paint"
+msgstr "Wandfarbe"
+
+msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
+msgstr "Du hast %s genommen. [Mausrad / C] wechselt die Kiste, [G] legt sie ab."
+
+msgid "[E] Help the customer"
+msgstr "[E] Kunden helfen"
+
+msgid "Charcoal & gold"
+msgstr "Anthrazit & Gold"
+
+msgid "Cherry"
+msgstr "Kirsche"
+
+msgid "Classic white"
+msgstr "Klassisches Weiß"
+
+msgid "Cream"
+msgstr "Creme"
+
+msgid "Fresh green"
+msgstr "Frisches Grün"
+
+msgid "Fresh mint"
+msgstr "Frische Minze"
+
+msgid "Low prices"
+msgstr "Niedrige Preise"
+
+msgid "Mint"
+msgstr "Minze"
+
+msgid "Navy"
+msgstr "Marineblau"
+
+msgid "Peach"
+msgstr "Pfirsich"
+
+msgid "Sand"
+msgstr "Sand"
+
+msgid "Sky"
+msgstr "Himmelblau"
+
+msgid "Slate"
+msgstr "Schiefer"
+
+msgid "Soft grey"
+msgstr "Sanftes Grau"
+
+msgid "Take the pallet jack (carries 6 cases, slow)"
+msgstr "Hubwagen nehmen (6 Kisten, langsam)"
+
+msgid "Take the price-label gun"
+msgstr "Preisauszeichner nehmen"
+
+msgid "Take the trolley (carries 3 cases)"
+msgstr "Wagen nehmen (3 Kisten)"
+
+msgid "Terracotta"
+msgstr "Terrakotta"
+
+msgid "Warm sand"
+msgstr "Warmer Sand"
+
+msgid "We're hiring"
+msgstr "Wir stellen ein"
+
+msgid "pallet jack"
+msgstr "Hubwagen"
+
+msgid "price-label gun"
+msgstr "Preisauszeichner"
+
+msgid "trolley"
+msgstr "Wagen"

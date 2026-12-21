@@ -1861,3 +1861,147 @@ msgstr "[G] 先放下手中的货箱"
 
 msgid "groceries · fresh produce · bakery"
 msgstr "日用杂货 · 新鲜果蔬 · 现烤烘焙"
+
+msgid "%s  ·  %s\n[E] Label at market price %s   [RMB] Set price"
+msgstr "%s  ·  %s\n[E] 按市场价 %s 贴标   [右键] 设定价格"
+
+msgid "Changes are free and saved with your game."
+msgstr "更改免费，并随游戏一起保存。"
+
+msgid "Decorate the store"
+msgstr "装饰商店"
+
+msgid "Excuse me, where can I find %s?"
+msgstr "打扰一下，请问 %s 在哪里？"
+
+msgid "Floor tiles"
+msgstr "地砖"
+
+msgid "Graphics: Performance"
+msgstr "画质：性能"
+
+msgid "Hmm, let me compare prices..."
+msgstr "嗯，我比较一下价格……"
+
+msgid "I'll try the other till."
+msgstr "我去另一个收银台。"
+
+msgid "Labelled %s at %s"
+msgstr "已将 %s 标价为 %s"
+
+msgid "Never mind, I'll look myself."
+msgstr "没关系，我自己找。"
+
+msgid "Park the %s"
+msgstr "停放%s"
+
+msgid "Park your %s first"
+msgstr "请先停放你的%s"
+
+msgid "Park your %s first."
+msgstr "请先停放你的%s。"
+
+msgid "Poster by the entrance"
+msgstr "入口处的海报"
+
+msgid "Poster on the east wall"
+msgstr "东墙上的海报"
+
+msgid "Price-label gun ready: [E] on a shelf labels it at the market price, [RMB] opens the editor."
+msgstr "标价枪已就绪：对货架按 [E] 按市场价贴标，[右键] 打开编辑器。"
+
+msgid "Sign style"
+msgstr "招牌样式"
+
+msgid "Store name"
+msgstr "店名"
+
+msgid "Thank you so much!"
+msgstr "非常感谢！"
+
+msgid "The %s is full"
+msgstr "%s 已满"
+
+msgid "The %s is full."
+msgstr "%s 已满。"
+
+msgid "Unload the %s first ([G] drops the selected case)."
+msgstr "请先卸空%s（[G] 放下选中的箱子）。"
+
+msgid "Wall paint"
+msgstr "墙面涂料"
+
+msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
+msgstr "你拿起了%s。[滚轮 / C] 切换箱子，[G] 放下。"
+
+msgid "[E] Help the customer"
+msgstr "[E] 帮助顾客"
+
+msgid "Charcoal & gold"
+msgstr "炭灰与金色"
+
+msgid "Cherry"
+msgstr "樱桃红"
+
+msgid "Classic white"
+msgstr "经典白"
+
+msgid "Cream"
+msgstr "奶油色"
+
+msgid "Fresh green"
+msgstr "清新绿"
+
+msgid "Fresh mint"
+msgstr "清新薄荷"
+
+msgid "Low prices"
+msgstr "低价"
+
+msgid "Mint"
+msgstr "薄荷绿"
+
+msgid "Navy"
+msgstr "藏青"
+
+msgid "Peach"
+msgstr "桃色"
+
+msgid "Sand"
+msgstr "沙色"
+
+msgid "Sky"
+msgstr "天蓝"
+
+msgid "Slate"
+msgstr "石板灰"
+
+msgid "Soft grey"
+msgstr "柔和灰"
+
+msgid "Take the pallet jack (carries 6 cases, slow)"
+msgstr "使用托盘车（载 6 箱，较慢）"
+
+msgid "Take the price-label gun"
+msgstr "拿起标价枪"
+
+msgid "Take the trolley (carries 3 cases)"
+msgstr "使用推车（载 3 箱）"
+
+msgid "Terracotta"
+msgstr "陶土色"
+
+msgid "Warm sand"
+msgstr "暖沙色"
+
+msgid "We're hiring"
+msgstr "招聘员工"
+
+msgid "pallet jack"
+msgstr "托盘车"
+
+msgid "price-label gun"
+msgstr "标价枪"
+
+msgid "trolley"
+msgstr "推车"
