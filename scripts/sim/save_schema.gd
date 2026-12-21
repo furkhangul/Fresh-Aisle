@@ -59,6 +59,19 @@ static func error(state: Variant) -> String:
 		return Sim.tr("Invalid pending orders.")
 	if not _population(s.Population):
 		return Sim.tr("Invalid resident or shopping visit.")
+	# Check references against the incoming population and time, never the
+	# currently running store. Legacy bundles may omit all v4 services.
+	if s.SaveGame.has("Loyalty"):
+		for id: int in s.SaveGame.Loyalty.spend:
+			if id >= s.Population.people.size():
+				return Sim.tr("Invalid store services.")
+	if s.SaveGame.has("Pickups"):
+		var pickups: Dictionary = s.SaveGame.Pickups
+		if pickups.last_miss > s.Clock.minutes:
+			return Sim.tr("Invalid store services.")
+		for order: Dictionary in pickups.pending:
+			if order.deadline <= s.Clock.minutes or order.deadline > s.Clock.minutes + Sim.pickups.WINDOW:
+				return Sim.tr("Invalid store services.")
 	for key: Variant in state.providers:
 		if not key is String or not state.providers[key] is Dictionary:
 			return Sim.tr("Invalid save provider.")

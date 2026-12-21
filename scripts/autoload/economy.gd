@@ -82,6 +82,12 @@ func pay_staff(role: String, wage_cents: int) -> bool:
 	return true
 
 
+## These rebates settle after payment on both the staffed and player tills.
+func pay_rebate(cents: int) -> void:
+	if cents > 0:
+		_charge(cents, "loyalty")
+
+
 func pay_interest(cents: int) -> void:
 	if cents > 0:
 		_charge(cents, "interest")

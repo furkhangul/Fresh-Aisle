@@ -97,6 +97,7 @@ func news() -> PackedStringArray:
 	for event: Dictionary in active_events():
 		if event.has("name"):
 			lines.append(tr(event.name))
+	lines.append_array(Sim.pickups.news())
 	return lines
 
 

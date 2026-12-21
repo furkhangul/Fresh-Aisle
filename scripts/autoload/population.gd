@@ -240,6 +240,8 @@ func report_visit(visit_id: String, outcome: Dictionary) -> void:
 		samples += 1
 	ratio = ratio / samples if samples > 0 else person.price_perception
 	var score := Loyalty.update(person, visit, outcome, Clock.day(), ratio, _feedback)
+	if outcome.paid > 0:
+		Sim.loyalty.on_paid(person, outcome.paid)
 	Loyalty.spread(_people, person.id, score, _feedback, Sim.rng("neighbors"))
 	Reputation.add_satisfaction(score)
 	Reputation.expired_seen(outcome.expired_seen)
