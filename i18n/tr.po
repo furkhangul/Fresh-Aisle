@@ -6,1858 +6,1858 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 msgid "Baguette"
-msgstr ""
+msgstr "Baget Ekmek"
 
 msgid "Baked Beans 400 g"
-msgstr ""
+msgstr "Domates Soslu Fasulye 400 g"
 
 msgid "Bananas (each)"
-msgstr ""
+msgstr "Muz (adet)"
 
 msgid "Bargain hunter"
-msgstr ""
+msgstr "İndirim avcısı"
 
 msgid "Black Tea 100 bags"
-msgstr ""
+msgstr "Siyah Poşet Çay 100'lü"
 
 msgid "Butter Biscuits 200 g"
-msgstr ""
+msgstr "Tereyağlı Bisküvi 200 g"
 
 msgid "Carrots (each)"
-msgstr ""
+msgstr "Havuç (adet)"
 
 msgid "Cheddar Block 400 g"
-msgstr ""
+msgstr "Blok Cheddar Peyniri 400 g"
 
 msgid "Cola 1 L"
-msgstr ""
+msgstr "Kola 1 L"
 
 msgid "Compact Umbrella"
-msgstr ""
+msgstr "Katlanır Şemsiye"
 
 msgid "Cooking Cream 200 ml"
-msgstr ""
+msgstr "Yemek Kreması 200 ml"
 
 msgid "Corn Flakes 500 g"
-msgstr ""
+msgstr "Mısır Gevreği 500 g"
 
 msgid "Croissants ×4"
-msgstr ""
+msgstr "Kruvasan 4'lü"
 
 msgid "Dish Soap 500 ml"
-msgstr ""
+msgstr "Bulaşık Deterjanı 500 ml"
 
 msgid "Energy Drink 250 ml"
-msgstr ""
+msgstr "Enerji İçeceği 250 ml"
 
 msgid "Family"
-msgstr ""
+msgstr "Aile"
 
 msgid "Fish Fingers ×10"
-msgstr ""
+msgstr "Pane Balık Çubukları 10'lu"
 
 msgid "Free Range Eggs ×10"
-msgstr ""
+msgstr "Gezen Tavuk Yumurtası 10'lu"
 
 msgid "Garden Peas 1 kg"
-msgstr ""
+msgstr "Bezelye 1 kg"
 
 msgid "Ground Coffee 250 g"
-msgstr ""
+msgstr "Öğütülmüş Kahve 250 g"
 
 msgid "Gummy Bears 200 g"
-msgstr ""
+msgstr "Ayıcık Şeklinde Jel Şeker 200 g"
 
 msgid "Harvest Fair"
-msgstr ""
+msgstr "Hasat Şenliği"
 
 msgid "Health-conscious"
-msgstr ""
+msgstr "Sağlığına dikkat eden"
 
 msgid "Iceberg Lettuce"
-msgstr ""
+msgstr "Göbek Marul"
 
 msgid "Laundry Liquid 1.5 L"
-msgstr ""
+msgstr "Sıvı Çamaşır Deterjanı 1,5 L"
 
 msgid "Long Grain Rice 1 kg"
-msgstr ""
+msgstr "Uzun Taneli Pirinç 1 kg"
 
 msgid "Margherita Pizza"
-msgstr ""
+msgstr "Margherita Pizza"
 
 msgid "Milk Chocolate 100 g"
-msgstr ""
+msgstr "Sütlü Çikolata 100 g"
 
 msgid "Mixed Nuts 200 g"
-msgstr ""
+msgstr "Karışık Kuruyemiş 200 g"
 
 msgid "Night-shift"
-msgstr ""
+msgstr "Gece vardiyasında çalışan"
 
 msgid "Olive Oil 1 L"
-msgstr ""
+msgstr "Zeytinyağı 1 L"
 
 msgid "Onions (each)"
-msgstr ""
+msgstr "Kuru Soğan (adet)"
 
 msgid "Orange Juice 1 L"
-msgstr ""
+msgstr "Portakal Suyu 1 L"
 
 msgid "Orange Soda 1 L"
-msgstr ""
+msgstr "Portakallı Gazoz 1 L"
 
 msgid "Oranges (each)"
-msgstr ""
+msgstr "Portakal (adet)"
 
 msgid "Paprika Chips 150 g"
-msgstr ""
+msgstr "Biberli Patates Cipsi 150 g"
 
 msgid "Peach Iced Tea 500 ml"
-msgstr ""
+msgstr "Şeftalili Soğuk Çay 500 ml"
 
 msgid "Peanut Butter 350 g"
-msgstr ""
+msgstr "Yer Fıstığı Ezmesi 350 g"
 
 msgid "Penne Pasta 500 g"
-msgstr ""
+msgstr "Penne Makarna 500 g"
 
 msgid "Plain Yogurt 500 g"
-msgstr ""
+msgstr "Sade Yoğurt 500 g"
 
 msgid "Potatoes (each)"
-msgstr ""
+msgstr "Patates (adet)"
 
 msgid "Pumpkin"
-msgstr ""
+msgstr "Bal Kabağı"
 
 msgid "Red Apples (each)"
-msgstr ""
+msgstr "Kırmızı Elma (adet)"
 
 msgid "Retiree"
-msgstr ""
+msgstr "Emekli"
 
 msgid "Rolled Oats 500 g"
-msgstr ""
+msgstr "Yulaf Ezmesi 500 g"
 
 msgid "Salted Butter 250 g"
-msgstr ""
+msgstr "Tuzlu Tereyağı 250 g"
 
 msgid "Sea Salt Chips 150 g"
-msgstr ""
+msgstr "Deniz Tuzlu Patates Cipsi 150 g"
 
 msgid "Shampoo 400 ml"
-msgstr ""
+msgstr "Şampuan 400 ml"
 
 msgid "Spaghetti 500 g"
-msgstr ""
+msgstr "Spagetti 500 g"
 
 msgid "Sparkling Water 1 L"
-msgstr ""
+msgstr "Maden Suyu 1 L"
 
 msgid "Still Water 1.5 L"
-msgstr ""
+msgstr "Su 1,5 L"
 
 msgid "Strawberry Jam 370 g"
-msgstr ""
+msgstr "Çilek Reçeli 370 g"
 
 msgid "Student"
-msgstr ""
+msgstr "Öğrenci"
 
 msgid "Sunflower Oil 1 L"
-msgstr ""
+msgstr "Ayçiçek Yağı 1 L"
 
 msgid "Sweet Corn 340 g"
-msgstr ""
+msgstr "Tatlı Mısır 340 g"
 
 msgid "Toilet Paper ×9"
-msgstr ""
+msgstr "Tuvalet Kâğıdı 9'lu"
 
 msgid "Tomato Passata 700 g"
-msgstr ""
+msgstr "Domates Püresi 700 g"
 
 msgid "Tomato Soup 400 g"
-msgstr ""
+msgstr "Domates Çorbası 400 g"
 
 msgid "Tomatoes (each)"
-msgstr ""
+msgstr "Domates (adet)"
 
 msgid "Toothpaste 75 ml"
-msgstr ""
+msgstr "Diş Macunu 75 ml"
 
 msgid "Tuna Chunks 160 g"
-msgstr ""
+msgstr "İri Parçalı Ton Balığı 160 g"
 
 msgid "Vanilla Ice Cream 1 L"
-msgstr ""
+msgstr "Vanilyalı Dondurma 1 L"
 
 msgid "Watermelon"
-msgstr ""
+msgstr "Karpuz"
 
 msgid "Wheat Crackers 250 g"
-msgstr ""
+msgstr "Buğdaylı Kraker 250 g"
 
 msgid "Wheat Flour 1 kg"
-msgstr ""
+msgstr "Buğday Unu 1 kg"
 
 msgid "White Bread Loaf"
-msgstr ""
+msgstr "Beyaz Somun Ekmek"
 
 msgid "White Sugar 1 kg"
-msgstr ""
+msgstr "Toz Şeker 1 kg"
 
 msgid "Whole Milk 1 L"
-msgstr ""
+msgstr "Tam Yağlı Süt 1 L"
 
 msgid "Wildflower Honey 450 g"
-msgstr ""
+msgstr "Çiçek Balı 450 g"
 
 msgid "Winter Lights"
-msgstr ""
+msgstr "Kış Işıkları"
 
 msgid "Young worker"
-msgstr ""
+msgstr "Genç çalışan"
 
 msgid "A Busy Till"
-msgstr ""
+msgstr "Kasa Durmuyor"
 
 msgid "A Week in Retail"
-msgstr ""
+msgstr "Esnaflıkta İlk Hafta"
 
 msgid "A decent place for the basics."
-msgstr ""
+msgstr "Günlük ihtiyaçlar için gayet iyi."
 
 msgid "A fairly ordinary shop."
-msgstr ""
+msgstr "Bildiğiniz mahalle marketi."
 
 msgid "A good trip overall."
-msgstr ""
+msgstr "Genel olarak memnun kaldım."
 
 msgid "A very easy shopping trip."
-msgstr ""
+msgstr "Alışverişimi rahatça yaptım."
 
 msgid "AA Batteries ×4"
-msgstr ""
+msgstr "AA Kalem Pil 4'lü"
 
 msgid "Allow extra time for checkout."
-msgstr ""
+msgstr "Kasada biraz beklemeyi göze alın."
 
 msgid "An uneventful trip today."
-msgstr ""
+msgstr "Bugün sıradan bir alışverişti."
 
 msgid "Apple Baby Purée 125 g"
-msgstr ""
+msgstr "Elmalı Bebek Püresi 125 g"
 
 msgid "Apple Juice 1 L"
-msgstr ""
+msgstr "Elma Suyu 1 L"
 
 msgid "Autumn"
-msgstr ""
+msgstr "Sonbahar"
 
 msgid "Ayran 250 ml"
-msgstr ""
+msgstr "Ayran 250 ml"
 
 msgid "Baby Diapers Size 4 ×24"
-msgstr ""
+msgstr "Bebek Bezi 4 Numara 24'lü"
 
 msgid "Baby Lotion 250 ml"
-msgstr ""
+msgstr "Bebek Losyonu 250 ml"
 
 msgid "Baby Oat Cereal 250 g"
-msgstr ""
+msgstr "Yulaflı Bebek Maması 250 g"
 
 msgid "Baby Wipes ×72"
-msgstr ""
+msgstr "Bebek Islak Mendili 72'li"
 
 msgid "Barbecue Charcoal 2 kg"
-msgstr ""
+msgstr "Mangal Kömürü 2 kg"
 
 msgid "Beef Dog Food 400 g"
-msgstr ""
+msgstr "Dana Etli Köpek Maması 400 g"
 
 msgid "Bird Seed 500 g"
-msgstr ""
+msgstr "Kuş Yemi 500 g"
 
 msgid "Black Olives 350 g"
-msgstr ""
+msgstr "Siyah Zeytin 350 g"
 
 msgid "Blue Pens ×5"
-msgstr ""
+msgstr "Mavi Tükenmez Kalem 5'li"
 
 msgid "Blueberries 125 g"
-msgstr ""
+msgstr "Yaban Mersini 125 g"
 
 msgid "Brie Wedge 200 g"
-msgstr ""
+msgstr "Brie Peyniri 200 g"
 
 msgid "Button Mushrooms 250 g"
-msgstr ""
+msgstr "Kültür Mantarı 250 g"
 
 msgid "Buy a store expansion."
-msgstr ""
+msgstr "Mağazanı genişlet."
 
 msgid "Cabbage Kimchi 300 g"
-msgstr ""
+msgstr "Kimchi (Kore Lahana Turşusu) 300 g"
 
 msgid "Carrot Baby Purée 125 g"
-msgstr ""
+msgstr "Havuçlu Bebek Püresi 125 g"
 
 msgid "Cat Litter 5 L"
-msgstr ""
+msgstr "Kedi Kumu 5 L"
 
 msgid "Caught in the Act"
-msgstr ""
+msgstr "Suçüstü"
 
 msgid "Check the dates before you buy."
-msgstr ""
+msgstr "Almadan önce son kullanma tarihine bakın."
 
 msgid "Check your change before you leave."
-msgstr ""
+msgstr "Çıkmadan para üstünüzü sayın."
 
 msgid "Chicken Breast 500 g"
-msgstr ""
+msgstr "Tavuk Göğsü 500 g"
 
 msgid "Chicken Thighs 600 g"
-msgstr ""
+msgstr "Tavuk But 600 g"
 
 msgid "Chickpeas 400 g"
-msgstr ""
+msgstr "Nohut 400 g"
 
 msgid "Chocolate Eggs 150 g"
-msgstr ""
+msgstr "Çikolata Yumurta 150 g"
 
 msgid "Chocolate Selection 300 g"
-msgstr ""
+msgstr "Karışık Çikolata 300 g"
 
 msgid "Classic Hummus 200 g"
-msgstr ""
+msgstr "Sade Humus 200 g"
 
 msgid "Clean a spill yourself or with a cleaner."
-msgstr ""
+msgstr "Dökülenleri kendin temizle ya da temizlik görevlisine temizlet."
 
 msgid "Clean-up Crew"
-msgstr ""
+msgstr "Temizlik Ekibi"
 
 msgid "Clear Tape ×3"
-msgstr ""
+msgstr "Şeffaf Bant 3'lü"
 
 msgid "Cloudy"
-msgstr ""
+msgstr "Bulutlu"
 
 msgid "Coarse Bulgur 500 g"
-msgstr ""
+msgstr "Pilavlık Bulgur 500 g"
 
 msgid "Coconut Milk 400 ml"
-msgstr ""
+msgstr "Hindistan Cevizi Sütü 400 ml"
 
 msgid "Cod Fillets 350 g"
-msgstr ""
+msgstr "Morina Fileto 350 g"
 
 msgid "Colored Pencils ×12"
-msgstr ""
+msgstr "Kuru Boya Kalemi 12'li"
 
 msgid "Cooked Ham 200 g"
-msgstr ""
+msgstr "Pişmiş Jambon 200 g"
 
 msgid "Corn Tortillas ×8"
-msgstr ""
+msgstr "Mısır Tortillası 8'li"
 
 msgid "Corner Shop"
-msgstr ""
+msgstr "Köşedeki Bakkal"
 
 msgid "Cotton Pads ×80"
-msgstr ""
+msgstr "Makyaj Temizleme Pamuğu 80'li"
 
 msgid "Couscous 500 g"
-msgstr ""
+msgstr "Kuskus 500 g"
 
 msgid "Dishwasher Tablets ×24"
-msgstr ""
+msgstr "Bulaşık Makinesi Tableti 24'lü"
 
 msgid "Disposable Razors ×5"
-msgstr ""
+msgstr "Tek Kullanımlık Tıraş Bıçağı 5'li"
 
 msgid "Dog Biscuits 300 g"
-msgstr ""
+msgstr "Köpek Bisküvisi 300 g"
 
 msgid "Dried Apricots 200 g"
-msgstr ""
+msgstr "Kuru Kayısı 200 g"
 
 msgid "Dry Cat Food 1 kg"
-msgstr ""
+msgstr "Kuru Kedi Maması 1 kg"
 
 msgid "Dry Dog Food 2 kg"
-msgstr ""
+msgstr "Kuru Köpek Maması 2 kg"
 
 msgid "Earn $1,000 in total sales."
-msgstr ""
+msgstr "Toplam 1.000 dolar ciroya ulaş."
 
 msgid "Earn $10,000 in total sales."
-msgstr ""
+msgstr "Toplam 10.000 dolar ciroya ulaş."
 
 msgid "Everything on my list in one stop!"
-msgstr ""
+msgstr "Listemde ne varsa tek seferde aldım!"
 
 msgid "Face Moisturizer 100 ml"
-msgstr ""
+msgstr "Nemlendirici Yüz Kremi 100 ml"
 
 msgid "Feta Cheese 250 g"
-msgstr ""
+msgstr "Feta Peyniri 250 g"
 
 msgid "Fine for a quick stop."
-msgstr ""
+msgstr "Ayaküstü alışveriş için ideal."
 
 msgid "Finish a day with a net profit."
-msgstr ""
+msgstr "Bir günü net kârla kapat."
 
 msgid "Finish your first week."
-msgstr ""
+msgstr "İlk haftanı tamamla."
 
 msgid "Finish your first year."
-msgstr ""
+msgstr "İlk yılını tamamla."
 
 msgid "Fish Flakes 50 g"
-msgstr ""
+msgstr "Pul Balık Yemi 50 g"
 
 msgid "Five Figures"
-msgstr ""
+msgstr "Beş Haneli Ciro"
 
 msgid "Flying Off the Shelves"
-msgstr ""
+msgstr "Kapış Kapış"
 
 msgid "Found everything I needed."
-msgstr ""
+msgstr "Aradığım her şeyi buldum."
 
 msgid "Found expired food on the shelf."
-msgstr ""
+msgstr "Rafta tarihi geçmiş yiyecek gördüm."
 
 msgid "Four Figures"
-msgstr ""
+msgstr "Dört Haneli Ciro"
 
 msgid "Four Seasons"
-msgstr ""
+msgstr "Dört Mevsim"
 
 msgid "French Fries 750 g"
-msgstr ""
+msgstr "Dondurulmuş Parmak Patates 750 g"
 
 msgid "Fresh Lemonade 500 ml"
-msgstr ""
+msgstr "Taze Limonata 500 ml"
 
 msgid "Fresh Mozzarella 125 g"
-msgstr ""
+msgstr "Taze Mozzarella 125 g"
 
 msgid "Fri"
-msgstr ""
+msgstr "Cum"
 
 msgid "Frozen Berries 400 g"
-msgstr ""
+msgstr "Dondurulmuş Orman Meyveleri 400 g"
 
 msgid "Gingerbread Cookies 250 g"
-msgstr ""
+msgstr "Zencefilli Kurabiye 250 g"
 
 msgid "Glad to have this shop nearby."
-msgstr ""
+msgstr "İyi ki yakınımızda böyle bir market var."
 
 msgid "Glue Sticks ×3"
-msgstr ""
+msgstr "Çubuk Yapıştırıcı 3'lü"
 
 msgid "Goat Cheese 150 g"
-msgstr ""
+msgstr "Keçi Peyniri 150 g"
 
 msgid "Gouda Slices 250 g"
-msgstr ""
+msgstr "Dilimli Gouda Peyniri 250 g"
 
 msgid "Graphite Pencils ×12"
-msgstr ""
+msgstr "Kurşun Kalem 12'li"
 
 msgid "Grated Parmesan 100 g"
-msgstr ""
+msgstr "Rendelenmiş Parmesan 100 g"
 
 msgid "Ground Beef 500 g"
-msgstr ""
+msgstr "Dana Kıyma 500 g"
 
 msgid "Hair Conditioner 400 ml"
-msgstr ""
+msgstr "Saç Kremi 400 ml"
 
 msgid "Heat"
-msgstr ""
+msgstr "Aşırı sıcak"
 
 msgid "Helping Hands"
-msgstr ""
+msgstr "İki Elin Sesi Var"
 
 msgid "Hire a cleaner."
-msgstr ""
+msgstr "Temizlik görevlisi işe al."
 
 msgid "Hire a security guard."
-msgstr ""
+msgstr "Güvenlik görevlisi işe al."
 
 msgid "Hire a stocker."
-msgstr ""
+msgstr "Reyon görevlisi işe al."
 
 msgid "Hot Cocoa Mix 300 g"
-msgstr ""
+msgstr "Sıcak Çikolata Tozu 300 g"
 
 msgid "Hot Deals"
-msgstr ""
+msgstr "Kaçırılmayacak Fırsatlar"
 
 msgid "I came for %s and left without it."
-msgstr ""
+msgstr "%s almaya geldim, elim boş döndüm."
 
 msgid "I can get %s cheaper elsewhere."
-msgstr ""
+msgstr "%s başka yerde daha ucuz."
 
 msgid "I expected a better shop today."
-msgstr ""
+msgstr "Bugün daha iyisini beklerdim."
 
 msgid "I got less back than I was owed."
-msgstr ""
+msgstr "Para üstümü eksik verdiler."
 
 msgid "I got most of what I needed."
-msgstr ""
+msgstr "İhtiyaçlarımın çoğunu aldım."
 
 msgid "I had to go elsewhere for %s."
-msgstr ""
+msgstr "%s için başka markete gitmek zorunda kaldım."
 
 msgid "I had to skip %s this time."
-msgstr ""
+msgstr "Bu sefer %s almaktan vazgeçtim."
 
 msgid "I left %s on the shelf at that price."
-msgstr ""
+msgstr "Bu fiyata %s rafta kalsın dedim."
 
 msgid "I spent too long waiting to pay."
-msgstr ""
+msgstr "Ödeme yapmak için çok bekledim."
 
 msgid "I was shortchanged at the till."
-msgstr ""
+msgstr "Kasada eksik para üstü verdiler."
 
 msgid "I wish they took cleaning more seriously."
-msgstr ""
+msgstr "Keşke temizliğe biraz daha özen gösterseler."
 
 msgid "I'll be coming back."
-msgstr ""
+msgstr "Yine gelirim."
 
 msgid "In a Hurry"
-msgstr ""
+msgstr "Vakit Nakittir"
 
 msgid "In the Black"
-msgstr ""
+msgstr "Kâra Geçtik"
 
 msgid "It could be tidier in there."
-msgstr ""
+msgstr "Biraz daha düzenli olabilir."
 
 msgid "Lamb Chops 400 g"
-msgstr ""
+msgstr "Kuzu Pirzola 400 g"
 
 msgid "Lined Notebook A5"
-msgstr ""
+msgstr "Çizgili Defter A5"
 
 msgid "Liquid Hand Soap 300 ml"
-msgstr ""
+msgstr "Sıvı El Sabunu 300 ml"
 
 msgid "Local Favourite"
-msgstr ""
+msgstr "Mahallenin Gözdesi"
 
 msgid "Market Square"
-msgstr ""
+msgstr "Çarşı Meydanı"
 
 msgid "Mint Mouthwash 500 ml"
-msgstr ""
+msgstr "Naneli Ağız Gargarası 500 ml"
 
 msgid "Mon"
-msgstr ""
+msgstr "Pzt"
 
 msgid "My visit went about as expected."
-msgstr ""
+msgstr "Tam beklediğim gibiydi."
 
 msgid "No %s on the shelf."
-msgstr ""
+msgstr "Rafta %s yoktu."
 
 msgid "On Patrol"
-msgstr ""
+msgstr "Devriyede"
 
 msgid "On the Way"
-msgstr ""
+msgstr "Sipariş Yolda"
 
 msgid "Open for Business"
-msgstr ""
+msgstr "Siftah"
 
 msgid "Out of %s today."
-msgstr ""
+msgstr "Bugün %s kalmamış."
 
 msgid "Paid in Full"
-msgstr ""
+msgstr "Borç Bitti"
 
 msgid "Party Candy Mix 400 g"
-msgstr ""
+msgstr "Karışık Şekerleme 400 g"
 
 msgid "Past its date and still for sale!"
-msgstr ""
+msgstr "Tarihi geçmiş, hâlâ satıyorlar!"
 
 msgid "Pay off a bank loan."
-msgstr ""
+msgstr "Banka kredini tamamen öde."
 
 msgid "Peeled Prawns 200 g"
-msgstr ""
+msgstr "Ayıklanmış Karides 200 g"
 
 msgid "Picnic Cups ×20"
-msgstr ""
+msgstr "Piknik Bardağı 20'li"
 
 msgid "Pistachio Baklava 250 g"
-msgstr ""
+msgstr "Antep Fıstıklı Baklava 250 g"
 
 msgid "Place a supply order."
-msgstr ""
+msgstr "Toptancıya sipariş ver."
 
 msgid "Place an express order."
-msgstr ""
+msgstr "Hızlı teslimatla sipariş ver."
 
 msgid "Plain Kefir 500 ml"
-msgstr ""
+msgstr "Sade Kefir 500 ml"
 
 msgid "Plant Food 500 ml"
-msgstr ""
+msgstr "Bitki Besini 500 ml"
 
 msgid "Please restock %s soon."
-msgstr ""
+msgstr "Lütfen en kısa zamanda %s getirin."
 
 msgid "Pomegranate Molasses 250 ml"
-msgstr ""
+msgstr "Nar Ekşisi 250 ml"
 
 msgid "Pork Sausages ×6"
-msgstr ""
+msgstr "Domuz Sosisi 6'lı"
 
 msgid "Potato Salad 300 g"
-msgstr ""
+msgstr "Patates Salatası 300 g"
 
 msgid "Prevent a shoplifting attempt."
-msgstr ""
+msgstr "Bir hırsızlık girişimini önle."
 
 msgid "Price index %.2f%%"
-msgstr ""
+msgstr "Fiyat endeksi %%%.2f"
 
 msgid "Publish a weekly promotion."
-msgstr ""
+msgstr "Haftalık bir kampanya başlat."
 
 msgid "Pumpkin Spice 50 g"
-msgstr ""
+msgstr "Bal Kabağı Baharatı 50 g"
 
 msgid "Rain"
-msgstr ""
+msgstr "Yağmurlu"
 
 msgid "Reach a four-star rating."
-msgstr ""
+msgstr "Mağaza puanını 4 yıldıza çıkar."
 
 msgid "Reach a rating of 4.5 stars."
-msgstr ""
+msgstr "Mağaza puanını 4,5 yıldıza çıkar."
 
 msgid "Reach store level 12."
-msgstr ""
+msgstr "Mağazanı 12. seviyeye yükselt."
 
 msgid "Reach store level 3."
-msgstr ""
+msgstr "Mağazanı 3. seviyeye yükselt."
 
 msgid "Reach store level 6."
-msgstr ""
+msgstr "Mağazanı 6. seviyeye yükselt."
 
 msgid "Reach store level 9."
-msgstr ""
+msgstr "Mağazanı 9. seviyeye yükselt."
 
 msgid "Red Lentils 500 g"
-msgstr ""
+msgstr "Kırmızı Mercimek 500 g"
 
 msgid "Rice Noodles 250 g"
-msgstr ""
+msgstr "Pirinç Eriştesi 250 g"
 
 msgid "Roll-On Deodorant 75 ml"
-msgstr ""
+msgstr "Roll-On Deodorant 75 ml"
 
 msgid "Room to Grow"
-msgstr ""
+msgstr "İşler Büyüyor"
 
 msgid "Rose Lokum 200 g"
-msgstr ""
+msgstr "Güllü Lokum 200 g"
 
 msgid "Rye Bread 500 g"
-msgstr ""
+msgstr "Çavdar Ekmeği 500 g"
 
 msgid "Salmon Fillets 300 g"
-msgstr ""
+msgstr "Somon Fileto 300 g"
 
 msgid "Sanitary Pads ×16"
-msgstr ""
+msgstr "Hijyenik Ped 16'lı"
 
 msgid "Sat"
-msgstr ""
+msgstr "Cmt"
 
 msgid "Sea Salt Popcorn 100 g"
-msgstr ""
+msgstr "Deniz Tuzlu Patlamış Mısır 100 g"
 
 msgid "Sell 100 items in one day."
-msgstr ""
+msgstr "Bir günde 100 ürün sat."
 
 msgid "Sell 25 items in one day without losing any stock to waste."
-msgstr ""
+msgstr "Bir günde hiç fire vermeden 25 ürün sat."
 
 msgid "Sell your first item."
-msgstr ""
+msgstr "İlk ürününü sat."
 
 msgid "Serve 50 paying customers in one day."
-msgstr ""
+msgstr "Bir günde 50 müşteriden ödeme al."
 
 msgid "Sesame Simit"
-msgstr ""
+msgstr "Susamlı Simit"
 
 msgid "Sesame Tahini 300 g"
-msgstr ""
+msgstr "Tahin 300 g"
 
 msgid "Shower Gel 400 ml"
-msgstr ""
+msgstr "Duş Jeli 400 ml"
 
 msgid "Sirloin Steak 300 g"
-msgstr ""
+msgstr "Dana Kontrfile 300 g"
 
 msgid "Sliced Salami 120 g"
-msgstr ""
+msgstr "Dilimli Salam 120 g"
 
 msgid "Smoked Turkey Slices 150 g"
-msgstr ""
+msgstr "Dilimli Hindi Füme 150 g"
 
 msgid "Snow"
-msgstr ""
+msgstr "Karlı"
 
 msgid "Soft Toothbrushes ×2"
-msgstr ""
+msgstr "Yumuşak Diş Fırçası 2'li"
 
 msgid "Some of that food belongs in the bin."
-msgstr ""
+msgstr "Raftaki bazı ürünler çoktan çöpe gitmeliydi."
 
 msgid "Someone needs to count the change twice."
-msgstr ""
+msgstr "Para üstünü bir daha saysalar iyi olacak."
 
 msgid "Someone should clean up those aisles."
-msgstr ""
+msgstr "Şu reyonları biri temizlese artık."
 
 msgid "Soy Sauce 250 ml"
-msgstr ""
+msgstr "Soya Sosu 250 ml"
 
 msgid "Spiced Apple Cider 1 L"
-msgstr ""
+msgstr "Baharatlı Elma Suyu 1 L"
 
 msgid "Spick and Span"
-msgstr ""
+msgstr "Pırıl Pırıl"
 
 msgid "Spring"
-msgstr ""
+msgstr "İlkbahar"
 
 msgid "Still glad I stopped in."
-msgstr ""
+msgstr "Yine de iyi ki uğramışım."
 
 msgid "Strawberries 250 g"
-msgstr ""
+msgstr "Çilek 250 g"
 
 msgid "Summer"
-msgstr ""
+msgstr "Yaz"
 
 msgid "Sun"
-msgstr ""
+msgstr "Paz"
 
 msgid "Sunny"
-msgstr ""
+msgstr "Güneşli"
 
 msgid "Sunscreen SPF 50 200 ml"
-msgstr ""
+msgstr "Güneş Kremi SPF 50 200 ml"
 
 msgid "Supermarket"
-msgstr ""
+msgstr "Süpermarket"
 
 msgid "That was a disappointing trip."
-msgstr ""
+msgstr "Bu alışveriş tam bir hayal kırıklığıydı."
 
 msgid "The Talk of the Town"
-msgstr ""
+msgstr "Herkes Seni Konuşuyor"
 
 msgid "The change came up short."
-msgstr ""
+msgstr "Para üstü eksik çıktı."
 
 msgid "The floor needs a mop."
-msgstr ""
+msgstr "Yerleri silmek lazım."
 
 msgid "The line barely moved."
-msgstr ""
+msgstr "Kuyruk bir türlü ilerlemedi."
 
 msgid "The place looked messy today."
-msgstr ""
+msgstr "Bugün ortalık dağınıktı."
 
 msgid "The price of %s made me think twice."
-msgstr ""
+msgstr "%s bu kadar pahalı olunca bir daha düşündüm."
 
 msgid "The wait spoiled my trip."
-msgstr ""
+msgstr "O kadar bekleyince keyfim kaçtı."
 
 msgid "They could use another cashier."
-msgstr ""
+msgstr "Bir kasiyer daha alsalar iyi olur."
 
 msgid "They need to rotate their stock."
-msgstr ""
+msgstr "Tarihi yaklaşan ürünleri öne almaları lazım."
 
 msgid "Thu"
-msgstr ""
+msgstr "Per"
 
 msgid "Too much for %s."
-msgstr ""
+msgstr "%s için bu fiyat çok yüksek."
 
 msgid "Trash Bags 30 L ×20"
-msgstr ""
+msgstr "Çöp Torbası 30 L 20'li"
 
 msgid "Tue"
-msgstr ""
+msgstr "Sal"
 
 msgid "Tuna Cat Food 180 g"
-msgstr ""
+msgstr "Ton Balıklı Kedi Maması 180 g"
 
 msgid "Turkey Cutlets 400 g"
-msgstr ""
+msgstr "Hindi Biftek 400 g"
 
 msgid "Turkish Black Tea 500 g"
-msgstr ""
+msgstr "Türk Siyah Çayı 500 g"
 
 msgid "Turkish Coffee 100 g"
-msgstr ""
+msgstr "Türk Kahvesi 100 g"
 
 msgid "Warm LED Bulbs ×2"
-msgstr ""
+msgstr "Sıcak Beyaz LED Ampul 2'li"
 
 msgid "Waste Not"
-msgstr ""
+msgstr "Sıfır Fire"
 
 msgid "Wed"
-msgstr ""
+msgstr "Çar"
 
 msgid "Wildflower Seed Mix 30 g"
-msgstr ""
+msgstr "Kır Çiçeği Tohumu Karışımı 30 g"
 
 msgid "Winter"
-msgstr ""
+msgstr "Kış"
 
 msgid "Word of Mouth"
-msgstr ""
+msgstr "Kulaktan Kulağa"
 
 msgid "%s · %s %d · Year %d"
-msgstr ""
+msgstr "%s · %s %d. gün · %d. yıl"
 
 msgid "Cannot open the save file."
-msgstr ""
+msgstr "Kayıt dosyası açılamıyor."
 
 msgid "East wing and second checkout"
-msgstr ""
+msgstr "Doğu kanadı ve ikinci kasa"
 
 msgid "Empty order"
-msgstr ""
+msgstr "Sipariş boş"
 
 msgid "End-cap displays"
-msgstr ""
+msgstr "Reyon başı stantları"
 
 msgid "Expired"
-msgstr ""
+msgstr "Tarihi geçmiş"
 
 msgid "Express delivery must fit within store hours"
-msgstr ""
+msgstr "Hızlı teslimat mağaza saatleri içinde tamamlanmalı"
 
 msgid "Give change  ✓"
-msgstr ""
+msgstr "Para üstünü ver  ✓"
 
 msgid "Hire"
-msgstr ""
+msgstr "İşe al"
 
 msgid "Hire a cashier"
-msgstr ""
+msgstr "Kasiyer işe al"
 
 msgid "Hire a stocker"
-msgstr ""
+msgstr "Reyon görevlisi işe al"
 
 msgid "Insufficient funds"
-msgstr ""
+msgstr "Yetersiz bakiye"
 
 msgid "Invalid accounts."
-msgstr ""
+msgstr "Hesap bilgileri geçersiz."
 
 msgid "Invalid clock."
-msgstr ""
+msgstr "Saat bilgisi geçersiz."
 
 msgid "Invalid market."
-msgstr ""
+msgstr "Piyasa verileri geçersiz."
 
 msgid "Invalid or locked product or quantity"
-msgstr ""
+msgstr "Ürün veya miktar geçersiz ya da ürün henüz açılmadı"
 
 msgid "Invalid order line"
-msgstr ""
+msgstr "Sipariş kalemi geçersiz"
 
 msgid "Invalid pending orders."
-msgstr ""
+msgstr "Bekleyen siparişler geçersiz."
 
 msgid "Invalid reputation."
-msgstr ""
+msgstr "İtibar verileri geçersiz."
 
 msgid "Invalid resident or shopping visit."
-msgstr ""
+msgstr "Mahalle sakini veya alışveriş verileri geçersiz."
 
 msgid "Invalid review."
-msgstr ""
+msgstr "Yorum geçersiz."
 
 msgid "Invalid save contents."
-msgstr ""
+msgstr "Kayıt içeriği geçersiz."
 
 msgid "Invalid save data for %s."
-msgstr ""
+msgstr "%s için kayıt verileri geçersiz."
 
 msgid "Invalid save file."
-msgstr ""
+msgstr "Kayıt dosyası geçersiz."
 
 msgid "Invalid save provider."
-msgstr ""
+msgstr "Kayıt sağlayıcısı geçersiz."
 
 msgid "Invalid scene data."
-msgstr ""
+msgstr "Sahne verileri geçersiz."
 
 msgid "Invalid simulation seed or random streams."
-msgstr ""
+msgstr "Simülasyonun başlangıç değeri veya rastgele sayı dizileri geçersiz."
 
 msgid "Invalid stock or prices."
-msgstr ""
+msgstr "Stok veya fiyat bilgileri geçersiz."
 
 msgid "Invalid store services."
-msgstr ""
+msgstr "Mağaza hizmetleri geçersiz."
 
 msgid "Invalid weather."
-msgstr ""
+msgstr "Hava durumu verileri geçersiz."
 
 msgid "Long checkout line"
-msgstr ""
+msgstr "Uzun kasa kuyruğu"
 
 msgid "Meat and deli counters"
-msgstr ""
+msgstr "Et ve şarküteri tezgâhları"
 
 msgid "Missing or invalid system %s."
-msgstr ""
+msgstr "%s sistemi eksik veya geçersiz."
 
 msgid "Missing scene data."
-msgstr ""
+msgstr "Sahne verileri eksik."
 
 msgid "Other"
-msgstr ""
+msgstr "Diğer"
 
 msgid "Out of stock"
-msgstr ""
+msgstr "Stokta yok"
 
 msgid "Over budget"
-msgstr ""
+msgstr "Bütçeyi aşıyor"
 
 msgid "Price too high"
-msgstr ""
+msgstr "Fiyat çok yüksek"
 
 msgid "Publish flyer"
-msgstr ""
+msgstr "Broşürü yayımla"
 
 msgid "Quantity too large"
-msgstr ""
+msgstr "Miktar çok fazla"
 
 msgid "Save checksum failed."
-msgstr ""
+msgstr "Kayıt dosyasının bütünlüğü doğrulanamadı."
 
 msgid "Staff"
-msgstr ""
+msgstr "Personel"
 
 msgid "Store full"
-msgstr ""
+msgstr "Mağaza dolu"
 
 msgid "Too close to expiry"
-msgstr ""
+msgstr "Son kullanma tarihi çok yakın"
 
 msgid "Unsupported or missing save version."
-msgstr ""
+msgstr "Kayıt sürümü eksik veya desteklenmiyor."
 
 msgid "Weekly promotion"
-msgstr ""
+msgstr "Haftalık kampanya"
 
 msgid "Start the next day  →"
-msgstr ""
+msgstr "Ertesi güne geç  →"
 
 msgid " & "
-msgstr ""
+msgstr " ve "
 
 msgid " · unlocks %s"
-msgstr ""
+msgstr " · %s açılır"
 
 msgid "%.2f ★ from your neighbourhood"
-msgstr ""
+msgstr "Mahalle puanı %.2f ★"
 
 msgid "%d cases · arrives %s"
-msgstr ""
+msgstr "%d koli · teslimat %s"
 
 msgid "%d cold appliances"
-msgstr ""
+msgstr "%d soğutucu"
 
 msgid "%d days left. Prices are cut automatically and shoppers react."
-msgstr ""
+msgstr "%d gün kaldı. Fiyatlar otomatik düşer, müşterilerin ilgisi artar."
 
 msgid "%d expired"
-msgstr ""
+msgstr "%d ürünün tarihi geçmiş"
 
 msgid "%d m wider shop"
-msgstr ""
+msgstr "Mağaza %d m genişler"
 
 msgid "%d new shelf slots"
-msgstr ""
+msgstr "%d yeni raf gözü"
 
 msgid "%d of %d unlocked"
-msgstr ""
+msgstr "Açılan başarımlar: %d / %d"
 
 msgid "%d per case · Shelf %d / Back %d"
-msgstr ""
+msgstr "Kolide %d · Rafta %d / Depoda %d"
 
 msgid "%s / day"
-msgstr ""
+msgstr "%s / gün"
 
 msgid "+ Sales"
-msgstr ""
+msgstr "+ Satışlar"
 
 msgid "+1 case"
-msgstr ""
+msgstr "+1 koli"
 
 msgid "A new flyer can be printed once this one ends."
-msgstr ""
+msgstr "Kampanya bitince yeni bir broşür basabilirsin."
 
 msgid "A price must be more than $0.00."
-msgstr ""
+msgstr "Fiyat sıfırdan büyük olmalı."
 
 msgid "Achievement unlocked"
-msgstr ""
+msgstr "Başarım açıldı"
 
 msgid "Achievements"
-msgstr ""
+msgstr "Başarımlar"
 
 msgid "Achievements are not available in this save."
-msgstr ""
+msgstr "Bu kayıtta başarımlar kullanılamıyor."
 
 msgid "Add"
-msgstr ""
+msgstr "Ekle"
 
 msgid "Adds cases for products that are running low or selling today."
-msgstr ""
+msgstr "Stoku azalan veya bugün satılan ürünlerden sepete birer koli ekler."
 
 msgid "All"
-msgstr ""
+msgstr "Tümü"
 
 msgid "Amount doesn't match the total. Try again."
-msgstr ""
+msgstr "Tutar toplamla uyuşmuyor. Tekrar dene."
 
 msgid "Are you sure?"
-msgstr ""
+msgstr "Emin misin?"
 
 msgid "Baby"
-msgstr ""
+msgstr "Bebek"
 
 msgid "Bakery"
-msgstr ""
+msgstr "Fırın"
 
 msgid "Bank loan"
-msgstr ""
+msgstr "Banka kredisi"
 
 msgid "Best sellers: %s"
-msgstr ""
+msgstr "En çok satanlar: %s"
 
 msgid "Bin %d"
-msgstr ""
+msgstr "At (%d)"
 
 msgid "Borrow %s at %d%% a year"
-msgstr ""
+msgstr "%s kredi çek · yıllık %%%d faiz"
 
 msgid "Borrow money for stock or an expansion. Interest is charged daily."
-msgstr ""
+msgstr "Ürün almak veya mağazanı genişletmek için kredi çek. Faiz her gün işler."
 
 msgid "Build"
-msgstr ""
+msgstr "İnşa et"
 
 msgid "Built"
-msgstr ""
+msgstr "İnşa edildi"
 
 msgid "CARD PAYMENT"
-msgstr ""
+msgstr "KARTLA ÖDEME"
 
 msgid "CASH PAYMENT"
-msgstr ""
+msgstr "NAKİT ÖDEME"
 
 msgid "CLOSED"
-msgstr ""
+msgstr "KAPALI"
 
 msgid "Cart is empty. Orders before midnight arrive at 07:00."
-msgstr ""
+msgstr "Sepet boş. Gece yarısından önce verilen siparişler 07:00'de gelir."
 
 msgid "Case cost"
-msgstr ""
+msgstr "Koli maliyeti"
 
 msgid "Cash"
-msgstr ""
+msgstr "Nakit"
 
 msgid "Cashier"
-msgstr ""
+msgstr "Kasiyer"
 
 msgid "Catalogue"
-msgstr ""
+msgstr "Katalog"
 
 msgid "Change  %s"
-msgstr ""
+msgstr "Para üstü  %s"
 
 msgid "Change due: count it out from the drawer."
-msgstr ""
+msgstr "Para üstünü kasadan sayarak ver."
 
 msgid "Change was off by %s."
-msgstr ""
+msgstr "Para üstünde %s fark var."
 
 msgid "Check a price tag  [E]"
-msgstr ""
+msgstr "Fiyat etiketine bak  [E]"
 
 msgid "Cleaner"
-msgstr ""
+msgstr "Temizlik görevlisi"
 
 msgid "Clear"
-msgstr ""
+msgstr "Sıfırla"
 
 msgid "Close"
-msgstr ""
+msgstr "Kapat"
 
 msgid "Closing cash"
-msgstr ""
+msgstr "Kapanış bakiyesi"
 
 msgid "Closing time. Serve the last customers, then sleep from your phone [Tab]."
-msgstr ""
+msgstr "Kapanış saati geldi. Son müşterilerle ilgilen, sonra [Tab] ile telefonu açıp uyumayı seç."
 
 msgid "Continue"
-msgstr ""
+msgstr "Devam et"
 
 msgid "Cost %s · Market %s"
-msgstr ""
+msgstr "Maliyet %s · Piyasa %s"
 
 msgid "Cost + 30%"
-msgstr ""
+msgstr "Maliyet + %30"
 
 msgid "Cost of goods"
-msgstr ""
+msgstr "Satılan malın maliyeti"
 
 msgid "Could not save the game!"
-msgstr ""
+msgstr "Oyun kaydedilemedi!"
 
 msgid "Credits"
-msgstr ""
+msgstr "Emeği geçenler"
 
 msgid "Customer gave  %s"
-msgstr ""
+msgstr "Müşterinin verdiği  %s"
 
 msgid "Customers"
-msgstr ""
+msgstr "Müşteriler"
 
 msgid "Customers served"
-msgstr ""
+msgstr "Hizmet verilen müşteri"
 
 msgid "Dairy & fridge"
-msgstr ""
+msgstr "Süt ürünleri"
 
 msgid "Day %d report"
-msgstr ""
+msgstr "%d. gün raporu"
 
 msgid "Deli & cheese"
-msgstr ""
+msgstr "Şarküteri"
 
 msgid "Delivery"
-msgstr ""
+msgstr "Teslimat"
 
 msgid "Delivery arrived: %d cases on the back-room pallet."
-msgstr ""
+msgstr "Teslimat geldi. Depodaki palete %d koli bırakıldı."
 
 msgid "Drinks"
-msgstr ""
+msgstr "İçecekler"
 
 msgid "End in .99"
-msgstr ""
+msgstr ".99 ile bitir"
 
 msgid "Exact money, no change needed."
-msgstr ""
+msgstr "Tutar tam, para üstü gerekmiyor."
 
 msgid "Expired & wasted stock"
-msgstr ""
+msgstr "Tarihi geçen ve ziyan olan ürünler"
 
 msgid "Express delivery (2 h, store hours only)"
-msgstr ""
+msgstr "Hızlı teslimat (2 saat, mağaza açıkken)"
 
 msgid "Extend the shop with more floor space, shelves and a second checkout lane."
-msgstr ""
+msgstr "Mağazanı genişlet, yeni raflar ve ikinci bir kasa ekle."
 
 msgid "FREE"
-msgstr ""
+msgstr "ÜCRETSİZ"
 
 msgid "Field of view"
-msgstr ""
+msgstr "Görüş açısı"
 
 msgid "Finance"
-msgstr ""
+msgstr "Finans"
 
 msgid "First day  ·  %d/%d"
-msgstr ""
+msgstr "İlk gün  ·  %d/%d"
 
 msgid "First-day checklist complete. The store is yours!"
-msgstr ""
+msgstr "İlk günün tüm görevlerini tamamladın. Artık mağaza senin!"
 
 msgid "Flyer is running"
-msgstr ""
+msgstr "Kampanya sürüyor"
 
 msgid "Free delivery from %s."
-msgstr ""
+msgstr "%s ve üzeri siparişlerde teslimat ücretsiz."
 
 msgid "Fresh produce"
-msgstr ""
+msgstr "Manav"
 
 msgid "Frozen food"
-msgstr ""
+msgstr "Dondurulmuş"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Tam ekran"
 
 msgid "Game"
-msgstr ""
+msgstr "Oyun"
 
 msgid "Game saved."
-msgstr ""
+msgstr "Oyun kaydedildi."
 
 msgid "Game speed (sec / min)"
-msgstr ""
+msgstr "Oyun hızı (sn / dk)"
 
 msgid "Goods %s\nDelivery %s\nTotal %s   ·   arrives %s"
-msgstr ""
+msgstr "Ürünler %s\nTeslimat %s\nToplam %s   ·   varış %s"
 
 msgid "Graphics"
-msgstr ""
+msgstr "Grafikler"
 
 msgid "Graphics: High"
-msgstr ""
+msgstr "Grafikler: Yüksek"
 
 msgid "Graphics: Low"
-msgstr ""
+msgstr "Grafikler: Düşük"
 
 msgid "Graphics: Medium"
-msgstr ""
+msgstr "Grafikler: Orta"
 
 msgid "Gross profit"
-msgstr ""
+msgstr "Brüt kâr"
 
 msgid "Home & stationery"
-msgstr ""
+msgstr "Ev ve kırtasiye"
 
 msgid "Hot days sell cold drinks and ice cream. Rain sells umbrellas and soup. Paydays (1st & 15th) bring bigger baskets."
-msgstr ""
+msgstr "Sıcakta soğuk içecekler ve dondurma, yağmurda şemsiye ve çorba çok satar. Maaş günlerinde (ayın 1'i ve 15'i) sepetler daha dolu olur."
 
 msgid "Household"
-msgstr ""
+msgstr "Ev ihtiyaçları"
 
 msgid "In store now"
-msgstr ""
+msgstr "Şu an mağazada"
 
 msgid "Interest"
-msgstr ""
+msgstr "Faiz"
 
 msgid "Interest per day"
-msgstr ""
+msgstr "Günlük faiz"
 
 msgid "Interest rate"
-msgstr ""
+msgstr "Faiz oranı"
 
 msgid "Interface"
-msgstr ""
+msgstr "Arayüz"
 
 msgid "International"
-msgstr ""
+msgstr "Dünya mutfağı"
 
 msgid "Items sold"
-msgstr ""
+msgstr "Satılan ürün"
 
 msgid "Language"
-msgstr ""
+msgstr "Dil"
 
 msgid "Let them go"
-msgstr ""
+msgstr "İşten çıkar"
 
 msgid "Level %d"
-msgstr ""
+msgstr "Seviye %d"
 
 msgid "Level %d · top level reached"
-msgstr ""
+msgstr "Seviye %d · En yüksek seviyedesin"
 
 msgid "Level %d → %d: %s to go"
-msgstr ""
+msgstr "Seviye %d → %d: %s kaldı"
 
 msgid "Loan"
-msgstr ""
+msgstr "Kredi"
 
 msgid "Loan: %s owed · %s interest per day"
-msgstr ""
+msgstr "Kredi borcu %s · Günlük faiz %s"
 
 msgid "Lock up and sleep until morning  ☾"
-msgstr ""
+msgstr "Mağazayı kapat ve sabaha kadar uyu  ☾"
 
 msgid "Low stock first"
-msgstr ""
+msgstr "Önce stoku az olanlar"
 
 msgid "Margin"
-msgstr ""
+msgstr "Kâr marjı"
 
 msgid "Market news"
-msgstr ""
+msgstr "Piyasa haberleri"
 
 msgid "Market price"
-msgstr ""
+msgstr "Piyasa fiyatı"
 
 msgid "Market: %s"
-msgstr ""
+msgstr "Piyasa: %s"
 
 msgid "Master volume"
-msgstr ""
+msgstr "Genel ses düzeyi"
 
 msgid "Meat & fish"
-msgstr ""
+msgstr "Et ve balık"
 
 msgid "Missed sales: %s"
-msgstr ""
+msgstr "Kaçan satışlar: %s"
 
 msgid "Mouse sensitivity"
-msgstr ""
+msgstr "Fare hassasiyeti"
 
 msgid "Music & radio"
-msgstr ""
+msgstr "Müzik ve radyo"
 
 msgid "Name"
-msgstr ""
+msgstr "Ad"
 
 msgid "Needs store level %d."
-msgstr ""
+msgstr "Gereken mağaza seviyesi: %d."
 
 msgid "Net profit"
-msgstr ""
+msgstr "Net kâr"
 
 msgid "New store"
-msgstr ""
+msgstr "Yeni mağaza"
 
 msgid "News"
-msgstr ""
+msgstr "Haberler"
 
 msgid "No"
-msgstr ""
+msgstr "Hayır"
 
 msgid "No deliveries pending."
-msgstr ""
+msgstr "Bekleyen teslimat yok."
 
 msgid "No expansion is available yet."
-msgstr ""
+msgstr "Henüz mağazanı genişletemezsin."
 
 msgid "No products match."
-msgstr ""
+msgstr "Eşleşen ürün yok."
 
 msgid "No reviews yet. Serve some customers!"
-msgstr ""
+msgstr "Henüz yorum yok. Birkaç müşteriye hizmet ver!"
 
 msgid "Not enough cash (including your credit line)."
-msgstr ""
+msgstr "Nakit ve kredi limitin yetersiz."
 
 msgid "Not enough cash to pay a cashier today (%s)."
-msgstr ""
+msgstr "Bugün kasiyerin ücretini ödeyecek paran yok (%s)."
 
 msgid "Not enough cash to pay the first day's wage (%s)."
-msgstr ""
+msgstr "İlk günün ücretini ödeyecek paran yok (%s)."
 
 msgid "Not enough cash to repay."
-msgstr ""
+msgstr "Borcunu ödeyecek kadar paran yok."
 
 msgid "Not enough cash."
-msgstr ""
+msgstr "Yeterli nakit yok."
 
 msgid "Not hired"
-msgstr ""
+msgstr "İşe alınmadı"
 
 msgid "Nothing needs restocking right now."
-msgstr ""
+msgstr "Şu an stok takviyesi gerekmiyor."
 
 msgid "Nothing paid yet today."
-msgstr ""
+msgstr "Bugün henüz ödeme yapılmadı."
 
 msgid "OPEN"
-msgstr ""
+msgstr "AÇIK"
 
 msgid "On shift"
-msgstr ""
+msgstr "İş başında"
 
 msgid "On the way"
-msgstr ""
+msgstr "Yolda"
 
 msgid "Opening cash"
-msgstr ""
+msgstr "Açılış bakiyesi"
 
 msgid "Order placed: %s, arrives %s."
-msgstr ""
+msgstr "Sipariş verildi. Tutar %s, teslimat %s."
 
 msgid "Order stock on the computer"
-msgstr ""
+msgstr "Bilgisayardan sipariş ver"
 
 msgid "Pantry"
-msgstr ""
+msgstr "Temel gıda"
 
 msgid "Paused"
-msgstr ""
+msgstr "Duraklatıldı"
 
 msgid "Personal care"
-msgstr ""
+msgstr "Kişisel bakım"
 
 msgid "Pet"
-msgstr ""
+msgstr "Evcil hayvan"
 
 msgid "Place order"
-msgstr ""
+msgstr "Sipariş ver"
 
 msgid "Price label · %s"
-msgstr ""
+msgstr "Fiyat etiketi · %s"
 
 msgid "Price trend"
-msgstr ""
+msgstr "Fiyat değişimi"
 
 msgid "Prices"
-msgstr ""
+msgstr "Fiyatlar"
 
 msgid "Print a weekly flyer: pick up to three products and a discount. Demand and traffic rise while it runs."
-msgstr ""
+msgstr "Haftalık broşür için en fazla üç ürün seç ve indirim oranlarını belirle. Kampanya boyunca talep ve müşteri sayısı artar."
 
 msgid "Print flyer"
-msgstr ""
+msgstr "Broşür bas"
 
 msgid "Print label  ✓"
-msgstr ""
+msgstr "Etiketi bas  ✓"
 
 msgid "Profit & loss"
-msgstr ""
+msgstr "Kâr ve zarar"
 
 msgid "Promotions"
-msgstr ""
+msgstr "Kampanyalar"
 
 msgid "Quit"
-msgstr ""
+msgstr "Çık"
 
 msgid "Red = running low on the shelf."
-msgstr ""
+msgstr "Kırmızı = Rafta az kaldı."
 
 msgid "Rent"
-msgstr ""
+msgstr "Kira"
 
 msgid "Repay %s"
-msgstr ""
+msgstr "%s öde"
 
 msgid "Repay all"
-msgstr ""
+msgstr "Tümünü öde"
 
 msgid "Reputation"
-msgstr ""
+msgstr "İtibar"
 
 msgid "Resume"
-msgstr ""
+msgstr "Oyuna dön"
 
 msgid "Revenue"
-msgstr ""
+msgstr "Ciro"
 
 msgid "Reviews"
-msgstr ""
+msgstr "Yorumlar"
 
 msgid "Run the corner supermarket. Every day, every season."
-msgstr ""
+msgstr "Mahallenin marketini işlet. Her gün, her mevsim."
 
 msgid "Runs the till so you can stock shelves."
-msgstr ""
+msgstr "Sen rafları doldururken o kasaya bakar."
 
 msgid "Save & quit to desktop"
-msgstr ""
+msgstr "Kaydet ve masaüstüne dön"
 
 msgid "Save & quit to main menu"
-msgstr ""
+msgstr "Kaydet ve ana menüye dön"
 
 msgid "Save game  [F5]"
-msgstr ""
+msgstr "Oyunu kaydet  [F5]"
 
 msgid "Search products"
-msgstr ""
+msgstr "Ürün ara"
 
 msgid "Seasonal"
-msgstr ""
+msgstr "Mevsimlik"
 
 msgid "Security guard"
-msgstr ""
+msgstr "Güvenlik görevlisi"
 
 msgid "Serve customers at the till"
-msgstr ""
+msgstr "Kasada müşterilerle ilgilen"
 
 msgid "Settings"
-msgstr ""
+msgstr "Ayarlar"
 
 msgid "Shelf %d · Back %d"
-msgstr ""
+msgstr "Rafta %d · Depoda %d"
 
 msgid "Sleep from your phone  [Tab]"
-msgstr ""
+msgstr "Telefondan uyumayı seç  [Tab]"
 
 msgid "Snacks"
-msgstr ""
+msgstr "Atıştırmalık"
 
 msgid "Sort: %s"
-msgstr ""
+msgstr "Sıralama: %s"
 
 msgid "Sound"
-msgstr ""
+msgstr "Ses"
 
 msgid "Sound effects"
-msgstr ""
+msgstr "Ses efektleri"
 
 msgid "Speech-bubble subtitles"
-msgstr ""
+msgstr "Konuşma balonlarında altyazı"
 
 msgid "Start over? Your current store will be replaced when you next save."
-msgstr ""
+msgstr "Baştan başlamak istiyor musun? Bir sonraki kayıtta yeni mağazan mevcut mağazanın yerini alacak."
 
 msgid "Stock"
-msgstr ""
+msgstr "Stok"
 
 msgid "Stock a shelf from a case"
-msgstr ""
+msgstr "Koliden rafa ürün diz"
 
 msgid "Stocker"
-msgstr ""
+msgstr "Reyon görevlisi"
 
 msgid "Store expansion"
-msgstr ""
+msgstr "Mağazayı genişlet"
 
 msgid "Store level"
-msgstr ""
+msgstr "Mağaza seviyesi"
 
 msgid "Store level %d! New products unlocked in SupplyNet."
-msgstr ""
+msgstr "Mağazan %d. seviyeye ulaştı! SupplyNet'te yeni ürünler açıldı."
 
 msgid "Suggested order"
-msgstr ""
+msgstr "Önerilen sipariş"
 
 msgid "SupplyNet · Wholesale ordering"
-msgstr ""
+msgstr "SupplyNet · Toptan sipariş"
 
 msgid "Tap a price to change it."
-msgstr ""
+msgstr "Değiştirmek istediğin fiyata dokun."
 
 msgid "Tax"
-msgstr ""
+msgstr "Vergi"
 
 msgid "The flyer could not be printed."
-msgstr ""
+msgstr "Broşür basılamadı."
 
 msgid "The store is open! Customers are on their way."
-msgstr ""
+msgstr "Mağaza açıldı! Müşteriler yolda."
 
 msgid "The weekly flyer is out!"
-msgstr ""
+msgstr "Haftalık broşür çıktı!"
 
 msgid "Threw out %d expired item."
-msgstr ""
+msgstr "Tarihi geçmiş %d ürün çöpe atıldı."
 
 msgid "Threw out %d expired items."
-msgstr ""
+msgstr "Tarihi geçmiş %d ürün çöpe atıldı."
 
 msgid "Throw out all expired (%d)"
-msgstr ""
+msgstr "Tarihi geçenleri at (%d)"
 
 msgid "Today"
-msgstr ""
+msgstr "Bugün"
 
 msgid "Today's bills"
-msgstr ""
+msgstr "Bugünkü giderler"
 
 msgid "Total  %s"
-msgstr ""
+msgstr "Toplam  %s"
 
 msgid "Type a price, e.g. 2.49"
-msgstr ""
+msgstr "Fiyat gir, ör. 2,49"
 
 msgid "Type the total on the terminal (cents, e.g. 1249 = $12.49)."
-msgstr ""
+msgstr "Toplamı POS cihazına sent olarak gir (ör. 1249 = $12.49)."
 
 msgid "UI scale"
-msgstr ""
+msgstr "Arayüz ölçeği"
 
 msgid "Unit cost"
-msgstr ""
+msgstr "Birim maliyet"
 
 msgid "Utilities"
-msgstr ""
+msgstr "Faturalar"
 
 msgid "Wages"
-msgstr ""
+msgstr "Ücretler"
 
 msgid "Wages are paid every morning. Staff cost money even on slow days."
-msgstr ""
+msgstr "Ücretler her sabah ödenir. İşler durgunken de personel giderin olur."
 
 msgid "Weekly flyer: up to %d%% off · %d days left"
-msgstr ""
+msgstr "Haftalık broşür: en fazla %%%d indirim · %d gün kaldı"
 
 msgid "Weekly promotions are not available in this save."
-msgstr ""
+msgstr "Bu kayıtta haftalık kampanyalar kullanılamıyor."
 
 msgid "Yes"
-msgstr ""
+msgstr "Evet"
 
 msgid "You can sleep after closing time once every customer has left."
-msgstr ""
+msgstr "Kapanıştan sonra tüm müşteriler çıkınca uyuyabilirsin."
 
 msgid "You can't build that yet."
-msgstr ""
+msgstr "Bunu henüz inşa edemezsin."
 
 msgid "You can't sleep yet: wait until closing time and until every customer has left."
-msgstr ""
+msgstr "Henüz uyuyamazsın. Kapanış saatini ve tüm müşterilerin çıkmasını bekle."
 
 msgid "You owe"
-msgstr ""
+msgstr "Kalan borcun"
 
 msgid "You're on the till again."
-msgstr ""
+msgstr "Kasa yine sende."
 
 msgid "Your cart"
-msgstr ""
+msgstr "Sepetin"
 
 msgid "Your new cashier starts right away. Today's wage is paid; after that, wages are paid each morning."
-msgstr ""
+msgstr "Yeni kasiyerin hemen işe başlıyor. Bugünkü ücreti ödendi. Bundan sonra her sabah ödeme yapılacak."
 
 msgid "[Click] Scan items on the belt    [Esc] Leave the till"
-msgstr ""
+msgstr "[Tıkla] Banttaki ürünleri okut    [Esc] Kasadan ayrıl"
 
 msgid "[Tab] Phone    [E] Use / stock    [RMB] Take back    [G] Drop case    [Esc] Menu"
-msgstr ""
+msgstr "[Tab] Telefon    [E] Kullan / rafa diz    [Sağ tık] Geri al    [G] Koliyi bırak    [Esc] Menü"
 
 msgid "a second checkout lane"
-msgstr ""
+msgstr "ikinci kasa"
 
 msgid "day %d"
-msgstr ""
+msgstr "%d. gün"
 
 msgid "expired on shelf"
-msgstr ""
+msgstr "rafta tarihi geçmiş"
 
 msgid "gave up waiting"
-msgstr ""
+msgstr "sırada beklemekten vazgeçti"
 
 msgid "new products"
-msgstr ""
+msgstr "yeni ürünler"
 
 msgid "off"
-msgstr ""
+msgstr "vardiya dışı"
 
 msgid "out of stock"
-msgstr ""
+msgstr "stokta yok"
 
 msgid "today"
-msgstr ""
+msgstr "bugün"
 
 msgid "tomorrow"
-msgstr ""
+msgstr "yarın"
 
 msgid "too expensive"
-msgstr ""
+msgstr "çok pahalı"
 
 msgid "v0.2.0 · Early prototype"
-msgstr ""
+msgstr "v0.2.0 · Erken prototip"
 
 msgid "vs market"
-msgstr ""
+msgstr "Piyasaya göre"
 
 msgid "year"
-msgstr ""
+msgstr "yıl"
 
 msgid "− Stock purchases"
-msgstr ""
+msgstr "− Stok alımları"
 
 msgid "− Wages & bills"
-msgstr ""
+msgstr "− Ücretler ve faturalar"
 
 msgid "⚠ %d items put back because of the price."
-msgstr ""
+msgstr "⚠ Yüksek fiyat nedeniyle %d ürün rafa geri bırakıldı."
 
 msgid "⚠ %d sales lost to empty shelves today."
-msgstr ""
+msgstr "⚠ Bugün boş raflar yüzünden %d satış kaçtı."
 
 msgid "%d ITEMS"
-msgstr ""
+msgstr "%d ÜRÜN"
 
 msgid "%s  (%d)\n[E / hold LMB] Stock   [RMB] Take back   [G] Drop case"
-msgstr ""
+msgstr "%s  (%d)\n[E / Sol tuşu basılı tut] Rafa diz   [Sağ tık] Geri al   [G] Koliyi bırak"
 
 msgid "%s  ·  %d on shelf  ·  %s\n[E] Set price"
-msgstr ""
+msgstr "%s  ·  Rafta %d adet  ·  %s\n[E] Fiyat belirle"
 
 msgid "%s  ·  %d units\n[E] Pick up"
-msgstr ""
+msgstr "%s  ·  %d adet\n[E] Al"
 
 msgid "%s for %s? No."
-msgstr ""
+msgstr "%s ha? %s için o kadar vermem."
 
 msgid "%s goes on a %s, not a %s."
-msgstr ""
+msgstr "%s için uygun yer %s, burası ise %s."
 
 msgid "A customer slipped on a spill! Mop it up before it hurts your rating."
-msgstr ""
+msgstr "Bir müşteri kaydı! Puanın düşmeden dökülenleri temizle."
 
 msgid "A shoplifter got away with %s!"
-msgstr ""
+msgstr "Bir hırsız %s çalıp kaçtı!"
 
 msgid "Bring an empty case here to throw it away."
-msgstr ""
+msgstr "Atmak istediğin boş koliyi buraya getir."
 
 msgid "CASHIER"
-msgstr ""
+msgstr "KASİYER"
 
 msgid "CHECKOUT 2"
-msgstr ""
+msgstr "KASA 2"
 
 msgid "Case empty! Throw it in the bin by the back-room door. Tip: look at a price tag and press [E] to change prices."
-msgstr ""
+msgstr "Koli boşaldı! Depo kapısının yanındaki çöp kutusuna at. İpucu: Fiyatı değiştirmek için etikete bakıp [E] tuşuna bas."
 
 msgid "Coming soon\nunlocks at store level %d"
-msgstr ""
+msgstr "Yakında\nMağazan %d. seviyeye ulaşınca açılır"
 
 msgid "Deli & Cheese"
-msgstr ""
+msgstr "Şarküteri ve Peynir"
 
 msgid "EMPTY\n(take to the bin)"
-msgstr ""
+msgstr "BOŞ\n(çöp kutusuna götür)"
 
 msgid "Empty case"
-msgstr ""
+msgstr "Boş koli"
 
 msgid "Empty slot (%s)"
-msgstr ""
+msgstr "Boş raf gözü (%s)"
 
 msgid "FRESH AISLE"
-msgstr ""
+msgstr "FRESH AISLE"
 
 msgid "First sale! Order stock on the back-office computer before midnight; it arrives at 07:00."
-msgstr ""
+msgstr "İlk satışın! Gece yarısından önce ofisteki bilgisayardan sipariş ver. Siparişin 07:00'de gelir."
 
 msgid "Forget it, I'm leaving!"
-msgstr ""
+msgstr "Yeter, ben gidiyorum!"
 
 msgid "Hey! Put that back."
-msgstr ""
+msgstr "Hey! Onu yerine koy."
 
 msgid "Is that a camera?!"
-msgstr ""
+msgstr "O kamera mı?!"
 
 msgid "Meat & Fish"
-msgstr ""
+msgstr "Et ve Balık"
 
 msgid "Mop up the spill"
-msgstr ""
+msgstr "Yeri sil"
 
 msgid "NEXT PLEASE"
-msgstr ""
+msgstr "SIRADAKİ LÜTFEN"
 
 msgid "No %s?"
-msgstr ""
+msgstr "%s yok mu?"
 
 msgid "No more room in this slot."
-msgstr ""
+msgstr "Bu raf gözünde yer kalmadı."
 
 msgid "Not enough cash for your cashier's wage today. They stayed home."
-msgstr ""
+msgstr "Bugünkü ücretini ödeyecek paran olmadığı için kasiyerin işe gelmedi."
 
 msgid "Nothing I need here..."
-msgstr ""
+msgstr "Aradığım hiçbir şey yok..."
 
 msgid "Oops!"
-msgstr ""
+msgstr "Eyvah!"
 
 msgid "Oops... I was just looking."
-msgstr ""
+msgstr "Şey... Sadece bakıyordum."
 
 msgid "Put the case down before working the till."
-msgstr ""
+msgstr "Kasaya geçmeden önce koliyi bırak."
 
 msgid "Stop right there!"
-msgstr ""
+msgstr "Dur bakalım!"
 
 msgid "THANK YOU"
-msgstr ""
+msgstr "TEŞEKKÜRLER"
 
 msgid "TOTAL"
-msgstr ""
+msgstr "TOPLAM"
 
 msgid "Thanks!"
-msgstr ""
+msgstr "Teşekkürler!"
 
 msgid "That case still holds %d items. Put them on a shelf first."
-msgstr ""
+msgstr "Kolide hâlâ %d ürün var. Önce onları rafa diz."
 
 msgid "The dock is full: %d case(s) wait on the truck and are unloaded as room frees up."
-msgstr ""
+msgstr "Mal kabul alanı dolu. Kamyonda bekleyen %d koli yer açıldıkça indirilecek."
 
 msgid "The save file could not be read, so it was left untouched. Start a new store or try again."
-msgstr ""
+msgstr "Kayıt dosyası okunamadığı için değiştirilmedi. Yeni bir mağaza aç veya tekrar dene."
 
 msgid "This case is empty. Take it to the bin by the back door."
-msgstr ""
+msgstr "Bu koli boş. Arka kapının yanındaki çöp kutusuna götür."
 
 msgid "This is expired!"
-msgstr ""
+msgstr "Bunun tarihi geçmiş!"
 
 msgid "This slot already holds %s."
-msgstr ""
+msgstr "Bu raf gözünde zaten %s var."
 
 msgid "Throw away empty case"
-msgstr ""
+msgstr "Boş koliyi çöpe at"
 
 msgid "Use computer  (order stock)"
-msgstr ""
+msgstr "Bilgisayarı kullan  (sipariş ver)"
 
 msgid "WEEKLY DEALS"
-msgstr ""
+msgstr "HAFTANIN FIRSATLARI"
 
 msgid "WELCOME"
-msgstr ""
+msgstr "HOŞ GELDİNİZ"
 
 msgid "Walk to a matching shelf and hold [E] to stock it. Right-click takes items back into the case."
-msgstr ""
+msgstr "Uygun rafa git ve ürünleri dizmek için [E] tuşunu basılı tut. Sağ tıklayarak ürünleri koliye geri alabilirsin."
 
 msgid "We're open. When customers queue, stand behind the till and press [E] to serve them."
-msgstr ""
+msgstr "Mağaza açıldı. Müşteriler sıraya girince kasanın arkasına geç ve [E] tuşuna bas."
 
 msgid "Welcome to Fresh Aisle! You have %s and a half-empty store. Doors open at 08:00."
-msgstr ""
+msgstr "Fresh Aisle'a hoş geldin! Elinde %s ve rafları yarı boş bir mağaza var. Kapılar 08:00'de açılıyor."
 
 msgid "Whoa!"
-msgstr ""
+msgstr "Aman!"
 
 msgid "Work the till"
-msgstr ""
+msgstr "Kasaya geç"
 
 msgid "You owe me %s!"
-msgstr ""
+msgstr "%s eksik verdin!"
 
 msgid "Your cashier is on shift. Let them go from the phone to work the till yourself."
-msgstr ""
+msgstr "Kasiyerin iş başında. Kasaya kendin geçmek için telefondan kasiyeri işten çıkar."
 
 msgid "Your first cases are on the pallet ahead on your left, by the racks. Look at one and press [E] to pick it up."
-msgstr ""
+msgstr "İlk kolilerin ileride solda, rafların yanındaki palette. Birini almak için koliye bakıp [E] tuşuna bas."
 
 msgid "[G] Drop case"
-msgstr ""
+msgstr "[G] Koliyi bırak"
 
 msgid "[G] Drop the case you carry first"
-msgstr ""
+msgstr "[G] Önce elindeki koliyi bırak"
 
 msgid "groceries · fresh produce · bakery"
-msgstr ""
+msgstr "temel gıda · manav · fırın"
