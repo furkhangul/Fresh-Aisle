@@ -89,7 +89,7 @@ func on_flyer_published(_discounts: Dictionary) -> void:
 
 
 func _schedule(day: int) -> void:
-	var traffic := Sim.promotions.traffic_multiplier()
+	var traffic: float = Sim.promotions.traffic_multiplier() * Sim.trade.rival(day).traffic
 	var events := Market.active_events()
 	var season := Clock.season()
 	for event: Dictionary in events:
@@ -102,7 +102,7 @@ func _schedule(day: int) -> void:
 		_products.clear()
 		for id: String in Catalog.all_ids():
 			var p := Catalog.get_product(id)
-			if p.licence <= Economy.store_level:
+			if Catalog.is_available(id):
 				_products.append({"id": id, "category": p.category,
 					"weight": p.popularity * Market.product_demand(p, season, events)})
 		_tables = Planner.build_tables(_profiles, _products, opening, closing)
@@ -233,13 +233,15 @@ func report_visit(visit_id: String, outcome: Dictionary) -> void:
 	var filled := 0
 	for line: Dictionary in outcome.bought:
 		filled += line.qty
-		ratio += float(line.price) / Market.reference_price(line.product_id)
+		ratio += float(line.price) / Sim.trade.rival_price(line.product_id, Market.reference_price(line.product_id))
 		samples += 1
 	for id: String in outcome.too_expensive:
-		ratio += float(Inventory.get_price(id)) / Market.reference_price(id)
+		ratio += float(Inventory.get_price(id)) / Sim.trade.rival_price(id, Market.reference_price(id))
 		samples += 1
 	ratio = ratio / samples if samples > 0 else person.price_perception
 	var score := Loyalty.update(person, visit, outcome, Clock.day(), ratio, _feedback)
+	if outcome.paid > 0:
+		Sim.loyalty.on_paid(person, outcome.paid)
 	Loyalty.spread(_people, person.id, score, _feedback, Sim.rng("neighbors"))
 	Reputation.add_satisfaction(score)
 	Reputation.expired_seen(outcome.expired_seen)

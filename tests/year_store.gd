@@ -48,7 +48,7 @@ func run() -> bool:
 func _order(express: bool) -> bool:
 	var lines: Array[Dictionary] = []
 	for id: String in Catalog.all_ids():
-		if not Catalog.is_unlocked(id):
+		if not Orders.can_order(id):
 			continue
 		var p := Catalog.get_product(id)
 		Inventory.register_slot(id, p.shelf_type, Vector3(0.65, 0.42, 0.50))

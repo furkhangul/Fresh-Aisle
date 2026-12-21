@@ -24,7 +24,7 @@ func _ready() -> void:
 
 func reset_new_game() -> void:
 	_cfg = Sim.config.economy
-	cash_cents = _cfg.start_cash
+	cash_cents = Sim.start_cash_cents
 	cold_appliances = _cfg.starting_appliances
 	store_level = 1
 	xp = 0
@@ -80,6 +80,22 @@ func pay_staff(role: String, wage_cents: int) -> bool:
 	_paid_days[role] = Clock.day()
 	_charge(wage_cents, "wages")
 	return true
+
+
+## These rebates settle after payment on both the staffed and player tills.
+func pay_rebate(cents: int) -> void:
+	if cents > 0:
+		_charge(cents, "loyalty")
+
+
+func pay_contract_penalty(cents: int) -> void:
+	if cents > 0:
+		_charge(cents, "contract_penalty")
+
+
+## The report UI translates these expense keys after capitalizing them.
+func expense_labels() -> Dictionary:
+	return {"loyalty": tr("Loyalty"), "contract_penalty": tr("Contract Penalty")}
 
 
 func pay_interest(cents: int) -> void:
@@ -163,7 +179,8 @@ func today() -> Dictionary:
 func _close_day(day: int) -> void:
 	# Mandatory bills can overdraw the account. Only discretionary spending is capped.
 	Sim.bank.charge_interest(day)
-	_charge(_cfg.rent, "rent")
+	Sim.trade.close_day(day)
+	_charge(roundi(_cfg.rent * Sim.bill_multiplier()), "rent")
 	var power: float = Sim.events.get(Weather.today().kind, {}).get("fridge_power", 1.0)
 	_charge(int(_cfg.utilities) + roundi(cold_appliances * _cfg.cold_appliance * power), "utilities")
 	_week_profit += _book.profit()

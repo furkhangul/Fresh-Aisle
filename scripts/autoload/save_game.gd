@@ -4,6 +4,7 @@ extends Node
 ## Providers are restored after all simulation services, in registration order.
 
 const VERSION := 1
+const V4_SERVICES := ["Trade", "Loyalty", "Pickups", "Stats"]
 const Schema := preload("res://scripts/sim/save_schema.gd")
 var _providers := {}
 
@@ -173,7 +174,10 @@ func to_save() -> Dictionary:
 func validate_services(state: Dictionary, minutes: int, level: int) -> bool:
 	if state.is_empty():
 		return true
+	var legacy := not V4_SERVICES.any(func(key: String) -> bool: return state.has(key))
 	for key: String in Sim.services:
+		if legacy and key in V4_SERVICES:
+			continue  # Pre-v4 service bundle.
 		if not state.get(key) is Dictionary or not Sim.services[key].validate_save(state[key]):
 			return false
 	var day := minutes / Clock.DAY + 1
@@ -201,3 +205,30 @@ func from_save(d: Dictionary) -> void:
 			Sim.services[key].from_save(d[key])
 		else:
 			Sim.services[key].reset_new_game()
+
+
+func slot_info(slot: int) -> Dictionary:
+	# Read through the same checksum, schema and provider checks as Continue.
+	# A preview never applies state or trusts an unverified metadata cache.
+	var row := {"slot": slot, "exists": has_save(slot), "valid": false, "day": 0, "cash_cents": 0,
+		"level": 0, "playtime_seconds": 0, "difficulty": "normal", "sandbox": false, "store_name": ""}
+	if not row.exists:
+		return row
+	var result := _read(_path(slot))
+	if result.error != "":
+		return row
+	var systems: Dictionary = result.state.systems
+	var options: Dictionary = systems.Sim.get("options", {})
+	row.valid = true
+	row.day = systems.Clock.minutes / Clock.DAY + 1
+	row.cash_cents = systems.Economy.cash
+	row.level = systems.Economy.level
+	row.playtime_seconds = int(options.get("playtime_seconds", 0.0))
+	row.difficulty = options.get("difficulty", "normal")
+	row.sandbox = options.get("sandbox", false)
+	row.store_name = options.get("store_name", Sim.DEFAULT_STORE_NAME)
+	return row
+
+
+func slots() -> Array[Dictionary]:
+	return [slot_info(0), slot_info(1), slot_info(2)]

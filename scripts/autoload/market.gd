@@ -1,6 +1,7 @@
 extends Node
 ## Prices change at week and season boundaries. Demand also reflects today's events.
 
+const CalendarModel := preload("res://scripts/sim/calendar_model.gd")
 const Demand := preload("res://scripts/sim/demand_model.gd")
 const Inflation := preload("res://scripts/sim/inflation_model.gd")
 
@@ -39,7 +40,11 @@ func reference_price(id: String) -> int:
 
 func unit_cost(id: String) -> int:
 	var p := Catalog.get_product(id)
-	return maxi(1, roundi(p.cost * _factor(p, inflation_index, Clock.season())))
+	return _wholesale(p, inflation_index, Clock.season(), Clock.day())
+
+
+func _wholesale(p: Dictionary, index: float, season: int, day: int) -> int:
+	return maxi(1, roundi(p.cost * _factor(p, index, season) * Sim.trade.cost_multiplier(p.id, day)))
 
 
 func case_cost(id: String) -> int:
@@ -51,15 +56,12 @@ func cost_trend(id: String) -> int:
 		return 0
 	var season := (Clock.day() - 8) / int(Sim.config.clock.season_days) % 4
 	var p := Catalog.get_product(id)
-	return signi(unit_cost(id) - maxi(1, roundi(p.cost * _factor(p, _previous, season))))
+	return signi(unit_cost(id) - _wholesale(p, _previous, season, Clock.day() - 7))
 
 
 func active_events() -> Array[Dictionary]:
 	var result: Array[Dictionary] = [Sim.events.get(Weather.today().kind, {})]
-	for key: String in ["fair", "lights"]:
-		var e: Dictionary = Sim.events[key]
-		if e.season == Clock.season() and e.day == Clock.day_of_season():
-			result.append(e)
+	result.append_array(calendar())
 	return result
 
 
@@ -87,7 +89,8 @@ func pick_reason(visit: Dictionary, id: String, shelf_price: int, days_to_expiry
 	var ref := reference_price(id)
 	if not Demand.eligible(shelf_price, ref, days_to_expiry, _cfg):
 		return "freshness"
-	var chance := Demand.probability(float(shelf_price) / ref, visit.price_sensitivity,
+	var competing := Sim.trade.rival_price(id, ref)
+	var chance := Demand.probability(float(shelf_price) / competing, visit.price_sensitivity,
 		visit.get("popularity_mod", 1.0), _cfg)
 	var refused := Sim.rng("purchases").randf() >= chance
 	Economy.record_pick(shelf_price == ref, refused)
@@ -99,6 +102,8 @@ func news() -> PackedStringArray:
 	for event: Dictionary in active_events():
 		if event.has("name"):
 			lines.append(tr(event.name))
+	lines.append_array(Sim.pickups.news())
+	lines.append_array(Sim.trade.news())
 	return lines
 
 
@@ -110,3 +115,12 @@ func from_save(d: Dictionary) -> void:
 	inflation_index = d.index
 	_previous = d.previous
 	_rate = d.rate
+
+
+func calendar(day: int = 0) -> Array[Dictionary]:
+	return CalendarModel.events(Sim.events, Clock.day() if day == 0 else day)
+
+
+func seasonal_available(id: String, day: int = 0) -> bool:
+	return not Catalog.get_product(id).is_empty() and CalendarModel.available(
+		Sim.events, id, Clock.day() if day == 0 else day)
