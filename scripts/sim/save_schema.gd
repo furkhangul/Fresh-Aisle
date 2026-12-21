@@ -29,7 +29,8 @@ static func error(state: Variant) -> String:
 	for key: String in Sim.SYSTEMS:
 		if not s.get(key) is Dictionary:
 			return Sim.tr("Missing or invalid system %s.") % key
-	if not _fields(s.Sim, {"seed": TYPE_INT, "states": TYPE_DICTIONARY}) or not _integer_map(s.Sim.states, false):
+	if not _fields(s.Sim, {"seed": TYPE_INT, "states": TYPE_DICTIONARY}) \
+			or not _integer_map(s.Sim.states, false) or not Sim.validate_options(s.Sim):
 		return Sim.tr("Invalid simulation seed or random streams.")
 	if not _fields(s.Clock, {"minutes": TYPE_INT, "rate": TYPE_FLOAT, "paused": TYPE_BOOL,
 			"elapsed": TYPE_FLOAT}) or s.Clock.minutes < 0 or s.Clock.rate <= 0 or s.Clock.elapsed < 0:
@@ -59,6 +60,25 @@ static func error(state: Variant) -> String:
 		return Sim.tr("Invalid pending orders.")
 	if not _population(s.Population):
 		return Sim.tr("Invalid resident or shopping visit.")
+	# Check references against the incoming population and time, never the
+	# currently running store. Legacy bundles may omit all v4 services.
+	if s.SaveGame.has("Stats") and not Sim.stats.valid_session(s.SaveGame.Stats,
+			s.Clock.minutes, s.Sim.get("options", {}).get("sandbox", false)):
+		return Sim.tr("Invalid store services.")
+	if s.SaveGame.has("Trade") and not Sim.trade.validate_dates(s.SaveGame.Trade,
+			s.Clock.minutes, s.Economy.level):
+		return Sim.tr("Invalid store services.")
+	if s.SaveGame.has("Loyalty"):
+		for id: int in s.SaveGame.Loyalty.spend:
+			if id >= s.Population.people.size():
+				return Sim.tr("Invalid store services.")
+	if s.SaveGame.has("Pickups"):
+		var pickups: Dictionary = s.SaveGame.Pickups
+		if pickups.last_miss > s.Clock.minutes:
+			return Sim.tr("Invalid store services.")
+		for order: Dictionary in pickups.pending:
+			if order.deadline <= s.Clock.minutes or order.deadline > s.Clock.minutes + Sim.pickups.WINDOW:
+				return Sim.tr("Invalid store services.")
 	for key: Variant in state.providers:
 		if not key is String or not state.providers[key] is Dictionary:
 			return Sim.tr("Invalid save provider.")

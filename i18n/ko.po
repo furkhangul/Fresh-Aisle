@@ -5,224 +5,80 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "Baguette"
-msgstr "바게트"
+msgid " & "
+msgstr " 및 "
 
-msgid "Baked Beans 400 g"
-msgstr "베이크드 빈즈 400g"
+msgid " · unlocks %s"
+msgstr " · %s 해금"
 
-msgid "Bananas (each)"
-msgstr "바나나 (개)"
+msgid "%.2f ★ from your neighbourhood"
+msgstr "동네 평점 %.2f ★"
 
-msgid "Bargain hunter"
-msgstr "알뜰 소비자"
+msgid "%d ITEMS"
+msgstr "%d개 상품"
 
-msgid "Black Tea 100 bags"
-msgstr "홍차 100티백"
+msgid "%d cases · arrives %s"
+msgstr "%d박스 · %s 도착"
 
-msgid "Butter Biscuits 200 g"
-msgstr "버터 비스킷 200g"
+msgid "%d cold appliances"
+msgstr "냉장·냉동 설비 %d대"
 
-msgid "Carrots (each)"
-msgstr "당근 (개)"
+msgid "%d days left. Prices are cut automatically and shoppers react."
+msgstr "%d일 남았습니다. 가격이 자동 할인되며 손님들이 반응합니다."
 
-msgid "Cheddar Block 400 g"
-msgstr "체다 치즈 블록 400g"
+msgid "%d expired"
+msgstr "만료 %d개"
 
-msgid "Cola 1 L"
-msgstr "콜라 1L"
+msgid "%d m wider shop"
+msgstr "매장 폭 +%dm"
 
-msgid "Compact Umbrella"
-msgstr "접이식 우산"
+msgid "%d new shelf slots"
+msgstr "새 진열 칸 %d개"
 
-msgid "Cooking Cream 200 ml"
-msgstr "쿠킹 크림 200ml"
+msgid "%d of %d unlocked"
+msgstr "%d / %d 해금"
 
-msgid "Corn Flakes 500 g"
-msgstr "콘플레이크 500g"
+msgid "%d per case · Shelf %d / Back %d"
+msgstr "박스당 %d개 · 진열대 %d / 창고 %d"
 
-msgid "Croissants ×4"
-msgstr "크루아상 4입"
+msgid "%s  (%d)\n[E / hold LMB] Stock   [RMB] Take back   [G] Drop case"
+msgstr "%s  (%d)\n[E / 좌클릭 유지] 진열   [우클릭] 되돌리기   [G] 박스 내려놓기"
 
-msgid "Dish Soap 500 ml"
-msgstr "주방 세제 500ml"
+msgid "%s  ·  %d on shelf  ·  %s\n[E] Set price"
+msgstr "%s  ·  진열 %d개  ·  %s\n[E] 가격 설정"
 
-msgid "Energy Drink 250 ml"
-msgstr "에너지 드링크 250ml"
+msgid "%s  ·  %d units\n[E] Pick up"
+msgstr "%s  ·  %d개\n[E] 집기"
 
-msgid "Family"
-msgstr "가족 고객"
+msgid "%s  ·  %s\n[E] Label at market price %s   [RMB] Set price"
+msgstr "%s  ·  %s\n[E] 시장가 %s로 라벨 부착   [우클릭] 가격 설정"
 
-msgid "Fish Fingers ×10"
-msgstr "생선가스 스틱 10입"
+msgid "%s / day"
+msgstr "일 %s"
 
-msgid "Free Range Eggs ×10"
-msgstr "방사유정란 10구"
+msgid "%s for %s? No."
+msgstr "%s 주고 %s? 안 사요."
 
-msgid "Garden Peas 1 kg"
-msgstr "냉동 완두콩 1kg"
+msgid "%s goes on a %s, not a %s."
+msgstr "%s은(는) %s에 진열하는 상품입니다 (%s 불가)."
 
-msgid "Ground Coffee 250 g"
-msgstr "원두커피 가루 250g"
+msgid "%s · %s %d · Year %d"
+msgstr "%s · %s %d일 · %d년차"
 
-msgid "Gummy Bears 200 g"
-msgstr "곰젤리 200g"
+msgid "+ Sales"
+msgstr "+ 매출"
 
-msgid "Harvest Fair"
-msgstr "수확 축제"
-
-msgid "Health-conscious"
-msgstr "건강 중시"
-
-msgid "Iceberg Lettuce"
-msgstr "양상추"
-
-msgid "Laundry Liquid 1.5 L"
-msgstr "액상 세탁세제 1.5L"
-
-msgid "Long Grain Rice 1 kg"
-msgstr "장립종 쌀 1kg"
-
-msgid "Margherita Pizza"
-msgstr "마르게리타 피자"
-
-msgid "Milk Chocolate 100 g"
-msgstr "밀크 초콜릿 100g"
-
-msgid "Mixed Nuts 200 g"
-msgstr "믹스넛 200g"
-
-msgid "Night-shift"
-msgstr "야간 근무자"
-
-msgid "Olive Oil 1 L"
-msgstr "올리브유 1L"
-
-msgid "Onions (each)"
-msgstr "양파 (개)"
-
-msgid "Orange Juice 1 L"
-msgstr "오렌지 주스 1L"
-
-msgid "Orange Soda 1 L"
-msgstr "오렌지 탄산음료 1L"
-
-msgid "Oranges (each)"
-msgstr "오렌지 (개)"
-
-msgid "Paprika Chips 150 g"
-msgstr "파프리카 감자칩 150g"
-
-msgid "Peach Iced Tea 500 ml"
-msgstr "복숭아 아이스티 500ml"
-
-msgid "Peanut Butter 350 g"
-msgstr "땅콩버터 350g"
-
-msgid "Penne Pasta 500 g"
-msgstr "펜네 파스타 500g"
-
-msgid "Plain Yogurt 500 g"
-msgstr "플레인 요거트 500g"
-
-msgid "Potatoes (each)"
-msgstr "감자 (개)"
-
-msgid "Pumpkin"
-msgstr "호박"
-
-msgid "Red Apples (each)"
-msgstr "빨간 사과 (개)"
-
-msgid "Retiree"
-msgstr "은퇴자"
-
-msgid "Rolled Oats 500 g"
-msgstr "압착 귀리 500g"
-
-msgid "Salted Butter 250 g"
-msgstr "가염 버터 250g"
-
-msgid "Sea Salt Chips 150 g"
-msgstr "씨솔트 감자칩 150g"
-
-msgid "Shampoo 400 ml"
-msgstr "샴푸 400ml"
-
-msgid "Spaghetti 500 g"
-msgstr "스파게티 면 500g"
-
-msgid "Sparkling Water 1 L"
-msgstr "탄산수 1L"
-
-msgid "Still Water 1.5 L"
-msgstr "생수 1.5L"
-
-msgid "Strawberry Jam 370 g"
-msgstr "딸기잼 370g"
-
-msgid "Student"
-msgstr "학생"
-
-msgid "Sunflower Oil 1 L"
-msgstr "해바라기유 1L"
-
-msgid "Sweet Corn 340 g"
-msgstr "스위트콘 340g"
-
-msgid "Toilet Paper ×9"
-msgstr "화장지 9롤"
-
-msgid "Tomato Passata 700 g"
-msgstr "토마토 파사타 700g"
-
-msgid "Tomato Soup 400 g"
-msgstr "토마토 수프 400g"
-
-msgid "Tomatoes (each)"
-msgstr "토마토 (개)"
-
-msgid "Toothpaste 75 ml"
-msgstr "치약 75ml"
-
-msgid "Tuna Chunks 160 g"
-msgstr "참치 캔 160g"
-
-msgid "Vanilla Ice Cream 1 L"
-msgstr "바닐라 아이스크림 1L"
-
-msgid "Watermelon"
-msgstr "수박"
-
-msgid "Wheat Crackers 250 g"
-msgstr "통밀 크래커 250g"
-
-msgid "Wheat Flour 1 kg"
-msgstr "밀가루 1kg"
-
-msgid "White Bread Loaf"
-msgstr "식빵"
-
-msgid "White Sugar 1 kg"
-msgstr "백설탕 1kg"
-
-msgid "Whole Milk 1 L"
-msgstr "일반 우유 1L"
-
-msgid "Wildflower Honey 450 g"
-msgstr "야생화 꿀 450g"
-
-msgid "Winter Lights"
-msgstr "겨울 조명 축제"
-
-msgid "Young worker"
-msgstr "사회초년생"
+msgid "+1 case"
+msgstr "+1박스"
 
 msgid "A Busy Till"
 msgstr "붐비는 계산대"
 
 msgid "A Week in Retail"
 msgstr "마트 운영 1주차"
+
+msgid "A customer slipped on a spill! Mop it up before it hurts your rating."
+msgstr "손님이 바닥 얼룩에 미끄러졌습니다! 평점이 떨어지기 전에 닦아내세요."
 
 msgid "A decent place for the basics."
 msgstr "기본 생필품 사기엔 괜찮은 곳이에요."
@@ -233,14 +89,47 @@ msgstr "그럭저럭 평범한 마트였어요."
 msgid "A good trip overall."
 msgstr "전반적으로 만족스러운 장보기였어요."
 
+msgid "A new flyer can be printed once this one ends."
+msgstr "현재 전단이 종료된 후 새 전단을 발행할 수 있습니다."
+
+msgid "A price must be more than $0.00."
+msgstr "가격은 $0.00보다 높아야 합니다."
+
+msgid "A rival store opens today."
+msgstr "오늘 경쟁 매장이 문을 엽니다."
+
+msgid "A shoplifter got away with %s!"
+msgstr "좀도둑이 %s을(를) 훔쳐 달아났습니다!"
+
 msgid "A very easy shopping trip."
 msgstr "아주 편하게 장을 봤어요."
 
 msgid "AA Batteries ×4"
 msgstr "AA 건전지 4입"
 
+msgid "Achievement unlocked"
+msgstr "업적 달성"
+
+msgid "Achievements"
+msgstr "업적"
+
+msgid "Achievements are not available in this save."
+msgstr "이 저장 파일에서는 업적을 이용할 수 없습니다."
+
+msgid "Add"
+msgstr "추가"
+
+msgid "Adds cases for products that are running low or selling today."
+msgstr "재고가 부족하거나 오늘 잘 팔리는 상품의 박스를 담습니다."
+
+msgid "All"
+msgstr "전체"
+
 msgid "Allow extra time for checkout."
 msgstr "계산 시간이 좀 걸리니 여유 있게 오세요."
+
+msgid "Amount doesn't match the total. Try again."
+msgstr "금액이 합계와 일치하지 않습니다. 다시 시도하세요."
 
 msgid "An uneventful trip today."
 msgstr "오늘은 무난하게 다녀왔어요."
@@ -251,11 +140,17 @@ msgstr "아기 사과 퓨레 125g"
 msgid "Apple Juice 1 L"
 msgstr "사과 주스 1L"
 
+msgid "Are you sure?"
+msgstr "정말 진행할까요?"
+
 msgid "Autumn"
 msgstr "가을"
 
 msgid "Ayran 250 ml"
 msgstr "아이란 250ml"
+
+msgid "Baby"
+msgstr "유아"
 
 msgid "Baby Diapers Size 4 ×24"
 msgstr "아기 기저귀 4단계 24매"
@@ -269,17 +164,50 @@ msgstr "아기 귀리 이유식 250g"
 msgid "Baby Wipes ×72"
 msgstr "아기 물티슈 72매"
 
+msgid "Back to school"
+msgstr "새 학기"
+
+msgid "Baguette"
+msgstr "바게트"
+
+msgid "Baked Beans 400 g"
+msgstr "베이크드 빈즈 400g"
+
+msgid "Bakery"
+msgstr "베이커리"
+
+msgid "Bananas (each)"
+msgstr "바나나 (개)"
+
+msgid "Bank loan"
+msgstr "은행 대출"
+
 msgid "Barbecue Charcoal 2 kg"
 msgstr "바비큐 숯 2kg"
+
+msgid "Bargain hunter"
+msgstr "알뜰 소비자"
 
 msgid "Beef Dog Food 400 g"
 msgstr "소고기 강아지 사료 400g"
 
+msgid "Best sellers: %s"
+msgstr "인기 상품: %s"
+
+msgid "Bin %d"
+msgstr "폐기 %d"
+
 msgid "Bird Seed 500 g"
 msgstr "새 모이 500g"
 
+msgid "Black Friday"
+msgstr "블랙 프라이데이"
+
 msgid "Black Olives 350 g"
 msgstr "블랙 올리브 350g"
+
+msgid "Black Tea 100 bags"
+msgstr "홍차 100티백"
 
 msgid "Blue Pens ×5"
 msgstr "파란 볼펜 5입"
@@ -287,8 +215,26 @@ msgstr "파란 볼펜 5입"
 msgid "Blueberries 125 g"
 msgstr "블루베리 125g"
 
+msgid "Borrow %s at %d%% a year"
+msgstr "%s 대출 (연 %d%%)"
+
+msgid "Borrow money for stock or an expansion. Interest is charged daily."
+msgstr "발주나 매장 확장을 위해 자금을 빌립니다. 이자는 매일 부과됩니다."
+
 msgid "Brie Wedge 200 g"
 msgstr "브리 치즈 200g"
+
+msgid "Bring an empty case here to throw it away."
+msgstr "빈 박스를 여기로 가져와 버리세요."
+
+msgid "Build"
+msgstr "건설"
+
+msgid "Built"
+msgstr "완료"
+
+msgid "Butter Biscuits 200 g"
+msgstr "버터 비스킷 200g"
 
 msgid "Button Mushrooms 250 g"
 msgstr "양송이버섯 250g"
@@ -296,23 +242,86 @@ msgstr "양송이버섯 250g"
 msgid "Buy a store expansion."
 msgstr "매장 확장을 구매하세요."
 
+msgid "CARD PAYMENT"
+msgstr "카드 결제"
+
+msgid "CASH PAYMENT"
+msgstr "현금 결제"
+
+msgid "CASHIER"
+msgstr "계산원"
+
+msgid "CHECKOUT 2"
+msgstr "계산대 2"
+
+msgid "CLOSED"
+msgstr "영업 종료"
+
 msgid "Cabbage Kimchi 300 g"
 msgstr "배추김치 300g"
+
+msgid "Cannot open the save file."
+msgstr "저장 파일을 열 수 없습니다."
 
 msgid "Carrot Baby Purée 125 g"
 msgstr "아기 당근 퓨레 125g"
 
+msgid "Carrots (each)"
+msgstr "당근 (개)"
+
+msgid "Cart is empty. Orders before midnight arrive at 07:00."
+msgstr "장바구니가 비어 있습니다. 자정 전 주문은 07:00에 도착합니다."
+
+msgid "Case cost"
+msgstr "박스 원가"
+
+msgid "Case empty! Throw it in the bin by the back-room door. Tip: look at a price tag and press [E] to change prices."
+msgstr "박스가 비었습니다! 창고 문 옆 쓰레기통에 버리세요. 팁: 가격표를 보고 [E]를 누르면 가격을 바꿀 수 있습니다."
+
+msgid "Cash"
+msgstr "현금"
+
+msgid "Cashier"
+msgstr "계산원"
+
 msgid "Cat Litter 5 L"
 msgstr "고양이 모래 5L"
 
+msgid "Catalogue"
+msgstr "카탈로그"
+
 msgid "Caught in the Act"
 msgstr "현행범 검거"
+
+msgid "Change  %s"
+msgstr "거스름돈  %s"
+
+msgid "Change due: count it out from the drawer."
+msgstr "거스름돈을 금고에서 꺼내 건네주세요."
+
+msgid "Change was off by %s."
+msgstr "거스름돈이 %s만큼 맞지 않습니다."
+
+msgid "Changes are free and saved with your game."
+msgstr "변경은 무료이며 게임과 함께 저장됩니다."
+
+msgid "Charcoal & gold"
+msgstr "차콜 & 골드"
+
+msgid "Check a price tag  [E]"
+msgstr "가격표 확인하기  [E]"
 
 msgid "Check the dates before you buy."
 msgstr "사기 전에 유통기한 꼭 확인하세요."
 
 msgid "Check your change before you leave."
 msgstr "나가기 전에 거스름돈 확인하세요."
+
+msgid "Cheddar Block 400 g"
+msgstr "체다 치즈 블록 400g"
+
+msgid "Cherry"
+msgstr "체리"
 
 msgid "Chicken Breast 500 g"
 msgstr "닭가슴살 500g"
@@ -329,8 +338,14 @@ msgstr "초콜릿 에그 150g"
 msgid "Chocolate Selection 300 g"
 msgstr "모둠 초콜릿 300g"
 
+msgid "Christmas"
+msgstr "크리스마스"
+
 msgid "Classic Hummus 200 g"
 msgstr "클래식 후무스 200g"
+
+msgid "Classic white"
+msgstr "클래식 화이트"
 
 msgid "Clean a spill yourself or with a cleaner."
 msgstr "직접 또는 청소 직원으로 바닥의 얼룩을 닦으세요."
@@ -338,8 +353,23 @@ msgstr "직접 또는 청소 직원으로 바닥의 얼룩을 닦으세요."
 msgid "Clean-up Crew"
 msgstr "깔끔한 정리"
 
+msgid "Cleaner"
+msgstr "청소 직원"
+
+msgid "Clear"
+msgstr "지우기"
+
 msgid "Clear Tape ×3"
 msgstr "투명 테이프 3입"
+
+msgid "Close"
+msgstr "닫기"
+
+msgid "Closing cash"
+msgstr "마감 현금"
+
+msgid "Closing time. Serve the last customers, then sleep from your phone [Tab]."
+msgstr "마감 시간입니다. 마지막 손님을 계산한 뒤 휴대폰 [Tab]에서 취침하세요."
 
 msgid "Cloudy"
 msgstr "흐림"
@@ -353,11 +383,32 @@ msgstr "코코넛 밀크 400ml"
 msgid "Cod Fillets 350 g"
 msgstr "대구 살 350g"
 
+msgid "Cola 1 L"
+msgstr "콜라 1L"
+
 msgid "Colored Pencils ×12"
 msgstr "색연필 12색"
 
+msgid "Coming soon\nunlocks at store level %d"
+msgstr "출시 예정\n매장 레벨 %d에서 해금"
+
+msgid "Compact Umbrella"
+msgstr "접이식 우산"
+
+msgid "Continue"
+msgstr "이어하기"
+
+msgid "Contract Penalty"
+msgstr "계약 위약금"
+
 msgid "Cooked Ham 200 g"
 msgstr "슬라이스 햄 200g"
+
+msgid "Cooking Cream 200 ml"
+msgstr "쿠킹 크림 200ml"
+
+msgid "Corn Flakes 500 g"
+msgstr "콘플레이크 500g"
 
 msgid "Corn Tortillas ×8"
 msgstr "옥수수 토르티야 8매"
@@ -365,11 +416,65 @@ msgstr "옥수수 토르티야 8매"
 msgid "Corner Shop"
 msgstr "동네 구멍가게"
 
+msgid "Cost %s · Market %s"
+msgstr "원가 %s · 시세 %s"
+
+msgid "Cost + 30%"
+msgstr "원가 + 30%"
+
+msgid "Cost of goods"
+msgstr "매출원가"
+
 msgid "Cotton Pads ×80"
 msgstr "화장솜 80매"
 
+msgid "Could not save the game!"
+msgstr "게임을 저장할 수 없습니다!"
+
 msgid "Couscous 500 g"
 msgstr "쿠스쿠스 500g"
+
+msgid "Cream"
+msgstr "크림"
+
+msgid "Credits"
+msgstr "크레딧"
+
+msgid "Croissants ×4"
+msgstr "크루아상 4입"
+
+msgid "Customer gave  %s"
+msgstr "받은 금액  %s"
+
+msgid "Customers"
+msgstr "손님"
+
+msgid "Customers served"
+msgstr "응대한 손님"
+
+msgid "Dairy & fridge"
+msgstr "유제품 · 냉장"
+
+msgid "Day %d report"
+msgstr "%d일차 결산"
+
+msgid "Decorate the store"
+msgstr "매장 꾸미기"
+
+msgid "Deli & Cheese"
+msgstr "델리 · 치즈"
+
+msgid "Deli & cheese"
+msgstr "델리 · 치즈"
+
+msgid "Delivery"
+msgstr "배송"
+
+msgid "Delivery arrived: %d cases on the back-room pallet."
+msgstr "배송 도착: 창고 팔레트에 %d박스가 놓였습니다."
+
+msgid "Dish Soap 500 ml"
+msgstr "주방 세제 500ml"
 
 msgid "Dishwasher Tablets ×24"
 msgstr "식기세척기 세제 24입"
@@ -383,11 +488,17 @@ msgstr "강아지 비스킷 300g"
 msgid "Dried Apricots 200 g"
 msgstr "건살구 200g"
 
+msgid "Drinks"
+msgstr "음료"
+
 msgid "Dry Cat Food 1 kg"
 msgstr "건식 고양이 사료 1kg"
 
 msgid "Dry Dog Food 2 kg"
 msgstr "건식 강아지 사료 2kg"
+
+msgid "EMPTY\n(take to the bin)"
+msgstr "비어 있음\n(쓰레기통으로 이동)"
 
 msgid "Earn $1,000 in total sales."
 msgstr "누적 매출 $1,000 달성."
@@ -395,14 +506,77 @@ msgstr "누적 매출 $1,000 달성."
 msgid "Earn $10,000 in total sales."
 msgstr "누적 매출 $10,000 달성."
 
+msgid "East wing and second checkout"
+msgstr "동쪽 구역 확장 및 두 번째 계산대"
+
+msgid "Easter"
+msgstr "부활절"
+
+msgid "Eid al-Fitr"
+msgstr "이드 알피트르"
+
+msgid "Empty case"
+msgstr "빈 박스"
+
+msgid "Empty order"
+msgstr "주문 목록이 비어 있습니다"
+
+msgid "Empty slot (%s)"
+msgstr "빈 칸 (%s)"
+
+msgid "End in .99"
+msgstr "끝자리 .99"
+
+msgid "End-cap displays"
+msgstr "엔드캡 진열대"
+
+msgid "Energy Drink 250 ml"
+msgstr "에너지 드링크 250ml"
+
 msgid "Everything on my list in one stop!"
 msgstr "살 목록이 여기 한 번에 다 있었어요!"
+
+msgid "Exact money, no change needed."
+msgstr "정확한 금액입니다. 거스름돈이 필요 없습니다."
+
+msgid "Excuse me, where can I find %s?"
+msgstr "실례합니다, %s 어디 있나요?"
+
+msgid "Expired"
+msgstr "기한 만료"
+
+msgid "Expired & wasted stock"
+msgstr "유통기한 만료 및 폐기"
+
+msgid "Express delivery (2 h, store hours only)"
+msgstr "급행 배송 (2시간, 영업시간 내)"
+
+msgid "Express delivery must fit within store hours"
+msgstr "급행 배송은 영업시간 내에만 가능합니다"
+
+msgid "Extend the shop with more floor space, shelves and a second checkout lane."
+msgstr "매장을 넓히고 진열대와 두 번째 계산대를 추가합니다."
+
+msgid "FREE"
+msgstr "무료"
+
+msgid "FRESH AISLE"
+msgstr "FRESH AISLE"
 
 msgid "Face Moisturizer 100 ml"
 msgstr "수분 크림 100ml"
 
+msgid "Family"
+msgstr "가족 고객"
+
 msgid "Feta Cheese 250 g"
 msgstr "페타 치즈 250g"
+
+msgid "Field of view"
+msgstr "시야각"
+
+msgid "Finance"
+msgstr "재무"
 
 msgid "Fine for a quick stop."
 msgstr "잠깐 들르기엔 괜찮아요."
@@ -416,14 +590,35 @@ msgstr "첫 주를 마무리하세요."
 msgid "Finish your first year."
 msgstr "첫 해를 마무리하세요."
 
+msgid "First day  ·  %d/%d"
+msgstr "첫날  ·  %d/%d"
+
+msgid "First sale! Order stock on the back-office computer before midnight; it arrives at 07:00."
+msgstr "첫 판매 달성! 자정 전에 사무실 컴퓨터로 발주하면 07:00에 도착합니다."
+
+msgid "First-day checklist complete. The store is yours!"
+msgstr "첫날 안내 완료! 이제 매장은 당신의 것입니다!"
+
+msgid "Fish Fingers ×10"
+msgstr "생선가스 스틱 10입"
+
 msgid "Fish Flakes 50 g"
 msgstr "열대어 사료 50g"
 
 msgid "Five Figures"
 msgstr "매출 다섯 자리"
 
+msgid "Floor tiles"
+msgstr "바닥 타일"
+
+msgid "Flyer is running"
+msgstr "전단 진행 중"
+
 msgid "Flying Off the Shelves"
 msgstr "날개 돋친 듯이"
+
+msgid "Forget it, I'm leaving!"
+msgstr "됐어요, 그냥 갈래요!"
 
 msgid "Found everything I needed."
 msgstr "필요한 건 다 찾았어요."
@@ -437,6 +632,12 @@ msgstr "매출 네 자리"
 msgid "Four Seasons"
 msgstr "사계절"
 
+msgid "Free Range Eggs ×10"
+msgstr "방사유정란 10구"
+
+msgid "Free delivery from %s."
+msgstr "%s 이상 무료배송."
+
 msgid "French Fries 750 g"
 msgstr "감자튀김 750g"
 
@@ -446,14 +647,44 @@ msgstr "생레모네이드 500ml"
 msgid "Fresh Mozzarella 125 g"
 msgstr "생모차렐라 치즈 125g"
 
+msgid "Fresh green"
+msgstr "프레시 그린"
+
+msgid "Fresh mint"
+msgstr "프레시 민트"
+
+msgid "Fresh produce"
+msgstr "신선 식품"
+
 msgid "Fri"
 msgstr "금"
 
 msgid "Frozen Berries 400 g"
 msgstr "냉동 베리 400g"
 
+msgid "Frozen food"
+msgstr "냉동 식품"
+
+msgid "Fullscreen"
+msgstr "전체 화면"
+
+msgid "Game"
+msgstr "게임"
+
+msgid "Game saved."
+msgstr "게임이 저장되었습니다."
+
+msgid "Game speed (sec / min)"
+msgstr "게임 속도 (초 / 분)"
+
+msgid "Garden Peas 1 kg"
+msgstr "냉동 완두콩 1kg"
+
 msgid "Gingerbread Cookies 250 g"
 msgstr "진저브레드 쿠키 250g"
+
+msgid "Give change  ✓"
+msgstr "거스름돈 주기  ✓"
 
 msgid "Glad to have this shop nearby."
 msgstr "근처에 이런 마트가 있어서 좋아요."
@@ -464,8 +695,26 @@ msgstr "딱풀 3입"
 msgid "Goat Cheese 150 g"
 msgstr "염소 치즈 150g"
 
+msgid "Goods %s\nDelivery %s\nTotal %s   ·   arrives %s"
+msgstr "상품 %s\n배송비 %s\n합계 %s   ·   도착 %s"
+
 msgid "Gouda Slices 250 g"
 msgstr "고다 슬라이스 치즈 250g"
+
+msgid "Graphics"
+msgstr "그래픽"
+
+msgid "Graphics: High"
+msgstr "그래픽: 높음"
+
+msgid "Graphics: Low"
+msgstr "그래픽: 낮음"
+
+msgid "Graphics: Medium"
+msgstr "그래픽: 보통"
+
+msgid "Graphics: Performance"
+msgstr "그래픽: 성능"
 
 msgid "Graphite Pencils ×12"
 msgstr "흑연 연필 12자루"
@@ -473,11 +722,29 @@ msgstr "흑연 연필 12자루"
 msgid "Grated Parmesan 100 g"
 msgstr "파마산 치즈 가루 100g"
 
+msgid "Gross profit"
+msgstr "매출총이익"
+
 msgid "Ground Beef 500 g"
 msgstr "다진 소고기 500g"
 
+msgid "Ground Coffee 250 g"
+msgstr "원두커피 가루 250g"
+
+msgid "Gummy Bears 200 g"
+msgstr "곰젤리 200g"
+
 msgid "Hair Conditioner 400 ml"
 msgstr "헤어 린스 400ml"
+
+msgid "Halloween"
+msgstr "핼러윈"
+
+msgid "Harvest Fair"
+msgstr "수확 축제"
+
+msgid "Health-conscious"
+msgstr "건강 중시"
 
 msgid "Heat"
 msgstr "폭염"
@@ -485,20 +752,44 @@ msgstr "폭염"
 msgid "Helping Hands"
 msgstr "든든한 일손"
 
+msgid "Hey! Put that back."
+msgstr "이봐요! 그거 제자리에 놔요."
+
+msgid "Hire"
+msgstr "고용"
+
+msgid "Hire a cashier"
+msgstr "계산원 고용"
+
 msgid "Hire a cleaner."
 msgstr "청소 직원을 고용하세요."
 
 msgid "Hire a security guard."
 msgstr "보안요원을 고용하세요."
 
+msgid "Hire a stocker"
+msgstr "진열 직원 고용"
+
 msgid "Hire a stocker."
 msgstr "진열 직원을 고용하세요."
+
+msgid "Hmm, let me compare prices..."
+msgstr "음, 가격을 비교해 볼게요..."
+
+msgid "Home & stationery"
+msgstr "생활 · 문구"
 
 msgid "Hot Cocoa Mix 300 g"
 msgstr "핫초코 믹스 300g"
 
 msgid "Hot Deals"
 msgstr "특가 행사"
+
+msgid "Hot days sell cold drinks and ice cream. Rain sells umbrellas and soup. Paydays (1st & 15th) bring bigger baskets."
+msgstr "더운 날엔 시원한 음료와 아이스크림이, 비 오는 날엔 우산과 수프가 잘 팔립니다. 월급날(1일, 15일)엔 손님들의 구매량이 늘어납니다."
+
+msgid "Household"
+msgstr "생활용품"
 
 msgid "I came for %s and left without it."
 msgstr "%s 사러 왔는데 그냥 돌아갔어요."
@@ -536,347 +827,38 @@ msgstr "청소에 좀 더 신경 써 줬으면 해요."
 msgid "I'll be coming back."
 msgstr "다음에 또 올게요."
 
+msgid "I'll try the other till."
+msgstr "다른 계산대로 갈게요."
+
+msgid "Iceberg Lettuce"
+msgstr "양상추"
+
 msgid "In a Hurry"
 msgstr "급행 주문"
+
+msgid "In store now"
+msgstr "현재 매장 내 인원"
 
 msgid "In the Black"
 msgstr "흑자 전환"
 
-msgid "It could be tidier in there."
-msgstr "매장이 조금 더 깔끔했으면 좋겠어요."
-
-msgid "Lamb Chops 400 g"
-msgstr "양갈비 400g"
-
-msgid "Lined Notebook A5"
-msgstr "줄노트 A5"
-
-msgid "Liquid Hand Soap 300 ml"
-msgstr "액체 핸드워시 300ml"
-
-msgid "Local Favourite"
-msgstr "동네 단골 마트"
-
-msgid "Market Square"
-msgstr "시장 광장"
-
-msgid "Mint Mouthwash 500 ml"
-msgstr "민트 가글 500ml"
-
-msgid "Mon"
-msgstr "월"
-
-msgid "My visit went about as expected."
-msgstr "생각했던 대로 무난했어요."
-
-msgid "No %s on the shelf."
-msgstr "진열대에 %s이(가) 없어요."
-
-msgid "On Patrol"
-msgstr "순찰 중"
-
-msgid "On the Way"
-msgstr "배송 중"
-
-msgid "Open for Business"
-msgstr "영업 개시"
-
-msgid "Out of %s today."
-msgstr "오늘은 %s 품절이네요."
-
-msgid "Paid in Full"
-msgstr "전액 상환"
-
-msgid "Party Candy Mix 400 g"
-msgstr "파티 캔디 믹스 400g"
-
-msgid "Past its date and still for sale!"
-msgstr "유통기한이 지났는데도 계속 팔고 있네요!"
-
-msgid "Pay off a bank loan."
-msgstr "은행 대출을 전액 상환하세요."
-
-msgid "Peeled Prawns 200 g"
-msgstr "깐새우 200g"
-
-msgid "Picnic Cups ×20"
-msgstr "일회용 컵 20입"
-
-msgid "Pistachio Baklava 250 g"
-msgstr "피스타치오 바클라바 250g"
-
-msgid "Place a supply order."
-msgstr "상품 발주를 넣으세요."
-
-msgid "Place an express order."
-msgstr "급행 주문을 넣으세요."
-
-msgid "Plain Kefir 500 ml"
-msgstr "플레인 케피어 500ml"
-
-msgid "Plant Food 500 ml"
-msgstr "식물 영양제 500ml"
-
-msgid "Please restock %s soon."
-msgstr "%s 빨리 재입고해 주세요."
-
-msgid "Pomegranate Molasses 250 ml"
-msgstr "석류 시럽 250ml"
-
-msgid "Pork Sausages ×6"
-msgstr "돼지고기 소시지 6입"
-
-msgid "Potato Salad 300 g"
-msgstr "감자 샐러드 300g"
-
-msgid "Prevent a shoplifting attempt."
-msgstr "도난 시도를 막으세요."
-
-msgid "Price index %.2f%%"
-msgstr "가격 지수 %.2f%%"
-
-msgid "Publish a weekly promotion."
-msgstr "주간 할인 전단을 발행하세요."
-
-msgid "Pumpkin Spice 50 g"
-msgstr "펌킨 스파이스 50g"
-
-msgid "Rain"
-msgstr "비"
-
-msgid "Reach a four-star rating."
-msgstr "평점 4.0점을 달성하세요."
-
-msgid "Reach a rating of 4.5 stars."
-msgstr "평점 4.5점을 달성하세요."
-
-msgid "Reach store level 12."
-msgstr "매장 레벨 12 달성."
-
-msgid "Reach store level 3."
-msgstr "매장 레벨 3 달성."
-
-msgid "Reach store level 6."
-msgstr "매장 레벨 6 달성."
-
-msgid "Reach store level 9."
-msgstr "매장 레벨 9 달성."
-
-msgid "Red Lentils 500 g"
-msgstr "붉은 렌틸콩 500g"
-
-msgid "Rice Noodles 250 g"
-msgstr "쌀국수 250g"
-
-msgid "Roll-On Deodorant 75 ml"
-msgstr "롤온 데오드란트 75ml"
-
-msgid "Room to Grow"
-msgstr "넓어지는 매장"
-
-msgid "Rose Lokum 200 g"
-msgstr "장미 로쿰 200g"
-
-msgid "Rye Bread 500 g"
-msgstr "호밀빵 500g"
-
-msgid "Salmon Fillets 300 g"
-msgstr "연어 필렛 300g"
-
-msgid "Sanitary Pads ×16"
-msgstr "생리대 16매"
-
-msgid "Sat"
-msgstr "토"
-
-msgid "Sea Salt Popcorn 100 g"
-msgstr "씨솔트 팝콘 100g"
-
-msgid "Sell 100 items in one day."
-msgstr "하루에 상품 100개를 판매하세요."
-
-msgid "Sell 25 items in one day without losing any stock to waste."
-msgstr "하루 동안 폐기 없이 상품 25개를 판매하세요."
-
-msgid "Sell your first item."
-msgstr "첫 상품을 판매하세요."
-
-msgid "Serve 50 paying customers in one day."
-msgstr "하루에 결제 손님 50명을 응대하세요."
-
-msgid "Sesame Simit"
-msgstr "참깨 시미트"
-
-msgid "Sesame Tahini 300 g"
-msgstr "참깨 타히니 300g"
-
-msgid "Shower Gel 400 ml"
-msgstr "바디워시 400ml"
-
-msgid "Sirloin Steak 300 g"
-msgstr "소고기 등심 스테이크 300g"
-
-msgid "Sliced Salami 120 g"
-msgstr "슬라이스 살라미 120g"
-
-msgid "Smoked Turkey Slices 150 g"
-msgstr "훈제 칠면조 슬라이스 150g"
-
-msgid "Snow"
-msgstr "눈"
-
-msgid "Soft Toothbrushes ×2"
-msgstr "부드러운 칫솔 2입"
-
-msgid "Some of that food belongs in the bin."
-msgstr "어떤 식품은 당장 버려야 할 상태였어요."
-
-msgid "Someone needs to count the change twice."
-msgstr "거스름돈 계산을 두 번씩 확인하셔야 할 듯요."
-
-msgid "Someone should clean up those aisles."
-msgstr "복도 청소 좀 해야겠어요."
-
-msgid "Soy Sauce 250 ml"
-msgstr "간장 250ml"
-
-msgid "Spiced Apple Cider 1 L"
-msgstr "스파이스드 애플 사이다 1L"
-
-msgid "Spick and Span"
-msgstr "반짝반짝"
-
-msgid "Spring"
-msgstr "봄"
-
-msgid "Still glad I stopped in."
-msgstr "그래도 들르길 잘했어요."
-
-msgid "Strawberries 250 g"
-msgstr "딸기 250g"
-
-msgid "Summer"
-msgstr "여름"
-
-msgid "Sun"
-msgstr "일"
-
-msgid "Sunny"
-msgstr "맑음"
-
-msgid "Sunscreen SPF 50 200 ml"
-msgstr "선크림 SPF 50 200ml"
-
-msgid "Supermarket"
-msgstr "슈퍼마켓"
-
-msgid "That was a disappointing trip."
-msgstr "오늘 장보기는 꽤 실망스러웠어요."
-
-msgid "The Talk of the Town"
-msgstr "동네 화제의 마트"
-
-msgid "The change came up short."
-msgstr "거스름돈이 부족하게 나왔어요."
-
-msgid "The floor needs a mop."
-msgstr "바닥 물걸레질이 필요해 보여요."
-
-msgid "The line barely moved."
-msgstr "줄이 거의 줄질 않았어요."
-
-msgid "The place looked messy today."
-msgstr "오늘은 매장이 어수선해 보였어요."
-
-msgid "The price of %s made me think twice."
-msgstr "%s 가격을 보고 망설여졌어요."
-
-msgid "The wait spoiled my trip."
-msgstr "기다리느라 기분이 상했어요."
-
-msgid "They could use another cashier."
-msgstr "계산원이 한 명 더 있으면 좋겠어요."
-
-msgid "They need to rotate their stock."
-msgstr "선입선출 관리 좀 해야겠어요."
-
-msgid "Thu"
-msgstr "목"
-
-msgid "Too much for %s."
-msgstr "%s 값이 너무 비싸요."
-
-msgid "Trash Bags 30 L ×20"
-msgstr "쓰레기봉투 30L 20매"
-
-msgid "Tue"
-msgstr "화"
-
-msgid "Tuna Cat Food 180 g"
-msgstr "참치 고양이 사료 180g"
-
-msgid "Turkey Cutlets 400 g"
-msgstr "칠면조 커틀릿 400g"
-
-msgid "Turkish Black Tea 500 g"
-msgstr "터키식 홍차 500g"
-
-msgid "Turkish Coffee 100 g"
-msgstr "터키식 커피 100g"
-
-msgid "Warm LED Bulbs ×2"
-msgstr "전구색 LED 전구 2입"
-
-msgid "Waste Not"
-msgstr "폐기 제로"
-
-msgid "Wed"
-msgstr "수"
-
-msgid "Wildflower Seed Mix 30 g"
-msgstr "야생화 씨앗 믹스 30g"
-
-msgid "Winter"
-msgstr "겨울"
-
-msgid "Word of Mouth"
-msgstr "입소문"
-
-msgid "%s · %s %d · Year %d"
-msgstr "%s · %s %d일 · %d년차"
-
-msgid "Cannot open the save file."
-msgstr "저장 파일을 열 수 없습니다."
-
-msgid "East wing and second checkout"
-msgstr "동쪽 구역 확장 및 두 번째 계산대"
-
-msgid "Empty order"
-msgstr "주문 목록이 비어 있습니다"
-
-msgid "End-cap displays"
-msgstr "엔드캡 진열대"
-
-msgid "Expired"
-msgstr "기한 만료"
-
-msgid "Express delivery must fit within store hours"
-msgstr "급행 배송은 영업시간 내에만 가능합니다"
-
-msgid "Give change  ✓"
-msgstr "거스름돈 주기  ✓"
-
-msgid "Hire"
-msgstr "고용"
-
-msgid "Hire a cashier"
-msgstr "계산원 고용"
-
-msgid "Hire a stocker"
-msgstr "진열 직원 고용"
-
 msgid "Insufficient funds"
 msgstr "잔액 부족"
+
+msgid "Interest"
+msgstr "이자"
+
+msgid "Interest per day"
+msgstr "일 이자"
+
+msgid "Interest rate"
+msgstr "금리"
+
+msgid "Interface"
+msgstr "인터페이스"
+
+msgid "International"
+msgstr "세계 식품"
 
 msgid "Invalid accounts."
 msgstr "계정 정보가 올바르지 않습니다."
@@ -932,356 +914,26 @@ msgstr "매장 서비스 데이터가 올바르지 않습니다."
 msgid "Invalid weather."
 msgstr "날씨 데이터가 올바르지 않습니다."
 
-msgid "Long checkout line"
-msgstr "긴 계산 줄"
-
-msgid "Meat and deli counters"
-msgstr "정육 및 델리 코너"
-
-msgid "Missing or invalid system %s."
-msgstr "시스템 %s이(가) 없거나 올바르지 않습니다."
-
-msgid "Missing scene data."
-msgstr "씬 데이터가 없습니다."
-
-msgid "Other"
-msgstr "기타"
-
-msgid "Out of stock"
-msgstr "품절"
-
-msgid "Over budget"
-msgstr "예산 초과"
-
-msgid "Price too high"
-msgstr "가격 과다"
-
-msgid "Publish flyer"
-msgstr "전단 발행"
-
-msgid "Quantity too large"
-msgstr "수량이 너무 많습니다"
-
-msgid "Save checksum failed."
-msgstr "저장 파일 체크섬 검증에 실패했습니다."
-
-msgid "Staff"
-msgstr "직원"
-
-msgid "Store full"
-msgstr "매장 가득 참"
-
-msgid "Too close to expiry"
-msgstr "유통기한 임박"
-
-msgid "Unsupported or missing save version."
-msgstr "지원하지 않거나 누락된 저장 버전입니다."
-
-msgid "Weekly promotion"
-msgstr "주간 할인 행사"
-
-msgid "Start the next day  →"
-msgstr "다음 날 시작  →"
-
-msgid " & "
-msgstr " 및 "
-
-msgid " · unlocks %s"
-msgstr " · %s 해금"
-
-msgid "%.2f ★ from your neighbourhood"
-msgstr "동네 평점 %.2f ★"
-
-msgid "%d cases · arrives %s"
-msgstr "%d박스 · %s 도착"
-
-msgid "%d cold appliances"
-msgstr "냉장·냉동 설비 %d대"
-
-msgid "%d days left. Prices are cut automatically and shoppers react."
-msgstr "%d일 남았습니다. 가격이 자동 할인되며 손님들이 반응합니다."
-
-msgid "%d expired"
-msgstr "만료 %d개"
-
-msgid "%d m wider shop"
-msgstr "매장 폭 +%dm"
-
-msgid "%d new shelf slots"
-msgstr "새 진열 칸 %d개"
-
-msgid "%d of %d unlocked"
-msgstr "%d / %d 해금"
-
-msgid "%d per case · Shelf %d / Back %d"
-msgstr "박스당 %d개 · 진열대 %d / 창고 %d"
-
-msgid "%s / day"
-msgstr "일 %s"
-
-msgid "+ Sales"
-msgstr "+ 매출"
-
-msgid "+1 case"
-msgstr "+1박스"
-
-msgid "A new flyer can be printed once this one ends."
-msgstr "현재 전단이 종료된 후 새 전단을 발행할 수 있습니다."
-
-msgid "A price must be more than $0.00."
-msgstr "가격은 $0.00보다 높아야 합니다."
-
-msgid "Achievement unlocked"
-msgstr "업적 달성"
-
-msgid "Achievements"
-msgstr "업적"
-
-msgid "Achievements are not available in this save."
-msgstr "이 저장 파일에서는 업적을 이용할 수 없습니다."
-
-msgid "Add"
-msgstr "추가"
-
-msgid "Adds cases for products that are running low or selling today."
-msgstr "재고가 부족하거나 오늘 잘 팔리는 상품의 박스를 담습니다."
-
-msgid "All"
-msgstr "전체"
-
-msgid "Amount doesn't match the total. Try again."
-msgstr "금액이 합계와 일치하지 않습니다. 다시 시도하세요."
-
-msgid "Are you sure?"
-msgstr "정말 진행할까요?"
-
-msgid "Baby"
-msgstr "유아"
-
-msgid "Bakery"
-msgstr "베이커리"
-
-msgid "Bank loan"
-msgstr "은행 대출"
-
-msgid "Best sellers: %s"
-msgstr "인기 상품: %s"
-
-msgid "Bin %d"
-msgstr "폐기 %d"
-
-msgid "Borrow %s at %d%% a year"
-msgstr "%s 대출 (연 %d%%)"
-
-msgid "Borrow money for stock or an expansion. Interest is charged daily."
-msgstr "발주나 매장 확장을 위해 자금을 빌립니다. 이자는 매일 부과됩니다."
-
-msgid "Build"
-msgstr "건설"
-
-msgid "Built"
-msgstr "완료"
-
-msgid "CARD PAYMENT"
-msgstr "카드 결제"
-
-msgid "CASH PAYMENT"
-msgstr "현금 결제"
-
-msgid "CLOSED"
-msgstr "영업 종료"
-
-msgid "Cart is empty. Orders before midnight arrive at 07:00."
-msgstr "장바구니가 비어 있습니다. 자정 전 주문은 07:00에 도착합니다."
-
-msgid "Case cost"
-msgstr "박스 원가"
-
-msgid "Cash"
-msgstr "현금"
-
-msgid "Cashier"
-msgstr "계산원"
-
-msgid "Catalogue"
-msgstr "카탈로그"
-
-msgid "Change  %s"
-msgstr "거스름돈  %s"
-
-msgid "Change due: count it out from the drawer."
-msgstr "거스름돈을 금고에서 꺼내 건네주세요."
-
-msgid "Change was off by %s."
-msgstr "거스름돈이 %s만큼 맞지 않습니다."
-
-msgid "Check a price tag  [E]"
-msgstr "가격표 확인하기  [E]"
-
-msgid "Cleaner"
-msgstr "청소 직원"
-
-msgid "Clear"
-msgstr "지우기"
-
-msgid "Close"
-msgstr "닫기"
-
-msgid "Closing cash"
-msgstr "마감 현금"
-
-msgid "Closing time. Serve the last customers, then sleep from your phone [Tab]."
-msgstr "마감 시간입니다. 마지막 손님을 계산한 뒤 휴대폰 [Tab]에서 취침하세요."
-
-msgid "Continue"
-msgstr "이어하기"
-
-msgid "Cost %s · Market %s"
-msgstr "원가 %s · 시세 %s"
-
-msgid "Cost + 30%"
-msgstr "원가 + 30%"
-
-msgid "Cost of goods"
-msgstr "매출원가"
-
-msgid "Could not save the game!"
-msgstr "게임을 저장할 수 없습니다!"
-
-msgid "Credits"
-msgstr "크레딧"
-
-msgid "Customer gave  %s"
-msgstr "받은 금액  %s"
-
-msgid "Customers"
-msgstr "손님"
-
-msgid "Customers served"
-msgstr "응대한 손님"
-
-msgid "Dairy & fridge"
-msgstr "유제품 · 냉장"
-
-msgid "Day %d report"
-msgstr "%d일차 결산"
-
-msgid "Deli & cheese"
-msgstr "델리 · 치즈"
-
-msgid "Delivery"
-msgstr "배송"
-
-msgid "Delivery arrived: %d cases on the back-room pallet."
-msgstr "배송 도착: 창고 팔레트에 %d박스가 놓였습니다."
-
-msgid "Drinks"
-msgstr "음료"
-
-msgid "End in .99"
-msgstr "끝자리 .99"
-
-msgid "Exact money, no change needed."
-msgstr "정확한 금액입니다. 거스름돈이 필요 없습니다."
-
-msgid "Expired & wasted stock"
-msgstr "유통기한 만료 및 폐기"
-
-msgid "Express delivery (2 h, store hours only)"
-msgstr "급행 배송 (2시간, 영업시간 내)"
-
-msgid "Extend the shop with more floor space, shelves and a second checkout lane."
-msgstr "매장을 넓히고 진열대와 두 번째 계산대를 추가합니다."
-
-msgid "FREE"
-msgstr "무료"
-
-msgid "Field of view"
-msgstr "시야각"
-
-msgid "Finance"
-msgstr "재무"
-
-msgid "First day  ·  %d/%d"
-msgstr "첫날  ·  %d/%d"
-
-msgid "First-day checklist complete. The store is yours!"
-msgstr "첫날 안내 완료! 이제 매장은 당신의 것입니다!"
-
-msgid "Flyer is running"
-msgstr "전단 진행 중"
-
-msgid "Free delivery from %s."
-msgstr "%s 이상 무료배송."
-
-msgid "Fresh produce"
-msgstr "신선 식품"
-
-msgid "Frozen food"
-msgstr "냉동 식품"
-
-msgid "Fullscreen"
-msgstr "전체 화면"
-
-msgid "Game"
-msgstr "게임"
-
-msgid "Game saved."
-msgstr "게임이 저장되었습니다."
-
-msgid "Game speed (sec / min)"
-msgstr "게임 속도 (초 / 분)"
-
-msgid "Goods %s\nDelivery %s\nTotal %s   ·   arrives %s"
-msgstr "상품 %s\n배송비 %s\n합계 %s   ·   도착 %s"
-
-msgid "Graphics"
-msgstr "그래픽"
-
-msgid "Graphics: High"
-msgstr "그래픽: 높음"
-
-msgid "Graphics: Low"
-msgstr "그래픽: 낮음"
-
-msgid "Graphics: Medium"
-msgstr "그래픽: 보통"
-
-msgid "Gross profit"
-msgstr "매출총이익"
-
-msgid "Home & stationery"
-msgstr "생활 · 문구"
-
-msgid "Hot days sell cold drinks and ice cream. Rain sells umbrellas and soup. Paydays (1st & 15th) bring bigger baskets."
-msgstr "더운 날엔 시원한 음료와 아이스크림이, 비 오는 날엔 우산과 수프가 잘 팔립니다. 월급날(1일, 15일)엔 손님들의 구매량이 늘어납니다."
-
-msgid "Household"
-msgstr "생활용품"
-
-msgid "In store now"
-msgstr "현재 매장 내 인원"
-
-msgid "Interest"
-msgstr "이자"
-
-msgid "Interest per day"
-msgstr "일 이자"
-
-msgid "Interest rate"
-msgstr "금리"
-
-msgid "Interface"
-msgstr "인터페이스"
-
-msgid "International"
-msgstr "세계 식품"
+msgid "Is that a camera?!"
+msgstr "저거 카메라인가?!"
+
+msgid "It could be tidier in there."
+msgstr "매장이 조금 더 깔끔했으면 좋겠어요."
 
 msgid "Items sold"
 msgstr "판매 수량"
 
+msgid "Labelled %s at %s"
+msgstr "%s 라벨을 %s로 부착했습니다"
+
+msgid "Lamb Chops 400 g"
+msgstr "양갈비 400g"
+
 msgid "Language"
 msgstr "언어"
+
+msgid "Laundry Liquid 1.5 L"
+msgstr "액상 세탁세제 1.5L"
 
 msgid "Let them go"
 msgstr "해고"
@@ -1295,20 +947,47 @@ msgstr "레벨 %d · 최고 레벨 달성"
 msgid "Level %d → %d: %s to go"
 msgstr "레벨 %d → %d: %s 남음"
 
+msgid "Lined Notebook A5"
+msgstr "줄노트 A5"
+
+msgid "Liquid Hand Soap 300 ml"
+msgstr "액체 핸드워시 300ml"
+
 msgid "Loan"
 msgstr "대출"
 
 msgid "Loan: %s owed · %s interest per day"
 msgstr "대출 잔액: %s · 일 이자 %s"
 
+msgid "Local Favourite"
+msgstr "동네 단골 마트"
+
 msgid "Lock up and sleep until morning  ☾"
 msgstr "문 잠그고 아침까지 취침  ☾"
+
+msgid "Long Grain Rice 1 kg"
+msgstr "장립종 쌀 1kg"
+
+msgid "Long checkout line"
+msgstr "긴 계산 줄"
+
+msgid "Low prices"
+msgstr "저렴한 가격"
 
 msgid "Low stock first"
 msgstr "부족순 정렬"
 
+msgid "Loyalty"
+msgstr "회원 할인"
+
+msgid "Margherita Pizza"
+msgstr "마르게리타 피자"
+
 msgid "Margin"
 msgstr "마진"
+
+msgid "Market Square"
+msgstr "시장 광장"
 
 msgid "Market news"
 msgstr "시세 소식"
@@ -1322,11 +1001,41 @@ msgstr "시세: %s"
 msgid "Master volume"
 msgstr "전체 음량"
 
+msgid "Meat & Fish"
+msgstr "정육 · 수산"
+
 msgid "Meat & fish"
 msgstr "정육 · 수산"
 
+msgid "Meat and deli counters"
+msgstr "정육 및 델리 코너"
+
+msgid "Milk Chocolate 100 g"
+msgstr "밀크 초콜릿 100g"
+
+msgid "Mint"
+msgstr "민트"
+
+msgid "Mint Mouthwash 500 ml"
+msgstr "민트 가글 500ml"
+
 msgid "Missed sales: %s"
 msgstr "놓친 매출: %s"
+
+msgid "Missing or invalid system %s."
+msgstr "시스템 %s이(가) 없거나 올바르지 않습니다."
+
+msgid "Missing scene data."
+msgstr "씬 데이터가 없습니다."
+
+msgid "Mixed Nuts 200 g"
+msgstr "믹스넛 200g"
+
+msgid "Mon"
+msgstr "월"
+
+msgid "Mop up the spill"
+msgstr "얼룩 닦기"
 
 msgid "Mouse sensitivity"
 msgstr "마우스 감도"
@@ -1334,8 +1043,17 @@ msgstr "마우스 감도"
 msgid "Music & radio"
 msgstr "음악 · 라디오"
 
+msgid "My visit went about as expected."
+msgstr "생각했던 대로 무난했어요."
+
+msgid "NEXT PLEASE"
+msgstr "다음 손님"
+
 msgid "Name"
 msgstr "이름"
+
+msgid "Navy"
+msgstr "네이비"
 
 msgid "Needs store level %d."
 msgstr "매장 레벨 %d이(가) 필요합니다."
@@ -1343,20 +1061,38 @@ msgstr "매장 레벨 %d이(가) 필요합니다."
 msgid "Net profit"
 msgstr "순이익"
 
+msgid "Never mind, I'll look myself."
+msgstr "괜찮아요, 제가 찾아볼게요."
+
+msgid "New Year"
+msgstr "새해"
+
 msgid "New store"
 msgstr "새 매장"
 
 msgid "News"
 msgstr "소식"
 
+msgid "Night-shift"
+msgstr "야간 근무자"
+
 msgid "No"
 msgstr "아니오"
+
+msgid "No %s on the shelf."
+msgstr "진열대에 %s이(가) 없어요."
+
+msgid "No %s?"
+msgstr "%s 없어요?"
 
 msgid "No deliveries pending."
 msgstr "배송 예정 주문이 없습니다."
 
 msgid "No expansion is available yet."
 msgstr "아직 이용할 수 있는 확장이 없습니다."
+
+msgid "No more room in this slot."
+msgstr "이 칸에는 더 이상 자리가 없습니다."
 
 msgid "No products match."
 msgstr "일치하는 상품이 없습니다."
@@ -1366,6 +1102,9 @@ msgstr "아직 후기가 없습니다. 손님을 응대해 보세요!"
 
 msgid "Not enough cash (including your credit line)."
 msgstr "현금이 부족합니다 (신용 한도 포함)."
+
+msgid "Not enough cash for your cashier's wage today. They stayed home."
+msgstr "오늘 계산원 급여를 지급할 현금이 부족해 출근하지 않았습니다."
 
 msgid "Not enough cash to pay a cashier today (%s)."
 msgstr "오늘 계산원 급여(%s)를 지급할 현금이 부족합니다."
@@ -1382,6 +1121,9 @@ msgstr "현금이 부족합니다."
 msgid "Not hired"
 msgstr "미고용"
 
+msgid "Nothing I need here..."
+msgstr "필요한 게 없네..."
+
 msgid "Nothing needs restocking right now."
 msgstr "지금은 재발주가 필요한 상품이 없습니다."
 
@@ -1391,14 +1133,47 @@ msgstr "오늘은 아직 지출 내역이 없습니다."
 msgid "OPEN"
 msgstr "영업 중"
 
+msgid "Olive Oil 1 L"
+msgstr "올리브유 1L"
+
+msgid "On Patrol"
+msgstr "순찰 중"
+
 msgid "On shift"
 msgstr "근무 중"
+
+msgid "On the Way"
+msgstr "배송 중"
 
 msgid "On the way"
 msgstr "배송 중"
 
+msgid "Onions (each)"
+msgstr "양파 (개)"
+
+msgid "Online pickup due by %s"
+msgstr "온라인 주문을 %s까지 준비하세요"
+
+msgid "Oops!"
+msgstr "앗!"
+
+msgid "Oops... I was just looking."
+msgstr "어... 그냥 둘러보던 거예요."
+
+msgid "Open for Business"
+msgstr "영업 개시"
+
 msgid "Opening cash"
 msgstr "시작 현금"
+
+msgid "Orange Juice 1 L"
+msgstr "오렌지 주스 1L"
+
+msgid "Orange Soda 1 L"
+msgstr "오렌지 탄산음료 1L"
+
+msgid "Oranges (each)"
+msgstr "오렌지 (개)"
 
 msgid "Order placed: %s, arrives %s."
 msgstr "주문 완료: %s, %s 도착 예정."
@@ -1406,11 +1181,62 @@ msgstr "주문 완료: %s, %s 도착 예정."
 msgid "Order stock on the computer"
 msgstr "컴퓨터로 상품 발주하기"
 
+msgid "Other"
+msgstr "기타"
+
+msgid "Out of %s today."
+msgstr "오늘은 %s 품절이네요."
+
+msgid "Out of stock"
+msgstr "품절"
+
+msgid "Over budget"
+msgstr "예산 초과"
+
+msgid "Paid in Full"
+msgstr "전액 상환"
+
 msgid "Pantry"
 msgstr "식료품"
 
+msgid "Paprika Chips 150 g"
+msgstr "파프리카 감자칩 150g"
+
+msgid "Park the %s"
+msgstr "%s 세워 두기"
+
+msgid "Park your %s first"
+msgstr "먼저 %s을(를) 세워 두세요"
+
+msgid "Park your %s first."
+msgstr "먼저 %s을(를) 세워 두세요."
+
+msgid "Party Candy Mix 400 g"
+msgstr "파티 캔디 믹스 400g"
+
+msgid "Past its date and still for sale!"
+msgstr "유통기한이 지났는데도 계속 팔고 있네요!"
+
 msgid "Paused"
 msgstr "일시정지"
+
+msgid "Pay off a bank loan."
+msgstr "은행 대출을 전액 상환하세요."
+
+msgid "Peach"
+msgstr "피치"
+
+msgid "Peach Iced Tea 500 ml"
+msgstr "복숭아 아이스티 500ml"
+
+msgid "Peanut Butter 350 g"
+msgstr "땅콩버터 350g"
+
+msgid "Peeled Prawns 200 g"
+msgstr "깐새우 200g"
+
+msgid "Penne Pasta 500 g"
+msgstr "펜네 파스타 500g"
 
 msgid "Personal care"
 msgstr "퍼스널 케어"
@@ -1418,14 +1244,77 @@ msgstr "퍼스널 케어"
 msgid "Pet"
 msgstr "반려동물"
 
+msgid "Phone pickup due by %s"
+msgstr "전화 주문을 %s까지 준비하세요"
+
+msgid "Pickup window missed"
+msgstr "픽업 시간이 지났습니다"
+
+msgid "Picnic Cups ×20"
+msgstr "일회용 컵 20입"
+
+msgid "Pistachio Baklava 250 g"
+msgstr "피스타치오 바클라바 250g"
+
+msgid "Place a supply order."
+msgstr "상품 발주를 넣으세요."
+
+msgid "Place an express order."
+msgstr "급행 주문을 넣으세요."
+
 msgid "Place order"
 msgstr "주문하기"
+
+msgid "Plain Kefir 500 ml"
+msgstr "플레인 케피어 500ml"
+
+msgid "Plain Yogurt 500 g"
+msgstr "플레인 요거트 500g"
+
+msgid "Plant Food 500 ml"
+msgstr "식물 영양제 500ml"
+
+msgid "Please restock %s soon."
+msgstr "%s 빨리 재입고해 주세요."
+
+msgid "Pomegranate Molasses 250 ml"
+msgstr "석류 시럽 250ml"
+
+msgid "Pork Sausages ×6"
+msgstr "돼지고기 소시지 6입"
+
+msgid "Poster by the entrance"
+msgstr "입구 포스터"
+
+msgid "Poster on the east wall"
+msgstr "동쪽 벽 포스터"
+
+msgid "Potato Salad 300 g"
+msgstr "감자 샐러드 300g"
+
+msgid "Potatoes (each)"
+msgstr "감자 (개)"
+
+msgid "Prevent a shoplifting attempt."
+msgstr "도난 시도를 막으세요."
+
+msgid "Price index %.2f%%"
+msgstr "가격 지수 %.2f%%"
 
 msgid "Price label · %s"
 msgstr "가격표 · %s"
 
+msgid "Price too high"
+msgstr "가격 과다"
+
 msgid "Price trend"
 msgstr "가격 추세"
+
+msgid "Price war: 10% off eight products"
+msgstr "가격 경쟁으로 상품 8종 10% 할인"
+
+msgid "Price-label gun ready: [E] on a shelf labels it at the market price, [RMB] opens the editor."
+msgstr "라벨 건 준비 완료: 선반에서 [E]로 시장가 라벨 부착, [우클릭]으로 편집기 열기."
 
 msgid "Prices"
 msgstr "가격"
@@ -1445,11 +1334,59 @@ msgstr "손익계산서"
 msgid "Promotions"
 msgstr "홍보"
 
+msgid "Publish a weekly promotion."
+msgstr "주간 할인 전단을 발행하세요."
+
+msgid "Publish flyer"
+msgstr "전단 발행"
+
+msgid "Pumpkin"
+msgstr "호박"
+
+msgid "Pumpkin Spice 50 g"
+msgstr "펌킨 스파이스 50g"
+
+msgid "Put the case down before working the till."
+msgstr "계산하기 전에 먼저 박스를 내려놓으세요."
+
+msgid "Quantity too large"
+msgstr "수량이 너무 많습니다"
+
 msgid "Quit"
 msgstr "종료"
 
+msgid "Rain"
+msgstr "비"
+
+msgid "Ramadan"
+msgstr "라마단"
+
+msgid "Reach a four-star rating."
+msgstr "평점 4.0점을 달성하세요."
+
+msgid "Reach a rating of 4.5 stars."
+msgstr "평점 4.5점을 달성하세요."
+
+msgid "Reach store level 12."
+msgstr "매장 레벨 12 달성."
+
+msgid "Reach store level 3."
+msgstr "매장 레벨 3 달성."
+
+msgid "Reach store level 6."
+msgstr "매장 레벨 6 달성."
+
+msgid "Reach store level 9."
+msgstr "매장 레벨 9 달성."
+
 msgid "Red = running low on the shelf."
 msgstr "빨간색 = 진열대 재고 부족."
+
+msgid "Red Apples (each)"
+msgstr "빨간 사과 (개)"
+
+msgid "Red Lentils 500 g"
+msgstr "붉은 렌틸콩 500g"
 
 msgid "Rent"
 msgstr "임대료"
@@ -1466,11 +1403,32 @@ msgstr "평판"
 msgid "Resume"
 msgstr "계속하기"
 
+msgid "Retiree"
+msgstr "은퇴자"
+
 msgid "Revenue"
 msgstr "매출"
 
 msgid "Reviews"
 msgstr "후기"
+
+msgid "Rice Noodles 250 g"
+msgstr "쌀국수 250g"
+
+msgid "Rival sale: %s"
+msgstr "경쟁 매장 할인 · %s"
+
+msgid "Roll-On Deodorant 75 ml"
+msgstr "롤온 데오드란트 75ml"
+
+msgid "Rolled Oats 500 g"
+msgstr "압착 귀리 500g"
+
+msgid "Room to Grow"
+msgstr "넓어지는 매장"
+
+msgid "Rose Lokum 200 g"
+msgstr "장미 로쿰 200g"
 
 msgid "Run the corner supermarket. Every day, every season."
 msgstr "동네 슈퍼마켓을 운영하세요. 매일, 그리고 사계절 내내."
@@ -1478,14 +1436,41 @@ msgstr "동네 슈퍼마켓을 운영하세요. 매일, 그리고 사계절 내�
 msgid "Runs the till so you can stock shelves."
 msgstr "당신이 진열하는 동안 계산대를 맡아줍니다."
 
+msgid "Rye Bread 500 g"
+msgstr "호밀빵 500g"
+
+msgid "Salmon Fillets 300 g"
+msgstr "연어 필렛 300g"
+
+msgid "Salted Butter 250 g"
+msgstr "가염 버터 250g"
+
+msgid "Sand"
+msgstr "샌드"
+
+msgid "Sanitary Pads ×16"
+msgstr "생리대 16매"
+
+msgid "Sat"
+msgstr "토"
+
 msgid "Save & quit to desktop"
 msgstr "저장 후 바탕화면으로 종료"
 
 msgid "Save & quit to main menu"
 msgstr "저장 후 메인 메뉴로"
 
+msgid "Save checksum failed."
+msgstr "저장 파일 체크섬 검증에 실패했습니다."
+
 msgid "Save game  [F5]"
 msgstr "게임 저장  [F5]"
+
+msgid "Sea Salt Chips 150 g"
+msgstr "씨솔트 감자칩 150g"
+
+msgid "Sea Salt Popcorn 100 g"
+msgstr "씨솔트 팝콘 100g"
 
 msgid "Search products"
 msgstr "상품 검색"
@@ -1496,20 +1481,80 @@ msgstr "시즌 상품"
 msgid "Security guard"
 msgstr "보안요원"
 
+msgid "Sell 100 items in one day."
+msgstr "하루에 상품 100개를 판매하세요."
+
+msgid "Sell 25 items in one day without losing any stock to waste."
+msgstr "하루 동안 폐기 없이 상품 25개를 판매하세요."
+
+msgid "Sell your first item."
+msgstr "첫 상품을 판매하세요."
+
+msgid "Serve 50 paying customers in one day."
+msgstr "하루에 결제 손님 50명을 응대하세요."
+
 msgid "Serve customers at the till"
 msgstr "계산대에서 손님 응대하기"
+
+msgid "Sesame Simit"
+msgstr "참깨 시미트"
+
+msgid "Sesame Tahini 300 g"
+msgstr "참깨 타히니 300g"
 
 msgid "Settings"
 msgstr "설정"
 
+msgid "Shampoo 400 ml"
+msgstr "샴푸 400ml"
+
 msgid "Shelf %d · Back %d"
 msgstr "진열대 %d · 창고 %d"
+
+msgid "Shower Gel 400 ml"
+msgstr "바디워시 400ml"
+
+msgid "Sign style"
+msgstr "간판 스타일"
+
+msgid "Sirloin Steak 300 g"
+msgstr "소고기 등심 스테이크 300g"
+
+msgid "Sky"
+msgstr "하늘색"
+
+msgid "Slate"
+msgstr "슬레이트"
 
 msgid "Sleep from your phone  [Tab]"
 msgstr "휴대폰 [Tab]으로 취침하기"
 
+msgid "Sliced Salami 120 g"
+msgstr "슬라이스 살라미 120g"
+
+msgid "Smoked Turkey Slices 150 g"
+msgstr "훈제 칠면조 슬라이스 150g"
+
 msgid "Snacks"
 msgstr "과자 · 간식"
+
+msgid "Snow"
+msgstr "눈"
+
+msgid "Soft Toothbrushes ×2"
+msgstr "부드러운 칫솔 2입"
+
+msgid "Soft grey"
+msgstr "소프트 그레이"
+
+msgid "Some of that food belongs in the bin."
+msgstr "어떤 식품은 당장 버려야 할 상태였어요."
+
+msgid "Someone needs to count the change twice."
+msgstr "거스름돈 계산을 두 번씩 확인하셔야 할 듯요."
+
+msgid "Someone should clean up those aisles."
+msgstr "복도 청소 좀 해야겠어요."
 
 msgid "Sort: %s"
 msgstr "정렬: %s"
@@ -1520,11 +1565,41 @@ msgstr "사운드"
 msgid "Sound effects"
 msgstr "효과음"
 
+msgid "Soy Sauce 250 ml"
+msgstr "간장 250ml"
+
+msgid "Spaghetti 500 g"
+msgstr "스파게티 면 500g"
+
+msgid "Sparkling Water 1 L"
+msgstr "탄산수 1L"
+
 msgid "Speech-bubble subtitles"
 msgstr "말풍선 자막"
 
+msgid "Spiced Apple Cider 1 L"
+msgstr "스파이스드 애플 사이다 1L"
+
+msgid "Spick and Span"
+msgstr "반짝반짝"
+
+msgid "Spring"
+msgstr "봄"
+
+msgid "Staff"
+msgstr "직원"
+
 msgid "Start over? Your current store will be replaced when you next save."
 msgstr "처음부터 다시 시작할까요? 다음 저장 시 현재 매장이 덮어씌워집니다."
+
+msgid "Start the next day  →"
+msgstr "다음 날 시작  →"
+
+msgid "Still Water 1.5 L"
+msgstr "생수 1.5L"
+
+msgid "Still glad I stopped in."
+msgstr "그래도 들르길 잘했어요."
 
 msgid "Stock"
 msgstr "재고"
@@ -1535,8 +1610,14 @@ msgstr "박스에서 진열대로 상품 채우기"
 msgid "Stocker"
 msgstr "진열 직원"
 
+msgid "Stop right there!"
+msgstr "거기 서요!"
+
 msgid "Store expansion"
 msgstr "매장 확장"
+
+msgid "Store full"
+msgstr "매장 가득 참"
 
 msgid "Store level"
 msgstr "매장 레벨"
@@ -1544,11 +1625,62 @@ msgstr "매장 레벨"
 msgid "Store level %d! New products unlocked in SupplyNet."
 msgstr "매장 레벨 %d 달성! SupplyNet에 새 상품이 해금됐습니다."
 
+msgid "Store name"
+msgstr "매장 이름"
+
+msgid "Strawberries 250 g"
+msgstr "딸기 250g"
+
+msgid "Strawberry Jam 370 g"
+msgstr "딸기잼 370g"
+
+msgid "Student"
+msgstr "학생"
+
 msgid "Suggested order"
 msgstr "추천 발주"
 
+msgid "Summer"
+msgstr "여름"
+
+msgid "Sun"
+msgstr "일"
+
+msgid "Sunflower Oil 1 L"
+msgstr "해바라기유 1L"
+
+msgid "Sunny"
+msgstr "맑음"
+
+msgid "Sunscreen SPF 50 200 ml"
+msgstr "선크림 SPF 50 200ml"
+
+msgid "Supermarket"
+msgstr "슈퍼마켓"
+
+msgid "Supplier strike: %s unavailable"
+msgstr "공급업체 파업으로 %s 주문 불가"
+
 msgid "SupplyNet · Wholesale ordering"
 msgstr "SupplyNet · 도매 발주"
+
+msgid "Sweet Corn 340 g"
+msgstr "스위트콘 340g"
+
+msgid "THANK YOU"
+msgstr "감사합니다"
+
+msgid "TOTAL"
+msgstr "합계"
+
+msgid "Take the pallet jack (carries 6 cases, slow)"
+msgstr "팰릿 잭 사용 (6상자, 느림)"
+
+msgid "Take the price-label gun"
+msgstr "라벨 건 들기"
+
+msgid "Take the trolley (carries 3 cases)"
+msgstr "카트 사용 (3상자)"
 
 msgid "Tap a price to change it."
 msgstr "가격을 눌러 변경하세요."
@@ -1556,14 +1688,77 @@ msgstr "가격을 눌러 변경하세요."
 msgid "Tax"
 msgstr "세금"
 
+msgid "Terracotta"
+msgstr "테라코타"
+
+msgid "Thank you so much!"
+msgstr "정말 감사합니다!"
+
+msgid "Thanks!"
+msgstr "감사합니다!"
+
+msgid "That case still holds %d items. Put them on a shelf first."
+msgstr "박스에 아직 %d개가 남아 있습니다. 먼저 진열대에 놓으세요."
+
+msgid "That was a disappointing trip."
+msgstr "오늘 장보기는 꽤 실망스러웠어요."
+
+msgid "The %s is full"
+msgstr "%s이(가) 가득 찼습니다"
+
+msgid "The %s is full."
+msgstr "%s이(가) 가득 찼습니다."
+
+msgid "The Talk of the Town"
+msgstr "동네 화제의 마트"
+
+msgid "The change came up short."
+msgstr "거스름돈이 부족하게 나왔어요."
+
+msgid "The dock is full: %d case(s) wait on the truck and are unloaded as room frees up."
+msgstr "하역장이 가득 찼습니다: %d박스가 트럭에 대기 중이며 자리가 나면 내려놓습니다."
+
+msgid "The floor needs a mop."
+msgstr "바닥 물걸레질이 필요해 보여요."
+
 msgid "The flyer could not be printed."
 msgstr "전단을 발행할 수 없습니다."
+
+msgid "The line barely moved."
+msgstr "줄이 거의 줄질 않았어요."
+
+msgid "The place looked messy today."
+msgstr "오늘은 매장이 어수선해 보였어요."
+
+msgid "The price of %s made me think twice."
+msgstr "%s 가격을 보고 망설여졌어요."
+
+msgid "The save file could not be read, so it was left untouched. Start a new store or try again."
+msgstr "저장 파일을 읽을 수 없어 그대로 두었습니다. 새 매장을 시작하거나 다시 시도하세요."
 
 msgid "The store is open! Customers are on their way."
 msgstr "영업이 시작되었습니다! 손님들이 오고 있습니다."
 
+msgid "The wait spoiled my trip."
+msgstr "기다리느라 기분이 상했어요."
+
 msgid "The weekly flyer is out!"
 msgstr "주간 전단이 발행되었습니다!"
+
+msgid "They could use another cashier."
+msgstr "계산원이 한 명 더 있으면 좋겠어요."
+
+msgid "They need to rotate their stock."
+msgstr "선입선출 관리 좀 해야겠어요."
+
+msgid "This case is empty. Take it to the bin by the back door."
+msgstr "빈 박스입니다. 뒷문 옆 쓰레기통으로 가져가세요."
+
+msgid "This is expired!"
+msgstr "이거 유통기한 지났어요!"
+
+msgid "This slot already holds %s."
+msgstr "이 칸에는 이미 %s이(가) 진열되어 있습니다."
 
 msgid "Threw out %d expired item."
 msgstr "만료 상품 %d개를 폐기했습니다."
@@ -1571,8 +1766,14 @@ msgstr "만료 상품 %d개를 폐기했습니다."
 msgid "Threw out %d expired items."
 msgstr "만료 상품 %d개를 폐기했습니다."
 
+msgid "Throw away empty case"
+msgstr "빈 박스 버리기"
+
 msgid "Throw out all expired (%d)"
 msgstr "만료 상품 모두 폐기 (%d)"
+
+msgid "Thu"
+msgstr "목"
 
 msgid "Today"
 msgstr "오늘"
@@ -1580,8 +1781,53 @@ msgstr "오늘"
 msgid "Today's bills"
 msgstr "오늘의 지출"
 
+msgid "Toilet Paper ×9"
+msgstr "화장지 9롤"
+
+msgid "Tomato Passata 700 g"
+msgstr "토마토 파사타 700g"
+
+msgid "Tomato Soup 400 g"
+msgstr "토마토 수프 400g"
+
+msgid "Tomatoes (each)"
+msgstr "토마토 (개)"
+
+msgid "Tomorrow · %s"
+msgstr "내일 · %s"
+
+msgid "Too close to expiry"
+msgstr "유통기한 임박"
+
+msgid "Too much for %s."
+msgstr "%s 값이 너무 비싸요."
+
+msgid "Toothpaste 75 ml"
+msgstr "치약 75ml"
+
 msgid "Total  %s"
 msgstr "합계  %s"
+
+msgid "Trash Bags 30 L ×20"
+msgstr "쓰레기봉투 30L 20매"
+
+msgid "Tue"
+msgstr "화"
+
+msgid "Tuna Cat Food 180 g"
+msgstr "참치 고양이 사료 180g"
+
+msgid "Tuna Chunks 160 g"
+msgstr "참치 캔 160g"
+
+msgid "Turkey Cutlets 400 g"
+msgstr "칠면조 커틀릿 400g"
+
+msgid "Turkish Black Tea 500 g"
+msgstr "터키식 홍차 500g"
+
+msgid "Turkish Coffee 100 g"
+msgstr "터키식 커피 100g"
 
 msgid "Type a price, e.g. 2.49"
 msgstr "가격 입력 (예: 2.49)"
@@ -1595,8 +1841,29 @@ msgstr "UI 크기"
 msgid "Unit cost"
 msgstr "개당 원가"
 
+msgid "Unload the %s first ([G] drops the selected case)."
+msgstr "먼저 %s을(를) 비우세요 ([G]로 선택한 상자 내려놓기)."
+
+msgid "Unsupported or missing save version."
+msgstr "지원하지 않거나 누락된 저장 버전입니다."
+
+msgid "Use computer  (order stock)"
+msgstr "컴퓨터 사용  (상품 발주)"
+
 msgid "Utilities"
 msgstr "공과금"
+
+msgid "Valentine's Day"
+msgstr "밸런타인데이"
+
+msgid "Vanilla Ice Cream 1 L"
+msgstr "바닐라 아이스크림 1L"
+
+msgid "WEEKLY DEALS"
+msgstr "주간 특가"
+
+msgid "WELCOME"
+msgstr "환영합니다"
 
 msgid "Wages"
 msgstr "인건비"
@@ -1604,11 +1871,83 @@ msgstr "인건비"
 msgid "Wages are paid every morning. Staff cost money even on slow days."
 msgstr "급여는 매일 아침 지급됩니다. 손님이 적은 날에도 인건비는 발생합니다."
 
+msgid "Walk to a matching shelf and hold [E] to stock it. Right-click takes items back into the case."
+msgstr "맞는 진열대로 가서 [E]를 길게 눌러 진열하세요. 우클릭하면 박스로 되돌립니다."
+
+msgid "Wall paint"
+msgstr "벽 페인트"
+
+msgid "Warm LED Bulbs ×2"
+msgstr "전구색 LED 전구 2입"
+
+msgid "Warm sand"
+msgstr "따뜻한 샌드"
+
+msgid "Waste Not"
+msgstr "폐기 제로"
+
+msgid "Watermelon"
+msgstr "수박"
+
+msgid "We're hiring"
+msgstr "직원 모집"
+
+msgid "We're open. When customers queue, stand behind the till and press [E] to serve them."
+msgstr "문을 열었습니다. 손님이 줄을 서면 계산대 뒤에 서서 [E]를 눌러 응대하세요."
+
+msgid "Wed"
+msgstr "수"
+
 msgid "Weekly flyer: up to %d%% off · %d days left"
 msgstr "주간 전단: 최대 %d%% 할인 · %d일 남음"
 
+msgid "Weekly promotion"
+msgstr "주간 할인 행사"
+
 msgid "Weekly promotions are not available in this save."
 msgstr "이 저장 파일에서는 주간 행사를 이용할 수 없습니다."
+
+msgid "Welcome to Fresh Aisle! You have %s and a half-empty store. Doors open at 08:00."
+msgstr "Fresh Aisle에 오신 걸 환영합니다! 자금 %s과 반쯤 빈 매장으로 시작합니다. 08:00에 문을 엽니다."
+
+msgid "Wheat Crackers 250 g"
+msgstr "통밀 크래커 250g"
+
+msgid "Wheat Flour 1 kg"
+msgstr "밀가루 1kg"
+
+msgid "White Bread Loaf"
+msgstr "식빵"
+
+msgid "White Sugar 1 kg"
+msgstr "백설탕 1kg"
+
+msgid "Whoa!"
+msgstr "어이쿠!"
+
+msgid "Whole Milk 1 L"
+msgstr "일반 우유 1L"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr "도매가 · %s 8%% 상승, %s 8%% 하락"
+
+msgid "Wildflower Honey 450 g"
+msgstr "야생화 꿀 450g"
+
+msgid "Wildflower Seed Mix 30 g"
+msgstr "야생화 씨앗 믹스 30g"
+
+msgid "Winter"
+msgstr "겨울"
+
+msgid "Winter Lights"
+msgstr "겨울 조명 축제"
+
+msgid "Word of Mouth"
+msgstr "입소문"
+
+msgid "Work the till"
+msgstr "계산대 보기"
 
 msgid "Yes"
 msgstr "예"
@@ -1625,17 +1964,41 @@ msgstr "아직 취침할 수 없습니다. 마감 시간이 되어 모든 손님
 msgid "You owe"
 msgstr "대출 잔액"
 
+msgid "You owe me %s!"
+msgstr "%s 덜 주셨어요!"
+
+msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
+msgstr "%s을(를) 잡았습니다. [휠 / C]로 상자 전환, [G]로 내려놓기."
+
 msgid "You're on the till again."
 msgstr "다시 계산대를 맡게 되었습니다."
 
+msgid "Young worker"
+msgstr "사회초년생"
+
 msgid "Your cart"
 msgstr "장바구니"
+
+msgid "Your cashier is on shift. Let them go from the phone to work the till yourself."
+msgstr "계산원이 근무 중입니다. 직접 계산하려면 휴대폰에서 계산원을 해고하세요."
+
+msgid "Your first cases are on the pallet ahead on your left, by the racks. Look at one and press [E] to pick it up."
+msgstr "첫 상품 박스들이 앞쪽 왼쪽 선반 옆 팔레트에 있습니다. 박스를 보고 [E]를 눌러 집으세요."
 
 msgid "Your new cashier starts right away. Today's wage is paid; after that, wages are paid each morning."
 msgstr "새 계산원이 바로 근무를 시작합니다. 오늘 급여가 지급되었으며 이후 매일 아침 지급됩니다."
 
 msgid "[Click] Scan items on the belt    [Esc] Leave the till"
 msgstr "[클릭] 컨베이어 상품 스캔    [Esc] 계산대 나가기"
+
+msgid "[E] Help the customer"
+msgstr "[E] 손님 돕기"
+
+msgid "[G] Drop case"
+msgstr "[G] 박스 내려놓기"
+
+msgid "[G] Drop the case you carry first"
+msgstr "[G] 들고 있는 박스를 먼저 내려놓으세요"
 
 msgid "[Tab] Phone    [E] Use / stock    [RMB] Take back    [G] Drop case    [Esc] Menu"
 msgstr "[Tab] 휴대폰    [E] 사용 / 진열    [우클릭] 되돌리기    [G] 박스 내려놓기    [Esc] 메뉴"
@@ -1652,6 +2015,9 @@ msgstr "진열대 유통기한 만료"
 msgid "gave up waiting"
 msgstr "기다리다 떠남"
 
+msgid "groceries · fresh produce · bakery"
+msgstr "식료품 · 신선 식품 · 베이커리"
+
 msgid "new products"
 msgstr "새 상품"
 
@@ -1661,6 +2027,12 @@ msgstr "휴무"
 msgid "out of stock"
 msgstr "품절"
 
+msgid "pallet jack"
+msgstr "팰릿 잭"
+
+msgid "price-label gun"
+msgstr "라벨 건"
+
 msgid "today"
 msgstr "오늘"
 
@@ -1669,6 +2041,9 @@ msgstr "내일"
 
 msgid "too expensive"
 msgstr "너무 비쌈"
+
+msgid "trolley"
+msgstr "카트"
 
 msgid "v0.2.0 · Early prototype"
 msgstr "v0.2.0 · 초기 프로토타입"
@@ -1690,318 +2065,3 @@ msgstr "⚠ 가격 때문에 %d개 상품이 되돌려졌습니다."
 
 msgid "⚠ %d sales lost to empty shelves today."
 msgstr "⚠ 오늘 품절로 %d건의 판매를 놓쳤습니다."
-
-msgid "%d ITEMS"
-msgstr "%d개 상품"
-
-msgid "%s  (%d)\n[E / hold LMB] Stock   [RMB] Take back   [G] Drop case"
-msgstr "%s  (%d)\n[E / 좌클릭 유지] 진열   [우클릭] 되돌리기   [G] 박스 내려놓기"
-
-msgid "%s  ·  %d on shelf  ·  %s\n[E] Set price"
-msgstr "%s  ·  진열 %d개  ·  %s\n[E] 가격 설정"
-
-msgid "%s  ·  %d units\n[E] Pick up"
-msgstr "%s  ·  %d개\n[E] 집기"
-
-msgid "%s for %s? No."
-msgstr "%s 주고 %s? 안 사요."
-
-msgid "%s goes on a %s, not a %s."
-msgstr "%s은(는) %s에 진열하는 상품입니다 (%s 불가)."
-
-msgid "A customer slipped on a spill! Mop it up before it hurts your rating."
-msgstr "손님이 바닥 얼룩에 미끄러졌습니다! 평점이 떨어지기 전에 닦아내세요."
-
-msgid "A shoplifter got away with %s!"
-msgstr "좀도둑이 %s을(를) 훔쳐 달아났습니다!"
-
-msgid "Bring an empty case here to throw it away."
-msgstr "빈 박스를 여기로 가져와 버리세요."
-
-msgid "CASHIER"
-msgstr "계산원"
-
-msgid "CHECKOUT 2"
-msgstr "계산대 2"
-
-msgid "Case empty! Throw it in the bin by the back-room door. Tip: look at a price tag and press [E] to change prices."
-msgstr "박스가 비었습니다! 창고 문 옆 쓰레기통에 버리세요. 팁: 가격표를 보고 [E]를 누르면 가격을 바꿀 수 있습니다."
-
-msgid "Coming soon\nunlocks at store level %d"
-msgstr "출시 예정\n매장 레벨 %d에서 해금"
-
-msgid "Deli & Cheese"
-msgstr "델리 · 치즈"
-
-msgid "EMPTY\n(take to the bin)"
-msgstr "비어 있음\n(쓰레기통으로 이동)"
-
-msgid "Empty case"
-msgstr "빈 박스"
-
-msgid "Empty slot (%s)"
-msgstr "빈 칸 (%s)"
-
-msgid "FRESH AISLE"
-msgstr "FRESH AISLE"
-
-msgid "First sale! Order stock on the back-office computer before midnight; it arrives at 07:00."
-msgstr "첫 판매 달성! 자정 전에 사무실 컴퓨터로 발주하면 07:00에 도착합니다."
-
-msgid "Forget it, I'm leaving!"
-msgstr "됐어요, 그냥 갈래요!"
-
-msgid "Hey! Put that back."
-msgstr "이봐요! 그거 제자리에 놔요."
-
-msgid "Is that a camera?!"
-msgstr "저거 카메라인가?!"
-
-msgid "Meat & Fish"
-msgstr "정육 · 수산"
-
-msgid "Mop up the spill"
-msgstr "얼룩 닦기"
-
-msgid "NEXT PLEASE"
-msgstr "다음 손님"
-
-msgid "No %s?"
-msgstr "%s 없어요?"
-
-msgid "No more room in this slot."
-msgstr "이 칸에는 더 이상 자리가 없습니다."
-
-msgid "Not enough cash for your cashier's wage today. They stayed home."
-msgstr "오늘 계산원 급여를 지급할 현금이 부족해 출근하지 않았습니다."
-
-msgid "Nothing I need here..."
-msgstr "필요한 게 없네..."
-
-msgid "Oops!"
-msgstr "앗!"
-
-msgid "Oops... I was just looking."
-msgstr "어... 그냥 둘러보던 거예요."
-
-msgid "Put the case down before working the till."
-msgstr "계산하기 전에 먼저 박스를 내려놓으세요."
-
-msgid "Stop right there!"
-msgstr "거기 서요!"
-
-msgid "THANK YOU"
-msgstr "감사합니다"
-
-msgid "TOTAL"
-msgstr "합계"
-
-msgid "Thanks!"
-msgstr "감사합니다!"
-
-msgid "That case still holds %d items. Put them on a shelf first."
-msgstr "박스에 아직 %d개가 남아 있습니다. 먼저 진열대에 놓으세요."
-
-msgid "The dock is full: %d case(s) wait on the truck and are unloaded as room frees up."
-msgstr "하역장이 가득 찼습니다: %d박스가 트럭에 대기 중이며 자리가 나면 내려놓습니다."
-
-msgid "The save file could not be read, so it was left untouched. Start a new store or try again."
-msgstr "저장 파일을 읽을 수 없어 그대로 두었습니다. 새 매장을 시작하거나 다시 시도하세요."
-
-msgid "This case is empty. Take it to the bin by the back door."
-msgstr "빈 박스입니다. 뒷문 옆 쓰레기통으로 가져가세요."
-
-msgid "This is expired!"
-msgstr "이거 유통기한 지났어요!"
-
-msgid "This slot already holds %s."
-msgstr "이 칸에는 이미 %s이(가) 진열되어 있습니다."
-
-msgid "Throw away empty case"
-msgstr "빈 박스 버리기"
-
-msgid "Use computer  (order stock)"
-msgstr "컴퓨터 사용  (상품 발주)"
-
-msgid "WEEKLY DEALS"
-msgstr "주간 특가"
-
-msgid "WELCOME"
-msgstr "환영합니다"
-
-msgid "Walk to a matching shelf and hold [E] to stock it. Right-click takes items back into the case."
-msgstr "맞는 진열대로 가서 [E]를 길게 눌러 진열하세요. 우클릭하면 박스로 되돌립니다."
-
-msgid "We're open. When customers queue, stand behind the till and press [E] to serve them."
-msgstr "문을 열었습니다. 손님이 줄을 서면 계산대 뒤에 서서 [E]를 눌러 응대하세요."
-
-msgid "Welcome to Fresh Aisle! You have %s and a half-empty store. Doors open at 08:00."
-msgstr "Fresh Aisle에 오신 걸 환영합니다! 자금 %s과 반쯤 빈 매장으로 시작합니다. 08:00에 문을 엽니다."
-
-msgid "Whoa!"
-msgstr "어이쿠!"
-
-msgid "Work the till"
-msgstr "계산대 보기"
-
-msgid "You owe me %s!"
-msgstr "%s 덜 주셨어요!"
-
-msgid "Your cashier is on shift. Let them go from the phone to work the till yourself."
-msgstr "계산원이 근무 중입니다. 직접 계산하려면 휴대폰에서 계산원을 해고하세요."
-
-msgid "Your first cases are on the pallet ahead on your left, by the racks. Look at one and press [E] to pick it up."
-msgstr "첫 상품 박스들이 앞쪽 왼쪽 선반 옆 팔레트에 있습니다. 박스를 보고 [E]를 눌러 집으세요."
-
-msgid "[G] Drop case"
-msgstr "[G] 박스 내려놓기"
-
-msgid "[G] Drop the case you carry first"
-msgstr "[G] 들고 있는 박스를 먼저 내려놓으세요"
-
-msgid "groceries · fresh produce · bakery"
-msgstr "식료품 · 신선 식품 · 베이커리"
-
-msgid "%s  ·  %s\n[E] Label at market price %s   [RMB] Set price"
-msgstr "%s  ·  %s\n[E] 시장가 %s로 라벨 부착   [우클릭] 가격 설정"
-
-msgid "Changes are free and saved with your game."
-msgstr "변경은 무료이며 게임과 함께 저장됩니다."
-
-msgid "Decorate the store"
-msgstr "매장 꾸미기"
-
-msgid "Excuse me, where can I find %s?"
-msgstr "실례합니다, %s 어디 있나요?"
-
-msgid "Floor tiles"
-msgstr "바닥 타일"
-
-msgid "Graphics: Performance"
-msgstr "그래픽: 성능"
-
-msgid "Hmm, let me compare prices..."
-msgstr "음, 가격을 비교해 볼게요..."
-
-msgid "I'll try the other till."
-msgstr "다른 계산대로 갈게요."
-
-msgid "Labelled %s at %s"
-msgstr "%s 라벨을 %s로 부착했습니다"
-
-msgid "Never mind, I'll look myself."
-msgstr "괜찮아요, 제가 찾아볼게요."
-
-msgid "Park the %s"
-msgstr "%s 세워 두기"
-
-msgid "Park your %s first"
-msgstr "먼저 %s을(를) 세워 두세요"
-
-msgid "Park your %s first."
-msgstr "먼저 %s을(를) 세워 두세요."
-
-msgid "Poster by the entrance"
-msgstr "입구 포스터"
-
-msgid "Poster on the east wall"
-msgstr "동쪽 벽 포스터"
-
-msgid "Price-label gun ready: [E] on a shelf labels it at the market price, [RMB] opens the editor."
-msgstr "라벨 건 준비 완료: 선반에서 [E]로 시장가 라벨 부착, [우클릭]으로 편집기 열기."
-
-msgid "Sign style"
-msgstr "간판 스타일"
-
-msgid "Store name"
-msgstr "매장 이름"
-
-msgid "Thank you so much!"
-msgstr "정말 감사합니다!"
-
-msgid "The %s is full"
-msgstr "%s이(가) 가득 찼습니다"
-
-msgid "The %s is full."
-msgstr "%s이(가) 가득 찼습니다."
-
-msgid "Unload the %s first ([G] drops the selected case)."
-msgstr "먼저 %s을(를) 비우세요 ([G]로 선택한 상자 내려놓기)."
-
-msgid "Wall paint"
-msgstr "벽 페인트"
-
-msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
-msgstr "%s을(를) 잡았습니다. [휠 / C]로 상자 전환, [G]로 내려놓기."
-
-msgid "[E] Help the customer"
-msgstr "[E] 손님 돕기"
-
-msgid "Charcoal & gold"
-msgstr "차콜 & 골드"
-
-msgid "Cherry"
-msgstr "체리"
-
-msgid "Classic white"
-msgstr "클래식 화이트"
-
-msgid "Cream"
-msgstr "크림"
-
-msgid "Fresh green"
-msgstr "프레시 그린"
-
-msgid "Fresh mint"
-msgstr "프레시 민트"
-
-msgid "Low prices"
-msgstr "저렴한 가격"
-
-msgid "Mint"
-msgstr "민트"
-
-msgid "Navy"
-msgstr "네이비"
-
-msgid "Peach"
-msgstr "피치"
-
-msgid "Sand"
-msgstr "샌드"
-
-msgid "Sky"
-msgstr "하늘색"
-
-msgid "Slate"
-msgstr "슬레이트"
-
-msgid "Soft grey"
-msgstr "소프트 그레이"
-
-msgid "Take the pallet jack (carries 6 cases, slow)"
-msgstr "팰릿 잭 사용 (6상자, 느림)"
-
-msgid "Take the price-label gun"
-msgstr "라벨 건 들기"
-
-msgid "Take the trolley (carries 3 cases)"
-msgstr "카트 사용 (3상자)"
-
-msgid "Terracotta"
-msgstr "테라코타"
-
-msgid "Warm sand"
-msgstr "따뜻한 샌드"
-
-msgid "We're hiring"
-msgstr "직원 모집"
-
-msgid "pallet jack"
-msgstr "팰릿 잭"
-
-msgid "price-label gun"
-msgstr "라벨 건"
-
-msgid "trolley"
-msgstr "카트"

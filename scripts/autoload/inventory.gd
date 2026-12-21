@@ -139,6 +139,42 @@ func take_front_unit(slot_id: String) -> Dictionary:
 	return unit
 
 
+## Pick a complete prepaid basket or leave every facing untouched. A spoilt
+## front unit blocks that facing until the player disposes of it.
+func take_pickup(lines: Array) -> bool:
+	if lines.is_empty():
+		return false
+	var seen := {}
+	var plan := {}
+	for line: Variant in lines:
+		if not line is Dictionary or not line.get("product_id") is String \
+				or not line.get("qty") is int or line.qty < 1 or seen.has(line.product_id):
+			return false
+		seen[line.product_id] = true
+		var left: int = line.qty
+		for sid: String in slots_with(line.product_id):
+			for expiry: int in _slots[sid].units:
+				if expiry != NEVER and expiry < Clock.day():
+					break
+				plan[sid] = plan.get(sid, 0) + 1
+				left -= 1
+				if left == 0:
+					break
+			if left == 0:
+				break
+		if left:
+			return false
+	# Observers may restock immediately on slot_changed.
+	for sid: String in plan:
+		var slot: Dictionary = _slots[sid]
+		slot.units = slot.units.slice(plan[sid])
+		if slot.units.is_empty():
+			slot.product_id = ""
+	for sid: String in plan:
+		slot_changed.emit(sid)
+	return true
+
+
 ## The basket already owns this dated unit. Return its destination so the scene
 ## can give a new overflow case a body, even when every facing is occupied.
 func return_unit(product_id: String, expiry_day: int) -> String:

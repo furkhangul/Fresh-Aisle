@@ -5,224 +5,80 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "Baguette"
-msgstr "Багет"
+msgid " & "
+msgstr " и "
 
-msgid "Baked Beans 400 g"
-msgstr "Фасоль запечённая 400 г"
+msgid " · unlocks %s"
+msgstr " · откроет: %s"
 
-msgid "Bananas (each)"
-msgstr "Бананы (шт.)"
+msgid "%.2f ★ from your neighbourhood"
+msgstr "%.2f ★ от вашего района"
 
-msgid "Bargain hunter"
-msgstr "Охотник за скидками"
+msgid "%d ITEMS"
+msgstr "%d ШТ."
 
-msgid "Black Tea 100 bags"
-msgstr "Чёрный чай 100 пак."
+msgid "%d cases · arrives %s"
+msgstr "%d кор. · прибудет %s"
 
-msgid "Butter Biscuits 200 g"
-msgstr "Сливочное печенье 200 г"
+msgid "%d cold appliances"
+msgstr "%d холодильников"
 
-msgid "Carrots (each)"
-msgstr "Морковь (шт.)"
+msgid "%d days left. Prices are cut automatically and shoppers react."
+msgstr "Осталось дн.: %d. Цены снижены автоматически, покупатели это видят."
 
-msgid "Cheddar Block 400 g"
-msgstr "Сыр чеддер 400 г"
+msgid "%d expired"
+msgstr "Просроч.: %d"
 
-msgid "Cola 1 L"
-msgstr "Кола 1 л"
+msgid "%d m wider shop"
+msgstr "Зал шире на %d м"
 
-msgid "Compact Umbrella"
-msgstr "Складной зонт"
+msgid "%d new shelf slots"
+msgstr "%d новых ячеек"
 
-msgid "Cooking Cream 200 ml"
-msgstr "Кулинарные сливки 200 мл"
+msgid "%d of %d unlocked"
+msgstr "Открыто %d из %d"
 
-msgid "Corn Flakes 500 g"
-msgstr "Кукурузные хлопья 500 г"
+msgid "%d per case · Shelf %d / Back %d"
+msgstr "%d в кор. · Зал %d / Склад %d"
 
-msgid "Croissants ×4"
-msgstr "Круассаны ×4"
+msgid "%s  (%d)\n[E / hold LMB] Stock   [RMB] Take back   [G] Drop case"
+msgstr "%s  (%d)\n[E / удерж. ЛКМ] Выложить   [ПКМ] Забрать   [G] Бросить коробку"
 
-msgid "Dish Soap 500 ml"
-msgstr "Средство для посуды 500 мл"
+msgid "%s  ·  %d on shelf  ·  %s\n[E] Set price"
+msgstr "%s  ·  %d на полке  ·  %s\n[E] Задать цену"
 
-msgid "Energy Drink 250 ml"
-msgstr "Энергетик 250 мл"
+msgid "%s  ·  %d units\n[E] Pick up"
+msgstr "%s  ·  %d шт.\n[E] Взять"
 
-msgid "Family"
-msgstr "Семья"
+msgid "%s  ·  %s\n[E] Label at market price %s   [RMB] Set price"
+msgstr "%s  ·  %s\n[E] Наклеить рыночную цену %s   [ПКМ] Задать цену"
 
-msgid "Fish Fingers ×10"
-msgstr "Рыбные палочки ×10"
+msgid "%s / day"
+msgstr "%s / день"
 
-msgid "Free Range Eggs ×10"
-msgstr "Яйца свободного выгула ×10"
+msgid "%s for %s? No."
+msgstr "%s за %s? Нет."
 
-msgid "Garden Peas 1 kg"
-msgstr "Зелёный горошек 1 кг"
+msgid "%s goes on a %s, not a %s."
+msgstr "%s: место — «%s», а не «%s»."
 
-msgid "Ground Coffee 250 g"
-msgstr "Молотый кофе 250 г"
+msgid "%s · %s %d · Year %d"
+msgstr "%s · %s %d · Год %d"
 
-msgid "Gummy Bears 200 g"
-msgstr "Мармеладные мишки 200 г"
+msgid "+ Sales"
+msgstr "+ Продажи"
 
-msgid "Harvest Fair"
-msgstr "Ярмарка урожая"
-
-msgid "Health-conscious"
-msgstr "За здоровый образ"
-
-msgid "Iceberg Lettuce"
-msgstr "Салат айсберг"
-
-msgid "Laundry Liquid 1.5 L"
-msgstr "Гель для стирки 1,5 л"
-
-msgid "Long Grain Rice 1 kg"
-msgstr "Длиннозёрный рис 1 кг"
-
-msgid "Margherita Pizza"
-msgstr "Пицца Маргарита"
-
-msgid "Milk Chocolate 100 g"
-msgstr "Молочный шоколад 100 г"
-
-msgid "Mixed Nuts 200 g"
-msgstr "Смесь орехов 200 г"
-
-msgid "Night-shift"
-msgstr "Ночная смена"
-
-msgid "Olive Oil 1 L"
-msgstr "Оливковое масло 1 л"
-
-msgid "Onions (each)"
-msgstr "Лук (шт.)"
-
-msgid "Orange Juice 1 L"
-msgstr "Апельсиновый сок 1 л"
-
-msgid "Orange Soda 1 L"
-msgstr "Апельсиновая газировка 1 л"
-
-msgid "Oranges (each)"
-msgstr "Апельсины (шт.)"
-
-msgid "Paprika Chips 150 g"
-msgstr "Чипсы с паприкой 150 г"
-
-msgid "Peach Iced Tea 500 ml"
-msgstr "Персиковый холодный чай 500 мл"
-
-msgid "Peanut Butter 350 g"
-msgstr "Арахисовая паста 350 г"
-
-msgid "Penne Pasta 500 g"
-msgstr "Макароны пенне 500 г"
-
-msgid "Plain Yogurt 500 g"
-msgstr "Натуральный йогурт 500 г"
-
-msgid "Potatoes (each)"
-msgstr "Картофель (шт.)"
-
-msgid "Pumpkin"
-msgstr "Тыква"
-
-msgid "Red Apples (each)"
-msgstr "Красные яблоки (шт.)"
-
-msgid "Retiree"
-msgstr "Пенсионер"
-
-msgid "Rolled Oats 500 g"
-msgstr "Овсяные хлопья 500 г"
-
-msgid "Salted Butter 250 g"
-msgstr "Солёное масло 250 г"
-
-msgid "Sea Salt Chips 150 g"
-msgstr "Чипсы с морской солью 150 г"
-
-msgid "Shampoo 400 ml"
-msgstr "Шампунь 400 мл"
-
-msgid "Spaghetti 500 g"
-msgstr "Спагетти 500 г"
-
-msgid "Sparkling Water 1 L"
-msgstr "Газированная вода 1 л"
-
-msgid "Still Water 1.5 L"
-msgstr "Вода без газа 1,5 л"
-
-msgid "Strawberry Jam 370 g"
-msgstr "Клубничное варенье 370 г"
-
-msgid "Student"
-msgstr "Студент"
-
-msgid "Sunflower Oil 1 L"
-msgstr "Подсолнечное масло 1 л"
-
-msgid "Sweet Corn 340 g"
-msgstr "Сладкая кукуруза 340 г"
-
-msgid "Toilet Paper ×9"
-msgstr "Туалетная бумага ×9"
-
-msgid "Tomato Passata 700 g"
-msgstr "Томатная пассата 700 г"
-
-msgid "Tomato Soup 400 g"
-msgstr "Томатный суп 400 г"
-
-msgid "Tomatoes (each)"
-msgstr "Помидоры (шт.)"
-
-msgid "Toothpaste 75 ml"
-msgstr "Зубная паста 75 мл"
-
-msgid "Tuna Chunks 160 g"
-msgstr "Тунец кусочками 160 г"
-
-msgid "Vanilla Ice Cream 1 L"
-msgstr "Ванильное мороженое 1 л"
-
-msgid "Watermelon"
-msgstr "Арбуз"
-
-msgid "Wheat Crackers 250 g"
-msgstr "Пшеничные крекеры 250 г"
-
-msgid "Wheat Flour 1 kg"
-msgstr "Пшеничная мука 1 кг"
-
-msgid "White Bread Loaf"
-msgstr "Буханка белого хлеба"
-
-msgid "White Sugar 1 kg"
-msgstr "Белый сахар 1 кг"
-
-msgid "Whole Milk 1 L"
-msgstr "Цельное молоко 1 л"
-
-msgid "Wildflower Honey 450 g"
-msgstr "Цветочный мёд 450 г"
-
-msgid "Winter Lights"
-msgstr "Зимние огни"
-
-msgid "Young worker"
-msgstr "Молодой специалист"
+msgid "+1 case"
+msgstr "+1 кор."
 
 msgid "A Busy Till"
 msgstr "Горячая смена"
 
 msgid "A Week in Retail"
 msgstr "Неделя в торговле"
+
+msgid "A customer slipped on a spill! Mop it up before it hurts your rating."
+msgstr "Покупатель поскользнулся на луже! Уберите её, пока не упал рейтинг."
 
 msgid "A decent place for the basics."
 msgstr "Неплохое место для базовых покупок."
@@ -233,14 +89,47 @@ msgstr "Вполне обычный магазин."
 msgid "A good trip overall."
 msgstr "В целом удачный заход."
 
+msgid "A new flyer can be printed once this one ends."
+msgstr "Новую листовку можно выпустить после окончания текущей."
+
+msgid "A price must be more than $0.00."
+msgstr "Цена должна быть больше $0.00."
+
+msgid "A rival store opens today."
+msgstr "Сегодня открывается магазин конкурента."
+
+msgid "A shoplifter got away with %s!"
+msgstr "Воришка унёс %s!"
+
 msgid "A very easy shopping trip."
 msgstr "Очень удобный поход за покупками."
 
 msgid "AA Batteries ×4"
 msgstr "Батарейки AA ×4"
 
+msgid "Achievement unlocked"
+msgstr "Достижение получено"
+
+msgid "Achievements"
+msgstr "Награды"
+
+msgid "Achievements are not available in this save."
+msgstr "Достижения недоступны в этом сохранении."
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Adds cases for products that are running low or selling today."
+msgstr "Добавляет коробки товаров, которые заканчиваются или продаются сегодня."
+
+msgid "All"
+msgstr "Все"
+
 msgid "Allow extra time for checkout."
 msgstr "Закладывайте запас времени на кассу."
+
+msgid "Amount doesn't match the total. Try again."
+msgstr "Сумма не совпадает с итогом. Попробуйте снова."
 
 msgid "An uneventful trip today."
 msgstr "Сегодня всё прошло буднично."
@@ -251,11 +140,17 @@ msgstr "Детское яблочное пюре 125 г"
 msgid "Apple Juice 1 L"
 msgstr "Яблочный сок 1 л"
 
+msgid "Are you sure?"
+msgstr "Вы уверены?"
+
 msgid "Autumn"
 msgstr "Осень"
 
 msgid "Ayran 250 ml"
 msgstr "Айран 250 мл"
+
+msgid "Baby"
+msgstr "Детское"
 
 msgid "Baby Diapers Size 4 ×24"
 msgstr "Подгузники размер 4 ×24"
@@ -269,17 +164,50 @@ msgstr "Детская овсяная каша 250 г"
 msgid "Baby Wipes ×72"
 msgstr "Детские салфетки ×72"
 
+msgid "Back to school"
+msgstr "Снова в школу"
+
+msgid "Baguette"
+msgstr "Багет"
+
+msgid "Baked Beans 400 g"
+msgstr "Фасоль запечённая 400 г"
+
+msgid "Bakery"
+msgstr "Выпечка"
+
+msgid "Bananas (each)"
+msgstr "Бананы (шт.)"
+
+msgid "Bank loan"
+msgstr "Кредит в банке"
+
 msgid "Barbecue Charcoal 2 kg"
 msgstr "Уголь для мангала 2 кг"
+
+msgid "Bargain hunter"
+msgstr "Охотник за скидками"
 
 msgid "Beef Dog Food 400 g"
 msgstr "Корм для собак (говядина) 400 г"
 
+msgid "Best sellers: %s"
+msgstr "Хиты продаж: %s"
+
+msgid "Bin %d"
+msgstr "Списать %d"
+
 msgid "Bird Seed 500 g"
 msgstr "Корм для птиц 500 г"
 
+msgid "Black Friday"
+msgstr "Чёрная пятница"
+
 msgid "Black Olives 350 g"
 msgstr "Маслины 350 г"
+
+msgid "Black Tea 100 bags"
+msgstr "Чёрный чай 100 пак."
 
 msgid "Blue Pens ×5"
 msgstr "Синие ручки ×5"
@@ -287,8 +215,26 @@ msgstr "Синие ручки ×5"
 msgid "Blueberries 125 g"
 msgstr "Голубика 125 г"
 
+msgid "Borrow %s at %d%% a year"
+msgstr "Взять %s под %d%% годовых"
+
+msgid "Borrow money for stock or an expansion. Interest is charged daily."
+msgstr "Возьмите заём на товар или расширение. Проценты начисляются каждый день."
+
 msgid "Brie Wedge 200 g"
 msgstr "Сыр бри 200 г"
+
+msgid "Bring an empty case here to throw it away."
+msgstr "Принесите сюда пустую коробку, чтобы выбросить её."
+
+msgid "Build"
+msgstr "Строить"
+
+msgid "Built"
+msgstr "Построено"
+
+msgid "Butter Biscuits 200 g"
+msgstr "Сливочное печенье 200 г"
 
 msgid "Button Mushrooms 250 g"
 msgstr "Шампиньоны 250 г"
@@ -296,23 +242,86 @@ msgstr "Шампиньоны 250 г"
 msgid "Buy a store expansion."
 msgstr "Купите расширение магазина."
 
+msgid "CARD PAYMENT"
+msgstr "ОПЛАТА КАРТОЙ"
+
+msgid "CASH PAYMENT"
+msgstr "НАЛИЧНЫЕ"
+
+msgid "CASHIER"
+msgstr "КАССИР"
+
+msgid "CHECKOUT 2"
+msgstr "КАССА 2"
+
+msgid "CLOSED"
+msgstr "ЗАКРЫТО"
+
 msgid "Cabbage Kimchi 300 g"
 msgstr "Кимчи из капусты 300 г"
+
+msgid "Cannot open the save file."
+msgstr "Не удалось открыть файл сохранения."
 
 msgid "Carrot Baby Purée 125 g"
 msgstr "Детское морковное пюре 125 г"
 
+msgid "Carrots (each)"
+msgstr "Морковь (шт.)"
+
+msgid "Cart is empty. Orders before midnight arrive at 07:00."
+msgstr "Корзина пуста. Заказы до полуночи приходят в 07:00."
+
+msgid "Case cost"
+msgstr "Цена коробки"
+
+msgid "Case empty! Throw it in the bin by the back-room door. Tip: look at a price tag and press [E] to change prices."
+msgstr "Коробка пуста! Выбросите её в бак у двери на склад. Совет: наведите на ценник и нажмите [E], чтобы сменить цену."
+
+msgid "Cash"
+msgstr "Наличные"
+
+msgid "Cashier"
+msgstr "Кассир"
+
 msgid "Cat Litter 5 L"
 msgstr "Наполнитель для кошек 5 л"
 
+msgid "Catalogue"
+msgstr "Каталог"
+
 msgid "Caught in the Act"
 msgstr "С поличным"
+
+msgid "Change  %s"
+msgstr "Сдача  %s"
+
+msgid "Change due: count it out from the drawer."
+msgstr "Нужна сдача: отсчитайте из кассы."
+
+msgid "Change was off by %s."
+msgstr "Ошибка в сдаче на %s."
+
+msgid "Changes are free and saved with your game."
+msgstr "Изменения бесплатны и сохраняются вместе с игрой."
+
+msgid "Charcoal & gold"
+msgstr "Графит и золото"
+
+msgid "Check a price tag  [E]"
+msgstr "Проверьте ценник  [E]"
 
 msgid "Check the dates before you buy."
 msgstr "Проверяйте сроки годности."
 
 msgid "Check your change before you leave."
 msgstr "Пересчитывайте сдачу у кассы."
+
+msgid "Cheddar Block 400 g"
+msgstr "Сыр чеддер 400 г"
+
+msgid "Cherry"
+msgstr "Вишнёвый"
 
 msgid "Chicken Breast 500 g"
 msgstr "Куриная грудка 500 г"
@@ -329,8 +338,14 @@ msgstr "Шоколадные яйца 150 г"
 msgid "Chocolate Selection 300 g"
 msgstr "Шоколадное ассорти 300 г"
 
+msgid "Christmas"
+msgstr "Рождество"
+
 msgid "Classic Hummus 200 g"
 msgstr "Классический хумус 200 г"
+
+msgid "Classic white"
+msgstr "Классический белый"
 
 msgid "Clean a spill yourself or with a cleaner."
 msgstr "Уберите лужу сами или силами уборщика."
@@ -338,8 +353,23 @@ msgstr "Уберите лужу сами или силами уборщика."
 msgid "Clean-up Crew"
 msgstr "Чистота и порядок"
 
+msgid "Cleaner"
+msgstr "Уборщик"
+
+msgid "Clear"
+msgstr "Сброс"
+
 msgid "Clear Tape ×3"
 msgstr "Прозрачный скотч ×3"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Closing cash"
+msgstr "Касса на закрытие"
+
+msgid "Closing time. Serve the last customers, then sleep from your phone [Tab]."
+msgstr "Закрытие. Обслужите последних клиентов и ложитесь спать через телефон [Tab]."
 
 msgid "Cloudy"
 msgstr "Облачно"
@@ -353,11 +383,32 @@ msgstr "Кокосовое молоко 400 мл"
 msgid "Cod Fillets 350 g"
 msgstr "Филе трески 350 г"
 
+msgid "Cola 1 L"
+msgstr "Кола 1 л"
+
 msgid "Colored Pencils ×12"
 msgstr "Цветные карандаши ×12"
 
+msgid "Coming soon\nunlocks at store level %d"
+msgstr "Скоро откроется\nс уровня магазина %d"
+
+msgid "Compact Umbrella"
+msgstr "Складной зонт"
+
+msgid "Continue"
+msgstr "Продолжить"
+
+msgid "Contract Penalty"
+msgstr "Штраф по договору"
+
 msgid "Cooked Ham 200 g"
 msgstr "Варёная ветчина 200 г"
+
+msgid "Cooking Cream 200 ml"
+msgstr "Кулинарные сливки 200 мл"
+
+msgid "Corn Flakes 500 g"
+msgstr "Кукурузные хлопья 500 г"
 
 msgid "Corn Tortillas ×8"
 msgstr "Кукурузные тортильи ×8"
@@ -365,11 +416,65 @@ msgstr "Кукурузные тортильи ×8"
 msgid "Corner Shop"
 msgstr "Магазин у дома"
 
+msgid "Cost %s · Market %s"
+msgstr "Закупка %s · Рынок %s"
+
+msgid "Cost + 30%"
+msgstr "Закуп. + 30%"
+
+msgid "Cost of goods"
+msgstr "Себестоимость"
+
 msgid "Cotton Pads ×80"
 msgstr "Ватные диски ×80"
 
+msgid "Could not save the game!"
+msgstr "Не удалось сохранить игру!"
+
 msgid "Couscous 500 g"
 msgstr "Кускус 500 г"
+
+msgid "Cream"
+msgstr "Кремовый"
+
+msgid "Credits"
+msgstr "Авторы"
+
+msgid "Croissants ×4"
+msgstr "Круассаны ×4"
+
+msgid "Customer gave  %s"
+msgstr "Покупатель дал  %s"
+
+msgid "Customers"
+msgstr "Покупатели"
+
+msgid "Customers served"
+msgstr "Обслужено клиентов"
+
+msgid "Dairy & fridge"
+msgstr "Молочное и холод."
+
+msgid "Day %d report"
+msgstr "Итоги дня %d"
+
+msgid "Decorate the store"
+msgstr "Оформить магазин"
+
+msgid "Deli & Cheese"
+msgstr "Гастроном и сыр"
+
+msgid "Deli & cheese"
+msgstr "Гастроном и сыр"
+
+msgid "Delivery"
+msgstr "Доставка"
+
+msgid "Delivery arrived: %d cases on the back-room pallet."
+msgstr "Пришла поставка: %d кор. на поддоне на складе."
+
+msgid "Dish Soap 500 ml"
+msgstr "Средство для посуды 500 мл"
 
 msgid "Dishwasher Tablets ×24"
 msgstr "Таблетки для посудомойки ×24"
@@ -383,11 +488,17 @@ msgstr "Печенье для собак 300 г"
 msgid "Dried Apricots 200 g"
 msgstr "Курага 200 г"
 
+msgid "Drinks"
+msgstr "Напитки"
+
 msgid "Dry Cat Food 1 kg"
 msgstr "Сухой корм для кошек 1 кг"
 
 msgid "Dry Dog Food 2 kg"
 msgstr "Сухой корм для собак 2 кг"
+
+msgid "EMPTY\n(take to the bin)"
+msgstr "ПУСТО\n(отнесите к баку)"
 
 msgid "Earn $1,000 in total sales."
 msgstr "Заработайте $1,000 общей выручки."
@@ -395,14 +506,77 @@ msgstr "Заработайте $1,000 общей выручки."
 msgid "Earn $10,000 in total sales."
 msgstr "Заработайте $10,000 общей выручки."
 
+msgid "East wing and second checkout"
+msgstr "Восточное крыло и вторая касса"
+
+msgid "Easter"
+msgstr "Пасха"
+
+msgid "Eid al-Fitr"
+msgstr "Ураза-байрам"
+
+msgid "Empty case"
+msgstr "Пустая коробка"
+
+msgid "Empty order"
+msgstr "Пустой заказ"
+
+msgid "Empty slot (%s)"
+msgstr "Пустая ячейка (%s)"
+
+msgid "End in .99"
+msgstr "Округлить .99"
+
+msgid "End-cap displays"
+msgstr "Торцевые стеллажи"
+
+msgid "Energy Drink 250 ml"
+msgstr "Энергетик 250 мл"
+
 msgid "Everything on my list in one stop!"
 msgstr "Всё по списку в одном месте!"
+
+msgid "Exact money, no change needed."
+msgstr "Без сдачи — точная сумма."
+
+msgid "Excuse me, where can I find %s?"
+msgstr "Извините, где найти %s?"
+
+msgid "Expired"
+msgstr "Просрочено"
+
+msgid "Expired & wasted stock"
+msgstr "Просрочка и списания"
+
+msgid "Express delivery (2 h, store hours only)"
+msgstr "Экспресс-доставка (2 ч, только в часы работы)"
+
+msgid "Express delivery must fit within store hours"
+msgstr "Экспресс-доставка должна успеть до закрытия"
+
+msgid "Extend the shop with more floor space, shelves and a second checkout lane."
+msgstr "Расширьте зал: больше места, стеллажей и вторая касса."
+
+msgid "FREE"
+msgstr "БЕСПЛ."
+
+msgid "FRESH AISLE"
+msgstr "FRESH AISLE"
 
 msgid "Face Moisturizer 100 ml"
 msgstr "Крем для лица 100 мл"
 
+msgid "Family"
+msgstr "Семья"
+
 msgid "Feta Cheese 250 g"
 msgstr "Сыр фета 250 г"
+
+msgid "Field of view"
+msgstr "Угол обзора"
+
+msgid "Finance"
+msgstr "Финансы"
 
 msgid "Fine for a quick stop."
 msgstr "Для быстрой покупки подойдёт."
@@ -416,14 +590,35 @@ msgstr "Завершите первую неделю."
 msgid "Finish your first year."
 msgstr "Завершите первый год."
 
+msgid "First day  ·  %d/%d"
+msgstr "Первый день  ·  %d/%d"
+
+msgid "First sale! Order stock on the back-office computer before midnight; it arrives at 07:00."
+msgstr "Первая продажа! Закажите товар на компьютере в подсобке до полуночи — прибудет в 07:00."
+
+msgid "First-day checklist complete. The store is yours!"
+msgstr "Задачи первого дня выполнены. Магазин ваш!"
+
+msgid "Fish Fingers ×10"
+msgstr "Рыбные палочки ×10"
+
 msgid "Fish Flakes 50 g"
 msgstr "Хлопья для рыбок 50 г"
 
 msgid "Five Figures"
 msgstr "Пятизначная сумма"
 
+msgid "Floor tiles"
+msgstr "Напольная плитка"
+
+msgid "Flyer is running"
+msgstr "Акция активна"
+
 msgid "Flying Off the Shelves"
 msgstr "Сметают с полок"
+
+msgid "Forget it, I'm leaving!"
+msgstr "Ну его, я ухожу!"
 
 msgid "Found everything I needed."
 msgstr "Нашёл всё, что нужно."
@@ -437,6 +632,12 @@ msgstr "Четырёхзначная сумма"
 msgid "Four Seasons"
 msgstr "Четыре сезона"
 
+msgid "Free Range Eggs ×10"
+msgstr "Яйца свободного выгула ×10"
+
+msgid "Free delivery from %s."
+msgstr "Бесплатная доставка от %s."
+
 msgid "French Fries 750 g"
 msgstr "Картофель фри 750 г"
 
@@ -446,14 +647,44 @@ msgstr "Свежий лимонад 500 мл"
 msgid "Fresh Mozzarella 125 g"
 msgstr "Свежая моцарелла 125 г"
 
+msgid "Fresh green"
+msgstr "Свежий зелёный"
+
+msgid "Fresh mint"
+msgstr "Свежая мята"
+
+msgid "Fresh produce"
+msgstr "Овощи и фрукты"
+
 msgid "Fri"
 msgstr "Пт"
 
 msgid "Frozen Berries 400 g"
 msgstr "Замороженные ягоды 400 г"
 
+msgid "Frozen food"
+msgstr "Заморозка"
+
+msgid "Fullscreen"
+msgstr "Полный экран"
+
+msgid "Game"
+msgstr "Игра"
+
+msgid "Game saved."
+msgstr "Игра сохранена."
+
+msgid "Game speed (sec / min)"
+msgstr "Скорость игры (сек / мин)"
+
+msgid "Garden Peas 1 kg"
+msgstr "Зелёный горошек 1 кг"
+
 msgid "Gingerbread Cookies 250 g"
 msgstr "Имбирное печенье 250 г"
+
+msgid "Give change  ✓"
+msgstr "Выдать сдачу  ✓"
 
 msgid "Glad to have this shop nearby."
 msgstr "Рад, что такой магазин рядом."
@@ -464,8 +695,26 @@ msgstr "Клей-карандаш ×3"
 msgid "Goat Cheese 150 g"
 msgstr "Козий сыр 150 г"
 
+msgid "Goods %s\nDelivery %s\nTotal %s   ·   arrives %s"
+msgstr "Товары %s\nДоставка %s\nИтого %s   ·   прибудет %s"
+
 msgid "Gouda Slices 250 g"
 msgstr "Сыр гауда (нарезка) 250 г"
+
+msgid "Graphics"
+msgstr "Графика"
+
+msgid "Graphics: High"
+msgstr "Графика: высокая"
+
+msgid "Graphics: Low"
+msgstr "Графика: низкая"
+
+msgid "Graphics: Medium"
+msgstr "Графика: средняя"
+
+msgid "Graphics: Performance"
+msgstr "Графика: Производительность"
 
 msgid "Graphite Pencils ×12"
 msgstr "Простые карандаши ×12"
@@ -473,11 +722,29 @@ msgstr "Простые карандаши ×12"
 msgid "Grated Parmesan 100 g"
 msgstr "Тёртый пармезан 100 г"
 
+msgid "Gross profit"
+msgstr "Валовая прибыль"
+
 msgid "Ground Beef 500 g"
 msgstr "Говяжий фарш 500 г"
 
+msgid "Ground Coffee 250 g"
+msgstr "Молотый кофе 250 г"
+
+msgid "Gummy Bears 200 g"
+msgstr "Мармеладные мишки 200 г"
+
 msgid "Hair Conditioner 400 ml"
 msgstr "Кондиционер для волос 400 мл"
+
+msgid "Halloween"
+msgstr "Хэллоуин"
+
+msgid "Harvest Fair"
+msgstr "Ярмарка урожая"
+
+msgid "Health-conscious"
+msgstr "За здоровый образ"
 
 msgid "Heat"
 msgstr "Жара"
@@ -485,20 +752,44 @@ msgstr "Жара"
 msgid "Helping Hands"
 msgstr "Помощники"
 
+msgid "Hey! Put that back."
+msgstr "Эй! Положи на место."
+
+msgid "Hire"
+msgstr "Нанять"
+
+msgid "Hire a cashier"
+msgstr "Наймите кассира"
+
 msgid "Hire a cleaner."
 msgstr "Наймите уборщика."
 
 msgid "Hire a security guard."
 msgstr "Наймите охранника."
 
+msgid "Hire a stocker"
+msgstr "Наймите кладовщика"
+
 msgid "Hire a stocker."
 msgstr "Наймите кладовщика."
+
+msgid "Hmm, let me compare prices..."
+msgstr "Хм, сравню цены..."
+
+msgid "Home & stationery"
+msgstr "Дом и канцтовары"
 
 msgid "Hot Cocoa Mix 300 g"
 msgstr "Горячий шоколад (смесь) 300 г"
 
 msgid "Hot Deals"
 msgstr "Горячие скидки"
+
+msgid "Hot days sell cold drinks and ice cream. Rain sells umbrellas and soup. Paydays (1st & 15th) bring bigger baskets."
+msgstr "В жару берут холодные напитки и мороженое, в дождь — зонты и суп. В дни зарплаты (1-е и 15-е) корзины больше."
+
+msgid "Household"
+msgstr "Бытовая химия"
 
 msgid "I came for %s and left without it."
 msgstr "Шёл за %s, но ушёл ни с чем."
@@ -536,347 +827,38 @@ msgstr "Стоило бы серьёзнее следить за чистото�
 msgid "I'll be coming back."
 msgstr "Обязательно зайду ещё."
 
+msgid "I'll try the other till."
+msgstr "Попробую другую кассу."
+
+msgid "Iceberg Lettuce"
+msgstr "Салат айсберг"
+
 msgid "In a Hurry"
 msgstr "Нарасхват"
+
+msgid "In store now"
+msgstr "Сейчас в зале"
 
 msgid "In the Black"
 msgstr "В плюсе"
 
-msgid "It could be tidier in there."
-msgstr "Могло бы быть и почище."
-
-msgid "Lamb Chops 400 g"
-msgstr "Котлеты из баранины 400 г"
-
-msgid "Lined Notebook A5"
-msgstr "Тетрадь в линейку A5"
-
-msgid "Liquid Hand Soap 300 ml"
-msgstr "Жидкое мыло для рук 300 мл"
-
-msgid "Local Favourite"
-msgstr "Любимчик района"
-
-msgid "Market Square"
-msgstr "Рыночная площадь"
-
-msgid "Mint Mouthwash 500 ml"
-msgstr "Мятный ополаскиватель 500 мл"
-
-msgid "Mon"
-msgstr "Пн"
-
-msgid "My visit went about as expected."
-msgstr "Визит прошёл как обычно."
-
-msgid "No %s on the shelf."
-msgstr "На полке нет %s."
-
-msgid "On Patrol"
-msgstr "На посту"
-
-msgid "On the Way"
-msgstr "В пути"
-
-msgid "Open for Business"
-msgstr "Открытие"
-
-msgid "Out of %s today."
-msgstr "Сегодня нет %s."
-
-msgid "Paid in Full"
-msgstr "Расчёт с банком"
-
-msgid "Party Candy Mix 400 g"
-msgstr "Ассорти конфет для праздника 400 г"
-
-msgid "Past its date and still for sale!"
-msgstr "Срок вышел, а товар всё ещё на полке!"
-
-msgid "Pay off a bank loan."
-msgstr "Погасите банковский кредит."
-
-msgid "Peeled Prawns 200 g"
-msgstr "Очищенные креветки 200 г"
-
-msgid "Picnic Cups ×20"
-msgstr "Стаканчики для пикника ×20"
-
-msgid "Pistachio Baklava 250 g"
-msgstr "Фисташковая пахлава 250 г"
-
-msgid "Place a supply order."
-msgstr "Оформите заказ на поставку."
-
-msgid "Place an express order."
-msgstr "Оформите экспресс-заказ."
-
-msgid "Plain Kefir 500 ml"
-msgstr "Кефир 500 мл"
-
-msgid "Plant Food 500 ml"
-msgstr "Удобрение для растений 500 мл"
-
-msgid "Please restock %s soon."
-msgstr "Пожалуйста, пополните %s."
-
-msgid "Pomegranate Molasses 250 ml"
-msgstr "Гранатовый соус 250 мл"
-
-msgid "Pork Sausages ×6"
-msgstr "Свиные сосиски ×6"
-
-msgid "Potato Salad 300 g"
-msgstr "Картофельный салат 300 г"
-
-msgid "Prevent a shoplifting attempt."
-msgstr "Пресеките попытку кражи."
-
-msgid "Price index %.2f%%"
-msgstr "Индекс цен %.2f%%"
-
-msgid "Publish a weekly promotion."
-msgstr "Выпустите недельную акцию."
-
-msgid "Pumpkin Spice 50 g"
-msgstr "Пряность «Тыквенный микс» 50 г"
-
-msgid "Rain"
-msgstr "Дождь"
-
-msgid "Reach a four-star rating."
-msgstr "Достигните рейтинга 4 звезды."
-
-msgid "Reach a rating of 4.5 stars."
-msgstr "Достигните рейтинга 4,5 звезды."
-
-msgid "Reach store level 12."
-msgstr "Достигните 12-го уровня магазина."
-
-msgid "Reach store level 3."
-msgstr "Достигните 3-го уровня магазина."
-
-msgid "Reach store level 6."
-msgstr "Достигните 6-го уровня магазина."
-
-msgid "Reach store level 9."
-msgstr "Достигните 9-го уровня магазина."
-
-msgid "Red Lentils 500 g"
-msgstr "Красная чечевица 500 г"
-
-msgid "Rice Noodles 250 g"
-msgstr "Рисовая лапша 250 г"
-
-msgid "Roll-On Deodorant 75 ml"
-msgstr "Шариковый дезодорант 75 мл"
-
-msgid "Room to Grow"
-msgstr "Есть куда расти"
-
-msgid "Rose Lokum 200 g"
-msgstr "Розовый лукум 200 г"
-
-msgid "Rye Bread 500 g"
-msgstr "Ржаной хлеб 500 г"
-
-msgid "Salmon Fillets 300 g"
-msgstr "Филе лосося 300 г"
-
-msgid "Sanitary Pads ×16"
-msgstr "Прокладки ×16"
-
-msgid "Sat"
-msgstr "Сб"
-
-msgid "Sea Salt Popcorn 100 g"
-msgstr "Попкорн с морской солью 100 г"
-
-msgid "Sell 100 items in one day."
-msgstr "Продайте 100 товаров за один день."
-
-msgid "Sell 25 items in one day without losing any stock to waste."
-msgstr "Продайте 25 товаров за день без единого списания."
-
-msgid "Sell your first item."
-msgstr "Продайте первый товар."
-
-msgid "Serve 50 paying customers in one day."
-msgstr "Обслужите 50 покупателей за один день."
-
-msgid "Sesame Simit"
-msgstr "Симит с кунжутом"
-
-msgid "Sesame Tahini 300 g"
-msgstr "Кунжутная тахини 300 г"
-
-msgid "Shower Gel 400 ml"
-msgstr "Гель для душа 400 мл"
-
-msgid "Sirloin Steak 300 g"
-msgstr "Стейк сирлойн 300 г"
-
-msgid "Sliced Salami 120 g"
-msgstr "Салями (нарезка) 120 г"
-
-msgid "Smoked Turkey Slices 150 g"
-msgstr "Копчёная индейка (нарезка) 150 г"
-
-msgid "Snow"
-msgstr "Снег"
-
-msgid "Soft Toothbrushes ×2"
-msgstr "Мягкие зубные щётки ×2"
-
-msgid "Some of that food belongs in the bin."
-msgstr "Часть еды давно пора в мусорку."
-
-msgid "Someone needs to count the change twice."
-msgstr "Кому-то стоит пересчитывать сдачу дважды."
-
-msgid "Someone should clean up those aisles."
-msgstr "Кому-то не помешает убрать в проходах."
-
-msgid "Soy Sauce 250 ml"
-msgstr "Соевый соус 250 мл"
-
-msgid "Spiced Apple Cider 1 L"
-msgstr "Пряный яблочный сидр 1 л"
-
-msgid "Spick and Span"
-msgstr "Блеск и чистота"
-
-msgid "Spring"
-msgstr "Весна"
-
-msgid "Still glad I stopped in."
-msgstr "Всё равно рад, что зашёл."
-
-msgid "Strawberries 250 g"
-msgstr "Клубника 250 г"
-
-msgid "Summer"
-msgstr "Лето"
-
-msgid "Sun"
-msgstr "Вс"
-
-msgid "Sunny"
-msgstr "Солнечно"
-
-msgid "Sunscreen SPF 50 200 ml"
-msgstr "Солнцезащитный крем SPF 50 200 мл"
-
-msgid "Supermarket"
-msgstr "Супермаркет"
-
-msgid "That was a disappointing trip."
-msgstr "Визит оказался неудачным."
-
-msgid "The Talk of the Town"
-msgstr "Гордость квартала"
-
-msgid "The change came up short."
-msgstr "Сдачи дали меньше нужного."
-
-msgid "The floor needs a mop."
-msgstr "Пол пора помыть."
-
-msgid "The line barely moved."
-msgstr "Очередь почти не двигалась."
-
-msgid "The place looked messy today."
-msgstr "Сегодня в магазине был беспорядок."
-
-msgid "The price of %s made me think twice."
-msgstr "Цена на %s заставила призадуматься."
-
-msgid "The wait spoiled my trip."
-msgstr "Ожидание испортило весь поход."
-
-msgid "They could use another cashier."
-msgstr "Им бы ещё одного кассира."
-
-msgid "They need to rotate their stock."
-msgstr "Им нужно следить за сроками на полках."
-
-msgid "Thu"
-msgstr "Чт"
-
-msgid "Too much for %s."
-msgstr "Слишком дорого за %s."
-
-msgid "Trash Bags 30 L ×20"
-msgstr "Мешки для мусора 30 л ×20"
-
-msgid "Tue"
-msgstr "Вт"
-
-msgid "Tuna Cat Food 180 g"
-msgstr "Корм для кошек (тунец) 180 г"
-
-msgid "Turkey Cutlets 400 g"
-msgstr "Котлеты из индейки 400 г"
-
-msgid "Turkish Black Tea 500 g"
-msgstr "Турецкий чёрный чай 500 г"
-
-msgid "Turkish Coffee 100 g"
-msgstr "Турецкий кофе 100 г"
-
-msgid "Warm LED Bulbs ×2"
-msgstr "Светодиодные лампы (тёплый свет) ×2"
-
-msgid "Waste Not"
-msgstr "Без потерь"
-
-msgid "Wed"
-msgstr "Ср"
-
-msgid "Wildflower Seed Mix 30 g"
-msgstr "Смесь семян полевых цветов 30 г"
-
-msgid "Winter"
-msgstr "Зима"
-
-msgid "Word of Mouth"
-msgstr "Сарафанное радио"
-
-msgid "%s · %s %d · Year %d"
-msgstr "%s · %s %d · Год %d"
-
-msgid "Cannot open the save file."
-msgstr "Не удалось открыть файл сохранения."
-
-msgid "East wing and second checkout"
-msgstr "Восточное крыло и вторая касса"
-
-msgid "Empty order"
-msgstr "Пустой заказ"
-
-msgid "End-cap displays"
-msgstr "Торцевые стеллажи"
-
-msgid "Expired"
-msgstr "Просрочено"
-
-msgid "Express delivery must fit within store hours"
-msgstr "Экспресс-доставка должна успеть до закрытия"
-
-msgid "Give change  ✓"
-msgstr "Выдать сдачу  ✓"
-
-msgid "Hire"
-msgstr "Нанять"
-
-msgid "Hire a cashier"
-msgstr "Наймите кассира"
-
-msgid "Hire a stocker"
-msgstr "Наймите кладовщика"
-
 msgid "Insufficient funds"
 msgstr "Недостаточно средств"
+
+msgid "Interest"
+msgstr "Проценты"
+
+msgid "Interest per day"
+msgstr "Проценты в день"
+
+msgid "Interest rate"
+msgstr "Ставка"
+
+msgid "Interface"
+msgstr "Интерфейс"
+
+msgid "International"
+msgstr "Мир вкусов"
 
 msgid "Invalid accounts."
 msgstr "Некорректные счета."
@@ -932,356 +914,26 @@ msgstr "Некорректные услуги магазина."
 msgid "Invalid weather."
 msgstr "Некорректные данные погоды."
 
-msgid "Long checkout line"
-msgstr "Длинная очередь на кассе"
-
-msgid "Meat and deli counters"
-msgstr "Мясной и гастрономический прилавки"
-
-msgid "Missing or invalid system %s."
-msgstr "Отсутствует или повреждена система %s."
-
-msgid "Missing scene data."
-msgstr "Отсутствуют данные сцены."
-
-msgid "Other"
-msgstr "Прочее"
-
-msgid "Out of stock"
-msgstr "Нет в наличии"
-
-msgid "Over budget"
-msgstr "Превышен бюджет"
-
-msgid "Price too high"
-msgstr "Слишком высокая цена"
-
-msgid "Publish flyer"
-msgstr "Выпустить листовку"
-
-msgid "Quantity too large"
-msgstr "Слишком большое количество"
-
-msgid "Save checksum failed."
-msgstr "Ошибка контрольной суммы сохранения."
-
-msgid "Staff"
-msgstr "Персонал"
-
-msgid "Store full"
-msgstr "Склад переполнен"
-
-msgid "Too close to expiry"
-msgstr "Скоро истечёт срок"
-
-msgid "Unsupported or missing save version."
-msgstr "Неподдерживаемая или отсутствующая версия сохранения."
-
-msgid "Weekly promotion"
-msgstr "Недельная акция"
-
-msgid "Start the next day  →"
-msgstr "Начать новый день  →"
-
-msgid " & "
-msgstr " и "
-
-msgid " · unlocks %s"
-msgstr " · откроет: %s"
-
-msgid "%.2f ★ from your neighbourhood"
-msgstr "%.2f ★ от вашего района"
-
-msgid "%d cases · arrives %s"
-msgstr "%d кор. · прибудет %s"
-
-msgid "%d cold appliances"
-msgstr "%d холодильников"
-
-msgid "%d days left. Prices are cut automatically and shoppers react."
-msgstr "Осталось дн.: %d. Цены снижены автоматически, покупатели это видят."
-
-msgid "%d expired"
-msgstr "Просроч.: %d"
-
-msgid "%d m wider shop"
-msgstr "Зал шире на %d м"
-
-msgid "%d new shelf slots"
-msgstr "%d новых ячеек"
-
-msgid "%d of %d unlocked"
-msgstr "Открыто %d из %d"
-
-msgid "%d per case · Shelf %d / Back %d"
-msgstr "%d в кор. · Зал %d / Склад %d"
-
-msgid "%s / day"
-msgstr "%s / день"
-
-msgid "+ Sales"
-msgstr "+ Продажи"
-
-msgid "+1 case"
-msgstr "+1 кор."
-
-msgid "A new flyer can be printed once this one ends."
-msgstr "Новую листовку можно выпустить после окончания текущей."
-
-msgid "A price must be more than $0.00."
-msgstr "Цена должна быть больше $0.00."
-
-msgid "Achievement unlocked"
-msgstr "Достижение получено"
-
-msgid "Achievements"
-msgstr "Награды"
-
-msgid "Achievements are not available in this save."
-msgstr "Достижения недоступны в этом сохранении."
-
-msgid "Add"
-msgstr "Добавить"
-
-msgid "Adds cases for products that are running low or selling today."
-msgstr "Добавляет коробки товаров, которые заканчиваются или продаются сегодня."
-
-msgid "All"
-msgstr "Все"
-
-msgid "Amount doesn't match the total. Try again."
-msgstr "Сумма не совпадает с итогом. Попробуйте снова."
-
-msgid "Are you sure?"
-msgstr "Вы уверены?"
-
-msgid "Baby"
-msgstr "Детское"
-
-msgid "Bakery"
-msgstr "Выпечка"
-
-msgid "Bank loan"
-msgstr "Кредит в банке"
-
-msgid "Best sellers: %s"
-msgstr "Хиты продаж: %s"
-
-msgid "Bin %d"
-msgstr "Списать %d"
-
-msgid "Borrow %s at %d%% a year"
-msgstr "Взять %s под %d%% годовых"
-
-msgid "Borrow money for stock or an expansion. Interest is charged daily."
-msgstr "Возьмите заём на товар или расширение. Проценты начисляются каждый день."
-
-msgid "Build"
-msgstr "Строить"
-
-msgid "Built"
-msgstr "Построено"
-
-msgid "CARD PAYMENT"
-msgstr "ОПЛАТА КАРТОЙ"
-
-msgid "CASH PAYMENT"
-msgstr "НАЛИЧНЫЕ"
-
-msgid "CLOSED"
-msgstr "ЗАКРЫТО"
-
-msgid "Cart is empty. Orders before midnight arrive at 07:00."
-msgstr "Корзина пуста. Заказы до полуночи приходят в 07:00."
-
-msgid "Case cost"
-msgstr "Цена коробки"
-
-msgid "Cash"
-msgstr "Наличные"
-
-msgid "Cashier"
-msgstr "Кассир"
-
-msgid "Catalogue"
-msgstr "Каталог"
-
-msgid "Change  %s"
-msgstr "Сдача  %s"
-
-msgid "Change due: count it out from the drawer."
-msgstr "Нужна сдача: отсчитайте из кассы."
-
-msgid "Change was off by %s."
-msgstr "Ошибка в сдаче на %s."
-
-msgid "Check a price tag  [E]"
-msgstr "Проверьте ценник  [E]"
-
-msgid "Cleaner"
-msgstr "Уборщик"
-
-msgid "Clear"
-msgstr "Сброс"
-
-msgid "Close"
-msgstr "Закрыть"
-
-msgid "Closing cash"
-msgstr "Касса на закрытие"
-
-msgid "Closing time. Serve the last customers, then sleep from your phone [Tab]."
-msgstr "Закрытие. Обслужите последних клиентов и ложитесь спать через телефон [Tab]."
-
-msgid "Continue"
-msgstr "Продолжить"
-
-msgid "Cost %s · Market %s"
-msgstr "Закупка %s · Рынок %s"
-
-msgid "Cost + 30%"
-msgstr "Закуп. + 30%"
-
-msgid "Cost of goods"
-msgstr "Себестоимость"
-
-msgid "Could not save the game!"
-msgstr "Не удалось сохранить игру!"
-
-msgid "Credits"
-msgstr "Авторы"
-
-msgid "Customer gave  %s"
-msgstr "Покупатель дал  %s"
-
-msgid "Customers"
-msgstr "Покупатели"
-
-msgid "Customers served"
-msgstr "Обслужено клиентов"
-
-msgid "Dairy & fridge"
-msgstr "Молочное и холод."
-
-msgid "Day %d report"
-msgstr "Итоги дня %d"
-
-msgid "Deli & cheese"
-msgstr "Гастроном и сыр"
-
-msgid "Delivery"
-msgstr "Доставка"
-
-msgid "Delivery arrived: %d cases on the back-room pallet."
-msgstr "Пришла поставка: %d кор. на поддоне на складе."
-
-msgid "Drinks"
-msgstr "Напитки"
-
-msgid "End in .99"
-msgstr "Округлить .99"
-
-msgid "Exact money, no change needed."
-msgstr "Без сдачи — точная сумма."
-
-msgid "Expired & wasted stock"
-msgstr "Просрочка и списания"
-
-msgid "Express delivery (2 h, store hours only)"
-msgstr "Экспресс-доставка (2 ч, только в часы работы)"
-
-msgid "Extend the shop with more floor space, shelves and a second checkout lane."
-msgstr "Расширьте зал: больше места, стеллажей и вторая касса."
-
-msgid "FREE"
-msgstr "БЕСПЛ."
-
-msgid "Field of view"
-msgstr "Угол обзора"
-
-msgid "Finance"
-msgstr "Финансы"
-
-msgid "First day  ·  %d/%d"
-msgstr "Первый день  ·  %d/%d"
-
-msgid "First-day checklist complete. The store is yours!"
-msgstr "Задачи первого дня выполнены. Магазин ваш!"
-
-msgid "Flyer is running"
-msgstr "Акция активна"
-
-msgid "Free delivery from %s."
-msgstr "Бесплатная доставка от %s."
-
-msgid "Fresh produce"
-msgstr "Овощи и фрукты"
-
-msgid "Frozen food"
-msgstr "Заморозка"
-
-msgid "Fullscreen"
-msgstr "Полный экран"
-
-msgid "Game"
-msgstr "Игра"
-
-msgid "Game saved."
-msgstr "Игра сохранена."
-
-msgid "Game speed (sec / min)"
-msgstr "Скорость игры (сек / мин)"
-
-msgid "Goods %s\nDelivery %s\nTotal %s   ·   arrives %s"
-msgstr "Товары %s\nДоставка %s\nИтого %s   ·   прибудет %s"
-
-msgid "Graphics"
-msgstr "Графика"
-
-msgid "Graphics: High"
-msgstr "Графика: высокая"
-
-msgid "Graphics: Low"
-msgstr "Графика: низкая"
-
-msgid "Graphics: Medium"
-msgstr "Графика: средняя"
-
-msgid "Gross profit"
-msgstr "Валовая прибыль"
-
-msgid "Home & stationery"
-msgstr "Дом и канцтовары"
-
-msgid "Hot days sell cold drinks and ice cream. Rain sells umbrellas and soup. Paydays (1st & 15th) bring bigger baskets."
-msgstr "В жару берут холодные напитки и мороженое, в дождь — зонты и суп. В дни зарплаты (1-е и 15-е) корзины больше."
-
-msgid "Household"
-msgstr "Бытовая химия"
-
-msgid "In store now"
-msgstr "Сейчас в зале"
-
-msgid "Interest"
-msgstr "Проценты"
-
-msgid "Interest per day"
-msgstr "Проценты в день"
-
-msgid "Interest rate"
-msgstr "Ставка"
-
-msgid "Interface"
-msgstr "Интерфейс"
-
-msgid "International"
-msgstr "Мир вкусов"
+msgid "Is that a camera?!"
+msgstr "Это что, камера?!"
+
+msgid "It could be tidier in there."
+msgstr "Могло бы быть и почище."
 
 msgid "Items sold"
 msgstr "Продано товаров"
 
+msgid "Labelled %s at %s"
+msgstr "%s: ценник %s"
+
+msgid "Lamb Chops 400 g"
+msgstr "Котлеты из баранины 400 г"
+
 msgid "Language"
 msgstr "Язык"
+
+msgid "Laundry Liquid 1.5 L"
+msgstr "Гель для стирки 1,5 л"
 
 msgid "Let them go"
 msgstr "Уволить"
@@ -1295,20 +947,47 @@ msgstr "Уровень %d · максимум"
 msgid "Level %d → %d: %s to go"
 msgstr "Ур. %d → %d: осталось %s"
 
+msgid "Lined Notebook A5"
+msgstr "Тетрадь в линейку A5"
+
+msgid "Liquid Hand Soap 300 ml"
+msgstr "Жидкое мыло для рук 300 мл"
+
 msgid "Loan"
 msgstr "Кредит"
 
 msgid "Loan: %s owed · %s interest per day"
 msgstr "Долг: %s · проценты %s/день"
 
+msgid "Local Favourite"
+msgstr "Любимчик района"
+
 msgid "Lock up and sleep until morning  ☾"
 msgstr "Закрыться и спать до утра  ☾"
+
+msgid "Long Grain Rice 1 kg"
+msgstr "Длиннозёрный рис 1 кг"
+
+msgid "Long checkout line"
+msgstr "Длинная очередь на кассе"
+
+msgid "Low prices"
+msgstr "Низкие цены"
 
 msgid "Low stock first"
 msgstr "Сначала дефицит"
 
+msgid "Loyalty"
+msgstr "Скидки по карте"
+
+msgid "Margherita Pizza"
+msgstr "Пицца Маргарита"
+
 msgid "Margin"
 msgstr "Наценка"
+
+msgid "Market Square"
+msgstr "Рыночная площадь"
 
 msgid "Market news"
 msgstr "Новости рынка"
@@ -1322,11 +1001,41 @@ msgstr "Рынок: %s"
 msgid "Master volume"
 msgstr "Общая громкость"
 
+msgid "Meat & Fish"
+msgstr "Мясо и рыба"
+
 msgid "Meat & fish"
 msgstr "Мясо и рыба"
 
+msgid "Meat and deli counters"
+msgstr "Мясной и гастрономический прилавки"
+
+msgid "Milk Chocolate 100 g"
+msgstr "Молочный шоколад 100 г"
+
+msgid "Mint"
+msgstr "Мятный"
+
+msgid "Mint Mouthwash 500 ml"
+msgstr "Мятный ополаскиватель 500 мл"
+
 msgid "Missed sales: %s"
 msgstr "Упущенные продажи: %s"
+
+msgid "Missing or invalid system %s."
+msgstr "Отсутствует или повреждена система %s."
+
+msgid "Missing scene data."
+msgstr "Отсутствуют данные сцены."
+
+msgid "Mixed Nuts 200 g"
+msgstr "Смесь орехов 200 г"
+
+msgid "Mon"
+msgstr "Пн"
+
+msgid "Mop up the spill"
+msgstr "Вытереть лужу"
 
 msgid "Mouse sensitivity"
 msgstr "Чувствительность мыши"
@@ -1334,8 +1043,17 @@ msgstr "Чувствительность мыши"
 msgid "Music & radio"
 msgstr "Музыка и радио"
 
+msgid "My visit went about as expected."
+msgstr "Визит прошёл как обычно."
+
+msgid "NEXT PLEASE"
+msgstr "СЛЕДУЮЩИЙ"
+
 msgid "Name"
 msgstr "Название"
+
+msgid "Navy"
+msgstr "Тёмно-синий"
 
 msgid "Needs store level %d."
 msgstr "Нужен %d-й уровень магазина."
@@ -1343,20 +1061,38 @@ msgstr "Нужен %d-й уровень магазина."
 msgid "Net profit"
 msgstr "Чистая прибыль"
 
+msgid "Never mind, I'll look myself."
+msgstr "Ладно, поищу сам."
+
+msgid "New Year"
+msgstr "Новый год"
+
 msgid "New store"
 msgstr "Новый магазин"
 
 msgid "News"
 msgstr "Новости"
 
+msgid "Night-shift"
+msgstr "Ночная смена"
+
 msgid "No"
 msgstr "Нет"
+
+msgid "No %s on the shelf."
+msgstr "На полке нет %s."
+
+msgid "No %s?"
+msgstr "Нет %s?"
 
 msgid "No deliveries pending."
 msgstr "Доставок в пути нет."
 
 msgid "No expansion is available yet."
 msgstr "Расширения пока недоступны."
+
+msgid "No more room in this slot."
+msgstr "В этой ячейке больше нет места."
 
 msgid "No products match."
 msgstr "Ничего не найдено."
@@ -1366,6 +1102,9 @@ msgstr "Отзывов пока нет. Обслужите покупателе�
 
 msgid "Not enough cash (including your credit line)."
 msgstr "Недостаточно средств (с учётом кредитной линии)."
+
+msgid "Not enough cash for your cashier's wage today. They stayed home."
+msgstr "Не хватило денег на смену кассира. Сегодня он остался дома."
 
 msgid "Not enough cash to pay a cashier today (%s)."
 msgstr "Не хватает денег на оплату кассира сегодня (%s)."
@@ -1382,6 +1121,9 @@ msgstr "Недостаточно денег."
 msgid "Not hired"
 msgstr "Не нанят"
 
+msgid "Nothing I need here..."
+msgstr "Нет того, что нужно..."
+
 msgid "Nothing needs restocking right now."
 msgstr "Сейчас ничего не нужно дозаказывать."
 
@@ -1391,14 +1133,47 @@ msgstr "Сегодня ещё ничего не оплачено."
 msgid "OPEN"
 msgstr "ОТКРЫТО"
 
+msgid "Olive Oil 1 L"
+msgstr "Оливковое масло 1 л"
+
+msgid "On Patrol"
+msgstr "На посту"
+
 msgid "On shift"
 msgstr "На смене"
+
+msgid "On the Way"
+msgstr "В пути"
 
 msgid "On the way"
 msgstr "В пути"
 
+msgid "Onions (each)"
+msgstr "Лук (шт.)"
+
+msgid "Online pickup due by %s"
+msgstr "Подготовьте интернет-заказ к %s"
+
+msgid "Oops!"
+msgstr "Ой!"
+
+msgid "Oops... I was just looking."
+msgstr "Ой... я просто смотрел."
+
+msgid "Open for Business"
+msgstr "Открытие"
+
 msgid "Opening cash"
 msgstr "Касса на открытие"
+
+msgid "Orange Juice 1 L"
+msgstr "Апельсиновый сок 1 л"
+
+msgid "Orange Soda 1 L"
+msgstr "Апельсиновая газировка 1 л"
+
+msgid "Oranges (each)"
+msgstr "Апельсины (шт.)"
 
 msgid "Order placed: %s, arrives %s."
 msgstr "Заказ оформлен: %s, прибудет %s."
@@ -1406,11 +1181,62 @@ msgstr "Заказ оформлен: %s, прибудет %s."
 msgid "Order stock on the computer"
 msgstr "Закажите товар на компьютере"
 
+msgid "Other"
+msgstr "Прочее"
+
+msgid "Out of %s today."
+msgstr "Сегодня нет %s."
+
+msgid "Out of stock"
+msgstr "Нет в наличии"
+
+msgid "Over budget"
+msgstr "Превышен бюджет"
+
+msgid "Paid in Full"
+msgstr "Расчёт с банком"
+
 msgid "Pantry"
 msgstr "Бакалея"
 
+msgid "Paprika Chips 150 g"
+msgstr "Чипсы с паприкой 150 г"
+
+msgid "Park the %s"
+msgstr "Поставить: %s"
+
+msgid "Park your %s first"
+msgstr "Сначала поставьте: %s"
+
+msgid "Park your %s first."
+msgstr "Сначала поставьте: %s."
+
+msgid "Party Candy Mix 400 g"
+msgstr "Ассорти конфет для праздника 400 г"
+
+msgid "Past its date and still for sale!"
+msgstr "Срок вышел, а товар всё ещё на полке!"
+
 msgid "Paused"
 msgstr "Пауза"
+
+msgid "Pay off a bank loan."
+msgstr "Погасите банковский кредит."
+
+msgid "Peach"
+msgstr "Персиковый"
+
+msgid "Peach Iced Tea 500 ml"
+msgstr "Персиковый холодный чай 500 мл"
+
+msgid "Peanut Butter 350 g"
+msgstr "Арахисовая паста 350 г"
+
+msgid "Peeled Prawns 200 g"
+msgstr "Очищенные креветки 200 г"
+
+msgid "Penne Pasta 500 g"
+msgstr "Макароны пенне 500 г"
 
 msgid "Personal care"
 msgstr "Личная гигиена"
@@ -1418,14 +1244,77 @@ msgstr "Личная гигиена"
 msgid "Pet"
 msgstr "Зоотовары"
 
+msgid "Phone pickup due by %s"
+msgstr "Подготовьте телефонный заказ к %s"
+
+msgid "Pickup window missed"
+msgstr "Срок выдачи заказа истёк"
+
+msgid "Picnic Cups ×20"
+msgstr "Стаканчики для пикника ×20"
+
+msgid "Pistachio Baklava 250 g"
+msgstr "Фисташковая пахлава 250 г"
+
+msgid "Place a supply order."
+msgstr "Оформите заказ на поставку."
+
+msgid "Place an express order."
+msgstr "Оформите экспресс-заказ."
+
 msgid "Place order"
 msgstr "Заказать"
+
+msgid "Plain Kefir 500 ml"
+msgstr "Кефир 500 мл"
+
+msgid "Plain Yogurt 500 g"
+msgstr "Натуральный йогурт 500 г"
+
+msgid "Plant Food 500 ml"
+msgstr "Удобрение для растений 500 мл"
+
+msgid "Please restock %s soon."
+msgstr "Пожалуйста, пополните %s."
+
+msgid "Pomegranate Molasses 250 ml"
+msgstr "Гранатовый соус 250 мл"
+
+msgid "Pork Sausages ×6"
+msgstr "Свиные сосиски ×6"
+
+msgid "Poster by the entrance"
+msgstr "Плакат у входа"
+
+msgid "Poster on the east wall"
+msgstr "Плакат на восточной стене"
+
+msgid "Potato Salad 300 g"
+msgstr "Картофельный салат 300 г"
+
+msgid "Potatoes (each)"
+msgstr "Картофель (шт.)"
+
+msgid "Prevent a shoplifting attempt."
+msgstr "Пресеките попытку кражи."
+
+msgid "Price index %.2f%%"
+msgstr "Индекс цен %.2f%%"
 
 msgid "Price label · %s"
 msgstr "Ценник · %s"
 
+msgid "Price too high"
+msgstr "Слишком высокая цена"
+
 msgid "Price trend"
 msgstr "Динамика цен"
+
+msgid "Price war: 10% off eight products"
+msgstr "Ценовая война — скидка 10 % на восемь товаров"
+
+msgid "Price-label gun ready: [E] on a shelf labels it at the market price, [RMB] opens the editor."
+msgstr "Этикет-пистолет готов: [E] на полке ставит рыночную цену, [ПКМ] открывает редактор."
 
 msgid "Prices"
 msgstr "Цены"
@@ -1445,11 +1334,59 @@ msgstr "Доходы и расходы"
 msgid "Promotions"
 msgstr "Акции"
 
+msgid "Publish a weekly promotion."
+msgstr "Выпустите недельную акцию."
+
+msgid "Publish flyer"
+msgstr "Выпустить листовку"
+
+msgid "Pumpkin"
+msgstr "Тыква"
+
+msgid "Pumpkin Spice 50 g"
+msgstr "Пряность «Тыквенный микс» 50 г"
+
+msgid "Put the case down before working the till."
+msgstr "Поставьте коробку перед работой на кассе."
+
+msgid "Quantity too large"
+msgstr "Слишком большое количество"
+
 msgid "Quit"
 msgstr "Выход"
 
+msgid "Rain"
+msgstr "Дождь"
+
+msgid "Ramadan"
+msgstr "Рамадан"
+
+msgid "Reach a four-star rating."
+msgstr "Достигните рейтинга 4 звезды."
+
+msgid "Reach a rating of 4.5 stars."
+msgstr "Достигните рейтинга 4,5 звезды."
+
+msgid "Reach store level 12."
+msgstr "Достигните 12-го уровня магазина."
+
+msgid "Reach store level 3."
+msgstr "Достигните 3-го уровня магазина."
+
+msgid "Reach store level 6."
+msgstr "Достигните 6-го уровня магазина."
+
+msgid "Reach store level 9."
+msgstr "Достигните 9-го уровня магазина."
+
 msgid "Red = running low on the shelf."
 msgstr "Красный = заканчивается на полке."
+
+msgid "Red Apples (each)"
+msgstr "Красные яблоки (шт.)"
+
+msgid "Red Lentils 500 g"
+msgstr "Красная чечевица 500 г"
 
 msgid "Rent"
 msgstr "Аренда"
@@ -1466,11 +1403,32 @@ msgstr "Репутация"
 msgid "Resume"
 msgstr "Продолжить"
 
+msgid "Retiree"
+msgstr "Пенсионер"
+
 msgid "Revenue"
 msgstr "Выручка"
 
 msgid "Reviews"
 msgstr "Отзывы"
+
+msgid "Rice Noodles 250 g"
+msgstr "Рисовая лапша 250 г"
+
+msgid "Rival sale: %s"
+msgstr "Акция у конкурента · %s"
+
+msgid "Roll-On Deodorant 75 ml"
+msgstr "Шариковый дезодорант 75 мл"
+
+msgid "Rolled Oats 500 g"
+msgstr "Овсяные хлопья 500 г"
+
+msgid "Room to Grow"
+msgstr "Есть куда расти"
+
+msgid "Rose Lokum 200 g"
+msgstr "Розовый лукум 200 г"
 
 msgid "Run the corner supermarket. Every day, every season."
 msgstr "Управляйте супермаркетом у дома. День за днём, сезон за сезоном."
@@ -1478,14 +1436,41 @@ msgstr "Управляйте супермаркетом у дома. День з
 msgid "Runs the till so you can stock shelves."
 msgstr "Работает на кассе, пока вы расставляете товар."
 
+msgid "Rye Bread 500 g"
+msgstr "Ржаной хлеб 500 г"
+
+msgid "Salmon Fillets 300 g"
+msgstr "Филе лосося 300 г"
+
+msgid "Salted Butter 250 g"
+msgstr "Солёное масло 250 г"
+
+msgid "Sand"
+msgstr "Песочный"
+
+msgid "Sanitary Pads ×16"
+msgstr "Прокладки ×16"
+
+msgid "Sat"
+msgstr "Сб"
+
 msgid "Save & quit to desktop"
 msgstr "Сохранить и выйти"
 
 msgid "Save & quit to main menu"
 msgstr "Сохранить и в меню"
 
+msgid "Save checksum failed."
+msgstr "Ошибка контрольной суммы сохранения."
+
 msgid "Save game  [F5]"
 msgstr "Сохранить игру  [F5]"
+
+msgid "Sea Salt Chips 150 g"
+msgstr "Чипсы с морской солью 150 г"
+
+msgid "Sea Salt Popcorn 100 g"
+msgstr "Попкорн с морской солью 100 г"
 
 msgid "Search products"
 msgstr "Поиск товаров"
@@ -1496,20 +1481,80 @@ msgstr "Сезонное"
 msgid "Security guard"
 msgstr "Охранник"
 
+msgid "Sell 100 items in one day."
+msgstr "Продайте 100 товаров за один день."
+
+msgid "Sell 25 items in one day without losing any stock to waste."
+msgstr "Продайте 25 товаров за день без единого списания."
+
+msgid "Sell your first item."
+msgstr "Продайте первый товар."
+
+msgid "Serve 50 paying customers in one day."
+msgstr "Обслужите 50 покупателей за один день."
+
 msgid "Serve customers at the till"
 msgstr "Обслужите клиентов на кассе"
+
+msgid "Sesame Simit"
+msgstr "Симит с кунжутом"
+
+msgid "Sesame Tahini 300 g"
+msgstr "Кунжутная тахини 300 г"
 
 msgid "Settings"
 msgstr "Настройки"
 
+msgid "Shampoo 400 ml"
+msgstr "Шампунь 400 мл"
+
 msgid "Shelf %d · Back %d"
 msgstr "Зал %d · Склад %d"
+
+msgid "Shower Gel 400 ml"
+msgstr "Гель для душа 400 мл"
+
+msgid "Sign style"
+msgstr "Стиль вывески"
+
+msgid "Sirloin Steak 300 g"
+msgstr "Стейк сирлойн 300 г"
+
+msgid "Sky"
+msgstr "Небесный"
+
+msgid "Slate"
+msgstr "Сланцевый"
 
 msgid "Sleep from your phone  [Tab]"
 msgstr "Спать через телефон  [Tab]"
 
+msgid "Sliced Salami 120 g"
+msgstr "Салями (нарезка) 120 г"
+
+msgid "Smoked Turkey Slices 150 g"
+msgstr "Копчёная индейка (нарезка) 150 г"
+
 msgid "Snacks"
 msgstr "Снеки"
+
+msgid "Snow"
+msgstr "Снег"
+
+msgid "Soft Toothbrushes ×2"
+msgstr "Мягкие зубные щётки ×2"
+
+msgid "Soft grey"
+msgstr "Мягкий серый"
+
+msgid "Some of that food belongs in the bin."
+msgstr "Часть еды давно пора в мусорку."
+
+msgid "Someone needs to count the change twice."
+msgstr "Кому-то стоит пересчитывать сдачу дважды."
+
+msgid "Someone should clean up those aisles."
+msgstr "Кому-то не помешает убрать в проходах."
 
 msgid "Sort: %s"
 msgstr "Сорт.: %s"
@@ -1520,11 +1565,41 @@ msgstr "Звук"
 msgid "Sound effects"
 msgstr "Звуковые эффекты"
 
+msgid "Soy Sauce 250 ml"
+msgstr "Соевый соус 250 мл"
+
+msgid "Spaghetti 500 g"
+msgstr "Спагетти 500 г"
+
+msgid "Sparkling Water 1 L"
+msgstr "Газированная вода 1 л"
+
 msgid "Speech-bubble subtitles"
 msgstr "Субтитры над головой"
 
+msgid "Spiced Apple Cider 1 L"
+msgstr "Пряный яблочный сидр 1 л"
+
+msgid "Spick and Span"
+msgstr "Блеск и чистота"
+
+msgid "Spring"
+msgstr "Весна"
+
+msgid "Staff"
+msgstr "Персонал"
+
 msgid "Start over? Your current store will be replaced when you next save."
 msgstr "Начать заново? Текущий магазин перезапишется при следующем сохранении."
+
+msgid "Start the next day  →"
+msgstr "Начать новый день  →"
+
+msgid "Still Water 1.5 L"
+msgstr "Вода без газа 1,5 л"
+
+msgid "Still glad I stopped in."
+msgstr "Всё равно рад, что зашёл."
 
 msgid "Stock"
 msgstr "Склад"
@@ -1535,8 +1610,14 @@ msgstr "Выложите товар из коробки"
 msgid "Stocker"
 msgstr "Кладовщик"
 
+msgid "Stop right there!"
+msgstr "А ну стой!"
+
 msgid "Store expansion"
 msgstr "Расширение"
+
+msgid "Store full"
+msgstr "Склад переполнен"
 
 msgid "Store level"
 msgstr "Уровень"
@@ -1544,11 +1625,62 @@ msgstr "Уровень"
 msgid "Store level %d! New products unlocked in SupplyNet."
 msgstr "Уровень магазина %d! В SupplyNet открылись новые товары."
 
+msgid "Store name"
+msgstr "Название магазина"
+
+msgid "Strawberries 250 g"
+msgstr "Клубника 250 г"
+
+msgid "Strawberry Jam 370 g"
+msgstr "Клубничное варенье 370 г"
+
+msgid "Student"
+msgstr "Студент"
+
 msgid "Suggested order"
 msgstr "Автозаказ"
 
+msgid "Summer"
+msgstr "Лето"
+
+msgid "Sun"
+msgstr "Вс"
+
+msgid "Sunflower Oil 1 L"
+msgstr "Подсолнечное масло 1 л"
+
+msgid "Sunny"
+msgstr "Солнечно"
+
+msgid "Sunscreen SPF 50 200 ml"
+msgstr "Солнцезащитный крем SPF 50 200 мл"
+
+msgid "Supermarket"
+msgstr "Супермаркет"
+
+msgid "Supplier strike: %s unavailable"
+msgstr "Забастовка поставщиков — нет поставок в отдел «%s»"
+
 msgid "SupplyNet · Wholesale ordering"
 msgstr "SupplyNet · Оптовые закупки"
+
+msgid "Sweet Corn 340 g"
+msgstr "Сладкая кукуруза 340 г"
+
+msgid "THANK YOU"
+msgstr "СПАСИБО"
+
+msgid "TOTAL"
+msgstr "ИТОГО"
+
+msgid "Take the pallet jack (carries 6 cases, slow)"
+msgstr "Взять гидравлическую тележку (6 ящиков, медленно)"
+
+msgid "Take the price-label gun"
+msgstr "Взять этикет-пистолет"
+
+msgid "Take the trolley (carries 3 cases)"
+msgstr "Взять тележку (3 ящика)"
 
 msgid "Tap a price to change it."
 msgstr "Нажмите на цену, чтобы изменить её."
@@ -1556,14 +1688,77 @@ msgstr "Нажмите на цену, чтобы изменить её."
 msgid "Tax"
 msgstr "Налог"
 
+msgid "Terracotta"
+msgstr "Терракотовый"
+
+msgid "Thank you so much!"
+msgstr "Огромное спасибо!"
+
+msgid "Thanks!"
+msgstr "Спасибо!"
+
+msgid "That case still holds %d items. Put them on a shelf first."
+msgstr "В коробке ещё %d шт. Сначала выложите их на полку."
+
+msgid "That was a disappointing trip."
+msgstr "Визит оказался неудачным."
+
+msgid "The %s is full"
+msgstr "%s заполнена"
+
+msgid "The %s is full."
+msgstr "%s заполнена."
+
+msgid "The Talk of the Town"
+msgstr "Гордость квартала"
+
+msgid "The change came up short."
+msgstr "Сдачи дали меньше нужного."
+
+msgid "The dock is full: %d case(s) wait on the truck and are unloaded as room frees up."
+msgstr "Зона приёмки заполнена: %d кор. ждут в грузовике и выгрузятся, когда освободится место."
+
+msgid "The floor needs a mop."
+msgstr "Пол пора помыть."
+
 msgid "The flyer could not be printed."
 msgstr "Не удалось выпустить листовку."
+
+msgid "The line barely moved."
+msgstr "Очередь почти не двигалась."
+
+msgid "The place looked messy today."
+msgstr "Сегодня в магазине был беспорядок."
+
+msgid "The price of %s made me think twice."
+msgstr "Цена на %s заставила призадуматься."
+
+msgid "The save file could not be read, so it was left untouched. Start a new store or try again."
+msgstr "Не удалось прочитать сохранение, файл не тронут. Начните новый магазин или попробуйте снова."
 
 msgid "The store is open! Customers are on their way."
 msgstr "Магазин открыт! Покупатели уже идут."
 
+msgid "The wait spoiled my trip."
+msgstr "Ожидание испортило весь поход."
+
 msgid "The weekly flyer is out!"
 msgstr "Недельная листовка вышла!"
+
+msgid "They could use another cashier."
+msgstr "Им бы ещё одного кассира."
+
+msgid "They need to rotate their stock."
+msgstr "Им нужно следить за сроками на полках."
+
+msgid "This case is empty. Take it to the bin by the back door."
+msgstr "Эта коробка пуста. Отнесите её в бак у задней двери."
+
+msgid "This is expired!"
+msgstr "Это просрочено!"
+
+msgid "This slot already holds %s."
+msgstr "В этой ячейке уже стоит %s."
 
 msgid "Threw out %d expired item."
 msgstr "Списан %d просроченный товар."
@@ -1571,8 +1766,14 @@ msgstr "Списан %d просроченный товар."
 msgid "Threw out %d expired items."
 msgstr "Списано просроченных товаров: %d."
 
+msgid "Throw away empty case"
+msgstr "Выбросить пустую коробку"
+
 msgid "Throw out all expired (%d)"
 msgstr "Списать всю просрочку (%d)"
+
+msgid "Thu"
+msgstr "Чт"
 
 msgid "Today"
 msgstr "Сегодня"
@@ -1580,8 +1781,53 @@ msgstr "Сегодня"
 msgid "Today's bills"
 msgstr "Счета за сегодня"
 
+msgid "Toilet Paper ×9"
+msgstr "Туалетная бумага ×9"
+
+msgid "Tomato Passata 700 g"
+msgstr "Томатная пассата 700 г"
+
+msgid "Tomato Soup 400 g"
+msgstr "Томатный суп 400 г"
+
+msgid "Tomatoes (each)"
+msgstr "Помидоры (шт.)"
+
+msgid "Tomorrow · %s"
+msgstr "Завтра · %s"
+
+msgid "Too close to expiry"
+msgstr "Скоро истечёт срок"
+
+msgid "Too much for %s."
+msgstr "Слишком дорого за %s."
+
+msgid "Toothpaste 75 ml"
+msgstr "Зубная паста 75 мл"
+
 msgid "Total  %s"
 msgstr "Итого  %s"
+
+msgid "Trash Bags 30 L ×20"
+msgstr "Мешки для мусора 30 л ×20"
+
+msgid "Tue"
+msgstr "Вт"
+
+msgid "Tuna Cat Food 180 g"
+msgstr "Корм для кошек (тунец) 180 г"
+
+msgid "Tuna Chunks 160 g"
+msgstr "Тунец кусочками 160 г"
+
+msgid "Turkey Cutlets 400 g"
+msgstr "Котлеты из индейки 400 г"
+
+msgid "Turkish Black Tea 500 g"
+msgstr "Турецкий чёрный чай 500 г"
+
+msgid "Turkish Coffee 100 g"
+msgstr "Турецкий кофе 100 г"
 
 msgid "Type a price, e.g. 2.49"
 msgstr "Введите цену, напр. 2.49"
@@ -1595,8 +1841,29 @@ msgstr "Масштаб интерфейса"
 msgid "Unit cost"
 msgstr "За штуку"
 
+msgid "Unload the %s first ([G] drops the selected case)."
+msgstr "Сначала разгрузите: %s ([G] ставит выбранный ящик)."
+
+msgid "Unsupported or missing save version."
+msgstr "Неподдерживаемая или отсутствующая версия сохранения."
+
+msgid "Use computer  (order stock)"
+msgstr "Компьютер  (заказ товара)"
+
 msgid "Utilities"
 msgstr "Коммуналка"
+
+msgid "Valentine's Day"
+msgstr "День святого Валентина"
+
+msgid "Vanilla Ice Cream 1 L"
+msgstr "Ванильное мороженое 1 л"
+
+msgid "WEEKLY DEALS"
+msgstr "АКЦИИ НЕДЕЛИ"
+
+msgid "WELCOME"
+msgstr "ДОБРО ПОЖАЛОВАТЬ"
 
 msgid "Wages"
 msgstr "Зарплаты"
@@ -1604,11 +1871,83 @@ msgstr "Зарплаты"
 msgid "Wages are paid every morning. Staff cost money even on slow days."
 msgstr "Зарплаты платятся каждое утро, даже в тихие дни."
 
+msgid "Walk to a matching shelf and hold [E] to stock it. Right-click takes items back into the case."
+msgstr "Подойдите к нужной полке и удерживайте [E] для выкладки. ПКМ возвращает товар в коробку."
+
+msgid "Wall paint"
+msgstr "Цвет стен"
+
+msgid "Warm LED Bulbs ×2"
+msgstr "Светодиодные лампы (тёплый свет) ×2"
+
+msgid "Warm sand"
+msgstr "Тёплый песок"
+
+msgid "Waste Not"
+msgstr "Без потерь"
+
+msgid "Watermelon"
+msgstr "Арбуз"
+
+msgid "We're hiring"
+msgstr "Мы набираем персонал"
+
+msgid "We're open. When customers queue, stand behind the till and press [E] to serve them."
+msgstr "Мы открыты. Когда подойдут покупатели, встаньте за кассу и нажмите [E]."
+
+msgid "Wed"
+msgstr "Ср"
+
 msgid "Weekly flyer: up to %d%% off · %d days left"
 msgstr "Листовка: скидки до %d%% · осталось дн.: %d"
 
+msgid "Weekly promotion"
+msgstr "Недельная акция"
+
 msgid "Weekly promotions are not available in this save."
 msgstr "Недельные акции недоступны в этом сохранении."
+
+msgid "Welcome to Fresh Aisle! You have %s and a half-empty store. Doors open at 08:00."
+msgstr "Добро пожаловать в Fresh Aisle! У вас %s и полупустой магазин. Открытие в 08:00."
+
+msgid "Wheat Crackers 250 g"
+msgstr "Пшеничные крекеры 250 г"
+
+msgid "Wheat Flour 1 kg"
+msgstr "Пшеничная мука 1 кг"
+
+msgid "White Bread Loaf"
+msgstr "Буханка белого хлеба"
+
+msgid "White Sugar 1 kg"
+msgstr "Белый сахар 1 кг"
+
+msgid "Whoa!"
+msgstr "Ого!"
+
+msgid "Whole Milk 1 L"
+msgstr "Цельное молоко 1 л"
+
+msgid "Wholesale: %s up 8%%, %s down 8%%"
+msgstr "Оптовые цены · %s +8 %%, %s −8 %%"
+
+msgid "Wildflower Honey 450 g"
+msgstr "Цветочный мёд 450 г"
+
+msgid "Wildflower Seed Mix 30 g"
+msgstr "Смесь семян полевых цветов 30 г"
+
+msgid "Winter"
+msgstr "Зима"
+
+msgid "Winter Lights"
+msgstr "Зимние огни"
+
+msgid "Word of Mouth"
+msgstr "Сарафанное радио"
+
+msgid "Work the till"
+msgstr "Встать за кассу"
 
 msgid "Yes"
 msgstr "Да"
@@ -1625,17 +1964,41 @@ msgstr "Ещё рано спать: дождитесь закрытия и ух�
 msgid "You owe"
 msgstr "Ваш долг"
 
+msgid "You owe me %s!"
+msgstr "С вас %s!"
+
+msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
+msgstr "Вы взяли: %s. [Колесо / C] меняет ящик, [G] ставит его."
+
 msgid "You're on the till again."
 msgstr "Вы снова за кассой."
 
+msgid "Young worker"
+msgstr "Молодой специалист"
+
 msgid "Your cart"
 msgstr "Корзина"
+
+msgid "Your cashier is on shift. Let them go from the phone to work the till yourself."
+msgstr "Кассир на смене. Увольте его в телефоне, чтобы встать за кассу самому."
+
+msgid "Your first cases are on the pallet ahead on your left, by the racks. Look at one and press [E] to pick it up."
+msgstr "Первые коробки на поддоне впереди слева, у стеллажей. Наведите на коробку и нажмите [E], чтобы взять."
 
 msgid "Your new cashier starts right away. Today's wage is paid; after that, wages are paid each morning."
 msgstr "Новый кассир сразу заступает. Сегодняшняя смена оплачена; дальше оплата каждое утро."
 
 msgid "[Click] Scan items on the belt    [Esc] Leave the till"
 msgstr "[ЛКМ] Сканировать товар на ленте    [Esc] Уйти с кассы"
+
+msgid "[E] Help the customer"
+msgstr "[E] Помочь покупателю"
+
+msgid "[G] Drop case"
+msgstr "[G] Бросить коробку"
+
+msgid "[G] Drop the case you carry first"
+msgstr "[G] Сначала бросьте коробку"
 
 msgid "[Tab] Phone    [E] Use / stock    [RMB] Take back    [G] Drop case    [Esc] Menu"
 msgstr "[Tab] Телефон    [E] Взять / выложить    [ПКМ] Забрать    [G] Бросить    [Esc] Меню"
@@ -1652,6 +2015,9 @@ msgstr "просрочка на полке"
 msgid "gave up waiting"
 msgstr "ушёл из очереди"
 
+msgid "groceries · fresh produce · bakery"
+msgstr "продукты · овощи и фрукты · выпечка"
+
 msgid "new products"
 msgstr "новые товары"
 
@@ -1661,6 +2027,12 @@ msgstr "выкл."
 msgid "out of stock"
 msgstr "нет в наличии"
 
+msgid "pallet jack"
+msgstr "гидравлическая тележка"
+
+msgid "price-label gun"
+msgstr "этикет-пистолет"
+
 msgid "today"
 msgstr "сегодня"
 
@@ -1669,6 +2041,9 @@ msgstr "завтра"
 
 msgid "too expensive"
 msgstr "слишком дорого"
+
+msgid "trolley"
+msgstr "тележка"
 
 msgid "v0.2.0 · Early prototype"
 msgstr "v0.2.0 · Ранний прототип"
@@ -1690,318 +2065,3 @@ msgstr "⚠ %d товаров вернули на полку из-за цены.
 
 msgid "⚠ %d sales lost to empty shelves today."
 msgstr "⚠ %d продаж упущено из-за пустых полок."
-
-msgid "%d ITEMS"
-msgstr "%d ШТ."
-
-msgid "%s  (%d)\n[E / hold LMB] Stock   [RMB] Take back   [G] Drop case"
-msgstr "%s  (%d)\n[E / удерж. ЛКМ] Выложить   [ПКМ] Забрать   [G] Бросить коробку"
-
-msgid "%s  ·  %d on shelf  ·  %s\n[E] Set price"
-msgstr "%s  ·  %d на полке  ·  %s\n[E] Задать цену"
-
-msgid "%s  ·  %d units\n[E] Pick up"
-msgstr "%s  ·  %d шт.\n[E] Взять"
-
-msgid "%s for %s? No."
-msgstr "%s за %s? Нет."
-
-msgid "%s goes on a %s, not a %s."
-msgstr "%s: место — «%s», а не «%s»."
-
-msgid "A customer slipped on a spill! Mop it up before it hurts your rating."
-msgstr "Покупатель поскользнулся на луже! Уберите её, пока не упал рейтинг."
-
-msgid "A shoplifter got away with %s!"
-msgstr "Воришка унёс %s!"
-
-msgid "Bring an empty case here to throw it away."
-msgstr "Принесите сюда пустую коробку, чтобы выбросить её."
-
-msgid "CASHIER"
-msgstr "КАССИР"
-
-msgid "CHECKOUT 2"
-msgstr "КАССА 2"
-
-msgid "Case empty! Throw it in the bin by the back-room door. Tip: look at a price tag and press [E] to change prices."
-msgstr "Коробка пуста! Выбросите её в бак у двери на склад. Совет: наведите на ценник и нажмите [E], чтобы сменить цену."
-
-msgid "Coming soon\nunlocks at store level %d"
-msgstr "Скоро откроется\nс уровня магазина %d"
-
-msgid "Deli & Cheese"
-msgstr "Гастроном и сыр"
-
-msgid "EMPTY\n(take to the bin)"
-msgstr "ПУСТО\n(отнесите к баку)"
-
-msgid "Empty case"
-msgstr "Пустая коробка"
-
-msgid "Empty slot (%s)"
-msgstr "Пустая ячейка (%s)"
-
-msgid "FRESH AISLE"
-msgstr "FRESH AISLE"
-
-msgid "First sale! Order stock on the back-office computer before midnight; it arrives at 07:00."
-msgstr "Первая продажа! Закажите товар на компьютере в подсобке до полуночи — прибудет в 07:00."
-
-msgid "Forget it, I'm leaving!"
-msgstr "Ну его, я ухожу!"
-
-msgid "Hey! Put that back."
-msgstr "Эй! Положи на место."
-
-msgid "Is that a camera?!"
-msgstr "Это что, камера?!"
-
-msgid "Meat & Fish"
-msgstr "Мясо и рыба"
-
-msgid "Mop up the spill"
-msgstr "Вытереть лужу"
-
-msgid "NEXT PLEASE"
-msgstr "СЛЕДУЮЩИЙ"
-
-msgid "No %s?"
-msgstr "Нет %s?"
-
-msgid "No more room in this slot."
-msgstr "В этой ячейке больше нет места."
-
-msgid "Not enough cash for your cashier's wage today. They stayed home."
-msgstr "Не хватило денег на смену кассира. Сегодня он остался дома."
-
-msgid "Nothing I need here..."
-msgstr "Нет того, что нужно..."
-
-msgid "Oops!"
-msgstr "Ой!"
-
-msgid "Oops... I was just looking."
-msgstr "Ой... я просто смотрел."
-
-msgid "Put the case down before working the till."
-msgstr "Поставьте коробку перед работой на кассе."
-
-msgid "Stop right there!"
-msgstr "А ну стой!"
-
-msgid "THANK YOU"
-msgstr "СПАСИБО"
-
-msgid "TOTAL"
-msgstr "ИТОГО"
-
-msgid "Thanks!"
-msgstr "Спасибо!"
-
-msgid "That case still holds %d items. Put them on a shelf first."
-msgstr "В коробке ещё %d шт. Сначала выложите их на полку."
-
-msgid "The dock is full: %d case(s) wait on the truck and are unloaded as room frees up."
-msgstr "Зона приёмки заполнена: %d кор. ждут в грузовике и выгрузятся, когда освободится место."
-
-msgid "The save file could not be read, so it was left untouched. Start a new store or try again."
-msgstr "Не удалось прочитать сохранение, файл не тронут. Начните новый магазин или попробуйте снова."
-
-msgid "This case is empty. Take it to the bin by the back door."
-msgstr "Эта коробка пуста. Отнесите её в бак у задней двери."
-
-msgid "This is expired!"
-msgstr "Это просрочено!"
-
-msgid "This slot already holds %s."
-msgstr "В этой ячейке уже стоит %s."
-
-msgid "Throw away empty case"
-msgstr "Выбросить пустую коробку"
-
-msgid "Use computer  (order stock)"
-msgstr "Компьютер  (заказ товара)"
-
-msgid "WEEKLY DEALS"
-msgstr "АКЦИИ НЕДЕЛИ"
-
-msgid "WELCOME"
-msgstr "ДОБРО ПОЖАЛОВАТЬ"
-
-msgid "Walk to a matching shelf and hold [E] to stock it. Right-click takes items back into the case."
-msgstr "Подойдите к нужной полке и удерживайте [E] для выкладки. ПКМ возвращает товар в коробку."
-
-msgid "We're open. When customers queue, stand behind the till and press [E] to serve them."
-msgstr "Мы открыты. Когда подойдут покупатели, встаньте за кассу и нажмите [E]."
-
-msgid "Welcome to Fresh Aisle! You have %s and a half-empty store. Doors open at 08:00."
-msgstr "Добро пожаловать в Fresh Aisle! У вас %s и полупустой магазин. Открытие в 08:00."
-
-msgid "Whoa!"
-msgstr "Ого!"
-
-msgid "Work the till"
-msgstr "Встать за кассу"
-
-msgid "You owe me %s!"
-msgstr "С вас %s!"
-
-msgid "Your cashier is on shift. Let them go from the phone to work the till yourself."
-msgstr "Кассир на смене. Увольте его в телефоне, чтобы встать за кассу самому."
-
-msgid "Your first cases are on the pallet ahead on your left, by the racks. Look at one and press [E] to pick it up."
-msgstr "Первые коробки на поддоне впереди слева, у стеллажей. Наведите на коробку и нажмите [E], чтобы взять."
-
-msgid "[G] Drop case"
-msgstr "[G] Бросить коробку"
-
-msgid "[G] Drop the case you carry first"
-msgstr "[G] Сначала бросьте коробку"
-
-msgid "groceries · fresh produce · bakery"
-msgstr "продукты · овощи и фрукты · выпечка"
-
-msgid "%s  ·  %s\n[E] Label at market price %s   [RMB] Set price"
-msgstr "%s  ·  %s\n[E] Наклеить рыночную цену %s   [ПКМ] Задать цену"
-
-msgid "Changes are free and saved with your game."
-msgstr "Изменения бесплатны и сохраняются вместе с игрой."
-
-msgid "Decorate the store"
-msgstr "Оформить магазин"
-
-msgid "Excuse me, where can I find %s?"
-msgstr "Извините, где найти %s?"
-
-msgid "Floor tiles"
-msgstr "Напольная плитка"
-
-msgid "Graphics: Performance"
-msgstr "Графика: Производительность"
-
-msgid "Hmm, let me compare prices..."
-msgstr "Хм, сравню цены..."
-
-msgid "I'll try the other till."
-msgstr "Попробую другую кассу."
-
-msgid "Labelled %s at %s"
-msgstr "%s: ценник %s"
-
-msgid "Never mind, I'll look myself."
-msgstr "Ладно, поищу сам."
-
-msgid "Park the %s"
-msgstr "Поставить: %s"
-
-msgid "Park your %s first"
-msgstr "Сначала поставьте: %s"
-
-msgid "Park your %s first."
-msgstr "Сначала поставьте: %s."
-
-msgid "Poster by the entrance"
-msgstr "Плакат у входа"
-
-msgid "Poster on the east wall"
-msgstr "Плакат на восточной стене"
-
-msgid "Price-label gun ready: [E] on a shelf labels it at the market price, [RMB] opens the editor."
-msgstr "Этикет-пистолет готов: [E] на полке ставит рыночную цену, [ПКМ] открывает редактор."
-
-msgid "Sign style"
-msgstr "Стиль вывески"
-
-msgid "Store name"
-msgstr "Название магазина"
-
-msgid "Thank you so much!"
-msgstr "Огромное спасибо!"
-
-msgid "The %s is full"
-msgstr "%s заполнена"
-
-msgid "The %s is full."
-msgstr "%s заполнена."
-
-msgid "Unload the %s first ([G] drops the selected case)."
-msgstr "Сначала разгрузите: %s ([G] ставит выбранный ящик)."
-
-msgid "Wall paint"
-msgstr "Цвет стен"
-
-msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
-msgstr "Вы взяли: %s. [Колесо / C] меняет ящик, [G] ставит его."
-
-msgid "[E] Help the customer"
-msgstr "[E] Помочь покупателю"
-
-msgid "Charcoal & gold"
-msgstr "Графит и золото"
-
-msgid "Cherry"
-msgstr "Вишнёвый"
-
-msgid "Classic white"
-msgstr "Классический белый"
-
-msgid "Cream"
-msgstr "Кремовый"
-
-msgid "Fresh green"
-msgstr "Свежий зелёный"
-
-msgid "Fresh mint"
-msgstr "Свежая мята"
-
-msgid "Low prices"
-msgstr "Низкие цены"
-
-msgid "Mint"
-msgstr "Мятный"
-
-msgid "Navy"
-msgstr "Тёмно-синий"
-
-msgid "Peach"
-msgstr "Персиковый"
-
-msgid "Sand"
-msgstr "Песочный"
-
-msgid "Sky"
-msgstr "Небесный"
-
-msgid "Slate"
-msgstr "Сланцевый"
-
-msgid "Soft grey"
-msgstr "Мягкий серый"
-
-msgid "Take the pallet jack (carries 6 cases, slow)"
-msgstr "Взять гидравлическую тележку (6 ящиков, медленно)"
-
-msgid "Take the price-label gun"
-msgstr "Взять этикет-пистолет"
-
-msgid "Take the trolley (carries 3 cases)"
-msgstr "Взять тележку (3 ящика)"
-
-msgid "Terracotta"
-msgstr "Терракотовый"
-
-msgid "Warm sand"
-msgstr "Тёплый песок"
-
-msgid "We're hiring"
-msgstr "Мы набираем персонал"
-
-msgid "pallet jack"
-msgstr "гидравлическая тележка"
-
-msgid "price-label gun"
-msgstr "этикет-пистолет"
-
-msgid "trolley"
-msgstr "тележка"
