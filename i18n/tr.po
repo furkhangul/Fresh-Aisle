@@ -1893,10 +1893,10 @@ msgid "New Year"
 msgstr "Yılbaşı"
 
 msgid "Online pickup due by %s"
-msgstr "İnternet siparişini %s’e kadar hazırla"
+msgstr "İnternet siparişi için son saat · %s"
 
 msgid "Phone pickup due by %s"
-msgstr "Telefon siparişini %s’e kadar hazırla"
+msgstr "Telefon siparişi için son saat · %s"
 
 msgid "Pickup window missed"
 msgstr "Teslim alma süresi doldu"
