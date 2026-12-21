@@ -10,6 +10,7 @@ var staff_dir: StaffDirector
 var incident_view: IncidentView
 var state: StoreState
 var day_night: DayNight
+var world_fx: WorldFx
 var sfx: Sfx
 var menu_cam: Camera3D
 var _menu_t := 0.0
@@ -20,7 +21,7 @@ var objectives: Objectives
 func _ready() -> void:
 	InputSetup.setup()
 	var args := Array(OS.get_cmdline_user_args())
-	if args.has("--bot") or args.has("--itest") or args.has("--wtest") or args.any(func(a: String) -> bool: return a.begins_with("--shots") or a.begins_with("--cine")):
+	if args.has("--bot") or args.has("--itest") or args.has("--wtest") or args.any(func(a: String) -> bool: return a.begins_with("--shots") or a.begins_with("--perf") or a.begins_with("--cine")):
 		UIRoot.slot = 9
 	sfx = Sfx.new()
 	sfx.name = "Sfx"
@@ -29,6 +30,9 @@ func _ready() -> void:
 	day_night = DayNight.new().setup(store)
 	day_night.name = "DayNight"
 	add_child(day_night)
+	world_fx = WorldFx.new().setup(day_night)
+	world_fx.name = "WorldFx"
+	add_child(world_fx)
 	director = CustomerDirector.new().setup(store)
 	director.name = "Customers"
 	add_child(director)
@@ -87,6 +91,12 @@ func _ready() -> void:
 		for a in OS.get_cmdline_user_args():
 			if a.begins_with("--cine="):
 				add_child(CineTool.new().setup(self, a.substr(7)))
+			if a.begins_with("--perf="):
+				var qi := -1
+				for b in OS.get_cmdline_user_args():
+					if b.begins_with("--quality="):
+						qi = int(b.substr(10))
+				add_child(PerfTool.new().setup(self, a.substr(7), qi))
 			if a.begins_with("--shots="):
 				add_child(ShotTool.new().setup(self, a.substr(8)))
 	else:

@@ -112,17 +112,11 @@ static func apply() -> void:
 	if player and is_instance_valid(player):
 		player.mouse_sensitivity = 0.0022 * float(_v.get("mouse", 1.0))
 		player.camera.fov = float(_v.get("fov", 72.0))
-	var q := int(_v.get("quality", 2))
+	var q := clampi(int(_v.get("quality", 2)), 0, 3)
 	var vp := Engine.get_main_loop() as SceneTree
 	if vp and vp.root:
-		vp.root.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][q]
-		vp.root.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if q == 0 else Viewport.SCREEN_SPACE_AA_DISABLED  # no FXAA blur over MSAA
-		vp.root.scaling_3d_scale = [0.75, 0.9, 1.0][q]
 		var we := vp.root.find_child("WorldEnvironment", true, false) as WorldEnvironment
-		if we and we.environment:
-			we.environment.ssao_enabled = q >= 1
-			we.environment.ssil_enabled = q >= 2
-			we.environment.sdfgi_enabled = false
+		Quality.apply(q, vp.root, we.environment if we else null)
 
 
 static func _bus(n: String, lin: float) -> void:

@@ -30,6 +30,13 @@ const VIEWS := [
 	["24_annex_street", 640, Vector3(14.0, 1.7, 12.5), Vector3(9.0, 1.8, 4.0), 3],
 	["25_staff_spill", 640, Vector3(-2.6, 1.65, 4.4), Vector3(-2.6, 1.0, 0.6), 3, "staff"],
 	["26_flyer_tags", 640, Vector3(-3.3, 1.5, -2.2), Vector3(-3.3, 1.1, -1.5), 3, "flyer"],
+	# v4 look: shafts, probe, wet street (5th = stage, 6th = scene, 7th = weather)
+	["30_shafts_morning", 570, Vector3(3.5, 1.6, -1.5), Vector3(-1.0, 1.4, 4.5), 0, "", "sunny"],
+	["31_shafts_afternoon", 960, Vector3(-3.0, 1.6, -2.0), Vector3(2.0, 1.4, 4.5), 0, "", "sunny"],
+	["32_street_rain_day", 820, Vector3(4.0, 1.7, 12.5), Vector3(-1.0, 1.2, 5.0), 0, "", "rain"],
+	["33_street_rain_night", 1290, Vector3(-6.0, 1.7, 11.0), Vector3(-1.0, 1.2, 5.0), 0, "", "rain"],
+	["34_store_rain", 700, Vector3(-2.4, 1.65, 3.6), Vector3(0.5, 1.2, 4.6), 0, "", "rain"],
+	["35_street_night_dry", 1290, Vector3(-6.0, 1.7, 11.0), Vector3(-1.0, 1.2, 5.0), 0, "", "sunny"],
 ]
 
 
@@ -60,8 +67,10 @@ func _apply(i: int) -> void:
 	if v.size() > 4:
 		(main.store["expansion"] as ExpansionView).force(int(v[4]))
 		Engine.time_scale = 1.0
-	if v.size() > 5:
+	if v.size() > 5 and String(v[5]) != "":
 		_stage_scene(String(v[5]))
+	if v.size() > 6:
+		_force_weather(String(v[6]))
 	var cam: Camera3D = main.player.camera
 	main.player.input_enabled = false
 	main.player.set_physics_process(false)
@@ -71,6 +80,14 @@ func _apply(i: int) -> void:
 	if not _running:
 		_wait = 2.5 if i == 0 else 1.2
 	_running = false
+
+
+func _force_weather(kind: String) -> void:
+	var w: Dictionary = Weather.today().duplicate()
+	w["kind"] = kind
+	Weather._today = w
+	Weather.weather_changed.emit(w)
+	main.world_fx.wetness = 1.0 if kind == "rain" else 0.0
 
 
 ## Dress the set for a world shot: staff standing around, a spill, a flyer.
