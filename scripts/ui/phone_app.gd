@@ -181,30 +181,32 @@ func _today() -> Control:
 	lv.add_child(UIKit.wrapl(UIKit.label(Objectives.level_text(), UIKit.T_BODY - 1, UIKit.GREEN_D, true)))
 	v.add_child(lc)
 	# next goals: the open first-day steps, then the achievements closest to done
-	var todo: Array = (ui.hud._goal_rows as Array).filter(func(r: Dictionary) -> bool: return not bool(r.get("done", false)))
+	var todo: Array = (ui.hud._goal_rows as Array).filter(func(g: Dictionary) -> bool: return not bool(g.get("done", false)))
 	if not todo.is_empty():
 		var gc := UIKit.card()
 		var gv := UIKit.vbox(UIKit.S1 + 1)
 		gc.add_child(gv)
 		gv.add_child(UIKit.heading(tr("Next goals"), UIKit.T_BODY))
-		for r: Dictionary in todo.slice(0, 3):
-			gv.add_child(UIKit.wrapl(UIKit.label("○  " + str(r.get("text", "")), UIKit.T_BODY - 1, UIKit.INK)))
+		for g: Dictionary in todo.slice(0, 3):
+			gv.add_child(UIKit.wrapl(UIKit.label("○  " + str(g.get("text", "")), UIKit.T_BODY - 1, UIKit.INK)))
 		v.add_child(gc)
 	var lost: Dictionary = r.get("lost_sales", {})
 	if int(lost.get("stockout", 0)) > 0:
 		v.add_child(UIKit.wrapl(UIKit.label(tr("⚠ %d sales lost to empty shelves today.") % int(lost.stockout), UIKit.T_BODY - 1, UIKit.RED)))
 	if int(lost.get("price", 0)) > 0:
 		v.add_child(UIKit.wrapl(UIKit.label(tr("⚠ %d items put back because of the price.") % int(lost.price), UIKit.T_BODY - 1, UIKit.RED)))
-	v.add_child(UIKit.spacer_v())
-	v.add_child(UIKit.button(tr("Statistics  →"), func() -> void: StatsScreen.open(ui), 300, "secondary"))
+	# the two actions stay pinned under the scrolling summary so they never need scrolling to reach
+	var page := UIKit.vbox(UIKit.S2 + 2)
+	page.add_child(_scroll_of(v))
+	page.add_child(UIKit.button(tr("Statistics  →"), func() -> void: StatsScreen.open(ui), 300, "secondary"))
 	var can_sleep := Clock.can_sleep()
 	var sl := UIKit.button(tr("Lock up and sleep until morning  ☾").replace("  ☾", ""), _sleep, 300)
 	sl.custom_minimum_size.y = 50
 	sl.disabled = not can_sleep
-	v.add_child(sl)
+	page.add_child(sl)
 	if not can_sleep:
-		v.add_child(UIKit.muted(tr("You can sleep after closing time once every customer has left.")))
-	return _scroll_of(v)
+		page.add_child(UIKit.muted(tr("You can sleep after closing time once every customer has left.")))
+	return page
 
 
 func _sleep() -> void:
