@@ -71,6 +71,9 @@ msgstr "+ 销售收入"
 msgid "+1 case"
 msgstr "+1 箱"
 
+msgid "A"
+msgstr "A"
+
 msgid "A Busy Till"
 msgstr "收银繁忙"
 
@@ -85,6 +88,9 @@ msgstr "买日用必需品还不错。"
 
 msgid "A fairly ordinary shop."
 msgstr "一家挺普通的店。"
+
+msgid "A game by furkhangul."
+msgstr "furkhangul 制作的游戏。"
 
 msgid "A good trip overall."
 msgstr "总体来说购物体验不错。"
@@ -106,6 +112,9 @@ msgstr "买东西特别顺手。"
 
 msgid "AA Batteries ×4"
 msgstr "5号电池 4节装"
+
+msgid "Accessibility"
+msgstr "辅助功能"
 
 msgid "Achievement unlocked"
 msgstr "成就解锁"
@@ -149,6 +158,9 @@ msgstr "秋季"
 msgid "Ayran 250 ml"
 msgstr "土耳其咸酸奶 250ml"
 
+msgid "B"
+msgstr "B"
+
 msgid "Baby"
 msgstr "母婴"
 
@@ -164,6 +176,9 @@ msgstr "婴儿燕麦米粉 250g"
 msgid "Baby Wipes ×72"
 msgstr "婴儿湿巾 72抽装"
 
+msgid "Back"
+msgstr "返回键"
+
 msgid "Back to school"
 msgstr "开学季"
 
@@ -171,7 +186,7 @@ msgid "Baguette"
 msgstr "法棍面包"
 
 msgid "Baked Beans 400 g"
-msgstr "茄汁焗豆 400g"
+msgstr "茄汁烤豆 400g"
 
 msgid "Bakery"
 msgstr "烘焙"
@@ -182,6 +197,12 @@ msgstr "香蕉（按根）"
 msgid "Bank loan"
 msgstr "银行贷款"
 
+msgid "Bankrupt"
+msgstr "破产"
+
+msgid "Bankruptcy warning: %d bad days in a row. One more and the bank closes your store."
+msgstr "破产警告：已连续 %d 天经营不善。再来一天，银行就会关闭你的商店。"
+
 msgid "Barbecue Charcoal 2 kg"
 msgstr "烧烤木炭 2kg"
 
@@ -190,6 +211,9 @@ msgstr "精打细算族"
 
 msgid "Beef Dog Food 400 g"
 msgstr "牛肉狗粮罐头 400g"
+
+msgid "Best sellers"
+msgstr "畅销商品"
 
 msgid "Best sellers: %s"
 msgstr "热销商品：%s"
@@ -338,6 +362,9 @@ msgstr "巧克力蛋 150g"
 msgid "Chocolate Selection 300 g"
 msgstr "精选巧克力礼盒 300g"
 
+msgid "Choose a store to continue."
+msgstr "选择要继续的商店。"
+
 msgid "Christmas"
 msgstr "圣诞节"
 
@@ -356,11 +383,17 @@ msgstr "清洁小能手"
 msgid "Cleaner"
 msgstr "清洁工"
 
+msgid "Cleans up spills before anyone slips."
+msgstr "在有人滑倒前清理洒落的东西。"
+
 msgid "Clear"
 msgstr "清零"
 
 msgid "Clear Tape ×3"
 msgstr "透明胶带 3卷装"
+
+msgid "Click a key, then press the new key. Esc cancels."
+msgstr "点击一个按键，再按下新按键。按 Esc 取消。"
 
 msgid "Close"
 msgstr "关闭"
@@ -389,6 +422,9 @@ msgstr "可乐 1L"
 msgid "Colored Pencils ×12"
 msgstr "彩色铅笔 12色装"
 
+msgid "Colour-blind safe colours"
+msgstr "色盲友好配色"
+
 msgid "Coming soon\nunlocks at store level %d"
 msgstr "敬请期待\n门店 %d 级解锁"
 
@@ -400,6 +436,9 @@ msgstr "继续游戏"
 
 msgid "Contract Penalty"
 msgstr "违约金"
+
+msgid "Controls"
+msgstr "操作"
 
 msgid "Cooked Ham 200 g"
 msgstr "熟火腿切片 200g"
@@ -452,11 +491,26 @@ msgstr "客流量"
 msgid "Customers served"
 msgstr "接待顾客"
 
+msgid "D-pad / A"
+msgstr "方向键 / A"
+
+msgid "Daily"
+msgstr "每日"
+
 msgid "Dairy & fridge"
 msgstr "乳品冷藏"
 
+msgid "Day"
+msgstr "天"
+
+msgid "Day %d"
+msgstr "第 %d 天"
+
 msgid "Day %d report"
 msgstr "第 %d 天日报"
+
+msgid "Days survived"
+msgstr "坚持的天数"
 
 msgid "Decorate the store"
 msgstr "装饰商店"
@@ -472,6 +526,9 @@ msgstr "配送费"
 
 msgid "Delivery arrived: %d cases on the back-room pallet."
 msgstr "配送已送达：后仓托盘新增 %d 箱货品。"
+
+msgid "Difficulty"
+msgstr "难度"
 
 msgid "Dish Soap 500 ml"
 msgstr "洗洁精 500ml"
@@ -490,6 +547,9 @@ msgstr "杏干 200g"
 
 msgid "Drinks"
 msgstr "饮料"
+
+msgid "Drop the case"
+msgstr "放下箱子"
 
 msgid "Dry Cat Food 1 kg"
 msgstr "猫粮干粮 1kg"
@@ -520,6 +580,9 @@ msgstr "空货箱"
 
 msgid "Empty order"
 msgstr "订单为空"
+
+msgid "Empty slot"
+msgstr "空存档位"
 
 msgid "Empty slot (%s)"
 msgstr "空货架格 (%s)"
@@ -557,6 +620,9 @@ msgstr "加急配送时间必须在营业时间内"
 msgid "Extend the shop with more floor space, shelves and a second checkout lane."
 msgstr "扩大店面空间，增加货架和第二个收银台。"
 
+msgid "Extra large"
+msgstr "特大"
+
 msgid "FREE"
 msgstr "免运费"
 
@@ -574,6 +640,12 @@ msgstr "菲达奶酪 250g"
 
 msgid "Field of view"
 msgstr "视野范围"
+
+msgid "Fill the total"
+msgstr "填入总额"
+
+msgid "Fills shelves from the back-room cases."
+msgstr "用库房的箱子给货架补货。"
 
 msgid "Finance"
 msgstr "财务"
@@ -677,6 +749,9 @@ msgstr "游戏已保存。"
 msgid "Game speed (sec / min)"
 msgstr "游戏速度（现实秒 / 游戏分）"
 
+msgid "Gamepad"
+msgstr "手柄"
+
 msgid "Garden Peas 1 kg"
 msgstr "冷冻青豆 1kg"
 
@@ -740,6 +815,9 @@ msgstr "护发素 400ml"
 msgid "Halloween"
 msgstr "万圣夜"
 
+msgid "Hard"
+msgstr "困难"
+
 msgid "Harvest Fair"
 msgstr "丰收市集"
 
@@ -786,7 +864,7 @@ msgid "Hot Deals"
 msgstr "火热促销"
 
 msgid "Hot days sell cold drinks and ice cream. Rain sells umbrellas and soup. Paydays (1st & 15th) bring bigger baskets."
-msgstr "高温天冷饮和冰淇淋畅销，雨天雨伞和浓汤好卖。发薪日（每月 1 日和 15 日）顾客消费更多。"
+msgstr "高温天冷饮和冰激凌畅销，雨天雨伞和浓汤好卖。发薪日（每月 1 日和 15 日）顾客消费更多。"
 
 msgid "Household"
 msgstr "日用百货"
@@ -923,6 +1001,12 @@ msgstr "店里可以再整洁点。"
 msgid "Items sold"
 msgstr "售出件数"
 
+msgid "Jump"
+msgstr "跳跃"
+
+msgid "Jump · back in menus"
+msgstr "跳跃 · 菜单中返回"
+
 msgid "Labelled %s at %s"
 msgstr "已将 %s 标价为 %s"
 
@@ -932,8 +1016,23 @@ msgstr "羊排 400g"
 msgid "Language"
 msgstr "语言"
 
+msgid "Languages"
+msgstr "语言"
+
+msgid "Large"
+msgstr "大"
+
 msgid "Laundry Liquid 1.5 L"
 msgstr "洗衣液 1.5L"
+
+msgid "Left click"
+msgstr "左键"
+
+msgid "Left stick"
+msgstr "左摇杆"
+
+msgid "Less cash, 25% higher rent and bills."
+msgstr "起始资金更少，租金和账单高 25%。"
 
 msgid "Let them go"
 msgstr "解雇"
@@ -979,6 +1078,9 @@ msgstr "低库存优先"
 
 msgid "Loyalty"
 msgstr "会员折扣"
+
+msgid "Main menu"
+msgstr "主菜单"
 
 msgid "Margherita Pizza"
 msgstr "玛格丽特披萨"
@@ -1037,8 +1139,32 @@ msgstr "周一"
 msgid "Mop up the spill"
 msgstr "拖干泼洒"
 
+msgid "More starting cash, 25% lower rent and bills."
+msgstr "起始资金更多，租金和账单低 25%。"
+
+msgid "Mouse and extras"
+msgstr "鼠标与其他"
+
 msgid "Mouse sensitivity"
 msgstr "鼠标灵敏度"
+
+msgid "Move"
+msgstr "移动"
+
+msgid "Move around menus"
+msgstr "在菜单中移动"
+
+msgid "Move back"
+msgstr "后退"
+
+msgid "Move forward"
+msgstr "前进"
+
+msgid "Move left"
+msgstr "向左移动"
+
+msgid "Move right"
+msgstr "向右移动"
 
 msgid "Music & radio"
 msgstr "音乐与电台"
@@ -1051,6 +1177,9 @@ msgstr "请下一位"
 
 msgid "Name"
 msgstr "名称"
+
+msgid "Name your store"
+msgstr "给你的商店起个名字"
 
 msgid "Navy"
 msgstr "藏青"
@@ -1073,6 +1202,9 @@ msgstr "新建店铺"
 msgid "News"
 msgstr "资讯"
 
+msgid "Next goals"
+msgstr "接下来的目标"
+
 msgid "Night-shift"
 msgstr "夜班族"
 
@@ -1084,6 +1216,9 @@ msgstr "货架上没有 %s 了。"
 
 msgid "No %s?"
 msgstr "没有 %s 吗？"
+
+msgid "No data yet"
+msgstr "暂无数据"
 
 msgid "No deliveries pending."
 msgstr "暂无待配送订单。"
@@ -1099,6 +1234,9 @@ msgstr "没有匹配的商品。"
 
 msgid "No reviews yet. Serve some customers!"
 msgstr "暂无评价，快去接待顾客吧！"
+
+msgid "Normal"
+msgstr "普通"
 
 msgid "Not enough cash (including your credit line)."
 msgstr "现金不足（含信用额度）。"
@@ -1129,6 +1267,9 @@ msgstr "目前暂无需要补货的商品。"
 
 msgid "Nothing paid yet today."
 msgstr "今日暂无支出。"
+
+msgid "Nothing to chart yet. Close your first day and the numbers appear here."
+msgstr "暂时没有图表。结束第一天后，数据会出现在这里。"
 
 msgid "OPEN"
 msgstr "营业中"
@@ -1162,6 +1303,9 @@ msgstr "呃……我只是随便看看。"
 
 msgid "Open for Business"
 msgstr "开门大吉"
+
+msgid "Open the store  →"
+msgstr "开业  →"
 
 msgid "Opening cash"
 msgstr "开店现金"
@@ -1217,6 +1361,9 @@ msgstr "派对混合糖果 400g"
 msgid "Past its date and still for sale!"
 msgstr "都过期了还在卖！"
 
+msgid "Pause menu"
+msgstr "暂停菜单"
+
 msgid "Paused"
 msgstr "已暂停"
 
@@ -1244,8 +1391,14 @@ msgstr "个人护理"
 msgid "Pet"
 msgstr "宠物"
 
+msgid "Phone"
+msgstr "手机"
+
 msgid "Phone pickup due by %s"
 msgstr "请在 %s 前备好电话自提订单"
+
+msgid "Photo mode: free camera, hides the interface"
+msgstr "拍照模式：自由视角，隐藏界面"
 
 msgid "Pickup window missed"
 msgstr "已错过自提时间"
@@ -1295,6 +1448,9 @@ msgstr "土豆沙拉 300g"
 msgid "Potatoes (each)"
 msgstr "土豆（按个）"
 
+msgid "Press a key…"
+msgstr "请按键…"
+
 msgid "Prevent a shoplifting attempt."
 msgstr "阻止一次盗窃企图。"
 
@@ -1328,6 +1484,9 @@ msgstr "印制传单"
 msgid "Print label  ✓"
 msgstr "打印价签  ✓"
 
+msgid "Profit"
+msgstr "利润"
+
 msgid "Profit & loss"
 msgstr "盈亏表"
 
@@ -1351,6 +1510,12 @@ msgstr "先放下货箱再去收银。"
 
 msgid "Quantity too large"
 msgstr "数量过多"
+
+msgid "Quick load"
+msgstr "快速读取"
+
+msgid "Quick save"
+msgstr "快速存档"
 
 msgid "Quit"
 msgstr "退出"
@@ -1388,6 +1553,12 @@ msgstr "红富士苹果（按个）"
 msgid "Red Lentils 500 g"
 msgstr "红扁豆 500g"
 
+msgid "Reduce motion"
+msgstr "减少动态效果"
+
+msgid "Relaxed"
+msgstr "轻松"
+
 msgid "Rent"
 msgstr "租金"
 
@@ -1400,6 +1571,9 @@ msgstr "全部还清"
 msgid "Reputation"
 msgstr "口碑"
 
+msgid "Reset to defaults"
+msgstr "恢复默认"
+
 msgid "Resume"
 msgstr "继续"
 
@@ -1409,11 +1583,17 @@ msgstr "退休老人"
 msgid "Revenue"
 msgstr "总营收"
 
+msgid "Revenue & profit"
+msgstr "收入与利润"
+
 msgid "Reviews"
 msgstr "顾客评价"
 
 msgid "Rice Noodles 250 g"
 msgstr "河粉干米粉 250g"
+
+msgid "Right click"
+msgstr "右键"
 
 msgid "Rival sale: %s"
 msgstr "对手促销 · %s"
@@ -1429,6 +1609,12 @@ msgstr "扩店升级"
 
 msgid "Rose Lokum 200 g"
 msgstr "玫瑰土耳其软糖 200g"
+
+msgid "Rotate left"
+msgstr "向左旋转"
+
+msgid "Rotate right"
+msgstr "向右旋转"
 
 msgid "Run the corner supermarket. Every day, every season."
 msgstr "经营你的街角超市，经历每一个日夜与四季。"
@@ -1448,11 +1634,20 @@ msgstr "有盐黄油 250g"
 msgid "Sand"
 msgstr "沙色"
 
+msgid "Sandbox"
+msgstr "沙盒"
+
+msgid "Sandbox: you cannot go bankrupt"
+msgstr "沙盒：不会破产"
+
 msgid "Sanitary Pads ×16"
 msgstr "卫生巾 16片装"
 
 msgid "Sat"
 msgstr "周六"
+
+msgid "Satisfaction"
+msgstr "满意度"
 
 msgid "Save & quit to desktop"
 msgstr "保存并退出至桌面"
@@ -1463,8 +1658,14 @@ msgstr "保存并返回主菜单"
 msgid "Save checksum failed."
 msgstr "存档校验失败。"
 
+msgid "Save file damaged"
+msgstr "存档已损坏"
+
 msgid "Save game  [F5]"
 msgstr "保存游戏  [F5]"
+
+msgid "Save slot"
+msgstr "存档位"
 
 msgid "Sea Salt Chips 150 g"
 msgstr "海盐薯片 150g"
@@ -1511,8 +1712,11 @@ msgstr "洗发水 400ml"
 msgid "Shelf %d · Back %d"
 msgstr "货架 %d · 后仓 %d"
 
+msgid "Show tutorial tips"
+msgstr "显示教程提示"
+
 msgid "Shower Gel 400 ml"
-msgstr "沐浴露 400ml"
+msgstr "洗浴露 400ml"
 
 msgid "Sign style"
 msgstr "招牌样式"
@@ -1531,6 +1735,9 @@ msgstr "通过手机休息  [Tab]"
 
 msgid "Sliced Salami 120 g"
 msgstr "萨拉米香肠切片 120g"
+
+msgid "Slot %d"
+msgstr "存档位 %d"
 
 msgid "Smoked Turkey Slices 150 g"
 msgstr "烟熏火鸡切片 150g"
@@ -1586,14 +1793,32 @@ msgstr "一尘不染"
 msgid "Spring"
 msgstr "春季"
 
+msgid "Sprint"
+msgstr "冲刺"
+
 msgid "Staff"
 msgstr "员工"
+
+msgid "Start"
+msgstr "开始键"
+
+msgid "Start a new store"
+msgstr "开一家新店"
+
+msgid "Start cash"
+msgstr "起始资金"
 
 msgid "Start over? Your current store will be replaced when you next save."
 msgstr "确定重新开始吗？下次保存时当前店铺存档将被覆盖。"
 
 msgid "Start the next day  →"
 msgstr "开始新的一天  →"
+
+msgid "Statistics"
+msgstr "统计"
+
+msgid "Statistics  →"
+msgstr "统计  →"
 
 msgid "Still Water 1.5 L"
 msgstr "饮用矿泉水 1.5L"
@@ -1613,6 +1838,9 @@ msgstr "理货员"
 msgid "Stop right there!"
 msgstr "站住别动！"
 
+msgid "Stops shoplifters."
+msgstr "阻止商店扒手。"
+
 msgid "Store expansion"
 msgstr "门店扩建"
 
@@ -1626,7 +1854,7 @@ msgid "Store level %d! New products unlocked in SupplyNet."
 msgstr "门店升至 %d 级！SupplyNet 已解锁新商品。"
 
 msgid "Store name"
-msgstr "店名"
+msgstr "商店名称"
 
 msgid "Strawberries 250 g"
 msgstr "草莓 250g"
@@ -1636,6 +1864,9 @@ msgstr "草莓果酱 370g"
 
 msgid "Student"
 msgstr "学生"
+
+msgid "Suggest change"
+msgstr "建议找零"
 
 msgid "Suggested order"
 msgstr "推荐进货"
@@ -1664,6 +1895,9 @@ msgstr "供应商罢工，%s 暂停供货"
 msgid "SupplyNet · Wholesale ordering"
 msgstr "SupplyNet · 批发订货"
 
+msgid "Swapped with: %s"
+msgstr "已与 %s 互换"
+
 msgid "Sweet Corn 340 g"
 msgstr "甜玉米罐头 340g"
 
@@ -1672,6 +1906,9 @@ msgstr "谢谢惠顾"
 
 msgid "TOTAL"
 msgstr "合计"
+
+msgid "Take items back"
+msgstr "取回商品"
 
 msgid "Take the pallet jack (carries 6 cases, slow)"
 msgstr "使用托盘车（载 6 箱，较慢）"
@@ -1690,6 +1927,9 @@ msgstr "税费"
 
 msgid "Terracotta"
 msgstr "陶土色"
+
+msgid "Text size"
+msgstr "文字大小"
 
 msgid "Thank you so much!"
 msgstr "非常感谢！"
@@ -1712,6 +1952,9 @@ msgstr "%s 已满。"
 msgid "The Talk of the Town"
 msgstr "全城热议"
 
+msgid "The bank has closed your store. Every run teaches something: here is how this one went."
+msgstr "银行关闭了你的商店。每一局都有收获，这是本局的总结。"
+
 msgid "The change came up short."
 msgstr "找回来的钱不够数。"
 
@@ -1723,6 +1966,9 @@ msgstr "地板得拖一拖了。"
 
 msgid "The flyer could not be printed."
 msgstr "无法印制传单。"
+
+msgid "The intended experience."
+msgstr "原汁原味的标准体验。"
 
 msgid "The line barely moved."
 msgstr "队伍半天不动弹。"
@@ -1757,6 +2003,9 @@ msgstr "这个货箱已经空了，请拿去后门旁的垃圾桶丢掉。"
 msgid "This is expired!"
 msgstr "这东西过期了！"
 
+msgid "This slot already has a store. Starting here will replace it."
+msgstr "此存档位已有商店，在此开始将覆盖它。"
+
 msgid "This slot already holds %s."
 msgstr "这个货架格已经放了 %s。"
 
@@ -1774,6 +2023,12 @@ msgstr "丢弃全部过期商品 (%d)"
 
 msgid "Thu"
 msgstr "周四"
+
+msgid "Tip  %d / %d"
+msgstr "提示  %d / %d"
+
+msgid "Tip: press [%s] for photo mode: a free camera that hides the interface."
+msgstr "提示：按 [%s] 进入拍照模式，自由视角且隐藏界面。"
 
 msgid "Today"
 msgstr "今日"
@@ -1847,6 +2102,9 @@ msgstr "请先卸空%s（[G] 放下选中的箱子）。"
 msgid "Unsupported or missing save version."
 msgstr "不支持或缺失的存档版本。"
 
+msgid "Use / pick up / stock"
+msgstr "使用 / 拾取 / 上架"
+
 msgid "Use computer  (order stock)"
 msgstr "使用电脑（订购货品）"
 
@@ -1857,7 +2115,7 @@ msgid "Valentine's Day"
 msgstr "情人节"
 
 msgid "Vanilla Ice Cream 1 L"
-msgstr "香草冰淇淋 1L"
+msgstr "香草冰激凌 1L"
 
 msgid "WEEKLY DEALS"
 msgstr "本周特惠"
@@ -1897,6 +2155,12 @@ msgstr "开门营业了！有顾客排队时，站到收银台后按 [E] 为他�
 
 msgid "Wed"
 msgstr "周三"
+
+msgid "Week"
+msgstr "周"
+
+msgid "Weekly"
+msgstr "每周"
 
 msgid "Weekly flyer: up to %d%% off · %d days left"
 msgstr "每周传单：最高直降 %d%% · 剩余 %d 天"
@@ -1949,6 +2213,12 @@ msgstr "口口相传"
 msgid "Work the till"
 msgstr "操作收银台"
 
+msgid "X"
+msgstr "X"
+
+msgid "Y"
+msgstr "Y"
+
 msgid "Yes"
 msgstr "确定"
 
@@ -1966,6 +2236,9 @@ msgstr "待还金额"
 
 msgid "You owe me %s!"
 msgstr "你还欠我 %s！"
+
+msgid "You start with %s."
+msgstr "你的起始资金是 %s。"
 
 msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
 msgstr "你拿起了%s。[滚轮 / C] 切换箱子，[G] 放下。"
@@ -1993,6 +2266,12 @@ msgstr "[左键] 扫描传送带上的商品    [Esc] 离开收银台"
 
 msgid "[E] Help the customer"
 msgstr "[E] 帮助顾客"
+
+msgid "[Enter] fills the total, [Enter] again confirms."
+msgstr "[Enter] 填入总额，再按一次 [Enter] 确认。"
+
+msgid "[F1] hides the tips"
+msgstr "[F1] 隐藏提示"
 
 msgid "[G] Drop case"
 msgstr "[G] 放下货箱"

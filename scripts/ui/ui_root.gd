@@ -18,6 +18,7 @@ var _menu: Control
 var _pending_report: Dictionary = {}
 var in_menu := true
 var _till_open := false
+var tutorial: TutorialOverlay
 
 
 func _init() -> void:
@@ -29,6 +30,13 @@ func _ready() -> void:
 	add_child(hud)
 	hud.visible = false
 	Economy.day_report_ready.connect(func(r: Dictionary) -> void: _pending_report = r)
+	var st := UIData.sys("Stats")
+	if st != null and st.has_signal("game_over"):
+		st.connect("game_over", func(sum: Dictionary) -> void:
+			_pending_report = {}
+			open_game_over(sum))
+		st.connect("bankruptcy_warning", func(n: int) -> void:
+			hud.toast(tr("Bankruptcy warning: %d bad days in a row. One more and the bank closes your store.") % n, UIKit.bad(), 9.0))
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
@@ -65,8 +73,41 @@ func push(w: Control, pause_clock := false, reopen := Callable()) -> void:
 	add_child(w)
 	_stack.append(w)
 	_apply()
-	w.modulate.a = 0.0
-	w.create_tween().tween_property(w, "modulate:a", 1.0, 0.12)
+	if not Settings.reduced_motion():
+		w.modulate.a = 0.0
+		w.create_tween().tween_property(w, "modulate:a", 1.0, 0.12)
+	_focus_modal.call_deferred(w)
+
+
+## Gamepad and keyboard navigation: a new window focuses its first usable button.
+func _focus_modal(w: Control) -> void:
+	if not is_instance_valid(w) or not w.is_inside_tree():
+		return
+	var cur := get_viewport().gui_get_focus_owner()
+	if cur != null and w.is_ancestor_of(cur):
+		return
+	var b := _first_focusable(w)
+	if b:
+		b.grab_focus()
+
+
+func _first_focusable(n: Node) -> Control:
+	for c in n.get_children():
+		if c is BaseButton and not (c as BaseButton).disabled and (c as Control).focus_mode == Control.FOCUS_ALL and (c as Control).is_visible_in_tree():
+			return c as Control
+		if c is OptionButton or c is HSlider:
+			continue
+		var f := _first_focusable(c)
+		if f:
+			return f
+	return null
+
+
+## The tutorial arrows live just above the HUD, below every window.
+func attach_tutorial(store: Dictionary) -> void:
+	tutorial = TutorialOverlay.new().setup(self, player, store)
+	add_child(tutorial)
+	move_child(tutorial, hud.get_index() + 1)
 
 
 func pop(w: Control = null) -> void:
@@ -117,6 +158,12 @@ func set_till_mode(on: bool) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Gamepad B closes the top window (Esc / Start already do through "pause").
+	if event is InputEventJoypadButton and event.pressed and (event as InputEventJoypadButton).button_index == JOY_BUTTON_B \
+			and not _stack.is_empty() and not (_stack.back() is PaymentPanel):
+		get_viewport().set_input_as_handled()
+		pop()
+		return
 	if in_menu:
 		# Esc closes main-menu windows (settings, credits, confirm) too.
 		if event.is_action_pressed("pause") and not _stack.is_empty():
@@ -207,8 +254,8 @@ func open_price_editor(pid: String) -> void:
 		var margin: float = (price[0] - cost) * 100.0 / maxf(1.0, float(price[0]))
 		var vs: float = price[0] * 100.0 / maxf(1.0, float(ref)) - 100.0
 		var bad: bool = vs > 25.0 or price[0] < cost
-		_set_stat(t_margin, "%.0f%%" % margin, UIKit.RED if margin < 0 else UIKit.GREEN_D)
-		_set_stat(t_vs, "%s%.0f%%" % ["+" if vs >= 0 else "", vs], UIKit.RED if bad else UIKit.INK)
+		_set_stat(t_margin, "%.0f%%" % margin, UIKit.bad() if margin < 0 else UIKit.GREEN_D)
+		_set_stat(t_vs, "%s%.0f%%" % ["+" if vs >= 0 else "", vs], UIKit.bad() if bad else UIKit.INK)
 	refresh.call()
 	var head_card := UIKit.card(UIKit.S4)
 	var hv := UIKit.vbox(UIKit.S2)
@@ -278,6 +325,8 @@ func open_pause() -> void:
 	body.add_child(UIKit.button(tr("Save game  [F5]"), func() -> void:
 		_save()
 		pop(), 0, "secondary"))
+	body.add_child(UIKit.button(tr("Statistics"), func() -> void: StatsScreen.open(self), 0, "secondary"))
+	body.add_child(UIKit.button(tr("Controls"), func() -> void: ControlsScreen.open(self), 0, "secondary"))
 	body.add_child(UIKit.button(tr("Settings"), func() -> void: open_settings(), 0, "secondary"))
 	body.add_child(UIKit.button(tr("Save & quit to main menu"), func() -> void:
 		_save()
@@ -286,7 +335,33 @@ func open_pause() -> void:
 	body.add_child(UIKit.button(tr("Save & quit to desktop"), func() -> void:
 		_save()
 		get_tree().quit(), 0, "danger"))
+	var photo := ControlsScreen.key_text("photo_mode") if InputMap.has_action("photo_mode") else "F2"
+	body.add_child(UIKit.muted(tr("Tip: press [%s] for photo mode: a free camera that hides the interface.") % photo))
 	push(w["root"], true, open_pause)
+
+
+## Fade out, sleep until morning, fade in. Lives here (not in the phone) because the phone is
+## freed the moment it closes, and a tween callback bound to a freed window never runs.
+func start_sleep() -> void:
+	var fade := ColorRect.new()
+	fade.color = Color(0, 0, 0, 0)
+	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(fade)
+	var tw := fade.create_tween()
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.tween_property(fade, "color:a", 1.0, 0.8)
+	tw.tween_callback(_do_sleep)
+	tw.tween_interval(0.6)
+	tw.tween_property(fade, "color:a", 0.0, 1.0)
+	tw.tween_callback(fade.queue_free)
+
+
+func _do_sleep() -> void:
+	if Sfx.inst:
+		Sfx.inst.stop_radio()
+	if not Clock.try_sleep_until_morning():
+		hud.toast(tr("You can't sleep yet: wait until closing time and until every customer has left."), UIKit.GOLD, 4.0)
 
 
 func _save() -> void:
@@ -365,6 +440,37 @@ func open_settings() -> void:
 	sub.button_pressed = Settings.subtitles()
 	sub.toggled.connect(func(on: bool) -> void: Settings.set_v("subtitles", on))
 	ifc.add_child(sub)
+	var tips := CheckBox.new()
+	tips.text = tr("Show tutorial tips")
+	tips.button_pressed = bool(Settings.get_v("tips", true))
+	tips.toggled.connect(func(on: bool) -> void: Settings.set_v("tips", on))
+	ifc.add_child(tips)
+	# Accessibility
+	var acc := section.call(tr("Accessibility")) as VBoxContainer
+	var ts_row := UIKit.hbox(UIKit.S3)
+	ts_row.add_child(UIKit.wrapl(UIKit.label(tr("Text size"), UIKit.T_BODY), 150))
+	var ts := OptionButton.new()
+	for t in [tr("Normal"), tr("Large"), tr("Extra large")]:
+		ts.add_item(t)
+	ts.selected = Settings.text_size()
+	ts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ts.item_selected.connect(func(i: int) -> void:
+		Settings.set_v("text_size", i)
+		_relocalize_later.call_deferred())
+	ts_row.add_child(ts)
+	acc.add_child(ts_row)
+	var cb := CheckBox.new()
+	cb.text = tr("Colour-blind safe colours")
+	cb.button_pressed = UIKit.colorblind()
+	cb.toggled.connect(func(on: bool) -> void:
+		Settings.set_v("colorblind", on)
+		_relocalize_later.call_deferred())
+	acc.add_child(cb)
+	var rm := CheckBox.new()
+	rm.text = tr("Reduce motion")
+	rm.button_pressed = Settings.reduced_motion()
+	rm.toggled.connect(func(on: bool) -> void: Settings.set_v("reduced_motion", on))
+	acc.add_child(rm)
 	# Sound
 	var snd := section.call(tr("Sound")) as VBoxContainer
 	add_slider.call(snd, tr("Master volume"), 0.0, 1.0, 0.05, Settings.get_v("master", 0.9), func(v: float) -> void: Settings.set_v("master", v), pct)
@@ -375,6 +481,7 @@ func open_settings() -> void:
 	add_slider.call(gm, tr("Mouse sensitivity"), 0.4, 3.0, 0.1, Settings.get_v("mouse", 1.0), func(v: float) -> void: Settings.set_v("mouse", v), dec)
 	add_slider.call(gm, tr("Field of view"), 60.0, 95.0, 1.0, Settings.get_v("fov", 72.0), func(v: float) -> void: Settings.set_v("fov", v), whole)
 	add_slider.call(gm, tr("Game speed (sec / min)"), 0.5, 2.0, 0.25, Settings.get_v("speed", 1.0), func(v: float) -> void: Settings.set_v("speed", v), dec)
+	gm.add_child(UIKit.button(tr("Controls"), func() -> void: ControlsScreen.open(self), 0, "secondary"))
 	# Graphics
 	var gfx := section.call(tr("Graphics")) as VBoxContainer
 	var fs := CheckBox.new()
@@ -402,10 +509,10 @@ func open_day_report(r: Dictionary) -> void:
 	var net := int(r.get("net_profit", 0))
 	var rd := float(r.get("reputation_delta", 0.0))
 	var tiles := UIKit.hbox(UIKit.S2)
-	tiles.add_child(UIKit.stat(tr("Net profit"), UIKit.signed(net), UIKit.GREEN if net >= 0 else UIKit.RED))
+	tiles.add_child(UIKit.stat(tr("Net profit"), UIKit.signed(net), UIKit.good() if net >= 0 else UIKit.bad()))
 	tiles.add_child(UIKit.stat(tr("Revenue"), Money.fmt(int(r.get("revenue", 0)))))
 	tiles.add_child(UIKit.stat(tr("Customers served"), str(r.get("customers", 0))))
-	tiles.add_child(UIKit.stat(tr("Reputation"), "%s%.2f ★" % ["+" if rd >= 0 else "−", absf(rd)], UIKit.GREEN if rd >= 0 else UIKit.RED))
+	tiles.add_child(UIKit.stat(tr("Reputation"), "%s%.2f ★" % ["+" if rd >= 0 else "−", absf(rd)], UIKit.good() if rd >= 0 else UIKit.bad()))
 	body.add_child(tiles)
 	var cols := UIKit.hbox(UIKit.S3)
 	var make_grid := func(title: String) -> VBoxContainer:
@@ -434,17 +541,17 @@ func open_day_report(r: Dictionary) -> void:
 			grid.add_child(UIKit.kv("  " + UIStrings.ledger(k), UIKit.minus(c)))
 	if int(r.get("waste_cents", 0)) > 0:
 		grid.add_child(UIKit.kv(tr("Expired & wasted stock"), UIKit.minus(int(r["waste_cents"])), UIKit.RED))
-	grid.add_child(UIKit.kv(tr("Net profit"), UIKit.signed(net), UIKit.GREEN if net >= 0 else UIKit.RED, true))
+	grid.add_child(UIKit.kv(tr("Net profit"), UIKit.signed(net), UIKit.good() if net >= 0 else UIKit.bad(), true))
 	# Cash bridge: where the money went. Opening cash is derived so the bridge always adds up.
 	var cash: VBoxContainer = make_grid.call(tr("Cash"))
 	var revenue := int(r.get("revenue", 0))
 	var closing := int(r.get("cash_end", 0))
 	var opening := closing - revenue + stock_buys + bills
 	cash.add_child(UIKit.kv(tr("Opening cash"), Money.fmt(opening)))
-	cash.add_child(UIKit.kv(tr("+ Sales"), UIKit.signed(revenue), UIKit.GREEN if revenue > 0 else UIKit.INK))
+	cash.add_child(UIKit.kv(tr("+ Sales"), UIKit.signed(revenue), UIKit.good() if revenue > 0 else UIKit.INK))
 	cash.add_child(UIKit.kv(tr("− Stock purchases"), UIKit.minus(stock_buys)))
 	cash.add_child(UIKit.kv(tr("− Wages & bills"), UIKit.minus(bills)))
-	cash.add_child(UIKit.kv(tr("Closing cash"), Money.fmt(closing), UIKit.GREEN_D if closing >= 0 else UIKit.RED, true))
+	cash.add_child(UIKit.kv(tr("Closing cash"), Money.fmt(closing), UIKit.GREEN_D if closing >= 0 else UIKit.bad(), true))
 	cash.add_child(UIKit.muted(Objectives.level_text()))
 	body.add_child(cols)
 	var lost: Dictionary = r.get("lost_sales", {})
@@ -467,6 +574,44 @@ func open_day_report(r: Dictionary) -> void:
 	go.custom_minimum_size.y = 48
 	body.add_child(go)
 	Sfx.play("receipt_print", Vector3.INF, -8.0, 0.0)
+	push(w["root"], true)
+
+
+## Shot-tool helpers: the New Game / Load windows with sample slots, and the credits.
+func open_new_game_for_shot() -> void:
+	UIV4.fake_slots = [{"slot": 0, "exists": true, "valid": true, "day": 23, "cash_cents": 1245000, "level": 4, "playtime_seconds": 9100,
+		"difficulty": "hard", "sandbox": false, "store_name": "Corner Fresh"}, {"slot": 1, "exists": false}, {"slot": 2, "exists": true, "valid": false}]
+	NewGameScreen.open_new(self)
+
+
+func open_load_for_shot() -> void:
+	NewGameScreen.open_load(self)
+
+
+func open_credits_for_shot() -> void:
+	_open_credits()
+
+
+## End of the run (bankruptcy): a summary and a way to start again.
+func open_game_over(sum: Dictionary) -> void:
+	var w := UIKit.window(tr("Bankrupt"), Vector2(700, 0), func() -> void: pop())
+	var body: VBoxContainer = w["body"]
+	body.add_child(UIKit.wrapl(UIKit.label(tr("The bank has closed your store. Every run teaches something: here is how this one went."), UIKit.T_BODY + 1)))
+	var tiles := UIKit.hbox(UIKit.S2)
+	tiles.add_child(UIKit.stat(tr("Days survived"), str(int(sum.get("day", 0)))))
+	tiles.add_child(UIKit.stat(tr("Revenue"), Money.fmt(int(sum.get("revenue", 0)))))
+	tiles.add_child(UIKit.stat(tr("Customers served"), str(int(sum.get("customers", 0)))))
+	tiles.add_child(UIKit.stat(tr("Profit"), UIKit.signed(int(sum.get("profit", 0))), UIKit.good() if int(sum.get("profit", 0)) >= 0 else UIKit.bad()))
+	body.add_child(tiles)
+	var row := UIKit.hbox(UIKit.S2)
+	row.add_child(UIKit.button(tr("Start a new store"), func() -> void:
+		pop()
+		NewGameScreen.open_new(self), 0, ""))
+	row.add_child(UIKit.button(tr("Statistics"), func() -> void: StatsScreen.open(self), 0, "secondary"))
+	row.add_child(UIKit.button(tr("Main menu"), func() -> void:
+		close_all()
+		quit_to_menu_requested.emit(), 0, "secondary"))
+	body.add_child(row)
 	push(w["root"], true)
 
 
@@ -527,13 +672,15 @@ func show_main_menu() -> void:
 	sub.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
 	col.add_child(sub)
 	col.add_child(Control.new())
-	if SaveGame.has_save(UIRoot.slot):
-		col.add_child(_menu_btn(tr("Continue"), func() -> void: continue_requested.emit()))
-	col.add_child(_menu_btn(tr("New store"), func() -> void:
-		if SaveGame.has_save(UIRoot.slot):
-			_confirm(tr("Start over? Your current store will be replaced when you next save."), func() -> void: new_game_requested.emit())
-		else:
-			new_game_requested.emit(), true))
+	var saved := UIV4.slots().filter(func(r: Dictionary) -> bool: return bool(r.get("valid", false)))
+	if not saved.is_empty():
+		col.add_child(_menu_btn(tr("Continue"), func() -> void:
+			if saved.size() == 1:
+				UIRoot.slot = int(saved[0]["slot"])
+				continue_requested.emit()
+			else:
+				NewGameScreen.open_load(self)))
+	col.add_child(_menu_btn(tr("New store"), func() -> void: NewGameScreen.open_new(self), saved.is_empty() == false))
 	col.add_child(_menu_btn(tr("Settings"), func() -> void: open_settings(), true))
 	col.add_child(_menu_btn(tr("Credits"), func() -> void: _open_credits(), true))
 	col.add_child(_menu_btn(tr("Quit"), func() -> void: get_tree().quit(), true))
@@ -567,7 +714,7 @@ func _menu_btn(t: String, cb: Callable, secondary := false) -> Button:
 	return b
 
 
-func _confirm(text: String, yes: Callable) -> void:
+func confirm(text: String, yes: Callable) -> void:
 	var w := UIKit.window(tr("Are you sure?"), Vector2(500, 0), func() -> void: pop())
 	w["body"].add_child(UIKit.wrapl(UIKit.label(text, UIKit.T_BODY + 1), 440))
 	var r := UIKit.hbox()
@@ -581,17 +728,31 @@ func _confirm(text: String, yes: Callable) -> void:
 
 func _open_credits() -> void:
 	var w := UIKit.window(tr("Credits"), Vector2(820, 600), func() -> void: pop())
-	var txt := "Fresh Aisle\nA game by furkhangul.\n\n"
+	var rt := RichTextLabel.new()
+	rt.bbcode_enabled = true
+	rt.fit_content = false
+	rt.add_theme_color_override("default_color", UIKit.INK)
+	rt.add_theme_font_size_override("normal_font_size", 15)
+	rt.add_theme_font_size_override("bold_font_size", 17)
+	rt.custom_minimum_size = Vector2(760, 500)
+	rt.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	rt.push_bold()
+	rt.add_text("Fresh Aisle\n")
+	rt.pop()
+	rt.add_text(tr("A game by furkhangul.") + "\n\n")
+	rt.push_bold()
+	rt.add_text(tr("Languages") + "\n")
+	rt.pop()
+	var names := PackedStringArray()
+	for l: Array in Settings.LANGUAGES:
+		names.append(str(l[1]))
+	rt.add_text("  ·  ".join(names) + "\n\n")
+	var txt := ""
 	for p in ["res://CREDITS.md", "res://docs/SOURCES.md", "res://assets/audio/SOURCES.md"]:
 		var f := FileAccess.open(p, FileAccess.READ)
 		if f:
 			txt += f.get_as_text() + "\n\n"
-	var rt := RichTextLabel.new()
-	rt.text = txt
-	rt.add_theme_color_override("default_color", UIKit.INK)
-	rt.add_theme_font_size_override("normal_font_size", 15)
-	rt.custom_minimum_size = Vector2(760, 500)
-	rt.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	rt.add_text(txt)
 	w["body"].add_child(rt)
 	push(w["root"])
 

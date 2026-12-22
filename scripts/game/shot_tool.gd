@@ -48,12 +48,25 @@ const VIEWS := [
 func setup(p_main: Node, p_dir: String) -> ShotTool:
 	main = p_main
 	dir = p_dir
-	DirAccess.make_dir_recursive_absolute(dir)
+	if dir != "":
+		DirAccess.make_dir_recursive_absolute(dir)
 	return self
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS   # keep shooting while a modal pauses the tree
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--res="):   # fixed window size so contact sheets compare across runs
+			var wh := a.substr(6).split("x")
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			DisplayServer.window_set_size(Vector2i(int(wh[0]), int(wh[1])))
+		elif a.begins_with("--uiscale="):
+			Settings.set_v("ui_scale", float(a.substr(10)))
+	if OS.get_cmdline_user_args().has("--uionly"):
+		_i = VIEWS.size() + 2   # skip the world views: language QA only needs the windows
+		_apply(0)
+		_apply_ui(2)
+		return
 	_apply(0)
 
 
@@ -184,11 +197,38 @@ func _process(delta: float) -> void:
 
 
 const UI_SHOTS := ["17_till", "18_till_payment", "12_phone", "13_supply_order", "14_price_editor", "15_day_report", "16_main_menu",
-		"19_phone_stock", "20_phone_prices", "21_phone_staff", "22_phone_finance", "23_phone_reviews", "24_phone_news", "25_settings", "26_pause", "27_phone_promos", "28_phone_achievements"]
+		"19_phone_stock", "20_phone_prices", "21_phone_staff", "22_phone_finance", "23_phone_reviews", "24_phone_news", "25_settings", "26_pause", "27_phone_promos", "28_phone_achievements",
+		"29_new_game", "30_load", "31_stats", "32_stats_weekly", "33_controls", "34_settings_bottom", "35_credits", "36_game_over", "37_tutorial", "38_pause_full"]
 
 
 func _shot_name(i: int) -> String:
 	return VIEWS[i][0] if i < VIEWS.size() else UI_SHOTS[i - VIEWS.size()]
+
+
+## Scroll every ScrollContainer in the open windows to its end (settings: shows the lower sections).
+func _scroll_all(n: Node) -> void:
+	await get_tree().create_timer(0.4, true).timeout
+	_scroll_rec(n)
+
+
+func _scroll_rec(n: Node) -> void:
+	if n is ScrollContainer:
+		(n as ScrollContainer).scroll_vertical = 100000
+	for c in n.get_children():
+		_scroll_rec(c)
+
+
+func _click_text(n: Node, text: String) -> void:
+	await get_tree().create_timer(0.3, true).timeout
+	_press_rec(n, TranslationServer.translate(text))
+
+
+func _press_rec(n: Node, text: String) -> void:
+	if n is Button and (n as Button).text == text:
+		(n as Button).toggled.emit(true)
+		(n as Button).button_pressed = true
+	for c in n.get_children():
+		_press_rec(c, text)
 
 
 func _apply_ui(k: int) -> void:
@@ -230,4 +270,20 @@ func _apply_ui(k: int) -> void:
 		14: ui.open_pause()
 		15: ui.open_phone(4)
 		16: ui.open_phone(6)
+		17: ui.open_new_game_for_shot()
+		18: ui.open_load_for_shot()
+		19: StatsScreen.open(ui, true)
+		20:
+			StatsScreen.open(ui, true)
+			_click_text(ui, "Weekly")
+		21: ControlsScreen.open(ui)
+		22:
+			ui.open_settings()
+			_scroll_all(ui)
+		23: ui.open_credits_for_shot()
+		24: ui.open_game_over({"day": 23, "revenue": 4120000, "customers": 1180, "profit": -85000})
+		25:
+			ui.tutorial.start()
+			ui.tutorial._manual_hide = false
+		26: ui.open_pause()
 	_wait = 1.0

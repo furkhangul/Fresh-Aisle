@@ -69,7 +69,7 @@ func _ready() -> void:
 	_title.clip_text = true
 	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	head.add_child(_title)
-	head.add_child(UIKit.button("✕  Esc", func() -> void: ui.pop(self), 0, "icon"))
+	head.add_child(UIKit.button("×  Esc", func() -> void: ui.pop(self), 0, "icon"))
 	v.add_child(head)
 	_content = UIKit.vbox(UIKit.S2 + 2)
 	_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -94,6 +94,15 @@ func _ready() -> void:
 	home.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(home)
 	_show(clampi(start_tab, 0, 8))
+
+
+## Gamepad: shoulder buttons flip through the apps.
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton and event.pressed:
+		var b := (event as InputEventJoypadButton).button_index
+		if b == JOY_BUTTON_RIGHT_SHOULDER or b == JOY_BUTTON_LEFT_SHOULDER:
+			get_viewport().set_input_as_handled()
+			_show((_tab + (1 if b == JOY_BUTTON_RIGHT_SHOULDER else _tab_btns.size() - 1)) % _tab_btns.size())
 
 
 func _show(i: int) -> void:
@@ -171,38 +180,39 @@ func _today() -> Control:
 	lv.add_child(UIKit.progress(float(lp["frac"]), 12))
 	lv.add_child(UIKit.wrapl(UIKit.label(Objectives.level_text(), UIKit.T_BODY - 1, UIKit.GREEN_D, true)))
 	v.add_child(lc)
+	# next goals: the open first-day steps, then the achievements closest to done
+	var todo: Array = (ui.hud._goal_rows as Array).filter(func(g: Dictionary) -> bool: return not bool(g.get("done", false)))
+	if not todo.is_empty():
+		var gc := UIKit.card()
+		var gv := UIKit.vbox(UIKit.S1 + 1)
+		gc.add_child(gv)
+		gv.add_child(UIKit.heading(tr("Next goals"), UIKit.T_BODY))
+		for g: Dictionary in todo.slice(0, 3):
+			gv.add_child(UIKit.wrapl(UIKit.label("○  " + str(g.get("text", "")), UIKit.T_BODY - 1, UIKit.INK)))
+		v.add_child(gc)
 	var lost: Dictionary = r.get("lost_sales", {})
 	if int(lost.get("stockout", 0)) > 0:
 		v.add_child(UIKit.wrapl(UIKit.label(tr("⚠ %d sales lost to empty shelves today.") % int(lost.stockout), UIKit.T_BODY - 1, UIKit.RED)))
 	if int(lost.get("price", 0)) > 0:
 		v.add_child(UIKit.wrapl(UIKit.label(tr("⚠ %d items put back because of the price.") % int(lost.price), UIKit.T_BODY - 1, UIKit.RED)))
-	v.add_child(UIKit.spacer_v())
+	# the two actions stay pinned under the scrolling summary so they never need scrolling to reach
+	var page := UIKit.vbox(UIKit.S2 + 2)
+	page.add_child(_scroll_of(v))
+	page.add_child(UIKit.button(tr("Statistics  →"), func() -> void: StatsScreen.open(ui), 300, "secondary"))
 	var can_sleep := Clock.can_sleep()
-	var sl := UIKit.button(tr("Lock up and sleep until morning  ☾"), _sleep, 300)
+	var sl := UIKit.button(tr("Lock up and sleep until morning  ☾").replace("  ☾", ""), _sleep, 300)
 	sl.custom_minimum_size.y = 50
 	sl.disabled = not can_sleep
-	v.add_child(sl)
+	page.add_child(sl)
 	if not can_sleep:
-		v.add_child(UIKit.muted(tr("You can sleep after closing time once every customer has left.")))
-	return _scroll_of(v)
+		page.add_child(UIKit.muted(tr("You can sleep after closing time once every customer has left.")))
+	return page
 
 
 func _sleep() -> void:
-	ui.pop(self)
-	var fade := ColorRect.new()
-	fade.color = Color(0, 0, 0, 0)
-	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	ui.add_child(fade)
-	var tw := fade.create_tween()
-	tw.tween_property(fade, "color:a", 1.0, 0.8)
-	tw.tween_callback(func() -> void:
-		if Sfx.inst:
-			Sfx.inst.stop_radio()
-		if not Clock.try_sleep_until_morning():
-			ui.hud.toast(tr("You can't sleep yet: wait until closing time and until every customer has left."), UIKit.GOLD, 4.0))
-	tw.tween_interval(0.6)
-	tw.tween_property(fade, "color:a", 0.0, 1.0)
-	tw.tween_callback(fade.queue_free)
+	var u := ui
+	u.pop(self)
+	u.start_sleep()
 
 
 # ---------------- Stock ----------------
@@ -246,7 +256,7 @@ func _stock_row(id: String, can_dispose: bool) -> Control:
 	n.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	col.add_child(n)
 	var low := shelf < 4 and back > 0
-	col.add_child(UIKit.label(tr("Shelf %d · Back %d") % [shelf, back], UIKit.T_CAPTION, UIKit.RED if low else UIKit.MUTED))
+	col.add_child(UIKit.label(tr("Shelf %d · Back %d") % [shelf, back], UIKit.T_CAPTION, UIKit.bad() if low else UIKit.MUTED))
 	r.add_child(col)
 	var ex := _expired(id)
 	if ex > 0 and can_dispose:
@@ -438,7 +448,7 @@ func _promos() -> Control:
 			r.add_child(UIKit.button("+", func() -> void:
 				_promo_sel[id] = mini(30, int(_promo_sel[id]) + 5)
 				_rebuild(), 0, "secondary"))
-			r.add_child(UIKit.button("✕", func() -> void:
+			r.add_child(UIKit.button("×", func() -> void:
 				_promo_sel.erase(id)
 				_rebuild(), 0, "secondary"))
 			sel.add_child(r)
@@ -480,7 +490,7 @@ func _finance() -> Control:
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", UIKit.S2)
 	grid.add_theme_constant_override("v_separation", UIKit.S2)
-	grid.add_child(UIKit.stat(tr("Cash"), Money.fmt(Economy.cash_cents), UIKit.GREEN_D if Economy.cash_cents >= 0 else UIKit.RED))
+	grid.add_child(UIKit.stat(tr("Cash"), Money.fmt(Economy.cash_cents), UIKit.GREEN_D if Economy.cash_cents >= 0 else UIKit.bad()))
 	grid.add_child(UIKit.stat(tr("Gross profit"), Money.fmt(int(r.get("gross_profit", 0)))))
 	v.add_child(grid)
 	var c := UIKit.card()
@@ -605,6 +615,7 @@ func _news() -> Control:
 		c.add_child(col)
 		var dn := UIKit.label(tr("Today") if i == 0 else tr(str(Clock.DAYS[(Clock.weekday() + i) % 7])), UIKit.T_CAPTION - 1, UIKit.MUTED)
 		dn.clip_text = true
+		dn.tooltip_text = dn.text
 		col.add_child(dn)
 		col.add_child(UIKit.label(icons.get(d.get("kind", ""), "?"), 28))
 		col.add_child(UIKit.label("%d°" % int(d.get("temp_c", 0)), UIKit.T_BODY - 1, UIKit.INK, true))

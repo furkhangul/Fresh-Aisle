@@ -24,7 +24,7 @@ var _goals: PanelContainer
 var _goal_list: VBoxContainer
 var _goal_head: Label
 var _goal_rows: Array = []
-var _staff_row: HBoxContainer
+var _staff_row: HFlowContainer
 var _staff_key := ""
 var _promo: PanelContainer
 var _promo_lbl: Label
@@ -87,7 +87,9 @@ func _ready() -> void:
 	lv.add_child(_level)
 	bar_v.add_child(lv)
 	# staff chips + loan reminder under the status card
-	_staff_row = UIKit.hbox(UIKit.S2)
+	_staff_row = HFlowContainer.new()   # wraps under the status card instead of running past it
+	_staff_row.add_theme_constant_override("h_separation", UIKit.S2)
+	_staff_row.add_theme_constant_override("v_separation", UIKit.S1)
 	_staff_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	left.add_child(_staff_row)
 	_loan = PanelContainer.new()
@@ -169,8 +171,7 @@ func _ready() -> void:
 	_hint_pill.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_hint_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_hint_pill)
-	_hint = UIKit.wrapl(UIKit.label("", UIKit.T_BODY, Color(1, 1, 1, 0.95)), 820)
-	_hint.size_flags_horizontal = Control.SIZE_FILL
+	_hint = UIKit.label("", UIKit.T_BODY, Color(1, 1, 1, 0.95))   # one line: the pill grows with the language
 	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hint_pill.add_child(_hint)
 	set_till_mode(false)
@@ -257,7 +258,7 @@ func _on_cash(_c: int, delta: int, reason: String) -> void:
 	if reason == "sales":
 		return
 	if absi(delta) >= 100:
-		toast("%s%s  (%s)" % ["+" if delta > 0 else "−", Money.fmt(absi(delta)), reason.replace("_", " ")], UIKit.GREEN if delta > 0 else UIKit.RED, 3.0)
+		toast("%s%s  (%s)" % ["+" if delta > 0 else "−", Money.fmt(absi(delta)), reason.replace("_", " ")], UIKit.good() if delta > 0 else UIKit.bad(), 3.0)
 
 
 ## Checklist rows [{text, done}]; an empty list hides the panel.

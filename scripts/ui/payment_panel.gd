@@ -70,6 +70,7 @@ func _ready() -> void:
 		r.add_child(UIKit.button(tr("Clear"), func() -> void:
 			_change = 0
 			_refresh()))
+		r.add_child(UIKit.button(tr("Suggest change"), _suggest_change, 0, "secondary"))
 		r.add_child(UIKit.spacer())
 		r.add_child(UIKit.button(tr("Give change  ✓"), _finish_cash, 200))
 		v.add_child(r)
@@ -86,6 +87,9 @@ func _ready() -> void:
 			b.add_theme_font_size_override("font_size", 24)
 			grid.add_child(b)
 		v.add_child(grid)
+		var fill := UIKit.button(tr("Fill the total"), _fill_total, 0, "secondary")
+		fill.tooltip_text = tr("[Enter] fills the total, [Enter] again confirms.")
+		v.add_child(fill)
 	_refresh()
 
 
@@ -97,10 +101,34 @@ func _note_style() -> StyleBoxFlat:
 	return s
 
 
+## Card: put the exact total on the keypad (the player may still type something else).
+func _fill_total() -> void:
+	_entry = str(total)
+	_sub.text = ""
+	_sub.remove_theme_color_override("font_color")
+	Sfx.play("card_key", Vector3.INF, -10.0)
+	_refresh()
+
+
+## Cash: put the right change into the drawer count.
+func _suggest_change() -> void:
+	_change = maxi(0, given - total)
+	Sfx.play_random("coins", 3, Vector3.INF, -10.0)
+	_refresh()
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if pays_cash or not (event is InputEventKey) or not event.pressed:
+	if not (event is InputEventKey) or not event.pressed or (event as InputEventKey).echo:
 		return
 	var k := event as InputEventKey
+	if pays_cash:
+		if k.keycode == KEY_ENTER or k.keycode == KEY_KP_ENTER:
+			if _change == given - total:
+				_finish_cash()
+			else:
+				_suggest_change()
+			get_viewport().set_input_as_handled()
+		return
 	if k.keycode >= KEY_0 and k.keycode <= KEY_9:
 		_key(str(k.keycode - KEY_0))
 	elif k.keycode >= KEY_KP_0 and k.keycode <= KEY_KP_9:
@@ -109,7 +137,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_entry = _entry.substr(0, maxi(0, _entry.length() - 1))
 		_refresh()
 	elif k.keycode == KEY_ENTER or k.keycode == KEY_KP_ENTER:
-		_key("OK")
+		if _entry == "":
+			_fill_total()
+		else:
+			_key("OK")
 	else:
 		return
 	get_viewport().set_input_as_handled()
@@ -140,7 +171,7 @@ func _refresh() -> void:
 		var due := given - total
 		_sub.text = tr("Change due: count it out from the drawer.") if due > 0 else tr("Exact money, no change needed.")
 		_display.text = tr("Change  %s") % Money.fmt(_change)
-		_display.add_theme_color_override("font_color", UIKit.GREEN if _change <= due else UIKit.RED)
+		_display.add_theme_color_override("font_color", UIKit.good() if _change <= due else UIKit.bad())
 	else:
 		if _sub.text == "":
 			_sub.text = tr("Type the total on the terminal (cents, e.g. 1249 = $12.49).")

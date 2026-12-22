@@ -71,6 +71,9 @@ msgstr "+ 売上"
 msgid "+1 case"
 msgstr "+1ケース"
 
+msgid "A"
+msgstr "A"
+
 msgid "A Busy Till"
 msgstr "にぎわうレジ"
 
@@ -85,6 +88,9 @@ msgstr "日用品をそろえるには十分なお店。"
 
 msgid "A fairly ordinary shop."
 msgstr "ごく普通のお店。"
+
+msgid "A game by furkhangul."
+msgstr "furkhangul 制作のゲーム。"
 
 msgid "A good trip overall."
 msgstr "全体的には良い買い物だった。"
@@ -106,6 +112,9 @@ msgstr "とてもスムーズに買い物できた。"
 
 msgid "AA Batteries ×4"
 msgstr "単3電池 4本入り"
+
+msgid "Accessibility"
+msgstr "アクセシビリティ"
 
 msgid "Achievement unlocked"
 msgstr "実績解除"
@@ -149,6 +158,9 @@ msgstr "秋"
 msgid "Ayran 250 ml"
 msgstr "アイラン 250ml"
 
+msgid "B"
+msgstr "B"
+
 msgid "Baby"
 msgstr "ベビー"
 
@@ -163,6 +175,9 @@ msgstr "ベビーオートシリアル 250g"
 
 msgid "Baby Wipes ×72"
 msgstr "おしりふき 72枚入り"
+
+msgid "Back"
+msgstr "バック"
 
 msgid "Back to school"
 msgstr "新学期"
@@ -182,6 +197,12 @@ msgstr "バナナ（1本）"
 msgid "Bank loan"
 msgstr "銀行ローン"
 
+msgid "Bankrupt"
+msgstr "破産"
+
+msgid "Bankruptcy warning: %d bad days in a row. One more and the bank closes your store."
+msgstr "破産警告：赤字の日が%d日連続です。あと1日で銀行が店を閉鎖します。"
+
 msgid "Barbecue Charcoal 2 kg"
 msgstr "バーベキュー用木炭 2kg"
 
@@ -190,6 +211,9 @@ msgstr "節約志向の客"
 
 msgid "Beef Dog Food 400 g"
 msgstr "ドッグフード（ビーフ）400g"
+
+msgid "Best sellers"
+msgstr "ベストセラー"
 
 msgid "Best sellers: %s"
 msgstr "売れ筋: %s"
@@ -338,6 +362,9 @@ msgstr "エッグチョコ 150g"
 msgid "Chocolate Selection 300 g"
 msgstr "チョコレート詰め合わせ 300g"
 
+msgid "Choose a store to continue."
+msgstr "続きから遊ぶ店を選んでください。"
+
 msgid "Christmas"
 msgstr "クリスマス"
 
@@ -356,11 +383,17 @@ msgstr "お掃除隊"
 msgid "Cleaner"
 msgstr "清掃員"
 
+msgid "Cleans up spills before anyone slips."
+msgstr "誰かが滑る前にこぼれを掃除します。"
+
 msgid "Clear"
 msgstr "クリア"
 
 msgid "Clear Tape ×3"
 msgstr "セロハンテープ 3巻入り"
+
+msgid "Click a key, then press the new key. Esc cancels."
+msgstr "キーをクリックして、新しいキーを押してください。Escでキャンセル。"
 
 msgid "Close"
 msgstr "閉じる"
@@ -389,6 +422,9 @@ msgstr "コーラ 1L"
 msgid "Colored Pencils ×12"
 msgstr "色鉛筆 12色セット"
 
+msgid "Colour-blind safe colours"
+msgstr "色覚に配慮した配色"
+
 msgid "Coming soon\nunlocks at store level %d"
 msgstr "近日公開\n店舗レベル%dで解放"
 
@@ -400,6 +436,9 @@ msgstr "続ける"
 
 msgid "Contract Penalty"
 msgstr "違約金"
+
+msgid "Controls"
+msgstr "操作"
 
 msgid "Cooked Ham 200 g"
 msgstr "ロースハム 200g"
@@ -452,11 +491,26 @@ msgstr "お客さん"
 msgid "Customers served"
 msgstr "会計人数"
 
+msgid "D-pad / A"
+msgstr "十字キー / A"
+
+msgid "Daily"
+msgstr "日別"
+
 msgid "Dairy & fridge"
 msgstr "乳製品・冷蔵"
 
+msgid "Day"
+msgstr "日"
+
+msgid "Day %d"
+msgstr "%d日目"
+
 msgid "Day %d report"
 msgstr "%d日目のレポート"
+
+msgid "Days survived"
+msgstr "生き残った日数"
 
 msgid "Decorate the store"
 msgstr "店を飾る"
@@ -472,6 +526,9 @@ msgstr "送料"
 
 msgid "Delivery arrived: %d cases on the back-room pallet."
 msgstr "配達が到着しました。バックヤードのパレットに%dケース届いています。"
+
+msgid "Difficulty"
+msgstr "難易度"
 
 msgid "Dish Soap 500 ml"
 msgstr "食器用洗剤 500ml"
@@ -490,6 +547,9 @@ msgstr "ドライアプリコット 200g"
 
 msgid "Drinks"
 msgstr "ドリンク"
+
+msgid "Drop the case"
+msgstr "箱を置く"
 
 msgid "Dry Cat Food 1 kg"
 msgstr "ドライキャットフード 1kg"
@@ -520,6 +580,9 @@ msgstr "空箱"
 
 msgid "Empty order"
 msgstr "注文が空です"
+
+msgid "Empty slot"
+msgstr "空きスロット"
 
 msgid "Empty slot (%s)"
 msgstr "空きスロット（%s）"
@@ -557,6 +620,9 @@ msgstr "特急便は営業時間内に届く必要があります"
 msgid "Extend the shop with more floor space, shelves and a second checkout lane."
 msgstr "売り場を広げ、棚と第2レジレーンを追加します。"
 
+msgid "Extra large"
+msgstr "特大"
+
 msgid "FREE"
 msgstr "無料"
 
@@ -574,6 +640,12 @@ msgstr "フェタチーズ 250g"
 
 msgid "Field of view"
 msgstr "視野角 (FOV)"
+
+msgid "Fill the total"
+msgstr "合計を入力"
+
+msgid "Fills shelves from the back-room cases."
+msgstr "倉庫のケースから棚に補充します。"
 
 msgid "Finance"
 msgstr "財務"
@@ -677,6 +749,9 @@ msgstr "セーブしました。"
 msgid "Game speed (sec / min)"
 msgstr "ゲーム速度（秒/分）"
 
+msgid "Gamepad"
+msgstr "ゲームパッド"
+
 msgid "Garden Peas 1 kg"
 msgstr "冷凍グリーンピース 1kg"
 
@@ -739,6 +814,9 @@ msgstr "コンディショナー 400ml"
 
 msgid "Halloween"
 msgstr "ハロウィン"
+
+msgid "Hard"
+msgstr "ハード"
 
 msgid "Harvest Fair"
 msgstr "収穫祭"
@@ -923,6 +1001,12 @@ msgstr "店内はもう少しきれいなほうがいい。"
 msgid "Items sold"
 msgstr "販売数"
 
+msgid "Jump"
+msgstr "ジャンプ"
+
+msgid "Jump · back in menus"
+msgstr "ジャンプ・メニューで戻る"
+
 msgid "Labelled %s at %s"
 msgstr "%s を %s でラベル付けしました"
 
@@ -932,8 +1016,23 @@ msgstr "ラムチョップ 400g"
 msgid "Language"
 msgstr "言語"
 
+msgid "Languages"
+msgstr "言語"
+
+msgid "Large"
+msgstr "大"
+
 msgid "Laundry Liquid 1.5 L"
 msgstr "液体洗濯洗剤 1.5L"
+
+msgid "Left click"
+msgstr "左クリック"
+
+msgid "Left stick"
+msgstr "左スティック"
+
+msgid "Less cash, 25% higher rent and bills."
+msgstr "初期資金が少なく、家賃と請求が25%高い。"
 
 msgid "Let them go"
 msgstr "解雇する"
@@ -979,6 +1078,9 @@ msgstr "在庫が少ない順"
 
 msgid "Loyalty"
 msgstr "会員割引"
+
+msgid "Main menu"
+msgstr "メインメニュー"
 
 msgid "Margherita Pizza"
 msgstr "マルゲリータピザ"
@@ -1037,8 +1139,32 @@ msgstr "月"
 msgid "Mop up the spill"
 msgstr "汚れを拭き取る"
 
+msgid "More starting cash, 25% lower rent and bills."
+msgstr "初期資金が多く、家賃と請求が25%安い。"
+
+msgid "Mouse and extras"
+msgstr "マウスとその他"
+
 msgid "Mouse sensitivity"
 msgstr "マウス感度"
+
+msgid "Move"
+msgstr "移動"
+
+msgid "Move around menus"
+msgstr "メニュー内を移動"
+
+msgid "Move back"
+msgstr "後退"
+
+msgid "Move forward"
+msgstr "前進"
+
+msgid "Move left"
+msgstr "左へ移動"
+
+msgid "Move right"
+msgstr "右へ移動"
 
 msgid "Music & radio"
 msgstr "BGM・ラジオ"
@@ -1051,6 +1177,9 @@ msgstr "次の方どうぞ"
 
 msgid "Name"
 msgstr "名前"
+
+msgid "Name your store"
+msgstr "店の名前を入力"
 
 msgid "Navy"
 msgstr "ネイビー"
@@ -1073,6 +1202,9 @@ msgstr "新しいお店"
 msgid "News"
 msgstr "ニュース"
 
+msgid "Next goals"
+msgstr "次の目標"
+
 msgid "Night-shift"
 msgstr "夜勤ワーカー"
 
@@ -1084,6 +1216,9 @@ msgstr "棚に%sがなかった。"
 
 msgid "No %s?"
 msgstr "%sはないのか？"
+
+msgid "No data yet"
+msgstr "まだデータがありません"
 
 msgid "No deliveries pending."
 msgstr "配送待ちの注文はありません。"
@@ -1099,6 +1234,9 @@ msgstr "一致する商品がありません。"
 
 msgid "No reviews yet. Serve some customers!"
 msgstr "まだレビューがありません。お客さんを接客しましょう！"
+
+msgid "Normal"
+msgstr "ノーマル"
 
 msgid "Not enough cash (including your credit line)."
 msgstr "資金が足りません（借入枠を含む）。"
@@ -1129,6 +1267,9 @@ msgstr "いま補充が必要な商品はありません。"
 
 msgid "Nothing paid yet today."
 msgstr "今日はまだ支払いがありません。"
+
+msgid "Nothing to chart yet. Close your first day and the numbers appear here."
+msgstr "表示するデータはまだありません。最初の1日を終えると数字が表示されます。"
 
 msgid "OPEN"
 msgstr "営業中"
@@ -1162,6 +1303,9 @@ msgstr "あっ…ちょっと見てただけです。"
 
 msgid "Open for Business"
 msgstr "開店準備完了"
+
+msgid "Open the store  →"
+msgstr "店を開く  →"
 
 msgid "Opening cash"
 msgstr "開店時現金"
@@ -1217,6 +1361,9 @@ msgstr "パーティーキャンディミックス 400g"
 msgid "Past its date and still for sale!"
 msgstr "期限切れなのにまだ売られている！"
 
+msgid "Pause menu"
+msgstr "ポーズメニュー"
+
 msgid "Paused"
 msgstr "一時停止"
 
@@ -1244,8 +1391,14 @@ msgstr "パーソナルケア"
 msgid "Pet"
 msgstr "ペット"
 
+msgid "Phone"
+msgstr "スマホ"
+
 msgid "Phone pickup due by %s"
 msgstr "電話注文の受取期限は%sです"
+
+msgid "Photo mode: free camera, hides the interface"
+msgstr "フォトモード：フリーカメラ、UIを隠します"
 
 msgid "Pickup window missed"
 msgstr "受取期限を過ぎました"
@@ -1295,6 +1448,9 @@ msgstr "ポテトサラダ 300g"
 msgid "Potatoes (each)"
 msgstr "じゃがいも（1個）"
 
+msgid "Press a key…"
+msgstr "キーを押してください…"
+
 msgid "Prevent a shoplifting attempt."
 msgstr "万引きを防ぐ。"
 
@@ -1328,6 +1484,9 @@ msgstr "チラシを印刷"
 msgid "Print label  ✓"
 msgstr "値札を印刷  ✓"
 
+msgid "Profit"
+msgstr "利益"
+
 msgid "Profit & loss"
 msgstr "損益計算"
 
@@ -1351,6 +1510,12 @@ msgstr "レジに立つ前に箱を置いてください。"
 
 msgid "Quantity too large"
 msgstr "数量が多すぎます"
+
+msgid "Quick load"
+msgstr "クイックロード"
+
+msgid "Quick save"
+msgstr "クイックセーブ"
 
 msgid "Quit"
 msgstr "終了"
@@ -1388,6 +1553,12 @@ msgstr "赤りんご（1個）"
 msgid "Red Lentils 500 g"
 msgstr "赤レンズ豆 500g"
 
+msgid "Reduce motion"
+msgstr "モーションを減らす"
+
+msgid "Relaxed"
+msgstr "イージー"
+
 msgid "Rent"
 msgstr "家賃"
 
@@ -1400,6 +1571,9 @@ msgstr "全額返済"
 msgid "Reputation"
 msgstr "評判"
 
+msgid "Reset to defaults"
+msgstr "初期設定に戻す"
+
 msgid "Resume"
 msgstr "再開"
 
@@ -1409,11 +1583,17 @@ msgstr "シニア"
 msgid "Revenue"
 msgstr "売上"
 
+msgid "Revenue & profit"
+msgstr "売上と利益"
+
 msgid "Reviews"
 msgstr "レビュー"
 
 msgid "Rice Noodles 250 g"
 msgstr "ライスヌードル 250g"
+
+msgid "Right click"
+msgstr "右クリック"
 
 msgid "Rival sale: %s"
 msgstr "ライバル店でセール中 · %s"
@@ -1429,6 +1609,12 @@ msgstr "広がるお店"
 
 msgid "Rose Lokum 200 g"
 msgstr "ローズ・ロクム 200g"
+
+msgid "Rotate left"
+msgstr "左に回転"
+
+msgid "Rotate right"
+msgstr "右に回転"
 
 msgid "Run the corner supermarket. Every day, every season."
 msgstr "街角のスーパーを切り盛りしよう。毎日、四季とともに。"
@@ -1448,11 +1634,20 @@ msgstr "有塩バター 250g"
 msgid "Sand"
 msgstr "サンド"
 
+msgid "Sandbox"
+msgstr "サンドボックス"
+
+msgid "Sandbox: you cannot go bankrupt"
+msgstr "サンドボックス：破産しません"
+
 msgid "Sanitary Pads ×16"
 msgstr "生理用ナプキン 16枚入り"
 
 msgid "Sat"
 msgstr "土"
+
+msgid "Satisfaction"
+msgstr "満足度"
 
 msgid "Save & quit to desktop"
 msgstr "保存してデスクトップへ戻る"
@@ -1463,8 +1658,14 @@ msgstr "保存してタイトルへ戻る"
 msgid "Save checksum failed."
 msgstr "セーブデータのチェックサムに失敗しました。"
 
+msgid "Save file damaged"
+msgstr "セーブデータが破損しています"
+
 msgid "Save game  [F5]"
 msgstr "セーブ  [F5]"
+
+msgid "Save slot"
+msgstr "セーブスロット"
 
 msgid "Sea Salt Chips 150 g"
 msgstr "シーソルトチップス 150g"
@@ -1511,6 +1712,9 @@ msgstr "シャンプー 400ml"
 msgid "Shelf %d · Back %d"
 msgstr "棚 %d · 裏 %d"
 
+msgid "Show tutorial tips"
+msgstr "チュートリアルのヒントを表示"
+
 msgid "Shower Gel 400 ml"
 msgstr "ボディソープ 400ml"
 
@@ -1531,6 +1735,9 @@ msgstr "スマホから眠る  [Tab]"
 
 msgid "Sliced Salami 120 g"
 msgstr "スライスサラミ 120g"
+
+msgid "Slot %d"
+msgstr "スロット%d"
 
 msgid "Smoked Turkey Slices 150 g"
 msgstr "スモークターキー スライス 150g"
@@ -1586,14 +1793,32 @@ msgstr "ピカピカ"
 msgid "Spring"
 msgstr "春"
 
+msgid "Sprint"
+msgstr "ダッシュ"
+
 msgid "Staff"
 msgstr "スタッフ"
+
+msgid "Start"
+msgstr "スタート"
+
+msgid "Start a new store"
+msgstr "新しい店を始める"
+
+msgid "Start cash"
+msgstr "初期資金"
 
 msgid "Start over? Your current store will be replaced when you next save."
 msgstr "最初から始めますか？次にセーブすると現在の店舗は上書きされます。"
 
 msgid "Start the next day  →"
 msgstr "次の日を始める  →"
+
+msgid "Statistics"
+msgstr "統計"
+
+msgid "Statistics  →"
+msgstr "統計  →"
 
 msgid "Still Water 1.5 L"
 msgstr "ミネラルウォーター 1.5L"
@@ -1612,6 +1837,9 @@ msgstr "品出しスタッフ"
 
 msgid "Stop right there!"
 msgstr "そこで止まれ！"
+
+msgid "Stops shoplifters."
+msgstr "万引きを防ぎます。"
 
 msgid "Store expansion"
 msgstr "店舗拡張"
@@ -1636,6 +1864,9 @@ msgstr "いちごジャム 370g"
 
 msgid "Student"
 msgstr "学生"
+
+msgid "Suggest change"
+msgstr "お釣りを提案"
 
 msgid "Suggested order"
 msgstr "おすすめ注文"
@@ -1664,6 +1895,9 @@ msgstr "仕入先のストで「%s」が発注できません"
 msgid "SupplyNet · Wholesale ordering"
 msgstr "SupplyNet · 卸売注文"
 
+msgid "Swapped with: %s"
+msgstr "%s と入れ替えました"
+
 msgid "Sweet Corn 340 g"
 msgstr "スイートコーン缶 340g"
 
@@ -1672,6 +1906,9 @@ msgstr "ありがとうございます"
 
 msgid "TOTAL"
 msgstr "合計"
+
+msgid "Take items back"
+msgstr "商品を戻す"
 
 msgid "Take the pallet jack (carries 6 cases, slow)"
 msgstr "パレットジャッキを使う（6箱、低速）"
@@ -1690,6 +1927,9 @@ msgstr "税金"
 
 msgid "Terracotta"
 msgstr "テラコッタ"
+
+msgid "Text size"
+msgstr "文字サイズ"
 
 msgid "Thank you so much!"
 msgstr "ありがとうございます！"
@@ -1712,6 +1952,9 @@ msgstr "%s はいっぱいです。"
 msgid "The Talk of the Town"
 msgstr "街の話題"
 
+msgid "The bank has closed your store. Every run teaches something: here is how this one went."
+msgstr "銀行が店を閉鎖しました。どのプレイにも学びがあります。今回の結果はこちら。"
+
 msgid "The change came up short."
 msgstr "お釣りが足りなかった。"
 
@@ -1723,6 +1966,9 @@ msgstr "床をモップで拭いたほうがいい。"
 
 msgid "The flyer could not be printed."
 msgstr "チラシを印刷できませんでした。"
+
+msgid "The intended experience."
+msgstr "想定された標準の難易度。"
 
 msgid "The line barely moved."
 msgstr "列がほとんど進まなかった。"
@@ -1757,6 +2003,9 @@ msgstr "この箱は空です。勝手口のゴミ箱へ捨てましょう。"
 msgid "This is expired!"
 msgstr "これ、期限切れじゃないか！"
 
+msgid "This slot already has a store. Starting here will replace it."
+msgstr "このスロットには既に店があります。ここで始めると上書きされます。"
+
 msgid "This slot already holds %s."
 msgstr "この棚にはすでに%sが入っています。"
 
@@ -1774,6 +2023,12 @@ msgstr "期限切れをすべて廃棄 (%d)"
 
 msgid "Thu"
 msgstr "木"
+
+msgid "Tip  %d / %d"
+msgstr "ヒント  %d / %d"
+
+msgid "Tip: press [%s] for photo mode: a free camera that hides the interface."
+msgstr "ヒント：[%s] でフォトモード（UIなしのフリーカメラ）。"
 
 msgid "Today"
 msgstr "今日"
@@ -1847,6 +2102,9 @@ msgstr "先に %s を空にしてください（[G] で選択中の箱を置く�
 msgid "Unsupported or missing save version."
 msgstr "未対応または欠損したセーブバージョンです。"
 
+msgid "Use / pick up / stock"
+msgstr "使う / 拾う / 陳列"
+
 msgid "Use computer  (order stock)"
 msgstr "パソコンを使う（仕入れ注文）"
 
@@ -1897,6 +2155,12 @@ msgstr "開店しました。お客さんが並んだらレジの後ろに立ち
 
 msgid "Wed"
 msgstr "水"
+
+msgid "Week"
+msgstr "週"
+
+msgid "Weekly"
+msgstr "週別"
 
 msgid "Weekly flyer: up to %d%% off · %d days left"
 msgstr "週間チラシ: 最大%d%%オフ · 残り%d日"
@@ -1949,6 +2213,12 @@ msgstr "口コミ"
 msgid "Work the till"
 msgstr "レジに入る"
 
+msgid "X"
+msgstr "X"
+
+msgid "Y"
+msgstr "Y"
+
 msgid "Yes"
 msgstr "はい"
 
@@ -1966,6 +2236,9 @@ msgstr "借入残高"
 
 msgid "You owe me %s!"
 msgstr "あと%s足りないぞ！"
+
+msgid "You start with %s."
+msgstr "開始時の資金は %s です。"
 
 msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
 msgstr "%s を手に取った。[ホイール / C] で箱を切り替え、[G] で置く。"
@@ -1993,6 +2266,12 @@ msgstr "[クリック] ベルトの商品をスキャン    [Esc] レジを離�
 
 msgid "[E] Help the customer"
 msgstr "[E] お客さんを手伝う"
+
+msgid "[Enter] fills the total, [Enter] again confirms."
+msgstr "[Enter] で合計を入力、もう一度 [Enter] で確定。"
+
+msgid "[F1] hides the tips"
+msgstr "[F1] でヒントを隠す"
 
 msgid "[G] Drop case"
 msgstr "[G] 箱を置く"

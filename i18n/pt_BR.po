@@ -71,6 +71,9 @@ msgstr "+ Vendas"
 msgid "+1 case"
 msgstr "+1 caixa"
 
+msgid "A"
+msgstr "A"
+
 msgid "A Busy Till"
 msgstr "Caixa Movimentado"
 
@@ -85,6 +88,9 @@ msgstr "Um bom lugar para o básico."
 
 msgid "A fairly ordinary shop."
 msgstr "Uma loja bem comum."
+
+msgid "A game by furkhangul."
+msgstr "Um jogo de furkhangul."
 
 msgid "A good trip overall."
 msgstr "No geral, foi uma boa compra."
@@ -106,6 +112,9 @@ msgstr "Foi muito fácil fazer compras aqui."
 
 msgid "AA Batteries ×4"
 msgstr "Pilhas AA ×4"
+
+msgid "Accessibility"
+msgstr "Acessibilidade"
 
 msgid "Achievement unlocked"
 msgstr "Conquista desbloqueada"
@@ -149,6 +158,9 @@ msgstr "Outono"
 msgid "Ayran 250 ml"
 msgstr "Ayran 250 ml"
 
+msgid "B"
+msgstr "B"
+
 msgid "Baby"
 msgstr "Bebê"
 
@@ -163,6 +175,9 @@ msgstr "Cereal de Aveia Infantil 250 g"
 
 msgid "Baby Wipes ×72"
 msgstr "Lenços Umedecidos ×72"
+
+msgid "Back"
+msgstr "Voltar"
 
 msgid "Back to school"
 msgstr "Volta às aulas"
@@ -182,6 +197,12 @@ msgstr "Banana (un.)"
 msgid "Bank loan"
 msgstr "Empréstimo bancário"
 
+msgid "Bankrupt"
+msgstr "Falência"
+
+msgid "Bankruptcy warning: %d bad days in a row. One more and the bank closes your store."
+msgstr "Aviso de falência: %d dias ruins seguidos. Mais um e o banco fecha sua loja."
+
 msgid "Barbecue Charcoal 2 kg"
 msgstr "Carvão para Churrasco 2 kg"
 
@@ -190,6 +211,9 @@ msgstr "Caçador de ofertas"
 
 msgid "Beef Dog Food 400 g"
 msgstr "Ração Úmida Cães Carne 400 g"
+
+msgid "Best sellers"
+msgstr "Mais vendidos"
 
 msgid "Best sellers: %s"
 msgstr "Mais vendidos: %s"
@@ -338,6 +362,9 @@ msgstr "Ovos de Chocolate 150 g"
 msgid "Chocolate Selection 300 g"
 msgstr "Caixa de Bombons 300 g"
 
+msgid "Choose a store to continue."
+msgstr "Escolha uma loja para continuar."
+
 msgid "Christmas"
 msgstr "Natal"
 
@@ -356,11 +383,17 @@ msgstr "Equipe da Limpeza"
 msgid "Cleaner"
 msgstr "Faxineiro"
 
+msgid "Cleans up spills before anyone slips."
+msgstr "Limpa derramamentos antes que alguém escorregue."
+
 msgid "Clear"
 msgstr "Limpar"
 
 msgid "Clear Tape ×3"
 msgstr "Fita Adesiva Transparente ×3"
+
+msgid "Click a key, then press the new key. Esc cancels."
+msgstr "Clique em uma tecla e pressione a nova. Esc cancela."
 
 msgid "Close"
 msgstr "Fechar"
@@ -389,6 +422,9 @@ msgstr "Refrigerante Cola 1 L"
 msgid "Colored Pencils ×12"
 msgstr "Lápis de Cor ×12"
 
+msgid "Colour-blind safe colours"
+msgstr "Cores para daltonismo"
+
 msgid "Coming soon\nunlocks at store level %d"
 msgstr "Em breve\nlibera no nível %d da loja"
 
@@ -400,6 +436,9 @@ msgstr "Continuar"
 
 msgid "Contract Penalty"
 msgstr "Multa contratual"
+
+msgid "Controls"
+msgstr "Controles"
 
 msgid "Cooked Ham 200 g"
 msgstr "Presunto Cozido 200 g"
@@ -452,11 +491,26 @@ msgstr "Clientes"
 msgid "Customers served"
 msgstr "Clientes atendidos"
 
+msgid "D-pad / A"
+msgstr "Direcional / A"
+
+msgid "Daily"
+msgstr "Diário"
+
 msgid "Dairy & fridge"
 msgstr "Laticínios e frios"
 
+msgid "Day"
+msgstr "Dia"
+
+msgid "Day %d"
+msgstr "Dia %d"
+
 msgid "Day %d report"
 msgstr "Relatório do dia %d"
+
+msgid "Days survived"
+msgstr "Dias sobrevividos"
 
 msgid "Decorate the store"
 msgstr "Decorar a loja"
@@ -472,6 +526,9 @@ msgstr "Entrega"
 
 msgid "Delivery arrived: %d cases on the back-room pallet."
 msgstr "Entrega chegou: %d caixas no palete do depósito."
+
+msgid "Difficulty"
+msgstr "Dificuldade"
 
 msgid "Dish Soap 500 ml"
 msgstr "Detergente 500 ml"
@@ -490,6 +547,9 @@ msgstr "Damasco Seco 200 g"
 
 msgid "Drinks"
 msgstr "Bebidas"
+
+msgid "Drop the case"
+msgstr "Soltar a caixa"
 
 msgid "Dry Cat Food 1 kg"
 msgstr "Ração Seca Gatos 1 kg"
@@ -520,6 +580,9 @@ msgstr "Caixa vazia"
 
 msgid "Empty order"
 msgstr "Pedido vazio"
+
+msgid "Empty slot"
+msgstr "Slot vazio"
 
 msgid "Empty slot (%s)"
 msgstr "Espaço vazio (%s)"
@@ -557,6 +620,9 @@ msgstr "A entrega expressa precisa caber no horário da loja"
 msgid "Extend the shop with more floor space, shelves and a second checkout lane."
 msgstr "Amplie a loja com mais espaço, gôndolas e um segundo caixa."
 
+msgid "Extra large"
+msgstr "Muito grande"
+
 msgid "FREE"
 msgstr "GRÁTIS"
 
@@ -574,6 +640,12 @@ msgstr "Queijo Feta 250 g"
 
 msgid "Field of view"
 msgstr "Campo de visão"
+
+msgid "Fill the total"
+msgstr "Preencher o total"
+
+msgid "Fills shelves from the back-room cases."
+msgstr "Abastece as prateleiras com as caixas do estoque."
 
 msgid "Finance"
 msgstr "Finanças"
@@ -677,6 +749,9 @@ msgstr "Jogo salvo."
 msgid "Game speed (sec / min)"
 msgstr "Velocidade do jogo (s / min)"
 
+msgid "Gamepad"
+msgstr "Controle"
+
 msgid "Garden Peas 1 kg"
 msgstr "Ervilha Congelada 1 kg"
 
@@ -739,6 +814,9 @@ msgstr "Condicionador 400 ml"
 
 msgid "Halloween"
 msgstr "Halloween"
+
+msgid "Hard"
+msgstr "Difícil"
 
 msgid "Harvest Fair"
 msgstr "Feira da Colheita"
@@ -923,6 +1001,12 @@ msgstr "Podia estar mais arrumado lá dentro."
 msgid "Items sold"
 msgstr "Itens vendidos"
 
+msgid "Jump"
+msgstr "Pular"
+
+msgid "Jump · back in menus"
+msgstr "Pular · voltar nos menus"
+
 msgid "Labelled %s at %s"
 msgstr "%s etiquetado a %s"
 
@@ -932,8 +1016,23 @@ msgstr "Costeleta de Cordeiro 400 g"
 msgid "Language"
 msgstr "Idioma"
 
+msgid "Languages"
+msgstr "Idiomas"
+
+msgid "Large"
+msgstr "Grande"
+
 msgid "Laundry Liquid 1.5 L"
 msgstr "Lava-roupas Líquido 1,5 L"
+
+msgid "Left click"
+msgstr "Clique esquerdo"
+
+msgid "Left stick"
+msgstr "Analógico esquerdo"
+
+msgid "Less cash, 25% higher rent and bills."
+msgstr "Menos dinheiro, aluguel e contas 25% mais altos."
 
 msgid "Let them go"
 msgstr "Demitir"
@@ -979,6 +1078,9 @@ msgstr "Menor estoque primeiro"
 
 msgid "Loyalty"
 msgstr "Descontos de fidelidade"
+
+msgid "Main menu"
+msgstr "Menu principal"
 
 msgid "Margherita Pizza"
 msgstr "Pizza Margherita"
@@ -1037,8 +1139,32 @@ msgstr "Seg"
 msgid "Mop up the spill"
 msgstr "Limpar a sujeira"
 
+msgid "More starting cash, 25% lower rent and bills."
+msgstr "Mais dinheiro inicial, aluguel e contas 25% mais baixos."
+
+msgid "Mouse and extras"
+msgstr "Mouse e extras"
+
 msgid "Mouse sensitivity"
 msgstr "Sensibilidade do mouse"
+
+msgid "Move"
+msgstr "Mover"
+
+msgid "Move around menus"
+msgstr "Navegar pelos menus"
+
+msgid "Move back"
+msgstr "Andar para trás"
+
+msgid "Move forward"
+msgstr "Andar para frente"
+
+msgid "Move left"
+msgstr "Ir para a esquerda"
+
+msgid "Move right"
+msgstr "Ir para a direita"
 
 msgid "Music & radio"
 msgstr "Música e rádio"
@@ -1051,6 +1177,9 @@ msgstr "PRÓXIMO, POR FAVOR"
 
 msgid "Name"
 msgstr "Nome"
+
+msgid "Name your store"
+msgstr "Dê um nome à sua loja"
 
 msgid "Navy"
 msgstr "Azul-marinho"
@@ -1073,6 +1202,9 @@ msgstr "Nova loja"
 msgid "News"
 msgstr "Notícias"
 
+msgid "Next goals"
+msgstr "Próximas metas"
+
 msgid "Night-shift"
 msgstr "Turno da noite"
 
@@ -1084,6 +1216,9 @@ msgstr "Faltou %s na prateleira."
 
 msgid "No %s?"
 msgstr "Não tem %s?"
+
+msgid "No data yet"
+msgstr "Ainda sem dados"
 
 msgid "No deliveries pending."
 msgstr "Nenhuma entrega pendente."
@@ -1099,6 +1234,9 @@ msgstr "Nenhum produto encontrado."
 
 msgid "No reviews yet. Serve some customers!"
 msgstr "Ainda sem avaliações. Atenda alguns clientes!"
+
+msgid "Normal"
+msgstr "Normal"
 
 msgid "Not enough cash (including your credit line)."
 msgstr "Dinheiro insuficiente (incluindo linha de crédito)."
@@ -1129,6 +1267,9 @@ msgstr "Nada precisa de reposição agora."
 
 msgid "Nothing paid yet today."
 msgstr "Nada pago ainda hoje."
+
+msgid "Nothing to chart yet. Close your first day and the numbers appear here."
+msgstr "Nada para mostrar ainda. Feche seu primeiro dia e os números aparecerão aqui."
 
 msgid "OPEN"
 msgstr "ABERTO"
@@ -1162,6 +1303,9 @@ msgstr "Ops... eu só estava olhando."
 
 msgid "Open for Business"
 msgstr "Portas Abertas"
+
+msgid "Open the store  →"
+msgstr "Abrir a loja  →"
 
 msgid "Opening cash"
 msgstr "Caixa inicial"
@@ -1217,6 +1361,9 @@ msgstr "Mix de Doces de Festa 400 g"
 msgid "Past its date and still for sale!"
 msgstr "Vencido e ainda à venda!"
 
+msgid "Pause menu"
+msgstr "Menu de pausa"
+
 msgid "Paused"
 msgstr "Pausado"
 
@@ -1244,8 +1391,14 @@ msgstr "Higiene pessoal"
 msgid "Pet"
 msgstr "Pet"
 
+msgid "Phone"
+msgstr "Celular"
+
 msgid "Phone pickup due by %s"
 msgstr "Prepare o pedido por telefone até %s"
+
+msgid "Photo mode: free camera, hides the interface"
+msgstr "Modo foto: câmera livre, oculta a interface"
 
 msgid "Pickup window missed"
 msgstr "Prazo de retirada encerrado"
@@ -1295,6 +1448,9 @@ msgstr "Maionese de Batata 300 g"
 msgid "Potatoes (each)"
 msgstr "Batata (un.)"
 
+msgid "Press a key…"
+msgstr "Pressione uma tecla…"
+
 msgid "Prevent a shoplifting attempt."
 msgstr "Impeça uma tentativa de furto."
 
@@ -1328,6 +1484,9 @@ msgstr "Imprimir encarte"
 msgid "Print label  ✓"
 msgstr "Imprimir etiqueta  ✓"
 
+msgid "Profit"
+msgstr "Lucro"
+
 msgid "Profit & loss"
 msgstr "Lucros e perdas"
 
@@ -1351,6 +1510,12 @@ msgstr "Largue a caixa antes de assumir o caixa."
 
 msgid "Quantity too large"
 msgstr "Quantidade grande demais"
+
+msgid "Quick load"
+msgstr "Carga rápida"
+
+msgid "Quick save"
+msgstr "Salvamento rápido"
 
 msgid "Quit"
 msgstr "Sair"
@@ -1388,6 +1553,12 @@ msgstr "Maçã Vermelha (un.)"
 msgid "Red Lentils 500 g"
 msgstr "Lentilha Vermelha 500 g"
 
+msgid "Reduce motion"
+msgstr "Reduzir movimento"
+
+msgid "Relaxed"
+msgstr "Tranquilo"
+
 msgid "Rent"
 msgstr "Aluguel"
 
@@ -1400,6 +1571,9 @@ msgstr "Quitar tudo"
 msgid "Reputation"
 msgstr "Reputação"
 
+msgid "Reset to defaults"
+msgstr "Restaurar padrão"
+
 msgid "Resume"
 msgstr "Continuar"
 
@@ -1409,11 +1583,17 @@ msgstr "Aposentado"
 msgid "Revenue"
 msgstr "Receita"
 
+msgid "Revenue & profit"
+msgstr "Receita e lucro"
+
 msgid "Reviews"
 msgstr "Avaliações"
 
 msgid "Rice Noodles 250 g"
 msgstr "Macarrão de Arroz 250 g"
+
+msgid "Right click"
+msgstr "Clique direito"
 
 msgid "Rival sale: %s"
 msgstr "Promoção da concorrência · %s"
@@ -1429,6 +1609,12 @@ msgstr "Espaço para Crescer"
 
 msgid "Rose Lokum 200 g"
 msgstr "Lokum de Rosas 200 g"
+
+msgid "Rotate left"
+msgstr "Girar para a esquerda"
+
+msgid "Rotate right"
+msgstr "Girar para a direita"
 
 msgid "Run the corner supermarket. Every day, every season."
 msgstr "Cuide do mercadinho da esquina. Todo dia, toda estação."
@@ -1448,11 +1634,20 @@ msgstr "Manteiga com Sal 250 g"
 msgid "Sand"
 msgstr "Areia"
 
+msgid "Sandbox"
+msgstr "Modo livre"
+
+msgid "Sandbox: you cannot go bankrupt"
+msgstr "Modo livre: você não pode falir"
+
 msgid "Sanitary Pads ×16"
 msgstr "Absorventes ×16"
 
 msgid "Sat"
 msgstr "Sáb"
+
+msgid "Satisfaction"
+msgstr "Satisfação"
 
 msgid "Save & quit to desktop"
 msgstr "Salvar e sair para a área de trabalho"
@@ -1463,8 +1658,14 @@ msgstr "Salvar e voltar ao menu principal"
 msgid "Save checksum failed."
 msgstr "Falha na verificação do jogo salvo."
 
+msgid "Save file damaged"
+msgstr "Arquivo de save danificado"
+
 msgid "Save game  [F5]"
 msgstr "Salvar jogo  [F5]"
+
+msgid "Save slot"
+msgstr "Slot de save"
 
 msgid "Sea Salt Chips 150 g"
 msgstr "Batata Chips Sal Marinho 150 g"
@@ -1511,6 +1712,9 @@ msgstr "Shampoo 400 ml"
 msgid "Shelf %d · Back %d"
 msgstr "Loja %d · Estoque %d"
 
+msgid "Show tutorial tips"
+msgstr "Mostrar dicas do tutorial"
+
 msgid "Shower Gel 400 ml"
 msgstr "Sabonete Líquido Corporal 400 ml"
 
@@ -1531,6 +1735,9 @@ msgstr "Durma pelo celular  [Tab]"
 
 msgid "Sliced Salami 120 g"
 msgstr "Salame Fatiado 120 g"
+
+msgid "Slot %d"
+msgstr "Slot %d"
 
 msgid "Smoked Turkey Slices 150 g"
 msgstr "Peito de Peru Defumado 150 g"
@@ -1586,14 +1793,32 @@ msgstr "Brilhando de Limpo"
 msgid "Spring"
 msgstr "Primavera"
 
+msgid "Sprint"
+msgstr "Correr"
+
 msgid "Staff"
 msgstr "Equipe"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Start a new store"
+msgstr "Começar uma nova loja"
+
+msgid "Start cash"
+msgstr "Dinheiro inicial"
 
 msgid "Start over? Your current store will be replaced when you next save."
 msgstr "Recomeçar? Sua loja atual será substituída no próximo salvamento."
 
 msgid "Start the next day  →"
 msgstr "Começar o próximo dia  →"
+
+msgid "Statistics"
+msgstr "Estatísticas"
+
+msgid "Statistics  →"
+msgstr "Estatísticas  →"
 
 msgid "Still Water 1.5 L"
 msgstr "Água sem Gás 1,5 L"
@@ -1612,6 +1837,9 @@ msgstr "Repositor"
 
 msgid "Stop right there!"
 msgstr "Parado aí!"
+
+msgid "Stops shoplifters."
+msgstr "Impede furtos."
 
 msgid "Store expansion"
 msgstr "Expansão da loja"
@@ -1636,6 +1864,9 @@ msgstr "Geleia de Morango 370 g"
 
 msgid "Student"
 msgstr "Estudante"
+
+msgid "Suggest change"
+msgstr "Sugerir troco"
 
 msgid "Suggested order"
 msgstr "Pedido sugerido"
@@ -1664,6 +1895,9 @@ msgstr "Greve de fornecedores – %s indisponível"
 msgid "SupplyNet · Wholesale ordering"
 msgstr "SupplyNet · Atacado online"
 
+msgid "Swapped with: %s"
+msgstr "Trocado com: %s"
+
 msgid "Sweet Corn 340 g"
 msgstr "Milho Verde 340 g"
 
@@ -1672,6 +1906,9 @@ msgstr "OBRIGADO"
 
 msgid "TOTAL"
 msgstr "TOTAL"
+
+msgid "Take items back"
+msgstr "Pegar itens de volta"
 
 msgid "Take the pallet jack (carries 6 cases, slow)"
 msgstr "Pegar a paleteira (6 caixas, lenta)"
@@ -1690,6 +1927,9 @@ msgstr "Impostos"
 
 msgid "Terracotta"
 msgstr "Terracota"
+
+msgid "Text size"
+msgstr "Tamanho do texto"
 
 msgid "Thank you so much!"
 msgstr "Muito obrigado!"
@@ -1712,6 +1952,9 @@ msgstr "%s está cheio."
 msgid "The Talk of the Town"
 msgstr "A Fala da Vizinhança"
 
+msgid "The bank has closed your store. Every run teaches something: here is how this one went."
+msgstr "O banco fechou sua loja. Cada partida ensina algo: veja como foi esta."
+
 msgid "The change came up short."
 msgstr "Faltou dinheiro no troco."
 
@@ -1723,6 +1966,9 @@ msgstr "O chão está precisando de um pano."
 
 msgid "The flyer could not be printed."
 msgstr "Não foi possível imprimir o encarte."
+
+msgid "The intended experience."
+msgstr "A experiência pretendida."
 
 msgid "The line barely moved."
 msgstr "A fila quase não andou."
@@ -1757,6 +2003,9 @@ msgstr "Esta caixa está vazia. Leve até a lixeira perto da porta dos fundos."
 msgid "This is expired!"
 msgstr "Isso está vencido!"
 
+msgid "This slot already has a store. Starting here will replace it."
+msgstr "Este slot já tem uma loja. Começar aqui vai substituí-la."
+
 msgid "This slot already holds %s."
 msgstr "Este espaço já tem %s."
 
@@ -1774,6 +2023,12 @@ msgstr "Descartar todos os vencidos (%d)"
 
 msgid "Thu"
 msgstr "Qui"
+
+msgid "Tip  %d / %d"
+msgstr "Dica  %d / %d"
+
+msgid "Tip: press [%s] for photo mode: a free camera that hides the interface."
+msgstr "Dica: pressione [%s] para o modo foto: uma câmera livre sem interface."
 
 msgid "Today"
 msgstr "Hoje"
@@ -1847,6 +2102,9 @@ msgstr "Descarregue antes: %s ([G] solta a caixa escolhida)."
 msgid "Unsupported or missing save version."
 msgstr "Versão de jogo salvo ausente ou incompatível."
 
+msgid "Use / pick up / stock"
+msgstr "Usar / pegar / repor"
+
 msgid "Use computer  (order stock)"
 msgstr "Usar computador  (pedir estoque)"
 
@@ -1897,6 +2155,12 @@ msgstr "Estamos abertos. Quando formar fila, fique atrás do caixa e aperte [E] 
 
 msgid "Wed"
 msgstr "Qua"
+
+msgid "Week"
+msgstr "Semana"
+
+msgid "Weekly"
+msgstr "Semanal"
 
 msgid "Weekly flyer: up to %d%% off · %d days left"
 msgstr "Encarte semanal: até %d%% off · %d dias restantes"
@@ -1949,6 +2213,12 @@ msgstr "Boca a Boca"
 msgid "Work the till"
 msgstr "Operar o caixa"
 
+msgid "X"
+msgstr "X"
+
+msgid "Y"
+msgstr "Y"
+
 msgid "Yes"
 msgstr "Sim"
 
@@ -1966,6 +2236,9 @@ msgstr "Você deve"
 
 msgid "You owe me %s!"
 msgstr "Você me deve %s!"
+
+msgid "You start with %s."
+msgstr "Você começa com %s."
 
 msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
 msgstr "Você pegou: %s. [Roda / C] troca a caixa, [G] solta."
@@ -1993,6 +2266,12 @@ msgstr "[Clique] Passar itens na esteira    [Esc] Sair do caixa"
 
 msgid "[E] Help the customer"
 msgstr "[E] Ajudar o cliente"
+
+msgid "[Enter] fills the total, [Enter] again confirms."
+msgstr "[Enter] preenche o total, [Enter] de novo confirma."
+
+msgid "[F1] hides the tips"
+msgstr "[F1] oculta as dicas"
 
 msgid "[G] Drop case"
 msgstr "[G] Soltar caixa"

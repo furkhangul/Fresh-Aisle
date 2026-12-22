@@ -71,6 +71,9 @@ msgstr "+ Продажи"
 msgid "+1 case"
 msgstr "+1 кор."
 
+msgid "A"
+msgstr "A"
+
 msgid "A Busy Till"
 msgstr "Горячая смена"
 
@@ -85,6 +88,9 @@ msgstr "Неплохое место для базовых покупок."
 
 msgid "A fairly ordinary shop."
 msgstr "Вполне обычный магазин."
+
+msgid "A game by furkhangul."
+msgstr "Игра от furkhangul."
 
 msgid "A good trip overall."
 msgstr "В целом удачный заход."
@@ -106,6 +112,9 @@ msgstr "Очень удобный поход за покупками."
 
 msgid "AA Batteries ×4"
 msgstr "Батарейки AA ×4"
+
+msgid "Accessibility"
+msgstr "Специальные возможности"
 
 msgid "Achievement unlocked"
 msgstr "Достижение получено"
@@ -149,6 +158,9 @@ msgstr "Осень"
 msgid "Ayran 250 ml"
 msgstr "Айран 250 мл"
 
+msgid "B"
+msgstr "B"
+
 msgid "Baby"
 msgstr "Детское"
 
@@ -163,6 +175,9 @@ msgstr "Детская овсяная каша 250 г"
 
 msgid "Baby Wipes ×72"
 msgstr "Детские салфетки ×72"
+
+msgid "Back"
+msgstr "Назад"
 
 msgid "Back to school"
 msgstr "Снова в школу"
@@ -182,6 +197,12 @@ msgstr "Бананы (шт.)"
 msgid "Bank loan"
 msgstr "Кредит в банке"
 
+msgid "Bankrupt"
+msgstr "Банкротство"
+
+msgid "Bankruptcy warning: %d bad days in a row. One more and the bank closes your store."
+msgstr "Предупреждение о банкротстве: %d плохих дней подряд. Ещё один — и банк закроет ваш магазин."
+
 msgid "Barbecue Charcoal 2 kg"
 msgstr "Уголь для мангала 2 кг"
 
@@ -190,6 +211,9 @@ msgstr "Охотник за скидками"
 
 msgid "Beef Dog Food 400 g"
 msgstr "Корм для собак (говядина) 400 г"
+
+msgid "Best sellers"
+msgstr "Хиты продаж"
 
 msgid "Best sellers: %s"
 msgstr "Хиты продаж: %s"
@@ -338,6 +362,9 @@ msgstr "Шоколадные яйца 150 г"
 msgid "Chocolate Selection 300 g"
 msgstr "Шоколадное ассорти 300 г"
 
+msgid "Choose a store to continue."
+msgstr "Выберите магазин, чтобы продолжить."
+
 msgid "Christmas"
 msgstr "Рождество"
 
@@ -356,11 +383,17 @@ msgstr "Чистота и порядок"
 msgid "Cleaner"
 msgstr "Уборщик"
 
+msgid "Cleans up spills before anyone slips."
+msgstr "Убирает пролитое, пока никто не поскользнулся."
+
 msgid "Clear"
 msgstr "Сброс"
 
 msgid "Clear Tape ×3"
 msgstr "Прозрачный скотч ×3"
+
+msgid "Click a key, then press the new key. Esc cancels."
+msgstr "Нажмите на клавишу, затем новую клавишу. Esc — отмена."
 
 msgid "Close"
 msgstr "Закрыть"
@@ -389,6 +422,9 @@ msgstr "Кола 1 л"
 msgid "Colored Pencils ×12"
 msgstr "Цветные карандаши ×12"
 
+msgid "Colour-blind safe colours"
+msgstr "Цвета для людей с дальтонизмом"
+
 msgid "Coming soon\nunlocks at store level %d"
 msgstr "Скоро откроется\nс уровня магазина %d"
 
@@ -400,6 +436,9 @@ msgstr "Продолжить"
 
 msgid "Contract Penalty"
 msgstr "Штраф по договору"
+
+msgid "Controls"
+msgstr "Управление"
 
 msgid "Cooked Ham 200 g"
 msgstr "Варёная ветчина 200 г"
@@ -452,11 +491,26 @@ msgstr "Покупатели"
 msgid "Customers served"
 msgstr "Обслужено клиентов"
 
+msgid "D-pad / A"
+msgstr "Крестовина / A"
+
+msgid "Daily"
+msgstr "По дням"
+
 msgid "Dairy & fridge"
 msgstr "Молочное и холод."
 
+msgid "Day"
+msgstr "День"
+
+msgid "Day %d"
+msgstr "День %d"
+
 msgid "Day %d report"
 msgstr "Итоги дня %d"
+
+msgid "Days survived"
+msgstr "Дней продержались"
 
 msgid "Decorate the store"
 msgstr "Оформить магазин"
@@ -472,6 +526,9 @@ msgstr "Доставка"
 
 msgid "Delivery arrived: %d cases on the back-room pallet."
 msgstr "Пришла поставка: %d кор. на поддоне на складе."
+
+msgid "Difficulty"
+msgstr "Сложность"
 
 msgid "Dish Soap 500 ml"
 msgstr "Средство для посуды 500 мл"
@@ -490,6 +547,9 @@ msgstr "Курага 200 г"
 
 msgid "Drinks"
 msgstr "Напитки"
+
+msgid "Drop the case"
+msgstr "Бросить коробку"
 
 msgid "Dry Cat Food 1 kg"
 msgstr "Сухой корм для кошек 1 кг"
@@ -520,6 +580,9 @@ msgstr "Пустая коробка"
 
 msgid "Empty order"
 msgstr "Пустой заказ"
+
+msgid "Empty slot"
+msgstr "Пустой слот"
 
 msgid "Empty slot (%s)"
 msgstr "Пустая ячейка (%s)"
@@ -557,6 +620,9 @@ msgstr "Экспресс-доставка должна успеть до зак�
 msgid "Extend the shop with more floor space, shelves and a second checkout lane."
 msgstr "Расширьте зал: больше места, стеллажей и вторая касса."
 
+msgid "Extra large"
+msgstr "Очень крупный"
+
 msgid "FREE"
 msgstr "БЕСПЛ."
 
@@ -574,6 +640,12 @@ msgstr "Сыр фета 250 г"
 
 msgid "Field of view"
 msgstr "Угол обзора"
+
+msgid "Fill the total"
+msgstr "Ввести сумму"
+
+msgid "Fills shelves from the back-room cases."
+msgstr "Выкладывает товар на полки из коробок со склада."
 
 msgid "Finance"
 msgstr "Финансы"
@@ -677,6 +749,9 @@ msgstr "Игра сохранена."
 msgid "Game speed (sec / min)"
 msgstr "Скорость игры (сек / мин)"
 
+msgid "Gamepad"
+msgstr "Геймпад"
+
 msgid "Garden Peas 1 kg"
 msgstr "Зелёный горошек 1 кг"
 
@@ -739,6 +814,9 @@ msgstr "Кондиционер для волос 400 мл"
 
 msgid "Halloween"
 msgstr "Хэллоуин"
+
+msgid "Hard"
+msgstr "Сложный"
 
 msgid "Harvest Fair"
 msgstr "Ярмарка урожая"
@@ -923,6 +1001,12 @@ msgstr "Могло бы быть и почище."
 msgid "Items sold"
 msgstr "Продано товаров"
 
+msgid "Jump"
+msgstr "Прыжок"
+
+msgid "Jump · back in menus"
+msgstr "Прыжок · назад в меню"
+
 msgid "Labelled %s at %s"
 msgstr "%s: ценник %s"
 
@@ -932,8 +1016,23 @@ msgstr "Котлеты из баранины 400 г"
 msgid "Language"
 msgstr "Язык"
 
+msgid "Languages"
+msgstr "Языки"
+
+msgid "Large"
+msgstr "Крупный"
+
 msgid "Laundry Liquid 1.5 L"
 msgstr "Гель для стирки 1,5 л"
+
+msgid "Left click"
+msgstr "Левая кнопка"
+
+msgid "Left stick"
+msgstr "Левый стик"
+
+msgid "Less cash, 25% higher rent and bills."
+msgstr "Меньше денег, аренда и счета выше на 25 %."
 
 msgid "Let them go"
 msgstr "Уволить"
@@ -979,6 +1078,9 @@ msgstr "Сначала дефицит"
 
 msgid "Loyalty"
 msgstr "Скидки по карте"
+
+msgid "Main menu"
+msgstr "Главное меню"
 
 msgid "Margherita Pizza"
 msgstr "Пицца Маргарита"
@@ -1037,8 +1139,32 @@ msgstr "Пн"
 msgid "Mop up the spill"
 msgstr "Вытереть лужу"
 
+msgid "More starting cash, 25% lower rent and bills."
+msgstr "Больше стартовых денег, аренда и счета ниже на 25 %."
+
+msgid "Mouse and extras"
+msgstr "Мышь и прочее"
+
 msgid "Mouse sensitivity"
 msgstr "Чувствительность мыши"
+
+msgid "Move"
+msgstr "Движение"
+
+msgid "Move around menus"
+msgstr "Навигация по меню"
+
+msgid "Move back"
+msgstr "Назад"
+
+msgid "Move forward"
+msgstr "Вперёд"
+
+msgid "Move left"
+msgstr "Влево"
+
+msgid "Move right"
+msgstr "Вправо"
 
 msgid "Music & radio"
 msgstr "Музыка и радио"
@@ -1051,6 +1177,9 @@ msgstr "СЛЕДУЮЩИЙ"
 
 msgid "Name"
 msgstr "Название"
+
+msgid "Name your store"
+msgstr "Назовите магазин"
 
 msgid "Navy"
 msgstr "Тёмно-синий"
@@ -1073,6 +1202,9 @@ msgstr "Новый магазин"
 msgid "News"
 msgstr "Новости"
 
+msgid "Next goals"
+msgstr "Следующие цели"
+
 msgid "Night-shift"
 msgstr "Ночная смена"
 
@@ -1084,6 +1216,9 @@ msgstr "На полке нет %s."
 
 msgid "No %s?"
 msgstr "Нет %s?"
+
+msgid "No data yet"
+msgstr "Данных пока нет"
 
 msgid "No deliveries pending."
 msgstr "Доставок в пути нет."
@@ -1099,6 +1234,9 @@ msgstr "Ничего не найдено."
 
 msgid "No reviews yet. Serve some customers!"
 msgstr "Отзывов пока нет. Обслужите покупателей!"
+
+msgid "Normal"
+msgstr "Нормальный"
 
 msgid "Not enough cash (including your credit line)."
 msgstr "Недостаточно средств (с учётом кредитной линии)."
@@ -1129,6 +1267,9 @@ msgstr "Сейчас ничего не нужно дозаказывать."
 
 msgid "Nothing paid yet today."
 msgstr "Сегодня ещё ничего не оплачено."
+
+msgid "Nothing to chart yet. Close your first day and the numbers appear here."
+msgstr "Пока нечего показывать. Закройте первый день, и здесь появятся цифры."
 
 msgid "OPEN"
 msgstr "ОТКРЫТО"
@@ -1162,6 +1303,9 @@ msgstr "Ой... я просто смотрел."
 
 msgid "Open for Business"
 msgstr "Открытие"
+
+msgid "Open the store  →"
+msgstr "Открыть магазин  →"
 
 msgid "Opening cash"
 msgstr "Касса на открытие"
@@ -1217,6 +1361,9 @@ msgstr "Ассорти конфет для праздника 400 г"
 msgid "Past its date and still for sale!"
 msgstr "Срок вышел, а товар всё ещё на полке!"
 
+msgid "Pause menu"
+msgstr "Меню паузы"
+
 msgid "Paused"
 msgstr "Пауза"
 
@@ -1244,8 +1391,14 @@ msgstr "Личная гигиена"
 msgid "Pet"
 msgstr "Зоотовары"
 
+msgid "Phone"
+msgstr "Телефон"
+
 msgid "Phone pickup due by %s"
 msgstr "Подготовьте телефонный заказ к %s"
+
+msgid "Photo mode: free camera, hides the interface"
+msgstr "Фоторежим: свободная камера, скрывает интерфейс"
 
 msgid "Pickup window missed"
 msgstr "Срок выдачи заказа истёк"
@@ -1295,6 +1448,9 @@ msgstr "Картофельный салат 300 г"
 msgid "Potatoes (each)"
 msgstr "Картофель (шт.)"
 
+msgid "Press a key…"
+msgstr "Нажмите клавишу…"
+
 msgid "Prevent a shoplifting attempt."
 msgstr "Пресеките попытку кражи."
 
@@ -1328,6 +1484,9 @@ msgstr "Выпустить"
 msgid "Print label  ✓"
 msgstr "Печать ценника  ✓"
 
+msgid "Profit"
+msgstr "Прибыль"
+
 msgid "Profit & loss"
 msgstr "Доходы и расходы"
 
@@ -1351,6 +1510,12 @@ msgstr "Поставьте коробку перед работой на кас�
 
 msgid "Quantity too large"
 msgstr "Слишком большое количество"
+
+msgid "Quick load"
+msgstr "Быстрая загрузка"
+
+msgid "Quick save"
+msgstr "Быстрое сохранение"
 
 msgid "Quit"
 msgstr "Выход"
@@ -1388,6 +1553,12 @@ msgstr "Красные яблоки (шт.)"
 msgid "Red Lentils 500 g"
 msgstr "Красная чечевица 500 г"
 
+msgid "Reduce motion"
+msgstr "Меньше анимации"
+
+msgid "Relaxed"
+msgstr "Спокойный"
+
 msgid "Rent"
 msgstr "Аренда"
 
@@ -1400,6 +1571,9 @@ msgstr "Погасить всё"
 msgid "Reputation"
 msgstr "Репутация"
 
+msgid "Reset to defaults"
+msgstr "Сбросить по умолчанию"
+
 msgid "Resume"
 msgstr "Продолжить"
 
@@ -1409,11 +1583,17 @@ msgstr "Пенсионер"
 msgid "Revenue"
 msgstr "Выручка"
 
+msgid "Revenue & profit"
+msgstr "Выручка и прибыль"
+
 msgid "Reviews"
 msgstr "Отзывы"
 
 msgid "Rice Noodles 250 g"
 msgstr "Рисовая лапша 250 г"
+
+msgid "Right click"
+msgstr "Правая кнопка"
 
 msgid "Rival sale: %s"
 msgstr "Акция у конкурента · %s"
@@ -1429,6 +1609,12 @@ msgstr "Есть куда расти"
 
 msgid "Rose Lokum 200 g"
 msgstr "Розовый лукум 200 г"
+
+msgid "Rotate left"
+msgstr "Повернуть влево"
+
+msgid "Rotate right"
+msgstr "Повернуть вправо"
 
 msgid "Run the corner supermarket. Every day, every season."
 msgstr "Управляйте супермаркетом у дома. День за днём, сезон за сезоном."
@@ -1448,11 +1634,20 @@ msgstr "Солёное масло 250 г"
 msgid "Sand"
 msgstr "Песочный"
 
+msgid "Sandbox"
+msgstr "Песочница"
+
+msgid "Sandbox: you cannot go bankrupt"
+msgstr "Песочница: обанкротиться нельзя"
+
 msgid "Sanitary Pads ×16"
 msgstr "Прокладки ×16"
 
 msgid "Sat"
 msgstr "Сб"
+
+msgid "Satisfaction"
+msgstr "Удовлетворённость"
 
 msgid "Save & quit to desktop"
 msgstr "Сохранить и выйти"
@@ -1463,8 +1658,14 @@ msgstr "Сохранить и в меню"
 msgid "Save checksum failed."
 msgstr "Ошибка контрольной суммы сохранения."
 
+msgid "Save file damaged"
+msgstr "Файл сохранения повреждён"
+
 msgid "Save game  [F5]"
 msgstr "Сохранить игру  [F5]"
+
+msgid "Save slot"
+msgstr "Слот сохранения"
 
 msgid "Sea Salt Chips 150 g"
 msgstr "Чипсы с морской солью 150 г"
@@ -1511,6 +1712,9 @@ msgstr "Шампунь 400 мл"
 msgid "Shelf %d · Back %d"
 msgstr "Зал %d · Склад %d"
 
+msgid "Show tutorial tips"
+msgstr "Показывать подсказки обучения"
+
 msgid "Shower Gel 400 ml"
 msgstr "Гель для душа 400 мл"
 
@@ -1531,6 +1735,9 @@ msgstr "Спать через телефон  [Tab]"
 
 msgid "Sliced Salami 120 g"
 msgstr "Салями (нарезка) 120 г"
+
+msgid "Slot %d"
+msgstr "Слот %d"
 
 msgid "Smoked Turkey Slices 150 g"
 msgstr "Копчёная индейка (нарезка) 150 г"
@@ -1586,14 +1793,32 @@ msgstr "Блеск и чистота"
 msgid "Spring"
 msgstr "Весна"
 
+msgid "Sprint"
+msgstr "Бег"
+
 msgid "Staff"
 msgstr "Персонал"
+
+msgid "Start"
+msgstr "Старт"
+
+msgid "Start a new store"
+msgstr "Начать новый магазин"
+
+msgid "Start cash"
+msgstr "Стартовые деньги"
 
 msgid "Start over? Your current store will be replaced when you next save."
 msgstr "Начать заново? Текущий магазин перезапишется при следующем сохранении."
 
 msgid "Start the next day  →"
 msgstr "Начать новый день  →"
+
+msgid "Statistics"
+msgstr "Статистика"
+
+msgid "Statistics  →"
+msgstr "Статистика  →"
 
 msgid "Still Water 1.5 L"
 msgstr "Вода без газа 1,5 л"
@@ -1612,6 +1837,9 @@ msgstr "Кладовщик"
 
 msgid "Stop right there!"
 msgstr "А ну стой!"
+
+msgid "Stops shoplifters."
+msgstr "Останавливает воришек."
 
 msgid "Store expansion"
 msgstr "Расширение"
@@ -1636,6 +1864,9 @@ msgstr "Клубничное варенье 370 г"
 
 msgid "Student"
 msgstr "Студент"
+
+msgid "Suggest change"
+msgstr "Подсказать сдачу"
 
 msgid "Suggested order"
 msgstr "Автозаказ"
@@ -1664,6 +1895,9 @@ msgstr "Забастовка поставщиков — нет поставок 
 msgid "SupplyNet · Wholesale ordering"
 msgstr "SupplyNet · Оптовые закупки"
 
+msgid "Swapped with: %s"
+msgstr "Поменялось с: %s"
+
 msgid "Sweet Corn 340 g"
 msgstr "Сладкая кукуруза 340 г"
 
@@ -1672,6 +1906,9 @@ msgstr "СПАСИБО"
 
 msgid "TOTAL"
 msgstr "ИТОГО"
+
+msgid "Take items back"
+msgstr "Забрать товары обратно"
 
 msgid "Take the pallet jack (carries 6 cases, slow)"
 msgstr "Взять гидравлическую тележку (6 ящиков, медленно)"
@@ -1690,6 +1927,9 @@ msgstr "Налог"
 
 msgid "Terracotta"
 msgstr "Терракотовый"
+
+msgid "Text size"
+msgstr "Размер текста"
 
 msgid "Thank you so much!"
 msgstr "Огромное спасибо!"
@@ -1712,6 +1952,9 @@ msgstr "%s заполнена."
 msgid "The Talk of the Town"
 msgstr "Гордость квартала"
 
+msgid "The bank has closed your store. Every run teaches something: here is how this one went."
+msgstr "Банк закрыл ваш магазин. Каждая партия чему-то учит: вот как прошла эта."
+
 msgid "The change came up short."
 msgstr "Сдачи дали меньше нужного."
 
@@ -1723,6 +1966,9 @@ msgstr "Пол пора помыть."
 
 msgid "The flyer could not be printed."
 msgstr "Не удалось выпустить листовку."
+
+msgid "The intended experience."
+msgstr "Задуманный игровой опыт."
 
 msgid "The line barely moved."
 msgstr "Очередь почти не двигалась."
@@ -1757,6 +2003,9 @@ msgstr "Эта коробка пуста. Отнесите её в бак у з�
 msgid "This is expired!"
 msgstr "Это просрочено!"
 
+msgid "This slot already has a store. Starting here will replace it."
+msgstr "В этом слоте уже есть магазин. Новая игра заменит его."
+
 msgid "This slot already holds %s."
 msgstr "В этой ячейке уже стоит %s."
 
@@ -1774,6 +2023,12 @@ msgstr "Списать всю просрочку (%d)"
 
 msgid "Thu"
 msgstr "Чт"
+
+msgid "Tip  %d / %d"
+msgstr "Подсказка  %d / %d"
+
+msgid "Tip: press [%s] for photo mode: a free camera that hides the interface."
+msgstr "Совет: нажмите [%s] для фоторежима — свободной камеры без интерфейса."
 
 msgid "Today"
 msgstr "Сегодня"
@@ -1847,6 +2102,9 @@ msgstr "Сначала разгрузите: %s ([G] ставит выбранн
 msgid "Unsupported or missing save version."
 msgstr "Неподдерживаемая или отсутствующая версия сохранения."
 
+msgid "Use / pick up / stock"
+msgstr "Использовать / взять / выложить"
+
 msgid "Use computer  (order stock)"
 msgstr "Компьютер  (заказ товара)"
 
@@ -1897,6 +2155,12 @@ msgstr "Мы открыты. Когда подойдут покупатели, �
 
 msgid "Wed"
 msgstr "Ср"
+
+msgid "Week"
+msgstr "Неделя"
+
+msgid "Weekly"
+msgstr "По неделям"
 
 msgid "Weekly flyer: up to %d%% off · %d days left"
 msgstr "Листовка: скидки до %d%% · осталось дн.: %d"
@@ -1949,6 +2213,12 @@ msgstr "Сарафанное радио"
 msgid "Work the till"
 msgstr "Встать за кассу"
 
+msgid "X"
+msgstr "X"
+
+msgid "Y"
+msgstr "Y"
+
 msgid "Yes"
 msgstr "Да"
 
@@ -1966,6 +2236,9 @@ msgstr "Ваш долг"
 
 msgid "You owe me %s!"
 msgstr "С вас %s!"
+
+msgid "You start with %s."
+msgstr "Вы начинаете с %s."
 
 msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
 msgstr "Вы взяли: %s. [Колесо / C] меняет ящик, [G] ставит его."
@@ -1993,6 +2266,12 @@ msgstr "[ЛКМ] Сканировать товар на ленте    [Esc] Уй
 
 msgid "[E] Help the customer"
 msgstr "[E] Помочь покупателю"
+
+msgid "[Enter] fills the total, [Enter] again confirms."
+msgstr "[Enter] вводит сумму, повторный [Enter] подтверждает."
+
+msgid "[F1] hides the tips"
+msgstr "[F1] скрывает подсказки"
 
 msgid "[G] Drop case"
 msgstr "[G] Бросить коробку"

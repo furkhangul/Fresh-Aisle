@@ -108,6 +108,27 @@ static func font_bold() -> Font:
 	return f if f else _font("Bold")
 
 
+## Accessibility: with the colour-blind palette on, "good" is blue and "bad" orange (Okabe-Ito),
+## so gains and losses never rely on a red/green difference. Charts use distinct markers too.
+static func colorblind() -> bool:
+	return bool(Settings.get_v("colorblind", false))
+
+
+static func good() -> Color:
+	return Color("0072b2") if colorblind() else GREEN
+
+
+static func bad() -> Color:
+	return Color("d55e00") if colorblind() else RED
+
+
+## Chart series colours: [0] main, [1] second, [2], [3].
+static func series_color(i: int) -> Color:
+	var pal: Array = [Color("0072b2"), Color("e69f00"), Color("009e73"), Color("cc79a7")] if colorblind() \
+		else [Color("2a6b54"), Color("e6a93a"), Color("4f7fbf"), Color("a8643c")]
+	return pal[i % pal.size()]
+
+
 ## Viewport size in UI units (shrinks when the UI scale grows).
 static func view_size() -> Vector2:
 	var tree := Engine.get_main_loop() as SceneTree
@@ -338,9 +359,7 @@ static func stat(title: String, value: String, vcol := INK) -> PanelContainer:
 	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var v := vbox(0)
 	c.add_child(v)
-	var t := label(title, T_CAPTION, MUTED)
-	t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	t.clip_text = true
+	var t := wrapl(label(title, T_CAPTION, MUTED))   # long captions wrap instead of being cut
 	v.add_child(t)
 	var val := label(value, T_LEAD, vcol, true)
 	val.clip_text = true

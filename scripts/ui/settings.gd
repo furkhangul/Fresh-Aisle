@@ -22,6 +22,7 @@ static func load_all() -> void:
 		for k in cf.get_section_keys("s"):
 			_v[k] = cf.get_value("s", k)
 	apply()
+	apply_bindings()
 
 
 static func get_v(k: String, def: Variant) -> Variant:
@@ -54,7 +55,7 @@ static func language() -> String:
 			return a.substr(7)
 	# Automated runs (tests, bot, tours, trailer shots) default to English so they are reproducible.
 	for a: String in args:
-		if a in ["--itest", "--bot", "--wtest"] or a.begins_with("--cine=") or a.begins_with("--shots="):
+		if a in ["--itest", "--bot", "--wtest", "--layout"] or a.begins_with("--cine=") or a.begins_with("--shots="):
 			return "en"
 	var saved := str(get_v("lang", ""))
 	if saved != "" and _supported(saved):
@@ -90,6 +91,75 @@ static func ui_scale() -> float:
 	return clampf(float(get_v("ui_scale", 1.0)), UI_SCALE_MIN, UI_SCALE_MAX)
 
 
+## Text size preset: 0 normal, 1 large, 2 extra large. Multiplies the UI scale.
+const TEXT_SCALES := [1.0, 1.15, 1.3]
+
+
+static func text_size() -> int:
+	return clampi(int(get_v("text_size", 0)), 0, TEXT_SCALES.size() - 1)
+
+
+## Slow screen motion: no menu sway, no fades or bobbing arrows (the world track reads it for camera bob).
+static func reduced_motion() -> bool:
+	return bool(get_v("reduced_motion", false))
+
+
+# ---------------- keyboard rebinding ----------------
+## Replaces the key(s) of `action` with `keycode`. A key already used by another rebindable action is
+## swapped onto it; returns that action's name ("" when nothing was swapped).
+static func rebind(action: String, keycode: int) -> String:
+	var keys: Dictionary = (get_v("keys", {}) as Dictionary).duplicate()
+	var swapped := ""
+	var mine := _action_keys(action)
+	for pair: Array in ControlsScreen.ACTIONS:
+		var other: String = pair[0]
+		if other != action and keycode in _action_keys(other):
+			swapped = str(pair[1])
+			keys[other] = [mine[0]] if not mine.is_empty() else []
+			_set_action_keys(other, keys[other])
+	keys[action] = [keycode]
+	_set_action_keys(action, keys[action])
+	set_v("keys", keys)
+	save()
+	return swapped
+
+
+static func reset_bindings() -> void:
+	_v.erase("keys")
+	for action: String in InputSetup.KEYS:
+		_set_action_keys(action, InputSetup.KEYS[action])
+	save()
+
+
+## Applies saved bindings; called once at start-up after InputSetup.setup().
+static func apply_bindings() -> void:
+	var keys: Dictionary = get_v("keys", {})
+	for action: String in keys:
+		if InputMap.has_action(action):
+			_set_action_keys(action, keys[action])
+
+
+static func _action_keys(action: String) -> Array:
+	var out: Array = []
+	if InputMap.has_action(action):
+		for e in InputMap.action_get_events(action):
+			if e is InputEventKey:
+				out.append((e as InputEventKey).physical_keycode)
+	return out
+
+
+static func _set_action_keys(action: String, codes: Array) -> void:
+	if not InputMap.has_action(action):
+		return
+	for e in InputMap.action_get_events(action).duplicate():
+		if e is InputEventKey:
+			InputMap.action_erase_event(action, e)
+	for k: Variant in codes:
+		var ev := InputEventKey.new()
+		ev.physical_keycode = int(k) as Key
+		InputMap.action_add_event(action, ev)
+
+
 static func apply() -> void:
 	var lang := language()
 	if lang != _applied_lang:
@@ -98,7 +168,7 @@ static func apply() -> void:
 		UIKit.set_language(lang)
 	var tree := Engine.get_main_loop() as SceneTree
 	if tree and tree.root:
-		tree.root.content_scale_factor = ui_scale()
+		tree.root.content_scale_factor = ui_scale() * float(TEXT_SCALES[text_size()])
 	_bus("Master", float(_v.get("master", 0.9)))
 	_bus("Music", float(_v.get("music", 0.6)))
 	_bus("SFX", float(_v.get("sfx", 0.9)))
