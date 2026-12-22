@@ -54,7 +54,7 @@ Mahalledeki küçük bir marketi devralıyorsun. Günlük işler senin elinde:
 
 Zaman da işin içinde. Günler, haftalar ve mevsimler geçer; fiyatlar enflasyonla artar, ürünlerin son kullanma tarihi dolar, hava durumu ve maaş günleri talebi değiştirir. Mahallenin 380 sakini de onlara nasıl davrandığını hatırlar.
 
-> **Durum:** Erken prototip (v0.2). Baştan sona oynanabilir, ama Steam sürümü için denge ve içerik çalışması sürüyor. Oyunun dili şimdilik İngilizce; Türkçe çeviri yol haritasında.
+> **Durum:** Erken prototip (v0.2). Baştan sona oynanabilir, ama Steam sürümü için denge ve içerik çalışması sürüyor. Oyun 11 dilde: İngilizce, Türkçe, Almanca, Fransızca, İspanyolca, İtalyanca, Brezilya Portekizcesi, Rusça, Japonca, Çince (sadeleştirilmiş) ve Korece. Dil, ayarlardan değiştirilir; ilk açılışta işletim sisteminin dili seçilir.
 
 ### İndir ve oyna
 
@@ -69,6 +69,24 @@ Zaman da işin içinde. Günler, haftalar ve mevsimler geçer; fiyatlar enflasyo
 
 #### Steam kütüphanende oynamak
 Steam → sol altta **Oyun Ekle → Steam Dışı Bir Oyun Ekle…** → **Gözat** → `Fresh Aisle.app` (veya `FreshAisle.exe`) → **Seçili Programları Ekle**. Oyun kütüphanende görünür; Steam arayüzü ve ekran görüntüsü tuşu da çalışır.
+
+### v0.2'de yeni olanlar
+
+- **158 ürün** (önceki 62'den): yeni reyonlar, Türk ürünleri dahil.
+- **Mağaza genişletme** aşamaları ve ikinci kasa hattı.
+- **Çalışanlar:** kasiyerin yanında stokçu, temizlikçi ve güvenlik görevlisi.
+- **Olaylar:** tatil ve etkinlik takvimi, haber başlıkları, mevsimlik süslemeler, indirim kampanyaları.
+- **Rekabet ve sözleşmeler:** rakip zincirin kampanyaları, tedarikçi sözleşmeleri, sadakat kartı, telefonla sipariş.
+- **Riskler:** dökülen ürünler, hırsızlık, banka kredisi, iflas.
+- **25 başarım**, haftalık istatistik grafikleri.
+- **Yeni Oyun ekranı:** mağaza adı, Rahat / Normal / Zor, sandbox modu ve 3 kayıt yuvası.
+- **Araçlar:** alışveriş arabası, palet transpaleti, fiyat etiketi tabancası.
+- **Dekorasyon ve fotoğraf modu** (F2).
+- **Arayüz:** ok işaretli eğitim, gamepad desteği, renk körlüğü paleti, yazı boyutu, tuş atama.
+- **30'dan fazla müşteri modeli**, uyarlanabilir müzik, zemine göre ayak sesleri.
+- **Işık ve görüntü:** yansımalar, ışık huzmeleri, ıslak sokaklar; ayrıca düşük donanım için "Performans" kalite seviyesi.
+
+> Not: v0.2'nin görsel kısmı (ışıklar, dekorasyon, 11 dildeki ekranlar) şu an yalnızca otomatik testlerle denetlendi; gözle kontrol çalışması sürüyor.
 
 ### Kontroller
 
@@ -134,12 +152,12 @@ Ciro arttıkça **mağaza seviyesi** yükselir ve yeni ürün grupları açılı
   - Raftan önce eski ürün alınır (ilk giren ilk çıkar).
   - Tarihi geçen ürün çöpe gider ve itibarı düşürür.
 - **Müşteriler:**
-  - 12 farklı karakter modeli var; hepsi animasyonlu.
+  - 30'dan fazla karakter modeli var.
   - Mağazada yol bularak dolaşırlar.
   - Alışveriş listesi, bütçe ve sabır her müşteride ayrıdır.
   - Sırada beklerler; kızınca sepetlerini bırakıp giderler.
 - **Ses:**
-  - 84 ses dosyası var; hepsi gerçek kayıt.
+  - 130'dan fazla ses dosyası var.
   - Ortam sesi mağazanın doluluğuna göre değişir.
   - Mağazada çalan bir radyo var.
 
@@ -182,9 +200,10 @@ tools/       Blender ve ses üretim betikleri
 
 - [x] Oynanabilir gün döngüsü, ekonomi, mahalle, mevsimler
 - [x] macOS ve Windows paketleri
-- [ ] Türkçe çeviri
-- [ ] Başarımlar ve Steam bulut kaydı (GodotSteam)
-- [ ] Mağaza genişletme, temizlik ve dökülen ürünler, hırsızlık
+- [x] 11 dilde çeviri
+- [x] Mağaza genişletme, çalışanlar, dökülen ürünler, hırsızlık, 25 başarım
+- [ ] Steam başarımları ve bulut kaydı (GodotSteam)
+- [ ] Yeni özelliklerin görsel kontrolü ve gerçek Windows testi
 - [ ] Bir haftalık ve bir yıllık oyun dengesi
 - [ ] Steam mağaza sayfası ve imzalı macOS sürümü
 
@@ -237,7 +256,7 @@ You take over a small corner store, and the day-to-day work is yours:
 
 Time matters too. Days, weeks and seasons pass, prices inflate, food expires, and weather and paydays change demand. The neighbourhood's 380 residents remember how you treated them.
 
-> **Status:** early prototype (v0.2). It is playable end to end; balance and content work for a Steam release is ongoing. The game is in English; a Turkish translation is on the roadmap.
+> **Status:** early prototype (v0.2). It is playable end to end; balance and content work for a Steam release is ongoing. The game is available in 11 languages: English, Turkish, German, French, Spanish, Italian, Brazilian Portuguese, Russian, Japanese, Simplified Chinese and Korean. Change it in Settings; the first launch follows your system language.
 
 ### Download and play
 
@@ -252,6 +271,24 @@ Recommended: 8 GB RAM and a Vulkan- or Metal-capable GPU (most cards from 2016 o
 
 #### Play it from your Steam library
 Steam → **Add a Game → Add a Non-Steam Game…** (bottom left) → **Browse** → `Fresh Aisle.app` (or `FreshAisle.exe`) → **Add Selected Programs**. The game then shows in your library, with the Steam overlay and screenshot key.
+
+### New in v0.2
+
+- **158 products** (up from 62): new aisles, including Turkish goods.
+- **Store expansion** stages and a second checkout lane.
+- **Staff:** a stocker, a cleaner and a security guard alongside the cashier.
+- **Events:** a holiday and event calendar, news headlines, seasonal decorations, sales campaigns.
+- **Competition and contracts:** rival chain campaigns, supplier contracts, a loyalty card, phone orders.
+- **Risks:** spills, shoplifting, bank loans, bankruptcy.
+- **25 achievements** and weekly statistics charts.
+- **New Game screen:** store name, Relaxed / Normal / Hard, sandbox mode and 3 save slots.
+- **Tools:** shopping trolley, pallet jack, price gun.
+- **Decoration and photo mode** (F2).
+- **Interface:** arrow-guided tutorial, gamepad support, colour-blind palette, text size, key rebinding.
+- **30+ shopper models**, adaptive music, surface-aware footsteps.
+- **Look:** reflections, light shafts, wet streets, plus a "Performance" quality tier for older hardware.
+
+> Note: the visual side of v0.2 (lighting, decoration, the 11 language screens) has so far been checked by automated tests only; a visual review is still in progress.
 
 ### Controls
 
@@ -317,12 +354,12 @@ As revenue grows, your **store level** rises and new departments unlock: dairy (
   - Shelves are picked oldest-first (FIFO).
   - Expired items are thrown away and hurt your reputation.
 - **Customers:**
-  - 12 distinct animated characters.
+  - 30+ shopper character models.
   - They find their way around the store.
   - Each one has their own shopping list, budget and patience.
   - They queue at the till, and abandon their basket when they lose patience.
 - **Sound:**
-  - 84 sound files, all real recordings.
+  - 130+ sound files.
   - Crowd ambience follows how busy the store is.
   - An in-store radio.
 
@@ -365,9 +402,10 @@ tools/       Blender and audio build scripts
 
 - [x] Playable day loop, economy, neighbourhood, seasons
 - [x] macOS and Windows builds
-- [ ] Turkish translation
-- [ ] Achievements and Steam Cloud saves (GodotSteam)
-- [ ] Store expansion, cleaning and spills, shoplifting
+- [x] Translation into 11 languages
+- [x] Store expansion, staff, spills, shoplifting, 25 achievements
+- [ ] Steam achievements and Steam Cloud saves (GodotSteam)
+- [ ] Visual review of the new features and a real Windows test
 - [ ] Week-long and year-long balance
 - [ ] Steam store page and a signed macOS build
 

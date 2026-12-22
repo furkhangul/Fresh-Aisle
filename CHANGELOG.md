@@ -1,6 +1,29 @@
 # Changelog
 
-## v0.2.0 (2026-12-20): playtested and fixed
+## v0.2.0 (2026-12-22): content, languages and polish
+
+**Content**
+- 158 products (from 62) with new aisles, including Turkish goods; store expansion stages and a second checkout lane.
+- Staff: stocker, cleaner and security guard besides the cashier.
+- Holiday and event calendar with news headlines, seasonal decorations, sales campaigns, rival chain campaigns, supplier contracts, a loyalty card and phone orders.
+- Spills, shoplifting, bank loans and bankruptcy; 25 achievements and weekly statistics charts.
+- Trolley, pallet jack and price gun; decoration mode; photo mode (F2).
+- 30+ shopper models, adaptive music and surface-aware footsteps.
+
+**Languages and interface**
+- 11 languages: English, Turkish, German, French, Spanish, Italian, Brazilian Portuguese, Russian, Japanese, Simplified Chinese and Korean.
+- New Game screen (store name, difficulty, sandbox, 3 save slots), statistics screen, arrow-guided tutorial, gamepad support, colour-blind palette, text size and key rebinding.
+- Fixed: the phone's sleep button did not advance the day; card payment now takes fewer clicks; interaction prompts follow the chosen language.
+
+**Look and performance**
+- Reflections, light shafts, wet streets with puddles, and a "Performance" quality tier.
+
+**Known gaps**
+- The new lighting, decoration and the 11 language screens were checked by automated tests only; a visual review is pending.
+- The Chinese font lacks a few characters (some product names were reworded).
+- The Windows build has not been run on a real Windows machine.
+
+**Earlier v0.2 fixes (2026-12-20): playtested and fixed**
 
 Built from three independent reviews (a first-time player, a systems/balance review and a look/sound review), a debate between them, and a replay. Reports are in `docs/review/`.
 
