@@ -1763,6 +1763,9 @@ msgstr "거스름돈 계산을 두 번씩 확인하셔야 할 듯요."
 msgid "Someone should clean up those aisles."
 msgstr "복도 청소 좀 해야겠어요."
 
+msgid "Something was spilled in the store. Clean it up before someone slips."
+msgstr "매장에 무언가 쏟아졌습니다. 누군가 미끄러지기 전에 치우세요."
+
 msgid "Sort: %s"
 msgstr "정렬: %s"
 

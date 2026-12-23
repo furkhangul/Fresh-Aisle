@@ -1763,6 +1763,9 @@ msgstr "Das Wechselgeld sollte man zweimal zählen."
 msgid "Someone should clean up those aisles."
 msgstr "Hier müsste mal jemand die Gänge putzen."
 
+msgid "Something was spilled in the store. Clean it up before someone slips."
+msgstr "Im Laden wurde etwas verschüttet. Wisch es auf, bevor jemand ausrutscht."
+
 msgid "Sort: %s"
 msgstr "Sortieren: %s"
 

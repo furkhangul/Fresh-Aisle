@@ -1763,6 +1763,9 @@ msgstr "お釣りは二度数えてほしい。"
 msgid "Someone should clean up those aisles."
 msgstr "誰か通路を掃除したほうがいい。"
 
+msgid "Something was spilled in the store. Clean it up before someone slips."
+msgstr "店内で何かがこぼれました。誰かが滑る前に片付けましょう。"
+
 msgid "Sort: %s"
 msgstr "並び替え: %s"
 

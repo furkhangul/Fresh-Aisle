@@ -1763,6 +1763,9 @@ msgstr "Кому-то стоит пересчитывать сдачу дваж�
 msgid "Someone should clean up those aisles."
 msgstr "Кому-то не помешает убрать в проходах."
 
+msgid "Something was spilled in the store. Clean it up before someone slips."
+msgstr "В магазине что-то пролилось. Убери, пока никто не поскользнулся."
+
 msgid "Sort: %s"
 msgstr "Сорт.: %s"
 

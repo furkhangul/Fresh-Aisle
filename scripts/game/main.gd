@@ -288,6 +288,8 @@ func _starter_stock() -> void:
 			var cap := Inventory.slot_capacity(sid, pid)
 			if cap <= 0:
 				continue
+			# Never start with more than a few cases of one product on a shelf.
+			cap = mini(cap, int(Catalog.get_product(pid).case_units) * 3)
 			var cid := Inventory.create_case(pid, maxi(1, int(cap * rng.randf_range(0.4, 0.8))), "backroom")
 			Inventory.place_from_case(sid, cid, 999)
 			Inventory.remove_case(cid)
