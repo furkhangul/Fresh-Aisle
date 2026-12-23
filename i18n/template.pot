@@ -105,7 +105,7 @@ msgstr ""
 msgid "A Week in Retail"
 msgstr ""
 
-#: scripts/game/incident_view.gd:140
+#: scripts/game/incident_view.gd:141
 msgid "A customer slipped on a spill! Mop it up before it hurts your rating."
 msgstr ""
 
@@ -137,7 +137,7 @@ msgstr ""
 msgid "A rival store opens today."
 msgstr ""
 
-#: scripts/game/incident_view.gd:156
+#: scripts/game/incident_view.gd:157
 msgid "A shoplifter got away with %s!"
 msgstr ""
 
@@ -329,7 +329,7 @@ msgstr ""
 msgid "Brie Wedge 200 g"
 msgstr ""
 
-#: scripts/game/main.gd:324
+#: scripts/game/main.gd:319
 msgid "Bring an empty case here to throw it away."
 msgstr ""
 
@@ -565,7 +565,7 @@ msgstr ""
 msgid "Colour-blind safe colours"
 msgstr ""
 
-#: scripts/game/main.gd:248
+#: scripts/game/main.gd:241
 msgid "Coming soon\nunlocks at store level %d"
 msgstr ""
 
@@ -2349,6 +2349,10 @@ msgstr ""
 msgid "Someone should clean up those aisles."
 msgstr ""
 
+#: scripts/game/incident_view.gd:28
+msgid "Something was spilled in the store. Clean it up before someone slips."
+msgstr ""
+
 #: scripts/ui/supply_app.gd:143
 msgid "Sort: %s"
 msgstr ""
@@ -2581,7 +2585,7 @@ msgstr ""
 msgid "Thanks!"
 msgstr ""
 
-#: scripts/game/main.gd:327
+#: scripts/game/main.gd:322
 msgid "That case still holds %d items. Put them on a shelf first."
 msgstr ""
 
@@ -2637,7 +2641,7 @@ msgstr ""
 msgid "The price of %s made me think twice."
 msgstr ""
 
-#: scripts/game/main.gd:210
+#: scripts/game/main.gd:203
 msgid "The save file could not be read, so it was left untouched. Start a new store or try again."
 msgstr ""
 
@@ -2821,11 +2825,11 @@ msgstr ""
 msgid "Vanilla Ice Cream 1 L"
 msgstr ""
 
-#: scripts/game/incident_view.gd:222
+#: scripts/game/incident_view.gd:223
 msgid "WEEKLY DEALS"
 msgstr ""
 
-#: scripts/game/checkout.gd:93 scripts/game/main.gd:175
+#: scripts/game/checkout.gd:93 scripts/game/main.gd:168
 msgid "WELCOME"
 msgstr ""
 
@@ -2893,7 +2897,7 @@ msgstr ""
 msgid "Weekly promotions are not available in this save."
 msgstr ""
 
-#: scripts/game/main.gd:194
+#: scripts/game/main.gd:187
 msgid "Welcome to Fresh Aisle! You have %s and a half-empty store. Doors open at 08:00."
 msgstr ""
 

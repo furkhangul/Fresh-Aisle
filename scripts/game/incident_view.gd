@@ -24,7 +24,8 @@ func setup(p_store: Dictionary, p_director: CustomerDirector, p_staff: StaffDire
 	Sim.incidents.theft_attempt.connect(_on_theft)
 	Sim.incidents.spill_spawned.connect(func(id: int, pos: Vector3) -> void:
 		_add_spill(id, pos)
-		Sfx.play("spill", pos, -2.0))
+		Sfx.play("spill", pos, -2.0)
+		message.emit(tr("Something was spilled in the store. Clean it up before someone slips.")))
 	Sim.incidents.spill_cleaned.connect(_remove_spill)
 	Sim.promotions.flyer_published.connect(func(_d: Dictionary) -> void:
 		_update_flyer()
