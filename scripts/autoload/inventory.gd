@@ -338,3 +338,30 @@ func from_save(d: Dictionary) -> void:
 			slot.units.resize(capacity)
 			if capacity == 0:
 				slot.product_id = ""
+
+
+## Fresh reserve units at the dock or in storage, grouped by product.
+func restock_counts() -> Dictionary:
+	var counts := {}
+	var day := Clock.day()
+	for box: Dictionary in _cases.values():
+		if box.location not in ["dock", "backroom"]:
+			continue
+		for expiry: int in box.units:
+			if expiry == NEVER or expiry >= day:
+				counts[box.product_id] = counts.get(box.product_id, 0) + 1
+	return counts
+
+
+## As with pickup, an expired front unit blocks the rest of that facing.
+func saleable_on_shelves(product_id: String) -> int:
+	var count := 0
+	var day := Clock.day()
+	for slot: Dictionary in _slots.values():
+		if slot.product_id != product_id:
+			continue
+		for expiry: int in slot.units:
+			if expiry != NEVER and expiry < day:
+				break
+			count += 1
+	return count
