@@ -1,6 +1,7 @@
 extends Node
 ## Unit expiry travels with stock. Index zero is always the next unit to leave.
 signal slot_changed(slot_id: String)
+signal product_stocked(product_id: String)
 signal case_created(case_id: String)
 signal case_changed(case_id: String)
 signal case_removed(case_id: String)
@@ -105,6 +106,7 @@ func place_from_case(slot_id: String, case_id: String, count: int) -> int:
 	var capacity := slot_capacity(slot_id, _cases[case_id].product_id)
 	var moved := _transfer(_cases[case_id], _slots[slot_id], count, capacity)
 	if moved > 0:
+		product_stocked.emit(_slots[slot_id].product_id)
 		slot_changed.emit(slot_id)
 		case_changed.emit(case_id)
 	return moved
