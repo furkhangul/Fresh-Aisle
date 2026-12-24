@@ -207,5 +207,55 @@
         "muzzle": [0.0, 0.088, 0.115]
       }
     }
+  ],
+  "deco_props": [
+    {
+      "id": "potted_plant",
+      "label": "Potted Plant",
+      "path": "res://assets/decorations/props/deco_potted_plant.glb",
+      "size": [0.48, 1.15, 0.48],
+      "mount": "floor",
+      "tris": 556
+    },
+    {
+      "id": "welcome_mat",
+      "label": "Welcome Mat",
+      "path": "res://assets/decorations/props/deco_welcome_mat.glb",
+      "size": [1.1, 0.025, 0.7],
+      "mount": "floor",
+      "tris": 54
+    },
+    {
+      "id": "wall_clock",
+      "label": "Wall Clock",
+      "path": "res://assets/decorations/props/deco_wall_clock.glb",
+      "size": [0.42, 0.42, 0.065],
+      "mount": "wall",
+      "tris": 350
+    },
+    {
+      "id": "poster_set",
+      "label": "Poster Triptych Set",
+      "path": "res://assets/decorations/props/deco_poster_set.glb",
+      "size": [1.6, 0.72, 0.04],
+      "mount": "wall",
+      "tris": 570
+    },
+    {
+      "id": "basket_stack",
+      "label": "Basket Stack",
+      "path": "res://assets/decorations/props/deco_basket_stack.glb",
+      "size": [0.46, 0.78, 0.34],
+      "mount": "floor",
+      "tris": 2216
+    },
+    {
+      "id": "bench",
+      "label": "Oak Waiting Bench",
+      "path": "res://assets/decorations/props/deco_bench.glb",
+      "size": [1.4, 0.48, 0.44],
+      "mount": "floor",
+      "tris": 572
+    }
   ]
 }

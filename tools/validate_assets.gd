@@ -140,6 +140,8 @@ func _init() -> void:
 	_check_characters()
 	_check_seasonal()
 	_check_decorations()
+	_check_ui_icons()
+	_check_ui_audio()
 	_check_sources_coverage()
 
 	print("")
@@ -486,7 +488,7 @@ func _check_seasonal() -> void:
 
 
 func _check_decorations() -> void:
-	print("Checking decorations manifest and posters...")
+	print("Checking decorations manifest, posters, and deco props...")
 	var m: Variant = _load_json("res://assets/decorations/manifest.json")
 	if not (m is Dictionary):
 		return
@@ -496,6 +498,93 @@ func _check_decorations() -> void:
 		var ppath: String = str(poster.get("path", ""))
 		if ppath.is_empty() or not FileAccess.file_exists(ppath):
 			_err("decoration poster missing: %s" % ppath)
+	var deco_props: Array = manifest.get("deco_props", []) as Array
+	for prop_v: Variant in deco_props:
+		var prop: Dictionary = prop_v as Dictionary
+		var ppath: String = str(prop.get("path", ""))
+		var sz_arr: Array = prop.get("size", []) as Array
+		var root: Node3D = _load_glb_scene(ppath)
+		if root == null:
+			continue
+		var st: Dictionary = _collect_stats(root)
+		root.free()
+		if not (st["has_aabb"] as bool):
+			_err("deco_prop:%s has empty geometry" % ppath)
+			continue
+		if sz_arr.size() == 3:
+			_check_dims("deco_prop:%s" % ppath, st["size"] as Vector3, Vector3(float(sz_arr[0]), float(sz_arr[1]), float(sz_arr[2])), TOLERANCE)
+		if absf((st["min"] as Vector3).y) > 0.02:
+			_err("deco_prop:%s origin not at bottom centre (minY=%.4f)" % [ppath, (st["min"] as Vector3).y])
+		if int(st["mat_count"]) > PROP_MAX_MATS:
+			_err("deco_prop:%s material count %d > %d" % [ppath, int(st["mat_count"]), PROP_MAX_MATS])
+		if int(st["max_tex"]) > PROP_MAX_TEX_PX:
+			_err("deco_prop:%s texture dimension %d > %d px" % [ppath, int(st["max_tex"]), PROP_MAX_TEX_PX])
+		var imp_path: String = ppath + ".import"
+		if not FileAccess.file_exists(imp_path):
+			_err("deco_prop:%s missing import file: %s" % [ppath, imp_path])
+		else:
+			var imp_txt: String = FileAccess.get_file_as_string(imp_path)
+			if not imp_txt.contains("gltf/embedded_image_handling=2"):
+				_err("deco_prop:%s must use gltf/embedded_image_handling=2" % imp_path)
+		var dir_p: String = ppath.get_base_dir()
+		var stem: String = ppath.get_file().get_basename()
+		var d: DirAccess = DirAccess.open(dir_p)
+		if d != null:
+			d.list_dir_begin()
+			var fn: String = d.get_next()
+			while not fn.is_empty():
+				if not d.current_is_dir() and fn.begins_with(stem + "_") and (fn.ends_with(".png") or fn.ends_with(".png.import")):
+					_err("deco_prop:%s has extracted sidecar file: %s/%s" % [ppath, dir_p, fn])
+				fn = d.get_next()
+			d.list_dir_end()
+
+
+func _check_ui_icons() -> void:
+	print("Checking V5 UI icon pack and icons.json manifest...")
+	var m: Variant = _load_json("res://assets/ui/icons/icons.json")
+	if not (m is Dictionary):
+		return
+	var icons: Dictionary = m as Dictionary
+	var req_keys: Array[String] = [
+		"app_today", "app_stock", "app_prices", "app_staff", "app_promotions",
+		"app_finance", "app_achievements", "app_reviews", "app_news",
+		"tip_card", "challenges", "alert", "wish_list", "highlights",
+	]
+	var ach_raw: Variant = _load_json("res://data/achievements.json")
+	if ach_raw is Array:
+		for item: Variant in (ach_raw as Array):
+			var aid: String = str((item as Dictionary).get("id", ""))
+			if not aid.is_empty() and not req_keys.has(aid):
+				req_keys.append(aid)
+	for rk: String in req_keys:
+		if not icons.has(rk):
+			_err("assets/ui/icons/icons.json missing required key: %s" % rk)
+	for k: String in icons.keys():
+		var ipath: String = str(icons[k])
+		if not FileAccess.file_exists(ipath):
+			_err("ui_icon:%s missing file: %s" % [k, ipath])
+			continue
+		var abs_path: String = ProjectSettings.globalize_path(ipath)
+		var img: Image = Image.load_from_file(abs_path)
+		if img == null or img.is_empty():
+			_err("ui_icon:%s failed to load image: %s" % [k, ipath])
+			continue
+		if img.get_width() != 64 or img.get_height() != 64:
+			_err("ui_icon:%s wrong size %dx%d (expected 64x64)" % [k, img.get_width(), img.get_height()])
+
+
+func _check_ui_audio() -> void:
+	print("Checking V5 UI audio cues...")
+	var m: Variant = _load_json("res://assets/audio/manifest.json")
+	if not (m is Dictionary):
+		return
+	var manifest: Dictionary = m as Dictionary
+	for sname: String in ["tip_pop", "challenge_complete", "cash_reward", "alert_ping"]:
+		var apath: String = "res://assets/audio/ui/%s.ogg" % sname
+		if not FileAccess.file_exists(apath):
+			_err("Missing V5 UI audio file: %s" % apath)
+		if not manifest.has(sname):
+			_err("assets/audio/manifest.json missing V5 UI audio entry: %s" % sname)
 
 
 func _list_files_recursive(dir_path: String, out: PackedStringArray) -> void:
