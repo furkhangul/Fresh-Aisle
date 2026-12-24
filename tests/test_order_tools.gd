@@ -1,7 +1,6 @@
 extends "res://tests/test_case.gd"
 
 const SaveTests := preload("res://tests/test_save.gd")
-const Prices := preload("res://scripts/sim/pricing.gd")
 const PASTA := "pasta_500"
 const RICE := "rice_1kg"
 
@@ -73,13 +72,24 @@ func test_order_history_save_load_and_legacy_default() -> void:
 
 func test_suggest_tracks_market_without_setting_price() -> void:
 	Inventory.set_price(PASTA, 229)
-	assert_eq(Prices.suggest(PASTA), 169)
-	assert_eq(Prices.suggest("carrot"), 19)
-	assert_eq(Prices.suggest("unknown"), 0)
+	assert_eq(Pricing.suggest(PASTA), 169)
+	assert_eq(Pricing.suggest("carrot"), 19)
+	assert_eq(Pricing.suggest("unknown"), 0)
 	for id: String in Catalog.all_ids():
-		var suggested := Prices.suggest(id)
+		var suggested := Pricing.suggest(id)
 		assert_eq(suggested % 10, 9, id)
 		assert_near(suggested, Market.reference_price(id) * 1.05, 5.0)
 	Market.inflation_index = 1.2
-	assert_eq(Prices.suggest(PASTA), 199)
+	assert_eq(Pricing.suggest(PASTA), 199)
 	assert_eq(Inventory.regular_price(PASTA), 229)
+
+
+func test_market_refreshes_suggestions_once_per_boundary() -> void:
+	var days := []
+	var observed := func() -> void: days.append([Clock.day(), Pricing.suggest(PASTA)])
+	Market.reference_prices_changed.connect(observed)
+	Clock.advance(14 * Clock.DAY - Clock.minutes)
+	Market.reference_prices_changed.disconnect(observed)
+	assert_eq(days.size(), 2)
+	assert_eq(days[0][0], 8)
+	assert_eq(days[1], [15, Pricing.suggest(PASTA)])

@@ -20,17 +20,16 @@ var _next_id: int
 
 
 func _ready() -> void:
-	Clock.hour_changed.connect(_refresh_reference_prices)
+	Market.reference_prices_changed.connect(_refresh_reference_prices)
 
 
-func _refresh_reference_prices(hour: int) -> void:
+func _refresh_reference_prices() -> void:
 	# Market updates first. Refresh each affected facing once, leaving printed
 	# overrides alone (price_changed currently rebuilds the entire fixture).
-	if hour == 0 and (Clock.weekday() == 0 or Clock.day_of_season() == 1):
-		for sid: String in _slots:
-			var pid: String = _slots[sid].product_id
-			if pid != "" and not _prices.has(pid):
-				slot_changed.emit(sid)
+	for sid: String in _slots:
+		var pid: String = _slots[sid].product_id
+		if pid != "" and not _prices.has(pid):
+			slot_changed.emit(sid)
 
 
 func reset_new_game() -> void:
