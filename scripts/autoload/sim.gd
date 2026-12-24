@@ -38,11 +38,12 @@ var loyalty := preload("res://scripts/autoload/loyalty.gd").new()
 var pickups := preload("res://scripts/autoload/pickups.gd").new()
 var stats := preload("res://scripts/autoload/stats.gd").new()
 var highlights := preload("res://scripts/autoload/highlights.gd").new()
+var wishes := preload("res://scripts/autoload/wishes.gd").new()
 var services: Dictionary = {
 	"Staff": staff, "Incidents": incidents, "Bank": bank,
 	"Promotions": promotions, "Expansion": expansion, "Achievements": achievements,
 	"Trade": trade, "Loyalty": loyalty, "Pickups": pickups, "Stats": stats,
-	"Highlights": highlights
+	"Highlights": highlights, "Wishes": wishes
 }
 
 
