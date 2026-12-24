@@ -36,6 +36,11 @@ static func set_v(k: String, v: Variant) -> void:
 	apply()
 
 
+## Stores a value without re-applying every setting (used for bookkeeping such as seen tips).
+static func set_quiet(k: String, v: Variant) -> void:
+	_v[k] = v
+
+
 static func save() -> void:
 	var cf := ConfigFile.new()
 	for k: String in _v:

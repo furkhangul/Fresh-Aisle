@@ -13,7 +13,7 @@ msgstr ""
 msgid " · unlocks %s"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:585
+#: scripts/ui/phone_app.gd:636
 msgid "%.2f ★ from your neighbourhood"
 msgstr ""
 
@@ -29,12 +29,20 @@ msgstr ""
 msgid "%d cold appliances"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:418
+#: scripts/ui/ui_root.gd:610
+msgid "%d customers"
+msgstr ""
+
+#: scripts/ui/phone_app.gd:469
 msgid "%d days left. Prices are cut automatically and shoppers react."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:265
+#: scripts/ui/phone_app.gd:316
 msgid "%d expired"
+msgstr ""
+
+#: scripts/ui/ui_root.gd:613
+msgid "%d items, %s"
 msgstr ""
 
 #: scripts/ui/ui_data.gd:108
@@ -45,31 +53,31 @@ msgstr ""
 msgid "%d new shelf slots"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:564
+#: scripts/ui/phone_app.gd:615
 msgid "%d of %d unlocked"
 msgstr ""
 
-#: scripts/ui/supply_app.gd:210
+#: scripts/ui/supply_app.gd:213
 msgid "%d per case · Shelf %d / Back %d"
 msgstr ""
 
-#: scripts/game/player.gd:184
+#: scripts/game/player.gd:197
 msgid "%s  (%d)\n[E / hold LMB] Stock   [RMB] Take back   [G] Drop case"
 msgstr ""
 
-#: scripts/game/player.gd:189
+#: scripts/game/player.gd:202
 msgid "%s  ·  %d on shelf  ·  %s\n[E] Set price"
 msgstr ""
 
-#: scripts/game/player.gd:194
+#: scripts/game/player.gd:207
 msgid "%s  ·  %d units\n[E] Pick up"
 msgstr ""
 
-#: scripts/game/player.gd:188
+#: scripts/game/player.gd:201
 msgid "%s  ·  %s\n[E] Label at market price %s   [RMB] Set price"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:397
+#: scripts/ui/phone_app.gd:448
 msgid "%s / day"
 msgstr ""
 
@@ -77,7 +85,7 @@ msgstr ""
 msgid "%s for %s? No."
 msgstr ""
 
-#: scripts/game/player.gd:248
+#: scripts/game/player.gd:261
 msgid "%s goes on a %s, not a %s."
 msgstr ""
 
@@ -85,11 +93,11 @@ msgstr ""
 msgid "%s · %s %d · Year %d"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:551
+#: scripts/ui/ui_root.gd:565
 msgid "+ Sales"
 msgstr ""
 
-#: scripts/ui/supply_app.gd:223
+#: scripts/ui/supply_app.gd:226
 msgid "+1 case"
 msgstr ""
 
@@ -113,11 +121,15 @@ msgstr ""
 msgid "A decent place for the basics."
 msgstr ""
 
+#: scripts/ui/hints.gd:42
+msgid "A delivery arrived. Pick up the cases on the back-room pallet and stock your shelves."
+msgstr ""
+
 #: scripts/sim/review_writer.gd:44
 msgid "A fairly ordinary shop."
 msgstr ""
 
-#: scripts/ui/ui_root.gd:742
+#: scripts/ui/ui_root.gd:793
 msgid "A game by furkhangul."
 msgstr ""
 
@@ -125,11 +137,23 @@ msgstr ""
 msgid "A good trip overall."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:422
+#: scripts/ui/hints.gd:55
+msgid "A holiday! Shoppers want different things on special days. Check what sells and stock up."
+msgstr ""
+
+#: scripts/ui/hints.gd:54
+msgid "A loan gives you cash now but costs interest every day. Repay it from your phone when you can."
+msgstr ""
+
+#: scripts/ui/phone_app.gd:473
 msgid "A new flyer can be printed once this one ends."
 msgstr ""
 
-#: scripts/ui/ui_root.gd:294
+#: scripts/ui/hints.gd:57
+msgid "A new season. What people buy changes with the season and the weather."
+msgstr ""
+
+#: scripts/ui/ui_root.gd:305
 msgid "A price must be more than $0.00."
 msgstr ""
 
@@ -137,8 +161,16 @@ msgstr ""
 msgid "A rival store opens today."
 msgstr ""
 
+#: scripts/ui/hints.gd:61
+msgid "A shelf is almost empty. Restock it from the back room before customers walk away."
+msgstr ""
+
 #: scripts/game/incident_view.gd:157
 msgid "A shoplifter got away with %s!"
+msgstr ""
+
+#: scripts/ui/hints.gd:49
+msgid "A spill! Customers can slip on it. Walk up to it and press [E] to clean it."
 msgstr ""
 
 #: scripts/sim/review_writer.gd:40
@@ -149,11 +181,11 @@ msgstr ""
 msgid "AA Batteries ×4"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:449
+#: scripts/ui/ui_root.gd:463
 msgid "Accessibility"
 msgstr ""
 
-#: scripts/ui/hud.gd:291
+#: scripts/ui/hud.gd:398
 msgid "Achievement unlocked"
 msgstr ""
 
@@ -161,11 +193,11 @@ msgstr ""
 msgid "Achievements"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:557
+#: scripts/ui/phone_app.gd:608
 msgid "Achievements are not available in this save."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:471
+#: scripts/ui/phone_app.gd:522
 msgid "Add"
 msgstr ""
 
@@ -175,6 +207,10 @@ msgstr ""
 
 #: scripts/ui/supply_app.gd:96
 msgid "All"
+msgstr ""
+
+#: scripts/ui/ui_root.gd:461
+msgid "All tips will show again the first time you meet them."
 msgstr ""
 
 #: scripts/sim/review_writer.gd:18
@@ -197,8 +233,12 @@ msgstr ""
 msgid "Apple Juice 1 L"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:718
+#: scripts/ui/ui_root.gd:769
 msgid "Are you sure?"
+msgstr ""
+
+#: scripts/ui/hints.gd:44
+msgid "At the till: click each item on the belt to scan it, then take the payment. [Esc] leaves the till."
 msgstr ""
 
 #: scripts/autoload/clock.gd:13 scripts/game/decor_panel.gd:63
@@ -257,15 +297,15 @@ msgstr ""
 msgid "Bananas (each)"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:518
+#: scripts/ui/phone_app.gd:569
 msgid "Bank loan"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:597
+#: scripts/ui/ui_root.gd:648
 msgid "Bankrupt"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:39
+#: scripts/ui/ui_root.gd:40
 msgid "Bankruptcy warning: %d bad days in a row. One more and the bank closes your store."
 msgstr ""
 
@@ -281,15 +321,23 @@ msgstr ""
 msgid "Beef Dog Food 400 g"
 msgstr ""
 
+#: scripts/ui/ui_root.gd:606
+msgid "Best seller"
+msgstr ""
+
 #: scripts/ui/stats_screen.gd:126
 msgid "Best sellers"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:570
+#: scripts/ui/ui_root.gd:584
 msgid "Best sellers: %s"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:263
+#: scripts/ui/ui_root.gd:613
+msgid "Biggest basket"
+msgstr ""
+
+#: scripts/ui/phone_app.gd:314
 msgid "Bin %d"
 msgstr ""
 
@@ -317,11 +365,11 @@ msgstr ""
 msgid "Blueberries 125 g"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:546
+#: scripts/ui/phone_app.gd:597
 msgid "Borrow %s at %d%% a year"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:540
+#: scripts/ui/phone_app.gd:591
 msgid "Borrow money for stock or an expansion. Interest is charged daily."
 msgstr ""
 
@@ -329,16 +377,20 @@ msgstr ""
 msgid "Brie Wedge 200 g"
 msgstr ""
 
-#: scripts/game/main.gd:319
+#: scripts/game/main.gd:320
 msgid "Bring an empty case here to throw it away."
 msgstr ""
 
-#: scripts/ui/supply_app.gd:280
+#: scripts/ui/supply_app.gd:294
 msgid "Build"
 msgstr ""
 
-#: scripts/ui/supply_app.gd:272
+#: scripts/ui/supply_app.gd:286
 msgid "Built"
+msgstr ""
+
+#: scripts/ui/ui_root.gd:610
+msgid "Busiest hour"
 msgstr ""
 
 #: data/products.json
@@ -369,7 +421,7 @@ msgstr ""
 msgid "CHECKOUT 2"
 msgstr ""
 
-#: scripts/game/day_night.gd:140 scripts/game/store_builder.gd:400 scripts/ui/hud.gd:210
+#: scripts/game/day_night.gd:140 scripts/game/store_builder.gd:400 scripts/ui/hud.gd:288
 msgid "CLOSED"
 msgstr ""
 
@@ -381,6 +433,10 @@ msgstr ""
 msgid "Cannot open the save file."
 msgstr ""
 
+#: scripts/ui/hints.gd:46
+msgid "Card payments only need the total confirmed. Customers do not like to wait."
+msgstr ""
+
 #: data/products.json
 msgid "Carrot Baby Purée 125 g"
 msgstr ""
@@ -389,7 +445,7 @@ msgstr ""
 msgid "Carrots (each)"
 msgstr ""
 
-#: scripts/ui/supply_app.gd:323
+#: scripts/ui/supply_app.gd:337
 msgid "Cart is empty. Orders before midnight arrive at 07:00."
 msgstr ""
 
@@ -401,11 +457,19 @@ msgstr ""
 msgid "Case empty! Throw it in the bin by the back-room door. Tip: look at a price tag and press [E] to change prices."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:172 scripts/ui/phone_app.gd:493 scripts/ui/ui_root.gd:546
+#: scripts/ui/hints.gd:38
+msgid "Cases hold your stock. Carry one to a shelf of the same kind. [G] drops it."
+msgstr ""
+
+#: scripts/ui/phone_app.gd:172 scripts/ui/phone_app.gd:544 scripts/ui/ui_root.gd:560
 msgid "Cash"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:355 scripts/ui/ui_strings.gd:47
+#: scripts/ui/hints.gd:47
+msgid "Cash payments need change. \"Suggest change\" fills it in for you, then give it to finish."
+msgstr ""
+
+#: scripts/ui/phone_app.gd:406 scripts/ui/ui_strings.gd:47
 msgid "Cashier"
 msgstr ""
 
@@ -419,6 +483,10 @@ msgstr ""
 
 #: data/achievements.json
 msgid "Caught in the Act"
+msgstr ""
+
+#: scripts/game/interaction_test.gd:247 scripts/ui/phone_app.gd:224
+msgid "Challenges"
 msgstr ""
 
 #: scripts/ui/payment_panel.gd:173
@@ -525,15 +593,15 @@ msgstr ""
 msgid "Click a key, then press the new key. Esc cancels."
 msgstr ""
 
-#: scripts/ui/ui_kit.gd:549
+#: scripts/ui/ui_kit.gd:550
 msgid "Close"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:554
+#: scripts/ui/ui_root.gd:568
 msgid "Closing cash"
 msgstr ""
 
-#: scripts/ui/hud.gd:182
+#: scripts/ui/hud.gd:229
 msgid "Closing time. Serve the last customers, then sleep from your phone [Tab]."
 msgstr ""
 
@@ -561,11 +629,11 @@ msgstr ""
 msgid "Colored Pencils ×12"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:463
+#: scripts/ui/ui_root.gd:477
 msgid "Colour-blind safe colours"
 msgstr ""
 
-#: scripts/game/main.gd:241
+#: scripts/game/main.gd:242
 msgid "Coming soon\nunlocks at store level %d"
 msgstr ""
 
@@ -573,7 +641,7 @@ msgstr ""
 msgid "Compact Umbrella"
 msgstr ""
 
-#: scripts/ui/new_game_screen.gd:175 scripts/ui/ui_root.gd:677
+#: scripts/ui/new_game_screen.gd:175 scripts/ui/ui_root.gd:728
 msgid "Continue"
 msgstr ""
 
@@ -581,7 +649,7 @@ msgstr ""
 msgid "Contract Penalty"
 msgstr ""
 
-#: scripts/ui/controls_screen.gd:44 scripts/ui/ui_root.gd:329 scripts/ui/ui_root.gd:484
+#: scripts/ui/controls_screen.gd:44 scripts/ui/ui_root.gd:340 scripts/ui/ui_root.gd:498
 msgid "Controls"
 msgstr ""
 
@@ -605,15 +673,15 @@ msgstr ""
 msgid "Corner Shop"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:337
+#: scripts/ui/phone_app.gd:388
 msgid "Cost %s · Market %s"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:277
+#: scripts/ui/ui_root.gd:281
 msgid "Cost + 30%"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:529
+#: scripts/ui/ui_root.gd:543
 msgid "Cost of goods"
 msgstr ""
 
@@ -621,7 +689,7 @@ msgstr ""
 msgid "Cotton Pads ×80"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:371
+#: scripts/ui/ui_root.gd:382
 msgid "Could not save the game!"
 msgstr ""
 
@@ -633,7 +701,7 @@ msgstr ""
 msgid "Cream"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:685 scripts/ui/ui_root.gd:730
+#: scripts/ui/ui_root.gd:736 scripts/ui/ui_root.gd:781
 msgid "Credits"
 msgstr ""
 
@@ -645,11 +713,19 @@ msgstr ""
 msgid "Customer gave  %s"
 msgstr ""
 
+#: scripts/ui/phone_app.gd:254
+msgid "Customer wish list"
+msgstr ""
+
 #: scripts/ui/phone_app.gd:170
 msgid "Customers"
 msgstr ""
 
-#: scripts/ui/stats_screen.gd:109 scripts/ui/stats_screen.gd:110 scripts/ui/stats_screen.gd:91 scripts/ui/ui_root.gd:514 scripts/ui/ui_root.gd:603
+#: scripts/ui/hints.gd:63
+msgid "Customers asked for something you do not sell. Your phone keeps a short wish list."
+msgstr ""
+
+#: scripts/ui/stats_screen.gd:109 scripts/ui/stats_screen.gd:110 scripts/ui/stats_screen.gd:91 scripts/ui/ui_root.gd:528 scripts/ui/ui_root.gd:654
 msgid "Customers served"
 msgstr ""
 
@@ -659,6 +735,10 @@ msgstr ""
 
 #: scripts/ui/stats_screen.gd:47
 msgid "Daily"
+msgstr ""
+
+#: scripts/ui/hints.gd:62
+msgid "Daily challenge complete! Each one pays a small reward. Check them on the Today tab of your phone."
 msgstr ""
 
 #: scripts/ui/ui_strings.gd:40
@@ -673,11 +753,15 @@ msgstr ""
 msgid "Day %d"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:507
+#: scripts/ui/ui_root.gd:521
 msgid "Day %d report"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:601
+#: scripts/ui/hints.gd:60
+msgid "Day over! Sleep from your phone [Tab] to start the next morning. [F5] saves the game."
+msgstr ""
+
+#: scripts/ui/ui_root.gd:652
 msgid "Days survived"
 msgstr ""
 
@@ -697,7 +781,7 @@ msgstr ""
 msgid "Delivery"
 msgstr ""
 
-#: scripts/ui/hud.gd:180
+#: scripts/ui/hud.gd:227
 msgid "Delivery arrived: %d cases on the back-room pallet."
 msgstr ""
 
@@ -727,6 +811,10 @@ msgstr ""
 
 #: scripts/ui/ui_strings.gd:40
 msgid "Drinks"
+msgstr ""
+
+#: scripts/ui/key_hints.gd:36 scripts/ui/key_hints.gd:45 scripts/ui/key_hints.gd:52
+msgid "Drop case"
 msgstr ""
 
 #: scripts/ui/ui_strings.gd:59
@@ -777,11 +865,11 @@ msgstr ""
 msgid "Empty slot"
 msgstr ""
 
-#: scripts/game/player.gd:186
+#: scripts/game/player.gd:199
 msgid "Empty slot (%s)"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:276
+#: scripts/ui/ui_root.gd:280
 msgid "End in .99"
 msgstr ""
 
@@ -809,7 +897,7 @@ msgstr ""
 msgid "Expired"
 msgstr ""
 
-#: scripts/ui/stats_screen.gd:113 scripts/ui/stats_screen.gd:114 scripts/ui/ui_root.gd:543
+#: scripts/ui/stats_screen.gd:113 scripts/ui/stats_screen.gd:114 scripts/ui/ui_root.gd:557
 msgid "Expired & wasted stock"
 msgstr ""
 
@@ -821,15 +909,15 @@ msgstr ""
 msgid "Express delivery must fit within store hours"
 msgstr ""
 
-#: scripts/ui/supply_app.gd:256
+#: scripts/ui/supply_app.gd:270
 msgid "Extend the shop with more floor space, shelves and a second checkout lane."
 msgstr ""
 
-#: scripts/ui/ui_root.gd:453
+#: scripts/ui/ui_root.gd:467
 msgid "Extra large"
 msgstr ""
 
-#: scripts/ui/supply_app.gd:329
+#: scripts/ui/supply_app.gd:343
 msgid "FREE"
 msgstr ""
 
@@ -849,16 +937,20 @@ msgstr ""
 msgid "Feta Cheese 250 g"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:482
+#: scripts/ui/ui_root.gd:496
 msgid "Field of view"
 msgstr ""
 
-#: scripts/game/interaction_test.gd:375 scripts/ui/payment_panel.gd:90
+#: scripts/game/interaction_test.gd:445 scripts/ui/payment_panel.gd:90
 msgid "Fill the total"
 msgstr ""
 
 #: scripts/ui/ui_strings.gd:48
 msgid "Fills shelves from the back-room cases."
+msgstr ""
+
+#: scripts/ui/supply_app.gd:154
+msgid "Fills the cart with what you ordered yesterday. You can still change it."
 msgstr ""
 
 #: scripts/ui/phone_app.gd:27
@@ -881,7 +973,7 @@ msgstr ""
 msgid "Finish your first year."
 msgstr ""
 
-#: scripts/ui/hud.gd:283
+#: scripts/ui/hud.gd:390
 msgid "First day  ·  %d/%d"
 msgstr ""
 
@@ -909,7 +1001,7 @@ msgstr ""
 msgid "Floor tiles"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:417
+#: scripts/ui/phone_app.gd:468
 msgid "Flyer is running"
 msgstr ""
 
@@ -941,7 +1033,7 @@ msgstr ""
 msgid "Free Range Eggs ×10"
 msgstr ""
 
-#: scripts/ui/supply_app.gd:334
+#: scripts/ui/supply_app.gd:348
 msgid "Free delivery from %s."
 msgstr ""
 
@@ -981,19 +1073,19 @@ msgstr ""
 msgid "Frozen food"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:488
+#: scripts/ui/ui_root.gd:502
 msgid "Fullscreen"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:480
+#: scripts/ui/ui_root.gd:494
 msgid "Game"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:369
+#: scripts/ui/ui_root.gd:380
 msgid "Game saved."
 msgstr ""
 
-#: scripts/ui/ui_root.gd:483
+#: scripts/ui/ui_root.gd:497
 msgid "Game speed (sec / min)"
 msgstr ""
 
@@ -1009,7 +1101,7 @@ msgstr ""
 msgid "Gingerbread Cookies 250 g"
 msgstr ""
 
-#: scripts/game/interaction_test.gd:369 scripts/ui/payment_panel.gd:75
+#: scripts/game/interaction_test.gd:439 scripts/ui/payment_panel.gd:75
 msgid "Give change  ✓"
 msgstr ""
 
@@ -1025,31 +1117,35 @@ msgstr ""
 msgid "Goat Cheese 150 g"
 msgstr ""
 
-#: scripts/ui/supply_app.gd:328
+#: scripts/ui/supply_app.gd:342
 msgid "Goods %s\nDelivery %s\nTotal %s   ·   arrives %s"
+msgstr ""
+
+#: scripts/ui/hints.gd:260
+msgid "Got it"
 msgstr ""
 
 #: data/products.json
 msgid "Gouda Slices 250 g"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:486
+#: scripts/ui/ui_root.gd:500
 msgid "Graphics"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:493
+#: scripts/ui/ui_root.gd:507
 msgid "Graphics: High"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:493
+#: scripts/ui/ui_root.gd:507
 msgid "Graphics: Low"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:493
+#: scripts/ui/ui_root.gd:507
 msgid "Graphics: Medium"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:493
+#: scripts/ui/ui_root.gd:507
 msgid "Graphics: Performance"
 msgstr ""
 
@@ -1061,7 +1157,7 @@ msgstr ""
 msgid "Grated Parmesan 100 g"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:171 scripts/ui/phone_app.gd:494 scripts/ui/ui_root.gd:530
+#: scripts/ui/phone_app.gd:171 scripts/ui/phone_app.gd:545 scripts/ui/ui_root.gd:544
 msgid "Gross profit"
 msgstr ""
 
@@ -1101,6 +1197,10 @@ msgstr ""
 msgid "Heat"
 msgstr ""
 
+#: scripts/ui/key_hints.gd:48
+msgid "Help customer"
+msgstr ""
+
 #: data/achievements.json
 msgid "Helping Hands"
 msgstr ""
@@ -1109,11 +1209,11 @@ msgstr ""
 msgid "Hey! Put that back."
 msgstr ""
 
-#: scripts/game/interaction_test.gd:227 scripts/ui/phone_app.gd:398
+#: scripts/game/interaction_test.gd:297 scripts/ui/phone_app.gd:449
 msgid "Hire"
 msgstr ""
 
-#: scripts/game/interaction_test.gd:229
+#: scripts/game/interaction_test.gd:299
 msgid "Hire a cashier"
 msgstr ""
 
@@ -1125,7 +1225,7 @@ msgstr ""
 msgid "Hire a security guard."
 msgstr ""
 
-#: scripts/game/interaction_test.gd:241
+#: scripts/game/interaction_test.gd:311
 msgid "Hire a stocker"
 msgstr ""
 
@@ -1149,7 +1249,7 @@ msgstr ""
 msgid "Hot Deals"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:625
+#: scripts/ui/phone_app.gd:676
 msgid "Hot days sell cold drinks and ice cream. Rain sells umbrellas and soup. Paydays (1st & 15th) bring bigger baskets."
 msgstr ""
 
@@ -1233,15 +1333,15 @@ msgstr ""
 msgid "Interest"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:523
+#: scripts/ui/phone_app.gd:574
 msgid "Interest per day"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:522
+#: scripts/ui/phone_app.gd:573
 msgid "Interest rate"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:433
+#: scripts/ui/ui_root.gd:444
 msgid "Interface"
 msgstr ""
 
@@ -1329,7 +1429,7 @@ msgstr ""
 msgid "It could be tidier in there."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:171 scripts/ui/ui_root.gd:527
+#: scripts/ui/phone_app.gd:171 scripts/ui/ui_root.gd:541
 msgid "Items sold"
 msgstr ""
 
@@ -1341,7 +1441,11 @@ msgstr ""
 msgid "Jump · back in menus"
 msgstr ""
 
-#: scripts/game/player.gd:377
+#: scripts/ui/key_hints.gd:41
+msgid "Label at market price"
+msgstr ""
+
+#: scripts/game/player.gd:390
 msgid "Labelled %s at %s"
 msgstr ""
 
@@ -1349,20 +1453,24 @@ msgstr ""
 msgid "Lamb Chops 400 g"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:421
+#: scripts/ui/ui_root.gd:432
 msgid "Language"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:744
+#: scripts/ui/ui_root.gd:795
 msgid "Languages"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:453
+#: scripts/ui/ui_root.gd:467
 msgid "Large"
 msgstr ""
 
 #: data/products.json
 msgid "Laundry Liquid 1.5 L"
+msgstr ""
+
+#: scripts/ui/key_hints.gd:28
+msgid "Leave till"
 msgstr ""
 
 #: scripts/ui/controls_screen.gd:95
@@ -1377,11 +1485,11 @@ msgstr ""
 msgid "Less cash, 25% higher rent and bills."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:398
+#: scripts/ui/phone_app.gd:449
 msgid "Let them go"
 msgstr ""
 
-#: scripts/ui/new_game_screen.gd:20 scripts/ui/supply_app.gd:227
+#: scripts/ui/new_game_screen.gd:20 scripts/ui/supply_app.gd:230
 msgid "Level %d"
 msgstr ""
 
@@ -1391,6 +1499,10 @@ msgstr ""
 
 #: scripts/game/objectives.gd:192 scripts/ui/ui_strings.gd:45
 msgid "Level %d → %d: %s to go"
+msgstr ""
+
+#: scripts/ui/hints.gd:53
+msgid "Level up! New products unlock as your store grows. Order them in SupplyNet."
 msgstr ""
 
 #: data/products.json
@@ -1413,7 +1525,7 @@ msgstr ""
 msgid "Local Favourite"
 msgstr ""
 
-#: scripts/game/interaction_test.gd:204 scripts/ui/phone_app.gd:203
+#: scripts/game/interaction_test.gd:274 scripts/ui/phone_app.gd:205
 msgid "Lock up and sleep until morning  ☾"
 msgstr ""
 
@@ -1437,7 +1549,7 @@ msgstr ""
 msgid "Loyalty"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:611
+#: scripts/ui/ui_root.gd:662
 msgid "Main menu"
 msgstr ""
 
@@ -1445,7 +1557,7 @@ msgstr ""
 msgid "Margherita Pizza"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:232
+#: scripts/ui/ui_root.gd:236
 msgid "Margin"
 msgstr ""
 
@@ -1453,19 +1565,23 @@ msgstr ""
 msgid "Market Square"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:626
+#: scripts/ui/phone_app.gd:677
 msgid "Market news"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:231 scripts/ui/ui_root.gd:275
+#: scripts/ui/ui_root.gd:235 scripts/ui/ui_root.gd:279
 msgid "Market price"
+msgstr ""
+
+#: scripts/ui/ui_root.gd:294
+msgid "Market price plus a small margin. You can always ignore it."
 msgstr ""
 
 #: scripts/ui/supply_app.gd:86
 msgid "Market: %s"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:476
+#: scripts/ui/ui_root.gd:490
 msgid "Master volume"
 msgstr ""
 
@@ -1481,6 +1597,10 @@ msgstr ""
 msgid "Meat and deli counters"
 msgstr ""
 
+#: scripts/ui/key_hints.gd:56
+msgid "Menu"
+msgstr ""
+
 #: data/products.json
 msgid "Milk Chocolate 100 g"
 msgstr ""
@@ -1493,7 +1613,7 @@ msgstr ""
 msgid "Mint Mouthwash 500 ml"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:563
+#: scripts/ui/ui_root.gd:577
 msgid "Missed sales: %s"
 msgstr ""
 
@@ -1525,7 +1645,7 @@ msgstr ""
 msgid "Mouse and extras"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:481
+#: scripts/ui/ui_root.gd:495
 msgid "Mouse sensitivity"
 msgstr ""
 
@@ -1553,7 +1673,7 @@ msgstr ""
 msgid "Move right"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:477
+#: scripts/ui/ui_root.gd:491
 msgid "Music & radio"
 msgstr ""
 
@@ -1577,11 +1697,11 @@ msgstr ""
 msgid "Navy"
 msgstr ""
 
-#: scripts/ui/supply_app.gd:291
+#: scripts/ui/supply_app.gd:305
 msgid "Needs store level %d."
 msgstr ""
 
-#: scripts/ui/ui_root.gd:512 scripts/ui/ui_root.gd:544
+#: scripts/ui/ui_root.gd:526 scripts/ui/ui_root.gd:558
 msgid "Net profit"
 msgstr ""
 
@@ -1593,7 +1713,7 @@ msgstr ""
 msgid "New Year"
 msgstr ""
 
-#: scripts/ui/new_game_screen.gd:53 scripts/ui/ui_root.gd:683
+#: scripts/ui/new_game_screen.gd:53 scripts/ui/ui_root.gd:734
 msgid "New store"
 msgstr ""
 
@@ -1601,7 +1721,11 @@ msgstr ""
 msgid "News"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:189
+#: scripts/ui/key_hints.gd:54
+msgid "Next case"
+msgstr ""
+
+#: scripts/ui/phone_app.gd:191
 msgid "Next goals"
 msgstr ""
 
@@ -1609,7 +1733,7 @@ msgstr ""
 msgid "Night-shift"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:724
+#: scripts/ui/ui_root.gd:775
 msgid "No"
 msgstr ""
 
@@ -1629,27 +1753,27 @@ msgstr ""
 msgid "No deliveries pending."
 msgstr ""
 
-#: scripts/ui/supply_app.gd:261
+#: scripts/ui/supply_app.gd:275
 msgid "No expansion is available yet."
 msgstr ""
 
-#: scripts/game/player.gd:269
+#: scripts/game/player.gd:282
 msgid "No more room in this slot."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:235 scripts/ui/phone_app.gd:314 scripts/ui/supply_app.gd:195
+#: scripts/ui/phone_app.gd:286 scripts/ui/phone_app.gd:365 scripts/ui/supply_app.gd:198
 msgid "No products match."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:587
+#: scripts/ui/phone_app.gd:638
 msgid "No reviews yet. Serve some customers!"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:453 scripts/ui/ui_v4.gd:36
+#: scripts/ui/ui_root.gd:467 scripts/ui/ui_v4.gd:36
 msgid "Normal"
 msgstr ""
 
-#: scripts/ui/supply_app.gd:332
+#: scripts/ui/supply_app.gd:346
 msgid "Not enough cash (including your credit line)."
 msgstr ""
 
@@ -1657,7 +1781,7 @@ msgstr ""
 msgid "Not enough cash for your cashier's wage today. They stayed home."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:359
+#: scripts/ui/phone_app.gd:410
 msgid "Not enough cash to pay a cashier today (%s)."
 msgstr ""
 
@@ -1665,15 +1789,15 @@ msgstr ""
 msgid "Not enough cash to pay the first day's wage (%s)."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:532
+#: scripts/ui/phone_app.gd:583
 msgid "Not enough cash to repay."
 msgstr ""
 
-#: scripts/ui/supply_app.gd:291
+#: scripts/ui/supply_app.gd:305
 msgid "Not enough cash."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:393
+#: scripts/ui/phone_app.gd:444
 msgid "Not hired"
 msgstr ""
 
@@ -1681,11 +1805,11 @@ msgstr ""
 msgid "Nothing I need here..."
 msgstr ""
 
-#: scripts/ui/supply_app.gd:249
+#: scripts/ui/supply_app.gd:252
 msgid "Nothing needs restocking right now."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:507
+#: scripts/ui/phone_app.gd:558
 msgid "Nothing paid yet today."
 msgstr ""
 
@@ -1693,7 +1817,7 @@ msgstr ""
 msgid "Nothing to chart yet. Close your first day and the numbers appear here."
 msgstr ""
 
-#: scripts/game/day_night.gd:140 scripts/ui/hud.gd:210
+#: scripts/game/day_night.gd:140 scripts/ui/hud.gd:288
 msgid "OPEN"
 msgstr ""
 
@@ -1705,7 +1829,7 @@ msgstr ""
 msgid "On Patrol"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:393
+#: scripts/ui/phone_app.gd:444
 msgid "On shift"
 msgstr ""
 
@@ -1741,7 +1865,7 @@ msgstr ""
 msgid "Open the store  →"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:550
+#: scripts/ui/ui_root.gd:564
 msgid "Opening cash"
 msgstr ""
 
@@ -1757,7 +1881,11 @@ msgstr ""
 msgid "Oranges (each)"
 msgstr ""
 
-#: scripts/ui/supply_app.gd:342
+#: scripts/ui/hints.gd:41
+msgid "Order placed! It arrives on the back-room pallet at 07:00 the next day. Express costs extra."
+msgstr ""
+
+#: scripts/ui/supply_app.gd:356
 msgid "Order placed: %s, arrives %s."
 msgstr ""
 
@@ -1801,7 +1929,7 @@ msgstr ""
 msgid "Park your %s first"
 msgstr ""
 
-#: scripts/game/player.gd:330
+#: scripts/game/player.gd:343
 msgid "Park your %s first."
 msgstr ""
 
@@ -1817,7 +1945,7 @@ msgstr ""
 msgid "Pause menu"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:322
+#: scripts/ui/ui_root.gd:333
 msgid "Paused"
 msgstr ""
 
@@ -1853,7 +1981,7 @@ msgstr ""
 msgid "Pet"
 msgstr ""
 
-#: scripts/ui/ui_strings.gd:59
+#: scripts/ui/key_hints.gd:33 scripts/ui/ui_strings.gd:59
 msgid "Phone"
 msgstr ""
 
@@ -1863,6 +1991,10 @@ msgstr ""
 
 #: scripts/ui/controls_screen.gd:98
 msgid "Photo mode: free camera, hides the interface"
+msgstr ""
+
+#: scripts/ui/key_hints.gd:46
+msgid "Pick up case"
 msgstr ""
 
 #: scripts/autoload/pickups.gd:100
@@ -1941,7 +2073,7 @@ msgstr ""
 msgid "Price index %.2f%%"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:222
+#: scripts/ui/ui_root.gd:226
 msgid "Price label · %s"
 msgstr ""
 
@@ -1957,7 +2089,7 @@ msgstr ""
 msgid "Price war: 10% off eight products"
 msgstr ""
 
-#: scripts/game/player.gd:327
+#: scripts/game/player.gd:340
 msgid "Price-label gun ready: [E] on a shelf labels it at the market price, [RMB] opens the editor."
 msgstr ""
 
@@ -1965,24 +2097,28 @@ msgstr ""
 msgid "Prices"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:424
+#: scripts/ui/phone_app.gd:475
 msgid "Print a weekly flyer: pick up to three products and a discount. Demand and traffic rise while it runs."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:427
+#: scripts/ui/phone_app.gd:478
 msgid "Print flyer"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:242
+#: scripts/ui/ui_root.gd:246
 msgid "Print label  ✓"
 msgstr ""
 
-#: scripts/ui/stats_screen.gd:102 scripts/ui/stats_screen.gd:90 scripts/ui/ui_root.gd:604
+#: scripts/ui/stats_screen.gd:102 scripts/ui/stats_screen.gd:90 scripts/ui/ui_root.gd:655
 msgid "Profit"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:526
+#: scripts/ui/ui_root.gd:540
 msgid "Profit & loss"
+msgstr ""
+
+#: scripts/ui/ui_root.gd:616
+msgid "Profit vs yesterday"
 msgstr ""
 
 #: scripts/ui/phone_app.gd:27
@@ -1993,7 +2129,7 @@ msgstr ""
 msgid "Publish a weekly promotion."
 msgstr ""
 
-#: scripts/game/interaction_test.gd:242
+#: scripts/game/interaction_test.gd:312
 msgid "Publish flyer"
 msgstr ""
 
@@ -2021,12 +2157,16 @@ msgstr ""
 msgid "Quick save"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:686
+#: scripts/ui/ui_root.gd:737
 msgid "Quit"
 msgstr ""
 
 #: data/weather.json scripts/ui/ui_strings.gd:39
 msgid "Rain"
+msgstr ""
+
+#: scripts/ui/hints.gd:56
+msgid "Rainy day! Fewer shoppers come, but umbrellas and soup sell better."
 msgstr ""
 
 #: data/events.json
@@ -2057,7 +2197,7 @@ msgstr ""
 msgid "Reach store level 9."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:237
+#: scripts/ui/phone_app.gd:288
 msgid "Red = running low on the shelf."
 msgstr ""
 
@@ -2069,7 +2209,7 @@ msgstr ""
 msgid "Red Lentils 500 g"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:470
+#: scripts/ui/ui_root.gd:484
 msgid "Reduce motion"
 msgstr ""
 
@@ -2081,15 +2221,23 @@ msgstr ""
 msgid "Rent"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:527
+#: scripts/game/interaction_test.gd:255 scripts/ui/supply_app.gd:153
+msgid "Reorder yesterday"
+msgstr ""
+
+#: scripts/ui/phone_app.gd:578
 msgid "Repay %s"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:527
+#: scripts/ui/phone_app.gd:578
 msgid "Repay all"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:173 scripts/ui/ui_root.gd:515
+#: scripts/ui/ui_root.gd:459
+msgid "Replay all tips"
+msgstr ""
+
+#: scripts/ui/phone_app.gd:173 scripts/ui/ui_root.gd:529
 msgid "Reputation"
 msgstr ""
 
@@ -2101,7 +2249,7 @@ msgstr ""
 msgid "Restock %d different products while open"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:324
+#: scripts/ui/ui_root.gd:335
 msgid "Resume"
 msgstr ""
 
@@ -2109,7 +2257,7 @@ msgstr ""
 msgid "Retiree"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:170 scripts/ui/stats_screen.gd:101 scripts/ui/stats_screen.gd:89 scripts/ui/ui_root.gd:513 scripts/ui/ui_root.gd:528 scripts/ui/ui_root.gd:602
+#: scripts/ui/phone_app.gd:170 scripts/ui/stats_screen.gd:101 scripts/ui/stats_screen.gd:89 scripts/ui/ui_root.gd:527 scripts/ui/ui_root.gd:542 scripts/ui/ui_root.gd:653
 msgid "Revenue"
 msgstr ""
 
@@ -2157,11 +2305,15 @@ msgstr ""
 msgid "Rotate right"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:670
+#: scripts/ui/ui_root.gd:721
 msgid "Run the corner supermarket. Every day, every season."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:355
+#: scripts/ui/hud.gd:355
+msgid "Running low: %s"
+msgstr ""
+
+#: scripts/ui/phone_app.gd:406
 msgid "Runs the till so you can stock shelves."
 msgstr ""
 
@@ -2201,11 +2353,11 @@ msgstr ""
 msgid "Satisfaction"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:335
+#: scripts/ui/ui_root.gd:346
 msgid "Save & quit to desktop"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:331
+#: scripts/ui/ui_root.gd:342
 msgid "Save & quit to main menu"
 msgstr ""
 
@@ -2217,12 +2369,20 @@ msgstr ""
 msgid "Save file damaged"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:325
+#: scripts/ui/ui_root.gd:336
 msgid "Save game  [F5]"
 msgstr ""
 
 #: scripts/ui/new_game_screen.gd:137
 msgid "Save slot"
+msgstr ""
+
+#: scripts/ui/key_hints.gd:28
+msgid "Scan item"
+msgstr ""
+
+#: scripts/ui/hints.gd:45
+msgid "Scanned! Keep clicking items until the belt is empty."
 msgstr ""
 
 #: data/products.json
@@ -2285,7 +2445,11 @@ msgstr ""
 msgid "Sesame Tahini 300 g"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:330 scripts/ui/ui_root.gd:375 scripts/ui/ui_root.gd:684
+#: scripts/ui/key_hints.gd:41 scripts/ui/key_hints.gd:42
+msgid "Set price"
+msgstr ""
+
+#: scripts/ui/ui_root.gd:341 scripts/ui/ui_root.gd:386 scripts/ui/ui_root.gd:735
 msgid "Settings"
 msgstr ""
 
@@ -2293,12 +2457,16 @@ msgstr ""
 msgid "Shampoo 400 ml"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:259
+#: scripts/ui/phone_app.gd:310
 msgid "Shelf %d · Back %d"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:444
-msgid "Show tutorial tips"
+#: scripts/ui/hints.gd:39
+msgid "Shelf stocked! Hold [E] to keep placing items. [RMB] takes one back."
+msgstr ""
+
+#: scripts/ui/ui_root.gd:455
+msgid "Show tips"
 msgstr ""
 
 #: data/products.json
@@ -2353,6 +2521,10 @@ msgstr ""
 msgid "Soft grey"
 msgstr ""
 
+#: scripts/ui/hints.gd:50
+msgid "Some food went off. Fresh items expire, so sell older stock first or lower its price."
+msgstr ""
+
 #: scripts/sim/review_writer.gd:13
 msgid "Some of that food belongs in the bin."
 msgstr ""
@@ -2365,6 +2537,10 @@ msgstr ""
 msgid "Someone should clean up those aisles."
 msgstr ""
 
+#: scripts/ui/hints.gd:51
+msgid "Someone tried to steal! A security camera makes thieves think twice."
+msgstr ""
+
 #: scripts/game/incident_view.gd:28
 msgid "Something was spilled in the store. Clean it up before someone slips."
 msgstr ""
@@ -2373,11 +2549,11 @@ msgstr ""
 msgid "Sort: %s"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:475
+#: scripts/ui/ui_root.gd:489
 msgid "Sound"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:478
+#: scripts/ui/ui_root.gd:492
 msgid "Sound effects"
 msgstr ""
 
@@ -2393,7 +2569,7 @@ msgstr ""
 msgid "Sparkling Water 1 L"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:439
+#: scripts/ui/ui_root.gd:450
 msgid "Speech-bubble subtitles"
 msgstr ""
 
@@ -2413,7 +2589,7 @@ msgstr ""
 msgid "Sprint"
 msgstr ""
 
-#: scripts/game/interaction_test.gd:225 scripts/ui/phone_app.gd:27
+#: scripts/game/interaction_test.gd:295 scripts/ui/phone_app.gd:27
 msgid "Staff"
 msgstr ""
 
@@ -2421,7 +2597,7 @@ msgstr ""
 msgid "Start"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:607
+#: scripts/ui/ui_root.gd:658
 msgid "Start a new store"
 msgstr ""
 
@@ -2433,15 +2609,15 @@ msgstr ""
 msgid "Start over? Your current store will be replaced when you next save."
 msgstr ""
 
-#: scripts/game/debug_bot.gd:81 scripts/ui/ui_root.gd:571
+#: scripts/game/debug_bot.gd:81 scripts/ui/ui_root.gd:586
 msgid "Start the next day  →"
 msgstr ""
 
-#: scripts/ui/stats_screen.gd:34 scripts/ui/ui_root.gd:328 scripts/ui/ui_root.gd:610
+#: scripts/ui/stats_screen.gd:34 scripts/ui/ui_root.gd:339 scripts/ui/ui_root.gd:661
 msgid "Statistics"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:201
+#: scripts/ui/phone_app.gd:203
 msgid "Statistics  →"
 msgstr ""
 
@@ -2459,6 +2635,10 @@ msgstr ""
 
 #: scripts/game/objectives.gd:19
 msgid "Stock a shelf from a case"
+msgstr ""
+
+#: scripts/ui/key_hints.gd:36
+msgid "Stock shelf"
 msgstr ""
 
 #: scripts/ui/ui_strings.gd:47
@@ -2485,7 +2665,7 @@ msgstr ""
 msgid "Store level"
 msgstr ""
 
-#: scripts/ui/hud.gd:185
+#: scripts/ui/hud.gd:232
 msgid "Store level %d! New products unlocked in SupplyNet."
 msgstr ""
 
@@ -2501,12 +2681,20 @@ msgstr ""
 msgid "Strawberry Jam 370 g"
 msgstr ""
 
+#: scripts/ui/phone_app.gd:228
+msgid "Streak: %d"
+msgstr ""
+
 #: data/archetypes.json
 msgid "Student"
 msgstr ""
 
-#: scripts/game/interaction_test.gd:367 scripts/ui/payment_panel.gd:73
+#: scripts/game/interaction_test.gd:437 scripts/ui/payment_panel.gd:73
 msgid "Suggest change"
+msgstr ""
+
+#: scripts/game/interaction_test.gd:251 scripts/ui/ui_root.gd:291
+msgid "Suggest price: %s"
 msgstr ""
 
 #: scripts/ui/supply_app.gd:150
@@ -2561,6 +2749,10 @@ msgstr ""
 msgid "TOTAL"
 msgstr ""
 
+#: scripts/ui/key_hints.gd:36
+msgid "Take back"
+msgstr ""
+
 #: scripts/ui/controls_screen.gd:96 scripts/ui/ui_strings.gd:60
 msgid "Take items back"
 msgstr ""
@@ -2577,7 +2769,7 @@ msgstr ""
 msgid "Take the trolley (carries 3 cases)"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:316
+#: scripts/ui/phone_app.gd:367
 msgid "Tap a price to change it."
 msgstr ""
 
@@ -2589,7 +2781,7 @@ msgstr ""
 msgid "Terracotta"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:451
+#: scripts/ui/ui_root.gd:465
 msgid "Text size"
 msgstr ""
 
@@ -2601,7 +2793,7 @@ msgstr ""
 msgid "Thanks!"
 msgstr ""
 
-#: scripts/game/main.gd:322
+#: scripts/game/main.gd:323
 msgid "That case still holds %d items. Put them on a shelf first."
 msgstr ""
 
@@ -2609,11 +2801,11 @@ msgstr ""
 msgid "That was a disappointing trip."
 msgstr ""
 
-#: scripts/game/player.gd:193
+#: scripts/game/player.gd:206
 msgid "The %s is full"
 msgstr ""
 
-#: scripts/game/player.gd:275
+#: scripts/game/player.gd:288
 msgid "The %s is full."
 msgstr ""
 
@@ -2621,7 +2813,7 @@ msgstr ""
 msgid "The Talk of the Town"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:599
+#: scripts/ui/ui_root.gd:650
 msgid "The bank has closed your store. Every run teaches something: here is how this one went."
 msgstr ""
 
@@ -2637,7 +2829,7 @@ msgstr ""
 msgid "The floor needs a mop."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:433
+#: scripts/ui/phone_app.gd:484
 msgid "The flyer could not be printed."
 msgstr ""
 
@@ -2657,20 +2849,36 @@ msgstr ""
 msgid "The price of %s made me think twice."
 msgstr ""
 
-#: scripts/game/main.gd:203
+#: scripts/ui/hints.gd:40
+msgid "The price you set is what customers pay. Too high and they walk away, too low and you earn less. The market price is a fair start."
+msgstr ""
+
+#: scripts/game/main.gd:204
 msgid "The save file could not be read, so it was left untouched. Start a new store or try again."
 msgstr ""
 
-#: scripts/ui/hud.gd:181
+#: scripts/ui/hints.gd:59
+msgid "The store got bigger! There is room for more shelves now."
+msgstr ""
+
+#: scripts/ui/hud.gd:228
 msgid "The store is open! Customers are on their way."
+msgstr ""
+
+#: scripts/ui/hints.gd:43
+msgid "The store is open. Customers fill their baskets and queue at the till. Stand behind it and press [E] to serve them."
 msgstr ""
 
 #: scripts/sim/review_writer.gd:17
 msgid "The wait spoiled my trip."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:430
+#: scripts/ui/phone_app.gd:481
 msgid "The weekly flyer is out!"
+msgstr ""
+
+#: scripts/ui/supply_app.gd:260
+msgid "There was no order yesterday to repeat."
 msgstr ""
 
 #: scripts/sim/review_writer.gd:17
@@ -2681,7 +2889,7 @@ msgstr ""
 msgid "They need to rotate their stock."
 msgstr ""
 
-#: scripts/game/player.gd:242
+#: scripts/game/player.gd:255
 msgid "This case is empty. Take it to the bin by the back door."
 msgstr ""
 
@@ -2693,15 +2901,15 @@ msgstr ""
 msgid "This slot already has a store. Starting here will replace it."
 msgstr ""
 
-#: scripts/game/player.gd:256
+#: scripts/game/player.gd:269
 msgid "This slot already holds %s."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:297
+#: scripts/ui/phone_app.gd:348
 msgid "Threw out %d expired item."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:297
+#: scripts/ui/phone_app.gd:348
 msgid "Threw out %d expired items."
 msgstr ""
 
@@ -2709,7 +2917,7 @@ msgstr ""
 msgid "Throw away empty case"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:239
+#: scripts/ui/phone_app.gd:290
 msgid "Throw out all expired (%d)"
 msgstr ""
 
@@ -2717,20 +2925,28 @@ msgstr ""
 msgid "Thu"
 msgstr ""
 
+#: scripts/ui/hints.gd:256
+msgid "Tip"
+msgstr ""
+
 #: scripts/ui/tutorial_overlay.gd:133
 msgid "Tip  %d / %d"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:339
+#: scripts/ui/ui_root.gd:350
 msgid "Tip: press [%s] for photo mode: a free camera that hides the interface."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:27 scripts/ui/phone_app.gd:616
+#: scripts/ui/phone_app.gd:27 scripts/ui/phone_app.gd:667
 msgid "Today"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:499
+#: scripts/ui/phone_app.gd:550
 msgid "Today's bills"
+msgstr ""
+
+#: scripts/ui/ui_root.gd:603
+msgid "Today's highlights"
 msgstr ""
 
 #: data/products.json
@@ -2797,7 +3013,7 @@ msgstr ""
 msgid "Turkish Coffee 100 g"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:237
+#: scripts/ui/ui_root.gd:241
 msgid "Type a price, e.g. 2.49"
 msgstr ""
 
@@ -2805,16 +3021,20 @@ msgstr ""
 msgid "Type the total on the terminal (cents, e.g. 1249 = $12.49)."
 msgstr ""
 
-#: scripts/ui/ui_root.gd:434
+#: scripts/ui/ui_root.gd:445
 msgid "UI scale"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:230
+#: scripts/ui/ui_root.gd:234
 msgid "Unit cost"
 msgstr ""
 
-#: scripts/game/player.gd:352
+#: scripts/game/player.gd:365
 msgid "Unload the %s first ([G] drops the selected case)."
+msgstr ""
+
+#: scripts/ui/phone_app.gd:259
+msgid "Unlock these products as you level up to make shoppers happy."
 msgstr ""
 
 #: scripts/autoload/save_game.gd:68
@@ -2845,7 +3065,7 @@ msgstr ""
 msgid "WEEKLY DEALS"
 msgstr ""
 
-#: scripts/game/checkout.gd:93 scripts/game/main.gd:168
+#: scripts/game/checkout.gd:93 scripts/game/main.gd:169
 msgid "WELCOME"
 msgstr ""
 
@@ -2853,7 +3073,7 @@ msgstr ""
 msgid "Wages"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:381
+#: scripts/ui/phone_app.gd:432
 msgid "Wages are paid every morning. Staff cost money even on slow days."
 msgstr ""
 
@@ -2905,15 +3125,15 @@ msgstr ""
 msgid "Weekly flyer: up to %d%% off · %d days left"
 msgstr ""
 
-#: scripts/game/interaction_test.gd:238
+#: scripts/game/interaction_test.gd:308
 msgid "Weekly promotion"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:410
+#: scripts/ui/phone_app.gd:461
 msgid "Weekly promotions are not available in this save."
 msgstr ""
 
-#: scripts/game/main.gd:187
+#: scripts/game/main.gd:188
 msgid "Welcome to Fresh Aisle! You have %s and a half-empty store. Doors open at 08:00."
 msgstr ""
 
@@ -2977,11 +3197,11 @@ msgstr ""
 msgid "Y"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:721
+#: scripts/ui/ui_root.gd:772
 msgid "Yes"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:208
+#: scripts/ui/phone_app.gd:210
 msgid "You can sleep after closing time once every customer has left."
 msgstr ""
 
@@ -2989,11 +3209,15 @@ msgstr ""
 msgid "You can't build that yet."
 msgstr ""
 
-#: scripts/ui/ui_root.gd:364
+#: scripts/ui/ui_root.gd:375
 msgid "You can't sleep yet: wait until closing time and until every customer has left."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:521
+#: scripts/ui/hints.gd:52
+msgid "You hired someone. Wages are paid every day, so keep an eye on your cash."
+msgstr ""
+
+#: scripts/ui/phone_app.gd:572
 msgid "You owe"
 msgstr ""
 
@@ -3005,11 +3229,11 @@ msgstr ""
 msgid "You start with %s."
 msgstr ""
 
-#: scripts/game/player.gd:340
+#: scripts/game/player.gd:353
 msgid "You took the %s. [Wheel / C] switches the case in use, [G] drops it."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:368
+#: scripts/ui/phone_app.gd:419
 msgid "You're on the till again."
 msgstr ""
 
@@ -3029,15 +3253,19 @@ msgstr ""
 msgid "Your first cases are on the pallet ahead on your left, by the racks. Look at one and press [E] to pick it up."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:364
+#: scripts/ui/hints.gd:48
+msgid "Your first sale! Your money is at the top of the screen. Bills are paid when the day ends."
+msgstr ""
+
+#: scripts/ui/hints.gd:58
+msgid "Your flyer is out. The discounted products bring in more shoppers until it expires."
+msgstr ""
+
+#: scripts/ui/phone_app.gd:415
 msgid "Your new cashier starts right away. Today's wage is paid; after that, wages are paid each morning."
 msgstr ""
 
-#: scripts/ui/hud.gd:203
-msgid "[Click] Scan items on the belt    [Esc] Leave the till"
-msgstr ""
-
-#: scripts/game/player.gd:196
+#: scripts/game/player.gd:209
 msgid "[E] Help the customer"
 msgstr ""
 
@@ -3049,23 +3277,19 @@ msgstr ""
 msgid "[F1] hides the tips"
 msgstr ""
 
-#: scripts/game/player.gd:175
+#: scripts/game/player.gd:188
 msgid "[G] Drop case"
 msgstr ""
 
-#: scripts/game/player.gd:193
+#: scripts/game/player.gd:206
 msgid "[G] Drop the case you carry first"
-msgstr ""
-
-#: scripts/ui/hud.gd:204
-msgid "[Tab] Phone    [E] Use / stock    [RMB] Take back    [G] Drop case    [Esc] Menu"
 msgstr ""
 
 #: scripts/ui/ui_data.gd:114
 msgid "a second checkout lane"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:594 scripts/ui/supply_app.gd:166
+#: scripts/ui/phone_app.gd:645 scripts/ui/supply_app.gd:169
 msgid "day %d"
 msgstr ""
 
@@ -3085,7 +3309,7 @@ msgstr ""
 msgid "new products"
 msgstr ""
 
-#: scripts/ui/hud.gd:246
+#: scripts/ui/hud.gd:326
 msgid "off"
 msgstr ""
 
@@ -3101,11 +3325,11 @@ msgstr ""
 msgid "price-label gun"
 msgstr ""
 
-#: scripts/ui/supply_app.gd:166
+#: scripts/ui/supply_app.gd:169
 msgid "today"
 msgstr ""
 
-#: scripts/ui/supply_app.gd:166
+#: scripts/ui/supply_app.gd:169
 msgid "tomorrow"
 msgstr ""
 
@@ -3117,30 +3341,30 @@ msgstr ""
 msgid "trolley"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:687
+#: scripts/ui/ui_root.gd:738
 msgid "v0.2.0 · Early prototype"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:233
+#: scripts/ui/ui_root.gd:237
 msgid "vs market"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:522
+#: scripts/ui/phone_app.gd:573
 msgid "year"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:552
+#: scripts/ui/ui_root.gd:566
 msgid "− Stock purchases"
 msgstr ""
 
-#: scripts/ui/ui_root.gd:553
+#: scripts/ui/ui_root.gd:567
 msgid "− Wages & bills"
 msgstr ""
 
-#: scripts/ui/phone_app.gd:197
+#: scripts/ui/phone_app.gd:199
 msgid "⚠ %d items put back because of the price."
 msgstr ""
 
-#: scripts/ui/phone_app.gd:195
+#: scripts/ui/phone_app.gd:197
 msgid "⚠ %d sales lost to empty shelves today."
 msgstr ""

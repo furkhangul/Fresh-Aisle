@@ -8,7 +8,7 @@ extends ShotTool
 
 const LANGS := ["en", "tr", "de", "fr", "es", "it", "pt_BR", "ru", "ja", "zh_CN", "ko"]
 const FIRST_VIEW := 2
-const LAST_VIEW := 26
+const LAST_VIEW := 27
 
 var _langs: Array = LANGS.duplicate()
 var _li := 0

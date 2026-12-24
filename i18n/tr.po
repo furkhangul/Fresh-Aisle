@@ -2348,6 +2348,132 @@ msgstr "⚠ Yüksek fiyat nedeniyle %d ürün rafa geri bırakıldı."
 msgid "⚠ %d sales lost to empty shelves today."
 msgstr "⚠ Bugün boş raflar yüzünden %d satış kaçtı."
 
+msgid "A delivery arrived. Pick up the cases on the back-room pallet and stock your shelves."
+msgstr "Teslimat geldi. Depo paletindeki kolileri al ve raflarını doldur."
+
+msgid "A holiday! Shoppers want different things on special days. Check what sells and stock up."
+msgstr "Bayram günü! Özel günlerde müşteriler farklı şeyler ister. Neyin sattığına bak ve stok yap."
+
+msgid "A loan gives you cash now but costs interest every day. Repay it from your phone when you can."
+msgstr "Kredi sana hemen nakit verir ama her gün faiz işler. Elinden geldiğinde telefondan öde."
+
+msgid "A new season. What people buy changes with the season and the weather."
+msgstr "Yeni bir mevsim. İnsanların aldıkları mevsime ve havaya göre değişir."
+
+msgid "A shelf is almost empty. Restock it from the back room before customers walk away."
+msgstr "Bir raf neredeyse boş. Müşteriler gitmeden depodan tamamla."
+
+msgid "A spill! Customers can slip on it. Walk up to it and press [E] to clean it."
+msgstr "Bir dökülme! Müşteriler kayabilir. Yaklaş ve [E] ile temizle."
+
+msgid "All tips will show again the first time you meet them."
+msgstr "Tüm ipuçları, ilk karşılaştığında yeniden gösterilecek."
+
+msgid "At the till: click each item on the belt to scan it, then take the payment. [Esc] leaves the till."
+msgstr "Kasada: banttaki her ürüne tıklayıp tara, sonra ödemeyi al. [Esc] kasadan çıkar."
+
+msgid "Card payments only need the total confirmed. Customers do not like to wait."
+msgstr "Kartlı ödemede sadece tutarı onaylaman yeter. Müşteriler beklemeyi sevmez."
+
+msgid "Cases hold your stock. Carry one to a shelf of the same kind. [G] drops it."
+msgstr "Koliler stoğunu taşır. Birini aynı türden bir rafa götür. [G] bırakır."
+
+msgid "Cash payments need change. \"Suggest change\" fills it in for you, then give it to finish."
+msgstr "Nakit ödemede para üstü gerekir. \"Para üstünü öner\" bunu senin için doldurur, sonra ver ve bitir."
+
+msgid "Customers asked for something you do not sell. Your phone keeps a short wish list."
+msgstr "Müşteriler sattığın olmayan bir şey istedi. Telefonunda kısa bir istek listesi tutulur."
+
+msgid "Daily challenge complete! Each one pays a small reward. Check them on the Today tab of your phone."
+msgstr "Günlük görev tamam! Her biri küçük bir ödül verir. Telefonunda Bugün sekmesine bak."
+
+msgid "Day over! Sleep from your phone [Tab] to start the next morning. [F5] saves the game."
+msgstr "Gün bitti! Telefondan [Tab] ile uyuyarak ertesi sabaha geç. [F5] oyunu kaydeder."
+
+msgid "Drop case"
+msgstr "Koliyi bırak"
+
+msgid "Got it"
+msgstr "Anladım"
+
+msgid "Help customer"
+msgstr "Müşteriye yardım et"
+
+msgid "Label at market price"
+msgstr "Piyasa fiyatıyla etiketle"
+
+msgid "Leave till"
+msgstr "Kasadan çık"
+
+msgid "Level up! New products unlock as your store grows. Order them in SupplyNet."
+msgstr "Seviye atladın! Mağazan büyüdükçe yeni ürünler açılır. SupplyNet’ten sipariş ver."
+
+msgid "Menu"
+msgstr "Menü"
+
+msgid "Next case"
+msgstr "Sonraki koli"
+
+msgid "Order placed! It arrives on the back-room pallet at 07:00 the next day. Express costs extra."
+msgstr "Sipariş verildi! Ertesi gün 07:00’de depo paletine gelir. Ekspres ek ücretlidir."
+
+msgid "Pick up case"
+msgstr "Koliyi al"
+
+msgid "Rainy day! Fewer shoppers come, but umbrellas and soup sell better."
+msgstr "Yağmurlu gün! Daha az müşteri gelir ama şemsiye ve çorba daha çok satılır."
+
+msgid "Replay all tips"
+msgstr "Tüm ipuçlarını yeniden oynat"
+
+msgid "Scan item"
+msgstr "Ürünü tara"
+
+msgid "Scanned! Keep clicking items until the belt is empty."
+msgstr "Tarandı! Bant boşalana kadar ürünlere tıklamaya devam et."
+
+msgid "Set price"
+msgstr "Fiyat belirle"
+
+msgid "Shelf stocked! Hold [E] to keep placing items. [RMB] takes one back."
+msgstr "Raf dolduruldu! [E] tuşunu basılı tutarak ürün dizmeye devam et. [Sağ tık] bir tanesini geri alır."
+
+msgid "Show tips"
+msgstr "İpuçlarını göster"
+
+msgid "Some food went off. Fresh items expire, so sell older stock first or lower its price."
+msgstr "Bazı yiyecekler bozuldu. Taze ürünlerin son kullanma tarihi var; önce eski stoğu sat ya da fiyatını düşür."
+
+msgid "Someone tried to steal! A security camera makes thieves think twice."
+msgstr "Biri çalmaya çalıştı! Güvenlik kamerası hırsızları caydırır."
+
+msgid "Stock shelf"
+msgstr "Rafı doldur"
+
+msgid "Take back"
+msgstr "Geri al"
+
+msgid "The price you set is what customers pay. Too high and they walk away, too low and you earn less. The market price is a fair start."
+msgstr "Koyduğun fiyat müşterinin ödediği fiyattır. Çok yüksekse giderler, çok düşükse az kazanırsın. Piyasa fiyatı iyi bir başlangıçtır."
+
+msgid "The store got bigger! There is room for more shelves now."
+msgstr "Mağaza büyüdü! Artık daha fazla raf için yer var."
+
+msgid "The store is open. Customers fill their baskets and queue at the till. Stand behind it and press [E] to serve them."
+msgstr "Mağaza açık. Müşteriler sepetlerini doldurup kasada sıra olur. Kasanın arkasına geçip [E] ile onlara hizmet et."
+
+msgid "Tip"
+msgstr "İpucu"
+
+msgid "You hired someone. Wages are paid every day, so keep an eye on your cash."
+msgstr "Birini işe aldın. Maaşlar her gün ödenir, nakdine dikkat et."
+
+msgid "Your first sale! Your money is at the top of the screen. Bills are paid when the day ends."
+msgstr "İlk satışın! Paran ekranın üstünde. Faturalar gün bitince ödenir."
+
+msgid "Your flyer is out. The discounted products bring in more shoppers until it expires."
+msgstr "Broşürün çıktı. İndirimli ürünler süresi dolana kadar daha fazla müşteri çeker."
+
 msgid "Restock %d different products while open"
 msgstr "Mağaza açıkken %d farklı ürünü rafa yerleştir"
 
@@ -2359,3 +2485,54 @@ msgstr "Toplam %d ürün sat"
 
 msgid "Serve %d customers"
 msgstr "%d müşteriye hizmet ver"
+
+msgid "%d customers"
+msgstr "%d müşteri"
+
+msgid "%d items, %s"
+msgstr "%d ürün, %s"
+
+msgid "Best seller"
+msgstr "En çok satan"
+
+msgid "Biggest basket"
+msgstr "En büyük sepet"
+
+msgid "Busiest hour"
+msgstr "En yoğun saat"
+
+msgid "Challenges"
+msgstr "Görevler"
+
+msgid "Customer wish list"
+msgstr "Müşteri istek listesi"
+
+msgid "Fills the cart with what you ordered yesterday. You can still change it."
+msgstr "Sepeti dün sipariş ettiklerinle doldurur. Yine de değiştirebilirsin."
+
+msgid "Market price plus a small margin. You can always ignore it."
+msgstr "Piyasa fiyatı artı küçük bir kâr payı. İstersen yok sayabilirsin."
+
+msgid "Profit vs yesterday"
+msgstr "Düne göre kâr"
+
+msgid "Reorder yesterday"
+msgstr "Dünkü siparişi tekrarla"
+
+msgid "Running low: %s"
+msgstr "Azalıyor: %s"
+
+msgid "Streak: %d"
+msgstr "Seri: %d"
+
+msgid "Suggest price: %s"
+msgstr "Fiyat öner: %s"
+
+msgid "There was no order yesterday to repeat."
+msgstr "Tekrarlanacak dünkü bir sipariş yok."
+
+msgid "Today's highlights"
+msgstr "Günün öne çıkanları"
+
+msgid "Unlock these products as you level up to make shoppers happy."
+msgstr "Müşterileri mutlu etmek için seviye atladıkça bu ürünlerin kilidini aç."

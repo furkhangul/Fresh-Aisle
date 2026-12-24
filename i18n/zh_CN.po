@@ -2348,6 +2348,132 @@ msgstr "⚠ %d 件商品因价格太贵被放回货架。"
 msgid "⚠ %d sales lost to empty shelves today."
 msgstr "⚠ 今日因货架缺货错失 %d 笔销售。"
 
+msgid "A delivery arrived. Pick up the cases on the back-room pallet and stock your shelves."
+msgstr "货到了。从仓库托盘上拿起货箱，给货架补货吧。"
+
+msgid "A holiday! Shoppers want different things on special days. Check what sells and stock up."
+msgstr "节日到了！特殊日子里顾客想买的东西不一样。看看什么好卖，提前备货吧。"
+
+msgid "A loan gives you cash now but costs interest every day. Repay it from your phone when you can."
+msgstr "贷款能立刻给你现金，但每天都要付利息。有钱时记得用手机还款。"
+
+msgid "A new season. What people buy changes with the season and the weather."
+msgstr "新的季节开始了。顾客买什么会随季节和天气变化。"
+
+msgid "A shelf is almost empty. Restock it from the back room before customers walk away."
+msgstr "有个货架快空了。趁顾客还没走，赶紧从仓库补货。"
+
+msgid "A spill! Customers can slip on it. Walk up to it and press [E] to clean it."
+msgstr "有东西洒了！顾客可能会滑倒。走近后按 [E] 清理。"
+
+msgid "All tips will show again the first time you meet them."
+msgstr "所有提示会在你第一次遇到时再次显示。"
+
+msgid "At the till: click each item on the belt to scan it, then take the payment. [Esc] leaves the till."
+msgstr "在收银台：点击传送带上的每件商品进行扫描，然后收款。按 [Esc] 离开收银台。"
+
+msgid "Card payments only need the total confirmed. Customers do not like to wait."
+msgstr "刷卡付款只需确认总额。顾客可不喜欢久等。"
+
+msgid "Cases hold your stock. Carry one to a shelf of the same kind. [G] drops it."
+msgstr "货箱里装着你的商品。把它搬到同类货架前。按 [G] 放下。"
+
+msgid "Cash payments need change. \"Suggest change\" fills it in for you, then give it to finish."
+msgstr "现金付款需要找零。点“建议找零”会自动填好，然后找给顾客即可。"
+
+msgid "Customers asked for something you do not sell. Your phone keeps a short wish list."
+msgstr "顾客想买你没有的东西。手机里会保留一份简短的心愿清单。"
+
+msgid "Daily challenge complete! Each one pays a small reward. Check them on the Today tab of your phone."
+msgstr "每日挑战完成！每个都有小额奖励。可在手机的“今日”页查看。"
+
+msgid "Day over! Sleep from your phone [Tab] to start the next morning. [F5] saves the game."
+msgstr "一天结束了！用手机 [Tab] 睡觉进入第二天早晨。按 [F5] 保存游戏。"
+
+msgid "Drop case"
+msgstr "放下货箱"
+
+msgid "Got it"
+msgstr "知道了"
+
+msgid "Help customer"
+msgstr "帮助顾客"
+
+msgid "Label at market price"
+msgstr "按市场价贴标"
+
+msgid "Leave till"
+msgstr "离开收银台"
+
+msgid "Level up! New products unlock as your store grows. Order them in SupplyNet."
+msgstr "升级了！随着商店成长，会解锁新商品。可在 SupplyNet 订购。"
+
+msgid "Menu"
+msgstr "菜单"
+
+msgid "Next case"
+msgstr "下一个货箱"
+
+msgid "Order placed! It arrives on the back-room pallet at 07:00 the next day. Express costs extra."
+msgstr "已下单！次日 07:00 送到仓库托盘。加急配送需额外付费。"
+
+msgid "Pick up case"
+msgstr "拿起货箱"
+
+msgid "Rainy day! Fewer shoppers come, but umbrellas and soup sell better."
+msgstr "下雨天！顾客会少一些，但雨伞和汤卖得更好。"
+
+msgid "Replay all tips"
+msgstr "重新显示所有提示"
+
+msgid "Scan item"
+msgstr "扫描商品"
+
+msgid "Scanned! Keep clicking items until the belt is empty."
+msgstr "扫描成功！继续点击商品，直到传送带清空。"
+
+msgid "Set price"
+msgstr "设置价格"
+
+msgid "Shelf stocked! Hold [E] to keep placing items. [RMB] takes one back."
+msgstr "上架成功！按住 [E] 可连续摆放。按 [右键] 可取回一件。"
+
+msgid "Show tips"
+msgstr "显示提示"
+
+msgid "Some food went off. Fresh items expire, so sell older stock first or lower its price."
+msgstr "有些食物变质了。生鲜有保质期，先卖旧货或降价处理。"
+
+msgid "Someone tried to steal! A security camera makes thieves think twice."
+msgstr "有人想偷东西！安装监控摄像头能让小偷三思而行。"
+
+msgid "Stock shelf"
+msgstr "给货架补货"
+
+msgid "Take back"
+msgstr "取回"
+
+msgid "The price you set is what customers pay. Too high and they walk away, too low and you earn less. The market price is a fair start."
+msgstr "你设的价格就是顾客付的钱。太高顾客会走，太低赚得少。市场价是不错的起点。"
+
+msgid "The store got bigger! There is room for more shelves now."
+msgstr "商店变大了！现在可以放更多货架。"
+
+msgid "The store is open. Customers fill their baskets and queue at the till. Stand behind it and press [E] to serve them."
+msgstr "商店开门了。顾客装满篮子后会在收银台排队。站到收银台后按 [E] 为他们结账。"
+
+msgid "Tip"
+msgstr "提示"
+
+msgid "You hired someone. Wages are paid every day, so keep an eye on your cash."
+msgstr "你雇了一名员工。工资每天结算，请留意现金。"
+
+msgid "Your first sale! Your money is at the top of the screen. Bills are paid when the day ends."
+msgstr "第一笔销售！你的资金显示在屏幕上方。账单会在一天结束时结算。"
+
+msgid "Your flyer is out. The discounted products bring in more shoppers until it expires."
+msgstr "传单已发出。在过期之前，打折商品会吸引更多顾客。"
+
 msgid "Restock %d different products while open"
 msgstr "营业期间为%d种不同商品补货"
 
@@ -2359,3 +2485,54 @@ msgstr "售出%d件商品"
 
 msgid "Serve %d customers"
 msgstr "接待%d位顾客"
+
+msgid "%d customers"
+msgstr "%d 位顾客"
+
+msgid "%d items, %s"
+msgstr "%d 件，%s"
+
+msgid "Best seller"
+msgstr "最畅销"
+
+msgid "Biggest basket"
+msgstr "最大购物篮"
+
+msgid "Busiest hour"
+msgstr "最忙时段"
+
+msgid "Challenges"
+msgstr "挑战"
+
+msgid "Customer wish list"
+msgstr "顾客心愿单"
+
+msgid "Fills the cart with what you ordered yesterday. You can still change it."
+msgstr "把昨天订的货放进购物车，你仍可以修改。"
+
+msgid "Market price plus a small margin. You can always ignore it."
+msgstr "市场价加一点利润。你完全可以不采纳。"
+
+msgid "Profit vs yesterday"
+msgstr "与昨日利润对比"
+
+msgid "Reorder yesterday"
+msgstr "重复昨日订单"
+
+msgid "Running low: %s"
+msgstr "快没货了：%s"
+
+msgid "Streak: %d"
+msgstr "连胜：%d"
+
+msgid "Suggest price: %s"
+msgstr "建议价格：%s"
+
+msgid "There was no order yesterday to repeat."
+msgstr "昨天没有可重复的订单。"
+
+msgid "Today's highlights"
+msgstr "今日亮点"
+
+msgid "Unlock these products as you level up to make shoppers happy."
+msgstr "升级后解锁这些商品，让顾客满意。"

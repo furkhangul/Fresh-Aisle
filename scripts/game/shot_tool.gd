@@ -198,7 +198,7 @@ func _process(delta: float) -> void:
 
 const UI_SHOTS := ["17_till", "18_till_payment", "12_phone", "13_supply_order", "14_price_editor", "15_day_report", "16_main_menu",
 		"19_phone_stock", "20_phone_prices", "21_phone_staff", "22_phone_finance", "23_phone_reviews", "24_phone_news", "25_settings", "26_pause", "27_phone_promos", "28_phone_achievements",
-		"29_new_game", "30_load", "31_stats", "32_stats_weekly", "33_controls", "34_settings_bottom", "35_credits", "36_game_over", "37_tutorial", "38_pause_full"]
+		"29_new_game", "30_load", "31_stats", "32_stats_weekly", "33_controls", "34_settings_bottom", "35_credits", "36_game_over", "37_tutorial", "38_pause_full", "39_hud_tips"]
 
 
 func _shot_name(i: int) -> String:
@@ -286,4 +286,8 @@ func _apply_ui(k: int) -> void:
 			ui.tutorial.start()
 			ui.tutorial._manual_hide = false
 		26: ui.open_pause()
+		27:
+			ui.hints.preview("first_price")
+			ui.hud.preview_keys(KeyHints.rows_for_preview())
+			ui.hud.toast(tr("Order placed: %s, arrives %s.") % ["$123.45", "07:00"], UIKit.GREEN)
 	_wait = 1.0

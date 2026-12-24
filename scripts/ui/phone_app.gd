@@ -180,6 +180,8 @@ func _today() -> Control:
 	lv.add_child(UIKit.progress(float(lp["frac"]), 12))
 	lv.add_child(UIKit.wrapl(UIKit.label(Objectives.level_text(), UIKit.T_BODY - 1, UIKit.GREEN_D, true)))
 	v.add_child(lc)
+	_add_challenges(v)
+	_add_wishes(v)
 	# next goals: the open first-day steps, then the achievements closest to done
 	var todo: Array = (ui.hud._goal_rows as Array).filter(func(g: Dictionary) -> bool: return not bool(g.get("done", false)))
 	if not todo.is_empty():
@@ -207,6 +209,55 @@ func _today() -> Control:
 	if not can_sleep:
 		page.add_child(UIKit.muted(tr("You can sleep after closing time once every customer has left.")))
 	return page
+
+
+## Three small daily goals with progress and a streak.
+func _add_challenges(v: VBoxContainer) -> void:
+	var rows := Sim.challenges.today()
+	if rows.is_empty():
+		return
+	var c := UIKit.card()
+	var cv := UIKit.vbox(UIKit.S1 + 1)
+	c.add_child(cv)
+	var head := UIKit.hbox(UIKit.S2)
+	head.add_child(Icons.rect("challenge", 28))
+	var hl := UIKit.heading(tr("Challenges"), UIKit.T_BODY)
+	hl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(hl)
+	if int(Sim.challenges.streak) > 0:
+		head.add_child(UIKit.chip(tr("Streak: %d") % int(Sim.challenges.streak), UIKit.GREEN_L, UIKit.GREEN_D))
+	cv.add_child(head)
+	for g: Dictionary in rows:
+		var done := bool(g.get("done", false))
+		var row := UIKit.hbox(UIKit.S2)
+		var mark := UIKit.label("✓" if done else "○", UIKit.T_BODY - 1, UIKit.GREEN if done else UIKit.MUTED, true)
+		mark.custom_minimum_size.x = 18
+		row.add_child(mark)
+		var txt := UIKit.wrapl(UIKit.label(str(g.get("label", "")), UIKit.T_BODY - 1, UIKit.MUTED if done else UIKit.INK))
+		row.add_child(txt)
+		var tail := "+%s" % Money.fmt(int(g.get("reward_cents", 0))) if done else "%d/%d" % [int(g.get("progress", 0)), int(g.get("target", 0))]
+		row.add_child(UIKit.label(tail, UIKit.T_BODY - 1, UIKit.GREEN_D, true))
+		cv.add_child(row)
+	v.add_child(c)
+
+
+## What shoppers asked for and you do not sell yet.
+func _add_wishes(v: VBoxContainer) -> void:
+	var rows := Sim.wishes.top(3)
+	if rows.is_empty():
+		return
+	var c := UIKit.card()
+	var cv := UIKit.vbox(UIKit.S1 + 1)
+	c.add_child(cv)
+	var head := UIKit.hbox(UIKit.S2)
+	head.add_child(Icons.rect("wish", 28))
+	head.add_child(UIKit.heading(tr("Customer wish list"), UIKit.T_BODY))
+	cv.add_child(head)
+	for w: Dictionary in rows:
+		var nm := tr(str(Catalog.get_product(str(w.get("product_id", ""))).get("name", w.get("product_id", ""))))
+		cv.add_child(UIKit.kv(nm, "×%d" % int(w.get("count", 0))))
+	cv.add_child(UIKit.muted(tr("Unlock these products as you level up to make shoppers happy.")))
+	v.add_child(c)
 
 
 func _sleep() -> void:

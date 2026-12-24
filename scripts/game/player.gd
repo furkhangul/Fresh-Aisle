@@ -169,6 +169,19 @@ func _update_target() -> void:
 				highlight.global_transform = f.global_transform * Transform3D(Basis.IDENTITY.scaled(r.size + Vector3(0.01, 0.01, 0.01)), r.get_center())
 
 
+## What the crosshair points at and which slot of a shelf (for the HUD key hints).
+func target_node() -> Object:
+	return _target if is_instance_valid(_target) else null
+
+
+func target_slot() -> String:
+	return _target_slot
+
+
+func can_take_more() -> bool:
+	return carried == null or _cart_room()
+
+
 ## Prompt text for the HUD.
 func current_prompt() -> String:
 	if _target == null:

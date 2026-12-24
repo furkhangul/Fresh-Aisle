@@ -147,9 +147,16 @@ func _build_main() -> void:
 		_fill())
 	bar.add_child(so)
 	_main.add_child(bar)
+	var quick := HFlowContainer.new()   # second row: wraps instead of widening the window in long languages
+	quick.add_theme_constant_override("h_separation", UIKit.S2)
+	quick.add_theme_constant_override("v_separation", UIKit.S1)
+	_main.add_child(quick)
 	var sug := UIKit.button(tr("Suggested order"), _suggest, 0, "secondary")
 	sug.tooltip_text = tr("Adds cases for products that are running low or selling today.")
-	bar.add_child(sug)
+	quick.add_child(sug)
+	var again := UIKit.button(tr("Reorder yesterday"), _reorder_yesterday, 0, "secondary")
+	again.tooltip_text = tr("Fills the cart with what you ordered yesterday. You can still change it.")
+	quick.add_child(again)
 	_list = UIKit.vbox(UIKit.S1 + 1)
 	_main.add_child(UIKit.scroll(_list, 400))
 	_fill()
@@ -247,6 +254,17 @@ func _suggest() -> void:
 			added += 1
 	if added == 0:
 		ui.hud.toast(tr("Nothing needs restocking right now."), UIKit.GOLD, 3.0)
+	_update_cart()
+
+
+## Fills the cart with yesterday's order (nothing is bought until "Place order").
+func _reorder_yesterday() -> void:
+	var rows := Orders.reorder_yesterday()
+	if rows.is_empty():
+		ui.hud.toast(tr("There was no order yesterday to repeat."), UIKit.GOLD, 3.0)
+		return
+	for row: Dictionary in rows:
+		_cart[str(row.product_id)] = int(row.cases)
 	_update_cart()
 
 

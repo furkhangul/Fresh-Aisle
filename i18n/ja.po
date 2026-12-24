@@ -2348,6 +2348,132 @@ msgstr "⚠ 値段のせいで%d個の商品が戻されました。"
 msgid "⚠ %d sales lost to empty shelves today."
 msgstr "⚠ 今日は品切れで%d件の販売機会を逃しました。"
 
+msgid "A delivery arrived. Pick up the cases on the back-room pallet and stock your shelves."
+msgstr "商品が届きました。バックルームのパレットから箱を取って、棚に並べましょう。"
+
+msgid "A holiday! Shoppers want different things on special days. Check what sells and stock up."
+msgstr "祝日です！特別な日はお客さんの欲しいものが変わります。売れ筋を見て仕入れましょう。"
+
+msgid "A loan gives you cash now but costs interest every day. Repay it from your phone when you can."
+msgstr "ローンはすぐに現金が入りますが、毎日利息がかかります。余裕ができたらスマホから返済しましょう。"
+
+msgid "A new season. What people buy changes with the season and the weather."
+msgstr "新しい季節です。買われるものは季節や天気で変わります。"
+
+msgid "A shelf is almost empty. Restock it from the back room before customers walk away."
+msgstr "棚がほぼ空です。お客さんが帰る前にバックルームから補充しましょう。"
+
+msgid "A spill! Customers can slip on it. Walk up to it and press [E] to clean it."
+msgstr "こぼれています！お客さんが滑るかも。近づいて [E] で掃除しましょう。"
+
+msgid "All tips will show again the first time you meet them."
+msgstr "すべてのヒントが、初めて出会ったときにもう一度表示されます。"
+
+msgid "At the till: click each item on the belt to scan it, then take the payment. [Esc] leaves the till."
+msgstr "レジでは、ベルトの商品を一つずつクリックしてスキャンし、会計をします。[Esc] でレジを離れます。"
+
+msgid "Card payments only need the total confirmed. Customers do not like to wait."
+msgstr "カード払いは合計を確認するだけです。お客さんを待たせないようにしましょう。"
+
+msgid "Cases hold your stock. Carry one to a shelf of the same kind. [G] drops it."
+msgstr "箱には商品が入っています。同じ種類の棚まで運びましょう。[G] で置きます。"
+
+msgid "Cash payments need change. \"Suggest change\" fills it in for you, then give it to finish."
+msgstr "現金払いにはお釣りが必要です。「お釣りを提案」で自動入力され、渡せば完了です。"
+
+msgid "Customers asked for something you do not sell. Your phone keeps a short wish list."
+msgstr "お客さんが取り扱いのない商品を求めました。スマホに短いほしい物リストが残ります。"
+
+msgid "Daily challenge complete! Each one pays a small reward. Check them on the Today tab of your phone."
+msgstr "デイリーチャレンジ達成！それぞれ小さな報酬がもらえます。スマホの「今日」タブで確認できます。"
+
+msgid "Day over! Sleep from your phone [Tab] to start the next morning. [F5] saves the game."
+msgstr "一日が終わりました！スマホ [Tab] から眠って翌朝を迎えましょう。[F5] でセーブできます。"
+
+msgid "Drop case"
+msgstr "箱を置く"
+
+msgid "Got it"
+msgstr "OK"
+
+msgid "Help customer"
+msgstr "お客さんを手伝う"
+
+msgid "Label at market price"
+msgstr "市場価格でラベル"
+
+msgid "Leave till"
+msgstr "レジを離れる"
+
+msgid "Level up! New products unlock as your store grows. Order them in SupplyNet."
+msgstr "レベルアップ！店が成長すると新しい商品が解放されます。SupplyNet で注文しましょう。"
+
+msgid "Menu"
+msgstr "メニュー"
+
+msgid "Next case"
+msgstr "次の箱"
+
+msgid "Order placed! It arrives on the back-room pallet at 07:00 the next day. Express costs extra."
+msgstr "注文しました！翌日の07:00にバックルームのパレットに届きます。速達は追加料金です。"
+
+msgid "Pick up case"
+msgstr "箱を持つ"
+
+msgid "Rainy day! Fewer shoppers come, but umbrellas and soup sell better."
+msgstr "雨の日です！お客さんは減りますが、傘とスープがよく売れます。"
+
+msgid "Replay all tips"
+msgstr "すべてのヒントをもう一度見る"
+
+msgid "Scan item"
+msgstr "商品をスキャン"
+
+msgid "Scanned! Keep clicking items until the belt is empty."
+msgstr "スキャンしました！ベルトが空になるまで商品をクリックし続けましょう。"
+
+msgid "Set price"
+msgstr "価格を設定"
+
+msgid "Shelf stocked! Hold [E] to keep placing items. [RMB] takes one back."
+msgstr "棚に並べました！[E] を押し続けると続けて置けます。[右クリック] で1つ戻します。"
+
+msgid "Show tips"
+msgstr "ヒントを表示"
+
+msgid "Some food went off. Fresh items expire, so sell older stock first or lower its price."
+msgstr "傷んだ食品が出ました。生鮮品には期限があるので、古いものから売るか値下げしましょう。"
+
+msgid "Someone tried to steal! A security camera makes thieves think twice."
+msgstr "万引きしようとした人がいます！防犯カメラがあれば思いとどまらせられます。"
+
+msgid "Stock shelf"
+msgstr "棚に並べる"
+
+msgid "Take back"
+msgstr "戻す"
+
+msgid "The price you set is what customers pay. Too high and they walk away, too low and you earn less. The market price is a fair start."
+msgstr "つけた価格がお客さんの支払う金額です。高すぎると逃げ、安すぎると儲けが減ります。まずは市場価格がおすすめです。"
+
+msgid "The store got bigger! There is room for more shelves now."
+msgstr "お店が広くなりました！棚を増やせるようになります。"
+
+msgid "The store is open. Customers fill their baskets and queue at the till. Stand behind it and press [E] to serve them."
+msgstr "開店しました。お客さんはカゴをいっぱいにしてレジに並びます。レジの後ろに立って [E] で接客しましょう。"
+
+msgid "Tip"
+msgstr "ヒント"
+
+msgid "You hired someone. Wages are paid every day, so keep an eye on your cash."
+msgstr "スタッフを雇いました。給料は毎日支払われるので、所持金に気をつけましょう。"
+
+msgid "Your first sale! Your money is at the top of the screen. Bills are paid when the day ends."
+msgstr "初めての売上です！所持金は画面の上に表示されます。支払いは一日の終わりに行われます。"
+
+msgid "Your flyer is out. The discounted products bring in more shoppers until it expires."
+msgstr "チラシを配りました。期限が切れるまで、値引き商品がより多くのお客さんを呼びます。"
+
 msgid "Restock %d different products while open"
 msgstr "営業時間中に%d種類の商品を補充する"
 
@@ -2359,3 +2485,54 @@ msgstr "商品を%d点売る"
 
 msgid "Serve %d customers"
 msgstr "お客様を%d人接客する"
+
+msgid "%d customers"
+msgstr "%d人"
+
+msgid "%d items, %s"
+msgstr "%d点、%s"
+
+msgid "Best seller"
+msgstr "売れ筋"
+
+msgid "Biggest basket"
+msgstr "最大のカゴ"
+
+msgid "Busiest hour"
+msgstr "最も忙しい時間"
+
+msgid "Challenges"
+msgstr "チャレンジ"
+
+msgid "Customer wish list"
+msgstr "お客さんのほしい物"
+
+msgid "Fills the cart with what you ordered yesterday. You can still change it."
+msgstr "昨日注文した内容をカートに入れます。あとで変更もできます。"
+
+msgid "Market price plus a small margin. You can always ignore it."
+msgstr "市場価格に少し上乗せした金額です。無視してもかまいません。"
+
+msgid "Profit vs yesterday"
+msgstr "前日との利益差"
+
+msgid "Reorder yesterday"
+msgstr "昨日の注文を再注文"
+
+msgid "Running low: %s"
+msgstr "残りわずか：%s"
+
+msgid "Streak: %d"
+msgstr "連続：%d"
+
+msgid "Suggest price: %s"
+msgstr "価格を提案：%s"
+
+msgid "There was no order yesterday to repeat."
+msgstr "繰り返せる昨日の注文はありません。"
+
+msgid "Today's highlights"
+msgstr "今日のハイライト"
+
+msgid "Unlock these products as you level up to make shoppers happy."
+msgstr "レベルを上げてこれらの商品を解放すると、お客さんが喜びます。"

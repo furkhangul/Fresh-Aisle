@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased (V5): first-time tips and friendlier play
+
+- **First-time tips:** a small card the first time you do something (26 tips: first shelf, first price, first order, first sale, first spill, first hire and more). One at a time, never over a window; Settings has "Show tips" and "Replay all tips".
+- **Key hint bar** at the bottom: what the buttons do for what you are looking at; follows rebinding.
+- **HUD cleanup:** quieter status card, a money pill with a fading "+$x" change, a low-stock chip.
+- **Daily highlights** on the day report: best seller, busiest hour, biggest basket, best and worst review, profit change.
+- **Daily challenges:** three small goals a day with cash rewards and a streak.
+- **Smart helpers:** low-stock alerts, "Reorder yesterday" in SupplyNet, "Suggest price" in the price editor.
+- **Wish list:** what residents ask for and you do not sell yet.
+- **Assets:** 93 UI icons, four short UI sounds, six decoration props, and a Chinese font with the missing food characters.
+- Fixed a theme error printed on every start.
+
+Known gaps: none of this has been checked by eye yet (windowed runs are paused); gamepad cannot dismiss tip cards.
+
 ## v0.2.0 (2026-12-22): content, languages and polish
 
 **Content**

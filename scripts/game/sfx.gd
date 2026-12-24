@@ -79,6 +79,11 @@ func _vol(sname: String) -> float:
 	return float(_manifest.get(sname, {}).get("volume_db", 0.0))
 
 
+## True when a sound of that name exists (so callers can fall back to another).
+static func has(sname: String) -> bool:
+	return inst != null and inst._stream(sname) != null
+
+
 static func play(sname: String, pos: Vector3 = Vector3.INF, db: float = 0.0, pitch_jitter: float = 0.06) -> void:
 	if inst == null:
 		return
