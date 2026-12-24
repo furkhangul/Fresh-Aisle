@@ -56,7 +56,7 @@ static func error(state: Variant) -> String:
 		return Sim.tr("Invalid store services.")
 	if not _inventory(s.Inventory):
 		return Sim.tr("Invalid stock or prices.")
-	if not _orders(s.Orders):
+	if not _orders(s.Orders) or not Orders.validate_history(s.Orders, s.Clock.minutes / Clock.DAY + 1):
 		return Sim.tr("Invalid pending orders.")
 	if not _population(s.Population):
 		return Sim.tr("Invalid resident or shopping visit.")
