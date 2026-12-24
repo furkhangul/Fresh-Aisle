@@ -1,6 +1,9 @@
 extends Node
 ## Owns resident history and the daily queue. Scenes acknowledge admission with spawned().
 signal customer_due(visit: Dictionary)
+## Once per completed visit, including virtual trips. Excludes denied entries and theft.
+signal visit_finished(resident_id: int)
+signal population_shrank(remaining: int)
 
 const Generator := preload("res://scripts/sim/resident_generator.gd")
 const Planner := preload("res://scripts/sim/visit_planner.gd")
@@ -60,6 +63,13 @@ func residents() -> Array[Dictionary]:
 
 func resident(id: int) -> Dictionary:
 	return _people[id].duplicate(true) if id >= 0 and id < _people.size() else {}
+
+
+## A newly licensed item rewards only the residents who asked for it.
+func reward_wish(resident_id: int) -> void:
+	if resident_id >= 0 and resident_id < _people.size():
+		var person := _people[resident_id]
+		person.loyalty = minf(1.0, person.loyalty + 0.03)
 
 
 ## Demand still scheduled for this day. Opening stock uses the original plan
@@ -126,6 +136,7 @@ func _grow() -> void:
 			Sim.rng("residents"), _homes))
 	elif change < 0 and _active.is_empty():
 		_people.resize(maxi(1, _people.size() + change))
+		population_shrank.emit(_people.size())
 	for person: Dictionary in _people:
 		person.weekly_budget = roundi(person.weekly_budget * (1.0 + _cfg.wage_growth))
 
@@ -256,6 +267,7 @@ func report_visit(visit_id: String, outcome: Dictionary) -> void:
 		var item: String = "" if ids.is_empty() else Catalog.get_product(ids[0]).get("name", ids[0])
 		Reputation.add_review({"day": Clock.day(), "minute": Clock.minutes, "name": visit.name,
 			"stars": maxi(1, roundi(score * 5.0)), "text": Writer.choose(review, score, rng, _feedback), "item": item})
+	visit_finished.emit(person.id)
 
 
 func to_save() -> Dictionary:

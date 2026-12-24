@@ -2347,3 +2347,15 @@ msgstr "⚠ %d 件商品因价格太贵被放回货架。"
 
 msgid "⚠ %d sales lost to empty shelves today."
 msgstr "⚠ 今日因货架缺货错失 %d 笔销售。"
+
+msgid "Restock %d different products while open"
+msgstr "营业期间为%d种不同商品补货"
+
+msgid "Sell %d different products"
+msgstr "售出%d种不同商品"
+
+msgid "Sell %d items"
+msgstr "售出%d件商品"
+
+msgid "Serve %d customers"
+msgstr "接待%d位顾客"

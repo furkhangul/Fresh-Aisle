@@ -5,6 +5,7 @@ extends Node
 
 const VERSION := 1
 const V4_SERVICES := ["Trade", "Loyalty", "Pickups", "Stats"]
+const V5_SERVICES := ["Highlights", "Wishes", "Challenges"]
 const Schema := preload("res://scripts/sim/save_schema.gd")
 var _providers := {}
 
@@ -175,12 +176,17 @@ func validate_services(state: Dictionary, minutes: int, level: int) -> bool:
 	if state.is_empty():
 		return true
 	var legacy := not V4_SERVICES.any(func(key: String) -> bool: return state.has(key))
+	var pre_v5 := not V5_SERVICES.any(func(key: String) -> bool: return state.has(key))
 	for key: String in Sim.services:
+		if pre_v5 and key in V5_SERVICES:
+			continue
 		if legacy and key in V4_SERVICES:
 			continue  # Pre-v4 service bundle.
 		if not state.get(key) is Dictionary or not Sim.services[key].validate_save(state[key]):
 			return false
 	var day := minutes / Clock.DAY + 1
+	if not pre_v5 and state.Highlights.last.get("day", 0) > (minutes + 1) / Clock.DAY:
+		return false
 	if state.Bank.charged_day > day:
 		return false
 	for minute: int in state.Achievements.unlocked.values():

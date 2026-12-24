@@ -2347,3 +2347,15 @@ msgstr "⚠ 가격 때문에 %d개 상품이 되돌려졌습니다."
 
 msgid "⚠ %d sales lost to empty shelves today."
 msgstr "⚠ 오늘 품절로 %d건의 판매를 놓쳤습니다."
+
+msgid "Restock %d different products while open"
+msgstr "영업 중에 상품 %d종 보충하기"
+
+msgid "Sell %d different products"
+msgstr "상품 %d종 판매하기"
+
+msgid "Sell %d items"
+msgstr "상품 %d개 판매하기"
+
+msgid "Serve %d customers"
+msgstr "손님 %d명 응대하기"

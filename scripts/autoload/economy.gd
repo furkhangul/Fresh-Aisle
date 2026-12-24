@@ -4,6 +4,10 @@ extends Node
 signal cash_changed(cash_cents: int, delta: int, reason: String)
 signal day_report_ready(report: Dictionary)
 signal level_up(level: int)
+## One event per sale line, then one per paid basket (including pickups).
+signal items_sold(product_id: String, qty: int)
+signal customer_served()
+signal stockout_recorded(product_id: String)
 
 const Book := preload("res://scripts/sim/ledger.gd")
 
@@ -114,6 +118,7 @@ func record_sale(product_id: String, qty: int, price_cents: int, cost_cents: int
 		return
 	_book.sale(product_id, qty, price_cents, cost_cents)
 	_credit(qty * price_cents, "sales")
+	items_sold.emit(product_id, qty)
 
 
 ## Negative errors are made good immediately, so short change is never spendable.
@@ -129,6 +134,7 @@ func record_change_error(change_error: int) -> void:
 
 func record_customer() -> void:
 	_book.customers += 1
+	customer_served.emit()
 
 
 ## Save and report keys stay stable across locale changes.
@@ -164,6 +170,13 @@ func record_lost_sale(product_id: String, reason: String, visit_id: String = "",
 		summary = "queue"
 	_book.lost[summary] += 1
 	_book.metrics.record(visit_id, product_id, reason, qty)
+	if reason == "stockout":
+		stockout_recorded.emit(product_id)
+
+
+## Unfilled units today, excluding price refusals and other losses.
+func stockout_units(product_id: String) -> int:
+	return _book.metrics.losses.by_product.get(product_id, {}).get("stockout", 0)
 
 
 @warning_ignore("unused_parameter")

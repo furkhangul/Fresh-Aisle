@@ -3,19 +3,24 @@ extends Node
 
 signal order_placed(order: Dictionary)
 signal delivery_arrived(order_id: String, case_ids: PackedStringArray)
+## At midnight, yesterday's cart becomes available or expires.
+signal reorder_changed
 
 var _cfg: Dictionary
 var _pending: Array[Dictionary] = []
 var _next_id: int
+var _history := {}  # placement day -> {product_id: total cases}
 
 
 func _ready() -> void:
 	Clock.minute_tick.connect(_deliver)
+	Clock.hour_changed.connect(_on_hour)
 
 
 func reset_new_game() -> void:
 	_cfg = Sim.config.orders
 	_pending.clear()
+	_history.clear()
 	_next_id = 1
 
 
@@ -78,8 +83,28 @@ func place_order(lines: Array, express: bool) -> Dictionary:
 	order.express = express
 	_pending.append(order)
 	_pending.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.eta_minute < b.eta_minute)
+	var totals: Dictionary = _history.get_or_add(Clock.day(), {})
+	for line: Dictionary in order.lines:
+		totals[line.product_id] = totals.get(line.product_id, 0) + line.cases
 	order_placed.emit(order.duplicate(true))
 	return result
+
+
+func _on_hour(hour: int) -> void:
+	if hour == 0 and not _history.is_empty():
+		_history.erase(Clock.day() - 2)
+		reorder_changed.emit()
+
+
+## Editable {product_id, cases} lines from all successful orders placed yesterday.
+## Skip unavailable products. Call quote/place_order separately for today's terms.
+func reorder_yesterday() -> Array[Dictionary]:
+	var lines: Array[Dictionary] = []
+	var totals: Dictionary = _history.get(Clock.day() - 1, {})
+	for id: String in totals:
+		if can_order(id):
+			lines.append({"product_id": id, "cases": totals[id]})
+	return lines
 
 
 func pending() -> Array[Dictionary]:
@@ -98,12 +123,27 @@ func _deliver(now: int) -> void:
 
 
 func to_save() -> Dictionary:
-	return {"pending": pending(), "next": _next_id}
+	return {"pending": pending(), "next": _next_id, "history": _history.duplicate(true)}
+
+
+func validate_history(d: Dictionary, day: int) -> bool:
+	var history: Variant = d.get("history", {})
+	if not history is Dictionary:
+		return false
+	for placed: Variant in history:
+		if not placed is int or placed < maxi(1, day - 1) or placed > day or not history[placed] is Dictionary:
+			return false
+		var totals: Dictionary = history[placed]
+		for id: Variant in totals:
+			if not id is String or Catalog.get_product(id).is_empty() or not totals[id] is int or totals[id] < 1:
+				return false
+	return true
 
 
 func from_save(d: Dictionary) -> void:
 	_pending.assign(d.pending.duplicate(true))
 	_next_id = d.next
+	_history = d.get("history", {}).duplicate(true)
 
 
 func can_order(id: String) -> bool:
