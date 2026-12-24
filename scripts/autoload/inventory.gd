@@ -1,6 +1,7 @@
 extends Node
 ## Unit expiry travels with stock. Index zero is always the next unit to leave.
 signal slot_changed(slot_id: String)
+signal product_stocked(product_id: String)
 signal case_created(case_id: String)
 signal case_changed(case_id: String)
 signal case_removed(case_id: String)
@@ -19,17 +20,16 @@ var _next_id: int
 
 
 func _ready() -> void:
-	Clock.hour_changed.connect(_refresh_reference_prices)
+	Market.reference_prices_changed.connect(_refresh_reference_prices)
 
 
-func _refresh_reference_prices(hour: int) -> void:
+func _refresh_reference_prices() -> void:
 	# Market updates first. Refresh each affected facing once, leaving printed
 	# overrides alone (price_changed currently rebuilds the entire fixture).
-	if hour == 0 and (Clock.weekday() == 0 or Clock.day_of_season() == 1):
-		for sid: String in _slots:
-			var pid: String = _slots[sid].product_id
-			if pid != "" and not _prices.has(pid):
-				slot_changed.emit(sid)
+	for sid: String in _slots:
+		var pid: String = _slots[sid].product_id
+		if pid != "" and not _prices.has(pid):
+			slot_changed.emit(sid)
 
 
 func reset_new_game() -> void:
@@ -105,6 +105,7 @@ func place_from_case(slot_id: String, case_id: String, count: int) -> int:
 	var capacity := slot_capacity(slot_id, _cases[case_id].product_id)
 	var moved := _transfer(_cases[case_id], _slots[slot_id], count, capacity)
 	if moved > 0:
+		product_stocked.emit(_slots[slot_id].product_id)
 		slot_changed.emit(slot_id)
 		case_changed.emit(case_id)
 	return moved
@@ -336,3 +337,30 @@ func from_save(d: Dictionary) -> void:
 			slot.units.resize(capacity)
 			if capacity == 0:
 				slot.product_id = ""
+
+
+## Fresh reserve units at the dock or in storage, grouped by product.
+func restock_counts() -> Dictionary:
+	var counts := {}
+	var day := Clock.day()
+	for box: Dictionary in _cases.values():
+		if box.location not in ["dock", "backroom"]:
+			continue
+		for expiry: int in box.units:
+			if expiry == NEVER or expiry >= day:
+				counts[box.product_id] = counts.get(box.product_id, 0) + 1
+	return counts
+
+
+## As with pickup, an expired front unit blocks the rest of that facing.
+func saleable_on_shelves(product_id: String) -> int:
+	var count := 0
+	var day := Clock.day()
+	for slot: Dictionary in _slots.values():
+		if slot.product_id != product_id:
+			continue
+		for expiry: int in slot.units:
+			if expiry != NEVER and expiry < day:
+				break
+			count += 1
+	return count

@@ -2473,3 +2473,15 @@ msgstr ""
 
 msgid "Your flyer is out. The discounted products bring in more shoppers until it expires."
 msgstr ""
+
+msgid "Restock %d different products while open"
+msgstr "营业期间为%d种不同商品补货"
+
+msgid "Sell %d different products"
+msgstr "售出%d种不同商品"
+
+msgid "Sell %d items"
+msgstr "售出%d件商品"
+
+msgid "Serve %d customers"
+msgstr "接待%d位顾客"

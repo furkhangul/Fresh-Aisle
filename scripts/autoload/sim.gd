@@ -1,6 +1,13 @@
 extends Node
 ## Session root. Each named stream advances independently and resumes at its saved state.
 
+## Coalesced once per frame, after stock transfers and deliveries settle.
+signal low_stock_changed()
+
+const LOW_STOCK_LIMIT := 2
+var _stock_pending := false
+var _last_low_stock: Array[Dictionary] = []
+
 const SYSTEMS := ["Sim", "Clock", "Catalog", "Economy", "Market", "Inventory", "Orders",
 	"Weather", "Reputation", "Population", "SaveGame"]
 
@@ -37,10 +44,14 @@ var trade := preload("res://scripts/autoload/trade.gd").new()
 var loyalty := preload("res://scripts/autoload/loyalty.gd").new()
 var pickups := preload("res://scripts/autoload/pickups.gd").new()
 var stats := preload("res://scripts/autoload/stats.gd").new()
+var highlights := preload("res://scripts/autoload/highlights.gd").new()
+var wishes := preload("res://scripts/autoload/wishes.gd").new()
+var challenges := preload("res://scripts/autoload/challenges.gd").new()
 var services: Dictionary = {
 	"Staff": staff, "Incidents": incidents, "Bank": bank,
 	"Promotions": promotions, "Expansion": expansion, "Achievements": achievements,
-	"Trade": trade, "Loyalty": loyalty, "Pickups": pickups, "Stats": stats
+	"Trade": trade, "Loyalty": loyalty, "Pickups": pickups, "Stats": stats,
+	"Highlights": highlights, "Wishes": wishes, "Challenges": challenges
 }
 
 
@@ -53,6 +64,12 @@ func mount_services() -> void:
 		add_child(service)
 		service.reparent.call_deferred(get_tree().root)
 	promotions.flyer_published.connect(Population.on_flyer_published)
+	for event: Signal in [Inventory.slot_changed, Inventory.case_created, Inventory.case_changed,
+			Inventory.case_removed, Orders.order_placed, Economy.stockout_recorded, Economy.day_report_ready]:
+		event.connect(_queue_stock_check.unbind(1))
+	Clock.hour_changed.connect(func(hour: int) -> void:
+		if hour == 0:
+			_queue_stock_check())
 
 
 func read_data(file: String) -> Variant:
@@ -106,6 +123,7 @@ func rng(stream: String) -> RandomNumberGenerator:
 
 
 func reset_new_game() -> void:
+	_queue_stock_check()
 	_playtime_seconds = 0.0
 	_streams.clear()
 	for service: Node in services.values():
@@ -134,6 +152,7 @@ func validate_options(d: Dictionary) -> bool:
 
 
 func from_save(d: Dictionary) -> void:
+	_queue_stock_check()
 	seed = d.seed
 	var options: Dictionary = d.get("options", {})
 	_set_options(options)
@@ -141,3 +160,44 @@ func from_save(d: Dictionary) -> void:
 	_streams.clear()
 	for key: String in d.states:
 		rng(key).state = d.states[key]
+
+
+## Latest day after closing. See Highlights.daily_highlights for settlement and ties.
+func daily_highlights() -> Dictionary:
+	return highlights.daily_highlights()
+
+
+## Products with at most two saleable shelf units and replacement stock.
+## All counts are units. Rank by today's unmet stockout demand, then ID.
+func low_stock() -> Array[Dictionary]:
+	var reserves := Inventory.restock_counts()
+	var incoming := {}
+	for order: Dictionary in Orders.pending():
+		for line: Dictionary in order.lines:
+			var id: String = line.product_id
+			incoming[id] = incoming.get(id, 0) + line.cases * Catalog.get_product(id).case_units
+			if not reserves.has(id):
+				reserves[id] = 0
+	var rows: Array[Dictionary] = []
+	for id: String in reserves:
+		var shelf := Inventory.saleable_on_shelves(id)
+		if shelf <= LOW_STOCK_LIMIT:
+			rows.append({"product_id": id, "on_shelf": shelf, "in_reserve": reserves[id],
+				"ordered": incoming.get(id, 0), "lost_units": Economy.stockout_units(id)})
+	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return a.product_id < b.product_id if a.lost_units == b.lost_units else a.lost_units > b.lost_units)
+	return rows
+
+
+func _queue_stock_check() -> void:
+	if not _stock_pending and low_stock_changed.has_connections():
+		_stock_pending = true
+		_refresh_low_stock.call_deferred()
+
+
+func _refresh_low_stock() -> void:
+	_stock_pending = false
+	var rows := low_stock()
+	if rows != _last_low_stock:
+		_last_low_stock = rows
+		low_stock_changed.emit()

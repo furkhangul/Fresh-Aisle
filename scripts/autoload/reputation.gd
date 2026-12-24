@@ -2,6 +2,8 @@ extends Node
 ## Store-wide satisfaction and a bounded, chronological review feed.
 
 signal changed(stars: float)
+## Original template and item keys, so saved reviews follow language changes.
+signal review_added(review: Dictionary)
 
 const Writer := preload("res://scripts/sim/review_writer.gd")
 
@@ -28,14 +30,20 @@ func expired_seen(count: int) -> void:
 		changed.emit(stars)
 
 
+func render_review(raw: Dictionary) -> Dictionary:
+	var review := raw.duplicate(true)
+	if review.has("item"):
+		review.text = Writer.render(review.text, review.item)
+		review.erase("item")
+	else:
+		review.text = tr(review.text)
+	return review
+
+
 func reviews() -> Array[Dictionary]:
-	var result := _reviews.duplicate(true)
-	for review: Dictionary in result:
-		if review.has("item"):
-			review.text = Writer.render(review.text, review.item)
-			review.erase("item")
-		else:
-			review.text = tr(review.text)
+	var result: Array[Dictionary] = []
+	for review: Dictionary in _reviews:
+		result.append(render_review(review))
 	return result
 
 
@@ -43,6 +51,7 @@ func add_review(r: Dictionary) -> void:
 	_reviews.append(r.duplicate(true))
 	if _reviews.size() > _cfg.review_limit:
 		_reviews.pop_front()
+	review_added.emit(r.duplicate(true))
 
 
 func to_save() -> Dictionary:

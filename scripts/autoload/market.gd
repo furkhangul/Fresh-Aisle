@@ -1,6 +1,9 @@
 extends Node
 ## Prices change at week and season boundaries. Demand also reflects today's events.
 
+## Recompute open shelf quotes and Pricing.suggest after the market updates.
+signal reference_prices_changed()
+
 const CalendarModel := preload("res://scripts/sim/calendar_model.gd")
 const Demand := preload("res://scripts/sim/demand_model.gd")
 const Inflation := preload("res://scripts/sim/inflation_model.gd")
@@ -27,6 +30,8 @@ func _on_hour(hour: int) -> void:
 		_previous = inflation_index
 		_rate = Inflation.next_rate(_rate, Sim.rng("inflation"), _cfg)
 		inflation_index *= 1.0 + _rate
+	if hour == 0 and (Clock.weekday() == 0 or Clock.day_of_season() == 1):
+		reference_prices_changed.emit()
 
 
 func _factor(p: Dictionary, index: float, season: int) -> float:

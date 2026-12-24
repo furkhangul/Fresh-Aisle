@@ -2473,3 +2473,15 @@ msgstr ""
 
 msgid "Your flyer is out. The discounted products bring in more shoppers until it expires."
 msgstr ""
+
+msgid "Restock %d different products while open"
+msgstr "영업 중에 상품 %d종 보충하기"
+
+msgid "Sell %d different products"
+msgstr "상품 %d종 판매하기"
+
+msgid "Sell %d items"
+msgstr "상품 %d개 판매하기"
+
+msgid "Serve %d customers"
+msgstr "손님 %d명 응대하기"
