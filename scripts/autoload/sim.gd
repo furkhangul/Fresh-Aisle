@@ -37,10 +37,12 @@ var trade := preload("res://scripts/autoload/trade.gd").new()
 var loyalty := preload("res://scripts/autoload/loyalty.gd").new()
 var pickups := preload("res://scripts/autoload/pickups.gd").new()
 var stats := preload("res://scripts/autoload/stats.gd").new()
+var highlights := preload("res://scripts/autoload/highlights.gd").new()
 var services: Dictionary = {
 	"Staff": staff, "Incidents": incidents, "Bank": bank,
 	"Promotions": promotions, "Expansion": expansion, "Achievements": achievements,
-	"Trade": trade, "Loyalty": loyalty, "Pickups": pickups, "Stats": stats
+	"Trade": trade, "Loyalty": loyalty, "Pickups": pickups, "Stats": stats,
+	"Highlights": highlights
 }
 
 
@@ -141,3 +143,8 @@ func from_save(d: Dictionary) -> void:
 	_streams.clear()
 	for key: String in d.states:
 		rng(key).state = d.states[key]
+
+
+## Latest day after closing. See Highlights.daily_highlights for settlement and ties.
+func daily_highlights() -> Dictionary:
+	return highlights.daily_highlights()
