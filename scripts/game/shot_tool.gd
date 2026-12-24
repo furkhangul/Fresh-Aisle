@@ -62,6 +62,7 @@ func _ready() -> void:
 			DisplayServer.window_set_size(Vector2i(int(wh[0]), int(wh[1])))
 		elif a.begins_with("--uiscale="):
 			Settings.set_v("ui_scale", float(a.substr(10)))
+	main.ui.tutorial.stop()   # world views stay clean; view 25 starts it again on purpose
 	if OS.get_cmdline_user_args().has("--uionly"):
 		_i = VIEWS.size() + 2   # skip the world views: language QA only needs the windows
 		_apply(0)
