@@ -2347,3 +2347,129 @@ msgstr "⚠ %d 件商品因价格太贵被放回货架。"
 
 msgid "⚠ %d sales lost to empty shelves today."
 msgstr "⚠ 今日因货架缺货错失 %d 笔销售。"
+
+msgid "A delivery arrived. Pick up the cases on the back-room pallet and stock your shelves."
+msgstr ""
+
+msgid "A holiday! Shoppers want different things on special days. Check what sells and stock up."
+msgstr ""
+
+msgid "A loan gives you cash now but costs interest every day. Repay it from your phone when you can."
+msgstr ""
+
+msgid "A new season. What people buy changes with the season and the weather."
+msgstr ""
+
+msgid "A shelf is almost empty. Restock it from the back room before customers walk away."
+msgstr ""
+
+msgid "A spill! Customers can slip on it. Walk up to it and press [E] to clean it."
+msgstr ""
+
+msgid "All tips will show again the first time you meet them."
+msgstr ""
+
+msgid "At the till: click each item on the belt to scan it, then take the payment. [Esc] leaves the till."
+msgstr ""
+
+msgid "Card payments only need the total confirmed. Customers do not like to wait."
+msgstr ""
+
+msgid "Cases hold your stock. Carry one to a shelf of the same kind. [G] drops it."
+msgstr ""
+
+msgid "Cash payments need change. \"Suggest change\" fills it in for you, then give it to finish."
+msgstr ""
+
+msgid "Customers asked for something you do not sell. Your phone keeps a short wish list."
+msgstr ""
+
+msgid "Daily challenge complete! Each one pays a small reward. Check them on the Today tab of your phone."
+msgstr ""
+
+msgid "Day over! Sleep from your phone [Tab] to start the next morning. [F5] saves the game."
+msgstr ""
+
+msgid "Drop case"
+msgstr ""
+
+msgid "Got it"
+msgstr ""
+
+msgid "Help customer"
+msgstr ""
+
+msgid "Label at market price"
+msgstr ""
+
+msgid "Leave till"
+msgstr ""
+
+msgid "Level up! New products unlock as your store grows. Order them in SupplyNet."
+msgstr ""
+
+msgid "Menu"
+msgstr ""
+
+msgid "Next case"
+msgstr ""
+
+msgid "Order placed! It arrives on the back-room pallet at 07:00 the next day. Express costs extra."
+msgstr ""
+
+msgid "Pick up case"
+msgstr ""
+
+msgid "Rainy day! Fewer shoppers come, but umbrellas and soup sell better."
+msgstr ""
+
+msgid "Replay all tips"
+msgstr ""
+
+msgid "Scan item"
+msgstr ""
+
+msgid "Scanned! Keep clicking items until the belt is empty."
+msgstr ""
+
+msgid "Set price"
+msgstr ""
+
+msgid "Shelf stocked! Hold [E] to keep placing items. [RMB] takes one back."
+msgstr ""
+
+msgid "Show tips"
+msgstr ""
+
+msgid "Some food went off. Fresh items expire, so sell older stock first or lower its price."
+msgstr ""
+
+msgid "Someone tried to steal! A security camera makes thieves think twice."
+msgstr ""
+
+msgid "Stock shelf"
+msgstr ""
+
+msgid "Take back"
+msgstr ""
+
+msgid "The price you set is what customers pay. Too high and they walk away, too low and you earn less. The market price is a fair start."
+msgstr ""
+
+msgid "The store got bigger! There is room for more shelves now."
+msgstr ""
+
+msgid "The store is open. Customers fill their baskets and queue at the till. Stand behind it and press [E] to serve them."
+msgstr ""
+
+msgid "Tip"
+msgstr ""
+
+msgid "You hired someone. Wages are paid every day, so keep an eye on your cash."
+msgstr ""
+
+msgid "Your first sale! Your money is at the top of the screen. Bills are paid when the day ends."
+msgstr ""
+
+msgid "Your flyer is out. The discounted products bring in more shoppers until it expires."
+msgstr ""

@@ -19,6 +19,7 @@ var _pending_report: Dictionary = {}
 var in_menu := true
 var _till_open := false
 var tutorial: TutorialOverlay
+var hints: Hints
 
 
 func _init() -> void:
@@ -108,6 +109,9 @@ func attach_tutorial(store: Dictionary) -> void:
 	tutorial = TutorialOverlay.new().setup(self, player, store)
 	add_child(tutorial)
 	move_child(tutorial, hud.get_index() + 1)
+	hints = Hints.new().bind(self, player)
+	add_child(hints)
+	move_child(hints, tutorial.get_index() + 1)
 
 
 func pop(w: Control = null) -> void:
@@ -441,10 +445,13 @@ func open_settings() -> void:
 	sub.toggled.connect(func(on: bool) -> void: Settings.set_v("subtitles", on))
 	ifc.add_child(sub)
 	var tips := CheckBox.new()
-	tips.text = tr("Show tutorial tips")
+	tips.text = tr("Show tips")
 	tips.button_pressed = bool(Settings.get_v("tips", true))
 	tips.toggled.connect(func(on: bool) -> void: Settings.set_v("tips", on))
 	ifc.add_child(tips)
+	ifc.add_child(UIKit.button(tr("Replay all tips"), func() -> void:
+		hints.replay_all()
+		hud.toast(tr("All tips will show again the first time you meet them."), UIKit.GREEN, 3.0), 0, "secondary"))
 	# Accessibility
 	var acc := section.call(tr("Accessibility")) as VBoxContainer
 	var ts_row := UIKit.hbox(UIKit.S3)

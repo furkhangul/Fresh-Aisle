@@ -146,7 +146,8 @@ static func _flat(bg: Color, radius := 9, border := Color(0, 0, 0, 0), bw := 0) 
 
 
 static func _btn_styles(t: Theme, type: String, base: String, bg: Color, hover: Color, press: Color, fg: Color, radius := 9, border := Color(0, 0, 0, 0), bw := 0) -> void:
-	t.set_type_variation(type, base)
+	if base != "":   # "Button" is a built-in type, not a variation of anything
+		t.set_type_variation(type, base)
 	for st in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
 		var b := _flat(bg, radius, border, bw)
 		b.content_margin_left = S3 + 2

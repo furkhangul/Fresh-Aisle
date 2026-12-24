@@ -75,6 +75,7 @@ func _ready() -> void:
 	ui.quit_to_menu_requested.connect(_to_menu)
 	var co: CheckoutCounter = store["checkout"]
 	co.till_mode_changed.connect(ui.set_till_mode)
+	ui.hints.connect_checkout(co)
 	ui.till_exit_requested.connect(co.exit_till)
 	co.payment_requested.connect(func(total: int, cash: bool, given: int) -> void: ui.open_payment(co, total, cash, given))
 	(store["computer"] as Interactable).used.connect(func(_p: Node) -> void: ui.open_computer())
