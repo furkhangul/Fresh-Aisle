@@ -86,6 +86,9 @@ Steam → sol altta **Oyun Ekle → Steam Dışı Bir Oyun Ekle…** → **Göza
 - **30'dan fazla müşteri modeli**, uyarlanabilir müzik, zemine göre ayak sesleri.
 - **Işık ve görüntü:** yansımalar, ışık huzmeleri, ıslak sokaklar; ayrıca düşük donanım için "Performans" kalite seviyesi.
 
+- **İlk kez ipuçları:** ilk kez bir şey yaptığında küçük bir kart çıkar; ayarlardan kapatılır ya da yeniden oynatılır.
+- **Günlük görevler, gün özeti, düşük stok uyarısı, "dünkü siparişi tekrarla", önerilen fiyat ve istek listesi.**
+
 > Not: v0.2'nin görsel kısmı (ışıklar, dekorasyon, 11 dildeki ekranlar) şu an yalnızca otomatik testlerle denetlendi; gözle kontrol çalışması sürüyor.
 
 ### Kontroller
@@ -287,6 +290,9 @@ Steam → **Add a Game → Add a Non-Steam Game…** (bottom left) → **Browse*
 - **Interface:** arrow-guided tutorial, gamepad support, colour-blind palette, text size, key rebinding.
 - **30+ shopper models**, adaptive music, surface-aware footsteps.
 - **Look:** reflections, light shafts, wet streets, plus a "Performance" quality tier for older hardware.
+
+- **First-time tips:** a small card the first time you do something; switch off or replay them in Settings.
+- **Daily challenges, day highlights, low-stock alerts, "reorder yesterday", suggested price and a wish list.**
 
 > Note: the visual side of v0.2 (lighting, decoration, the 11 language screens) has so far been checked by automated tests only; a visual review is still in progress.
 
