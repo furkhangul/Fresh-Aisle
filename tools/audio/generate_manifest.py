@@ -129,6 +129,13 @@ EXPECTED_SFX: List[str] = [
     "pallet_jack_roll_loop",
 ]
 
+EXPECTED_UI: List[str] = [
+    "tip_pop",
+    "challenge_complete",
+    "cash_reward",
+    "alert_ping",
+]
+
 EXPECTED_AMB: List[str] = [
     "store_hvac_loop",
     "fluorescent_hum_loop",
@@ -298,6 +305,11 @@ VOLUME_DB: Dict[str, float] = {
     "pallet_jack_pump": -6.0,
     "trolley_roll_loop": -10.5,
     "pallet_jack_roll_loop": -10.0,
+    # V5 UI feedback sounds (assets/audio/ui/)
+    "tip_pop": -5.0,
+    "challenge_complete": -4.0,
+    "cash_reward": -4.5,
+    "alert_ping": -5.0,
     # Ambience loops
     "store_hvac_loop": -16.0,
     "fluorescent_hum_loop": -22.0,
@@ -429,6 +441,15 @@ def build_manifest() -> dict:
         if name in V4_FOOTSTEP_SURFACE:
             entry["surface"] = V4_FOOTSTEP_SURFACE[name]
         manifest[name] = entry
+    for name in EXPECTED_UI:
+        manifest[name] = {
+            "path": f"res://assets/audio/ui/{name}.ogg",
+            "loop": False,
+            "volume_db": VOLUME_DB[name],
+            "min_interval_ms": 120,
+            "unit_size": 1.0,
+            "max_distance": 10.0,
+        }
     for name in EXPECTED_AMB:
         min_ms, unit_size, max_dist = get_spatial_hints(name, "amb")
         manifest[name] = {
@@ -464,7 +485,7 @@ def write_sources_md(meta_files: List[Path], out_path: Path) -> None:
     lines: List[str] = [
         "# Audio Asset Sources & Licences",
         "",
-        f"All {len(EXPECTED_SFX) + len(EXPECTED_AMB) + len(EXPECTED_MUSIC)} audio assets in `assets/audio/` use free commercial licences only (CC0 1.0 Public Domain, Project / CC0 original procedural synthesis, Sonniss #GameAudioGDC Royalty-Free Commercial Licence, or CC-BY 4.0 with full attribution below). This table matches the format of `docs/SOURCES.md` for merging.",
+        f"All {len(EXPECTED_SFX) + len(EXPECTED_UI) + len(EXPECTED_AMB) + len(EXPECTED_MUSIC)} audio assets in `assets/audio/` use free commercial licences only (CC0 1.0 Public Domain, Project / CC0 original procedural synthesis, Sonniss #GameAudioGDC Royalty-Free Commercial Licence, or CC-BY 4.0 with full attribution below). This table matches the format of `docs/SOURCES.md` for merging.",
         "",
         "| Asset | Author | Source URL | Licence | Licence URL | Local Path |",
         "|---|---|---|---|---|---|",
@@ -523,6 +544,13 @@ def audit_audio(manifest: dict) -> bool:
                 errors.append(f"SFX NOT MONO ({ch}ch): {rel}")
             if not (-3.5 <= peak_db <= -2.5):
                 errors.append(f"SFX PEAK OUT OF RANGE ({peak_db:.2f} dBFS, target -3.0 ± 0.5): {rel}")
+        elif rel.startswith("assets/audio/ui/"):
+            if ch != 1:
+                errors.append(f"UI NOT MONO ({ch}ch): {rel}")
+            if not (0.08 <= dur <= 0.80):
+                errors.append(f"UI DURATION OUT OF RANGE ({dur:.2f}s, target 0.08..0.80): {rel}")
+            if not (-11.0 <= peak_db <= -7.0):
+                errors.append(f"UI PEAK OUT OF RANGE ({peak_db:.2f} dBFS, target -9.0 ± 2.0): {rel}")
         elif rel.startswith("assets/audio/amb/"):
             if ch != 2:
                 errors.append(f"AMB NOT STEREO ({ch}ch): {rel}")
