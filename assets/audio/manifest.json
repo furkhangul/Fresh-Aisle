@@ -859,6 +859,38 @@
     "unit_size": 3.0,
     "max_distance": 16.0
   },
+  "tip_pop": {
+    "path": "res://assets/audio/ui/tip_pop.ogg",
+    "loop": false,
+    "volume_db": -5.0,
+    "min_interval_ms": 120,
+    "unit_size": 1.0,
+    "max_distance": 10.0
+  },
+  "challenge_complete": {
+    "path": "res://assets/audio/ui/challenge_complete.ogg",
+    "loop": false,
+    "volume_db": -4.0,
+    "min_interval_ms": 120,
+    "unit_size": 1.0,
+    "max_distance": 10.0
+  },
+  "cash_reward": {
+    "path": "res://assets/audio/ui/cash_reward.ogg",
+    "loop": false,
+    "volume_db": -4.5,
+    "min_interval_ms": 120,
+    "unit_size": 1.0,
+    "max_distance": 10.0
+  },
+  "alert_ping": {
+    "path": "res://assets/audio/ui/alert_ping.ogg",
+    "loop": false,
+    "volume_db": -5.0,
+    "min_interval_ms": 120,
+    "unit_size": 1.0,
+    "max_distance": 10.0
+  },
   "store_hvac_loop": {
     "path": "res://assets/audio/amb/store_hvac_loop.ogg",
     "loop": true,
