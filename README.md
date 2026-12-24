@@ -35,7 +35,7 @@
   </tr>
 </table>
 
-> 🎬 **Fragman / Trailer (50 sn, müzikli · with music):** [`fresh_aisle_trailer.mp4`](docs/media/video/fresh_aisle_trailer.mp4)
+> 🎬 **Fragman / Trailer (52 sn, müzikli · with music):** [`fresh_aisle_trailer.mp4`](docs/media/video/fresh_aisle_trailer.mp4)
 > Tek tek klipler / single clips: [timelapse](docs/media/video/timelapse.mp4) · [store](docs/media/video/store.mp4) · [checkout](docs/media/video/checkout.mp4) · [stocking](docs/media/video/stocking.mp4)
 
 ---
@@ -54,7 +54,7 @@ Mahalledeki küçük bir marketi devralıyorsun. Günlük işler senin elinde:
 
 Zaman da işin içinde. Günler, haftalar ve mevsimler geçer; fiyatlar enflasyonla artar, ürünlerin son kullanma tarihi dolar, hava durumu ve maaş günleri talebi değiştirir. Mahallenin 380 sakini de onlara nasıl davrandığını hatırlar.
 
-> **Durum:** Erken prototip (v0.2). Baştan sona oynanabilir, ama Steam sürümü için denge ve içerik çalışması sürüyor. Oyun 11 dilde: İngilizce, Türkçe, Almanca, Fransızca, İspanyolca, İtalyanca, Brezilya Portekizcesi, Rusça, Japonca, Çince (sadeleştirilmiş) ve Korece. Dil, ayarlardan değiştirilir; ilk açılışta işletim sisteminin dili seçilir.
+> **Durum:** Erken prototip (v0.3). Baştan sona oynanabilir, ama Steam sürümü için denge ve içerik çalışması sürüyor. Oyun 11 dilde: İngilizce, Türkçe, Almanca, Fransızca, İspanyolca, İtalyanca, Brezilya Portekizcesi, Rusça, Japonca, Çince (sadeleştirilmiş) ve Korece. Dil, ayarlardan değiştirilir; ilk açılışta işletim sisteminin dili seçilir.
 
 ### İndir ve oyna
 
@@ -70,7 +70,7 @@ Zaman da işin içinde. Günler, haftalar ve mevsimler geçer; fiyatlar enflasyo
 #### Steam kütüphanende oynamak
 Steam → sol altta **Oyun Ekle → Steam Dışı Bir Oyun Ekle…** → **Gözat** → `Fresh Aisle.app` (veya `FreshAisle.exe`) → **Seçili Programları Ekle**. Oyun kütüphanende görünür; Steam arayüzü ve ekran görüntüsü tuşu da çalışır.
 
-### v0.2'de yeni olanlar
+### v0.2 ve v0.3'te yeni olanlar
 
 - **158 ürün** (önceki 62'den): yeni reyonlar, Türk ürünleri dahil.
 - **Mağaza genişletme** aşamaları ve ikinci kasa hattı.
@@ -89,7 +89,7 @@ Steam → sol altta **Oyun Ekle → Steam Dışı Bir Oyun Ekle…** → **Göza
 - **İlk kez ipuçları:** ilk kez bir şey yaptığında küçük bir kart çıkar; ayarlardan kapatılır ya da yeniden oynatılır.
 - **Günlük görevler, gün özeti, düşük stok uyarısı, "dünkü siparişi tekrarla", önerilen fiyat ve istek listesi.**
 
-> Not: v0.2'nin görsel kısmı (ışıklar, dekorasyon, 11 dildeki ekranlar) şu an yalnızca otomatik testlerle denetlendi; gözle kontrol çalışması sürüyor.
+> Not: yeni görünüm ve arayüz İngilizce ekran görüntüleriyle gözle kontrol edildi (aşağıdaki görüntüler bu sürümden). Diğer 10 dildeki ekranlar yalnızca otomatik yerleşim kontrolünden geçti.
 
 ### Kontroller
 
@@ -206,7 +206,7 @@ tools/       Blender ve ses üretim betikleri
 - [x] 11 dilde çeviri
 - [x] Mağaza genişletme, çalışanlar, dökülen ürünler, hırsızlık, 25 başarım
 - [ ] Steam başarımları ve bulut kaydı (GodotSteam)
-- [ ] Yeni özelliklerin görsel kontrolü ve gerçek Windows testi
+- [ ] Diğer 10 dilde gözle kontrol ve gerçek Windows testi
 - [ ] Bir haftalık ve bir yıllık oyun dengesi
 - [ ] Steam mağaza sayfası ve imzalı macOS sürümü
 
@@ -259,7 +259,7 @@ You take over a small corner store, and the day-to-day work is yours:
 
 Time matters too. Days, weeks and seasons pass, prices inflate, food expires, and weather and paydays change demand. The neighbourhood's 380 residents remember how you treated them.
 
-> **Status:** early prototype (v0.2). It is playable end to end; balance and content work for a Steam release is ongoing. The game is available in 11 languages: English, Turkish, German, French, Spanish, Italian, Brazilian Portuguese, Russian, Japanese, Simplified Chinese and Korean. Change it in Settings; the first launch follows your system language.
+> **Status:** early prototype (v0.3). It is playable end to end; balance and content work for a Steam release is ongoing. The game is available in 11 languages: English, Turkish, German, French, Spanish, Italian, Brazilian Portuguese, Russian, Japanese, Simplified Chinese and Korean. Change it in Settings; the first launch follows your system language.
 
 ### Download and play
 
@@ -275,7 +275,7 @@ Recommended: 8 GB RAM and a Vulkan- or Metal-capable GPU (most cards from 2016 o
 #### Play it from your Steam library
 Steam → **Add a Game → Add a Non-Steam Game…** (bottom left) → **Browse** → `Fresh Aisle.app` (or `FreshAisle.exe`) → **Add Selected Programs**. The game then shows in your library, with the Steam overlay and screenshot key.
 
-### New in v0.2
+### New in v0.2 and v0.3
 
 - **158 products** (up from 62): new aisles, including Turkish goods.
 - **Store expansion** stages and a second checkout lane.
@@ -294,7 +294,7 @@ Steam → **Add a Game → Add a Non-Steam Game…** (bottom left) → **Browse*
 - **First-time tips:** a small card the first time you do something; switch off or replay them in Settings.
 - **Daily challenges, day highlights, low-stock alerts, "reorder yesterday", suggested price and a wish list.**
 
-> Note: the visual side of v0.2 (lighting, decoration, the 11 language screens) has so far been checked by automated tests only; a visual review is still in progress.
+> Note: the new look and interface were checked by eye in English screenshots (the images below are from this version). The other 10 languages have only passed the automated layout check.
 
 ### Controls
 
@@ -411,7 +411,7 @@ tools/       Blender and audio build scripts
 - [x] Translation into 11 languages
 - [x] Store expansion, staff, spills, shoplifting, 25 achievements
 - [ ] Steam achievements and Steam Cloud saves (GodotSteam)
-- [ ] Visual review of the new features and a real Windows test
+- [ ] Visual review in the other 10 languages and a real Windows test
 - [ ] Week-long and year-long balance
 - [ ] Steam store page and a signed macOS build
 
@@ -508,6 +508,30 @@ Details are in [`docs/GDD.md`](docs/GDD.md).
   <tr>
     <td><sub>Kasa sırası · <i>The queue</i></sub></td>
     <td><sub>Ana menü · <i>Main menu</i></sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/screenshots/29_new_game.jpg" alt="New store screen"></td>
+    <td><img src="docs/media/screenshots/31_stats.jpg" alt="Statistics charts"></td>
+  </tr>
+  <tr>
+    <td><sub>Yeni mağaza: zorluk, sandbox ve kayıt yuvaları · <i>New store: difficulty, sandbox and save slots</i></sub></td>
+    <td><sub>Günlük ve haftalık istatistik grafikleri · <i>Daily and weekly statistics charts</i></sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/screenshots/39_hud_tips.jpg" alt="First-time tip and key hint bar"></td>
+    <td><img src="docs/media/screenshots/40_trolley.jpg" alt="Shopping trolley"></td>
+  </tr>
+  <tr>
+    <td><sub>İlk kez ipucu kartı ve tuş ipucu çubuğu · <i>First-time tip card and key hint bar</i></sub></td>
+    <td><sub>Alışveriş arabasıyla koli taşıma · <i>Moving a case with the trolley</i></sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/screenshots/43_decor_inside.jpg" alt="Inside the store"></td>
+    <td><img src="docs/media/screenshots/34_store_rain.jpg" alt="Rain outside"></td>
+  </tr>
+  <tr>
+    <td><sub>Dekore edilmiş mağaza içi, çalışanlarla · <i>A decorated store with staff</i></sub></td>
+    <td><sub>Yağmurlu gün · <i>A rainy day</i></sub></td>
   </tr>
 </table>
 

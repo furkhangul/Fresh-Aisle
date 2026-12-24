@@ -27,6 +27,10 @@ func _ready() -> void:
 	p.input_enabled = false
 	p.set_physics_process(false)
 	main.ui.hud.visible = shot == "stocking"
+	main.ui.tutorial.stop()   # no tutorial card or arrows in clips
+	main.ui.hints.force_blocked = true   # no tip cards in clips
+	main.ui.set_process_input(false)           # stray keys must not open the phone or menus mid-clip
+	main.ui.set_process_unhandled_input(false)
 	cam = Camera3D.new()
 	cam.fov = 60
 	main.add_child(cam)
@@ -111,7 +115,6 @@ func _begin_stocking() -> void:
 	var p: Player = main.player
 	if _case == null or _fix == null:
 		return
-	main._tut = 0
 	for c in main.ui.hud._toasts.get_children():
 		c.queue_free()
 	p.pick_up(_case)

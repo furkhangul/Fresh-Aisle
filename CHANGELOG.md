@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (V5): first-time tips and friendlier play
+## v0.3.0 (2026-12-24): first-time tips and friendlier play
 
 - **First-time tips:** a small card the first time you do something (26 tips: first shelf, first price, first order, first sale, first spill, first hire and more). One at a time, never over a window; Settings has "Show tips" and "Replay all tips".
 - **Key hint bar** at the bottom: what the buttons do for what you are looking at; follows rebinding.
@@ -12,7 +12,9 @@
 - **Assets:** 93 UI icons, four short UI sounds, six decoration props, and a Chinese font with the missing food characters.
 - Fixed a theme error printed on every start.
 
-Known gaps: none of this has been checked by eye yet (windowed runs are paused); gamepad cannot dismiss tip cards.
+- **Media:** new screenshots, GIFs and a 52-second trailer recorded from this version. Fixed the clip recorder (stale tutorial field, tip cards in clips).
+
+Known gaps: the new look and interface were checked by eye in English only; the other 10 languages passed the automated layout check. Gamepad cannot dismiss tip cards. The Windows build has not been run on a real Windows machine.
 
 ## v0.2.0 (2026-12-22): content, languages and polish
 
