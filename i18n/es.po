@@ -2349,130 +2349,130 @@ msgid "⚠ %d sales lost to empty shelves today."
 msgstr "⚠ Ventas perdidas hoy por estantes vacíos: %d."
 
 msgid "A delivery arrived. Pick up the cases on the back-room pallet and stock your shelves."
-msgstr ""
+msgstr "Ha llegado un pedido. Coge las cajas del palé de la trastienda y repón los estantes."
 
 msgid "A holiday! Shoppers want different things on special days. Check what sells and stock up."
-msgstr ""
+msgstr "¡Es fiesta! En días especiales los clientes piden cosas distintas. Mira qué se vende y haz acopio."
 
 msgid "A loan gives you cash now but costs interest every day. Repay it from your phone when you can."
-msgstr ""
+msgstr "Un préstamo te da dinero ya, pero cobra intereses cada día. Devuélvelo desde el móvil en cuanto puedas."
 
 msgid "A new season. What people buy changes with the season and the weather."
-msgstr ""
+msgstr "Nueva estación. Lo que compra la gente cambia con la estación y el tiempo."
 
 msgid "A shelf is almost empty. Restock it from the back room before customers walk away."
-msgstr ""
+msgstr "Un estante está casi vacío. Repónlo desde la trastienda antes de que los clientes se vayan."
 
 msgid "A spill! Customers can slip on it. Walk up to it and press [E] to clean it."
-msgstr ""
+msgstr "¡Un derrame! Los clientes pueden resbalar. Acércate y pulsa [E] para limpiarlo."
 
 msgid "All tips will show again the first time you meet them."
-msgstr ""
+msgstr "Todos los consejos volverán a aparecer la primera vez que te los encuentres."
 
 msgid "At the till: click each item on the belt to scan it, then take the payment. [Esc] leaves the till."
-msgstr ""
+msgstr "En la caja: haz clic en cada artículo de la cinta para escanearlo y luego cobra. [Esc] sale de la caja."
 
 msgid "Card payments only need the total confirmed. Customers do not like to wait."
-msgstr ""
+msgstr "En los pagos con tarjeta solo hay que confirmar el total. A los clientes no les gusta esperar."
 
 msgid "Cases hold your stock. Carry one to a shelf of the same kind. [G] drops it."
-msgstr ""
+msgstr "Las cajas contienen tu mercancía. Llévala a un estante del mismo tipo. [G] la suelta."
 
 msgid "Cash payments need change. \"Suggest change\" fills it in for you, then give it to finish."
-msgstr ""
+msgstr "Los pagos en efectivo necesitan cambio. «Sugerir el cambio» lo rellena por ti; luego entrégalo."
 
 msgid "Customers asked for something you do not sell. Your phone keeps a short wish list."
-msgstr ""
+msgstr "Los clientes han pedido algo que no vendes. Tu móvil guarda una lista corta de deseos."
 
 msgid "Daily challenge complete! Each one pays a small reward. Check them on the Today tab of your phone."
-msgstr ""
+msgstr "¡Reto diario completado! Cada uno da una pequeña recompensa. Míralos en la pestaña Hoy del móvil."
 
 msgid "Day over! Sleep from your phone [Tab] to start the next morning. [F5] saves the game."
-msgstr ""
+msgstr "¡Se acabó el día! Duerme desde el móvil [Tab] para empezar la mañana siguiente. [F5] guarda la partida."
 
 msgid "Drop case"
-msgstr ""
+msgstr "Soltar la caja"
 
 msgid "Got it"
-msgstr ""
+msgstr "Entendido"
 
 msgid "Help customer"
-msgstr ""
+msgstr "Ayudar al cliente"
 
 msgid "Label at market price"
-msgstr ""
+msgstr "Etiquetar a precio de mercado"
 
 msgid "Leave till"
-msgstr ""
+msgstr "Salir de la caja"
 
 msgid "Level up! New products unlock as your store grows. Order them in SupplyNet."
-msgstr ""
+msgstr "¡Subes de nivel! Los productos nuevos se desbloquean al crecer tu tienda. Pídelos en SupplyNet."
 
 msgid "Menu"
-msgstr ""
+msgstr "Menú"
 
 msgid "Next case"
-msgstr ""
+msgstr "Siguiente caja"
 
 msgid "Order placed! It arrives on the back-room pallet at 07:00 the next day. Express costs extra."
-msgstr ""
+msgstr "¡Pedido hecho! Llega al día siguiente a las 07:00 al palé de la trastienda. El exprés cuesta más."
 
 msgid "Pick up case"
-msgstr ""
+msgstr "Coger la caja"
 
 msgid "Rainy day! Fewer shoppers come, but umbrellas and soup sell better."
-msgstr ""
+msgstr "¡Día de lluvia! Viene menos gente, pero se venden más paraguas y sopa."
 
 msgid "Replay all tips"
-msgstr ""
+msgstr "Repetir todos los consejos"
 
 msgid "Scan item"
-msgstr ""
+msgstr "Escanear artículo"
 
 msgid "Scanned! Keep clicking items until the belt is empty."
-msgstr ""
+msgstr "¡Escaneado! Sigue haciendo clic en los artículos hasta vaciar la cinta."
 
 msgid "Set price"
-msgstr ""
+msgstr "Fijar precio"
 
 msgid "Shelf stocked! Hold [E] to keep placing items. [RMB] takes one back."
-msgstr ""
+msgstr "¡Estante repuesto! Mantén [E] para seguir colocando. [Clic derecho] recoge uno."
 
 msgid "Show tips"
-msgstr ""
+msgstr "Mostrar consejos"
 
 msgid "Some food went off. Fresh items expire, so sell older stock first or lower its price."
-msgstr ""
+msgstr "Se ha estropeado comida. Los frescos caducan: vende primero lo más antiguo o baja el precio."
 
 msgid "Someone tried to steal! A security camera makes thieves think twice."
-msgstr ""
+msgstr "¡Alguien intentó robar! Una cámara de seguridad hace dudar a los ladrones."
 
 msgid "Stock shelf"
-msgstr ""
+msgstr "Reponer estante"
 
 msgid "Take back"
-msgstr ""
+msgstr "Recoger"
 
 msgid "The price you set is what customers pay. Too high and they walk away, too low and you earn less. The market price is a fair start."
-msgstr ""
+msgstr "Tu precio es lo que pagan los clientes. Si es muy alto se van, si es muy bajo ganas menos. El precio de mercado es un buen comienzo."
 
 msgid "The store got bigger! There is room for more shelves now."
-msgstr ""
+msgstr "¡La tienda ha crecido! Ahora hay sitio para más estantes."
 
 msgid "The store is open. Customers fill their baskets and queue at the till. Stand behind it and press [E] to serve them."
-msgstr ""
+msgstr "La tienda está abierta. Los clientes llenan sus cestas y hacen cola en caja. Ponte detrás y pulsa [E] para atenderlos."
 
 msgid "Tip"
-msgstr ""
+msgstr "Consejo"
 
 msgid "You hired someone. Wages are paid every day, so keep an eye on your cash."
-msgstr ""
+msgstr "Has contratado a alguien. Los sueldos se pagan cada día, así que vigila tu dinero."
 
 msgid "Your first sale! Your money is at the top of the screen. Bills are paid when the day ends."
-msgstr ""
+msgstr "¡Tu primera venta! Tu dinero está arriba en la pantalla. Las facturas se pagan al acabar el día."
 
 msgid "Your flyer is out. The discounted products bring in more shoppers until it expires."
-msgstr ""
+msgstr "Tu folleto ya está en la calle. Los productos rebajados atraen más clientes hasta que caduque."
 
 msgid "Restock %d different products while open"
 msgstr "Repón %d productos distintos en horario de apertura"
@@ -2485,3 +2485,54 @@ msgstr "Vende %d artículos"
 
 msgid "Serve %d customers"
 msgstr "Atiende a %d clientes"
+
+msgid "%d customers"
+msgstr "%d clientes"
+
+msgid "%d items, %s"
+msgstr "%d artículos, %s"
+
+msgid "Best seller"
+msgstr "Más vendido"
+
+msgid "Biggest basket"
+msgstr "Cesta más grande"
+
+msgid "Busiest hour"
+msgstr "Hora punta"
+
+msgid "Challenges"
+msgstr "Retos"
+
+msgid "Customer wish list"
+msgstr "Deseos de clientes"
+
+msgid "Fills the cart with what you ordered yesterday. You can still change it."
+msgstr "Llena la cesta con lo que pediste ayer. Aún puedes cambiarlo."
+
+msgid "Market price plus a small margin. You can always ignore it."
+msgstr "Precio de mercado más un pequeño margen. Siempre puedes ignorarlo."
+
+msgid "Profit vs yesterday"
+msgstr "Beneficio frente a ayer"
+
+msgid "Reorder yesterday"
+msgstr "Repetir pedido de ayer"
+
+msgid "Running low: %s"
+msgstr "Se agota: %s"
+
+msgid "Streak: %d"
+msgstr "Racha: %d"
+
+msgid "Suggest price: %s"
+msgstr "Sugerir precio: %s"
+
+msgid "There was no order yesterday to repeat."
+msgstr "Ayer no hubo ningún pedido que repetir."
+
+msgid "Today's highlights"
+msgstr "Lo mejor del día"
+
+msgid "Unlock these products as you level up to make shoppers happy."
+msgstr "Desbloquea estos productos al subir de nivel para dejar contentos a los clientes."

@@ -176,6 +176,7 @@ func _run() -> void:
 		_finish()
 		return
 	await _hints_test(ui)
+	await _v5_ui_test(ui)
 	if fails > 0:
 		_finish()
 		return
@@ -228,6 +229,35 @@ func _hints_test(ui: UIRoot) -> void:
 	_ok(txt.contains("Phone"), "idle key bar offers the phone:" + txt)
 	Inventory.set_price("milk_1l", old_price)
 	h.replay_all()
+
+
+func _has_text(n: Node, text: String) -> bool:
+	if (n is Label and (n as Label).text == text) or (n is Button and (n as Button).text.begins_with(text)):
+		return true
+	for c in n.get_children():
+		if _has_text(c, text):
+			return true
+	return false
+
+
+## Track A features on the real UI: Challenges card, price suggestion, reorder button, highlights.
+func _v5_ui_test(ui: UIRoot) -> void:
+	ui.open_phone(0)
+	await _frames(3)
+	_ok(_has_text(ui, tr("Challenges")), "Today tab shows the Challenges card")
+	ui.close_all()
+	ui.open_price_editor("pasta_500")
+	await _frames(3)
+	_ok(_has_text(ui, tr("Suggest price: %s") % Money.fmt(Pricing.suggest("pasta_500"))), "price editor offers a suggested price")
+	ui.close_all()
+	ui.open_computer()
+	await _frames(3)
+	_ok(_has_text(ui, tr("Reorder yesterday")), "SupplyNet has Reorder yesterday")
+	ui.close_all()
+	ui.open_day_report(Economy.today())
+	await _frames(3)
+	_ok(ui.is_modal_open(), "day report opens with highlights data (%s)" % str(Sim.daily_highlights().is_empty()))
+	ui.close_all()
 
 
 ## The real phone button: after closing time with an empty store, "Lock up and sleep" must move the clock to the next morning.

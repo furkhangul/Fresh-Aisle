@@ -2349,130 +2349,130 @@ msgid "⚠ %d sales lost to empty shelves today."
 msgstr "⚠ %d продаж упущено из-за пустых полок."
 
 msgid "A delivery arrived. Pick up the cases on the back-room pallet and stock your shelves."
-msgstr ""
+msgstr "Пришла поставка. Возьмите коробки с поддона в подсобке и выложите товар на полки."
 
 msgid "A holiday! Shoppers want different things on special days. Check what sells and stock up."
-msgstr ""
+msgstr "Праздник! В особые дни покупатели хотят другое. Посмотрите, что продаётся, и сделайте запас."
 
 msgid "A loan gives you cash now but costs interest every day. Repay it from your phone when you can."
-msgstr ""
+msgstr "Кредит даёт деньги сразу, но каждый день начисляются проценты. Погасите его через телефон, когда сможете."
 
 msgid "A new season. What people buy changes with the season and the weather."
-msgstr ""
+msgstr "Новый сезон. То, что покупают люди, зависит от сезона и погоды."
 
 msgid "A shelf is almost empty. Restock it from the back room before customers walk away."
-msgstr ""
+msgstr "Полка почти пуста. Пополните её из подсобки, пока покупатели не ушли."
 
 msgid "A spill! Customers can slip on it. Walk up to it and press [E] to clean it."
-msgstr ""
+msgstr "Что-то пролилось! Покупатели могут поскользнуться. Подойдите и нажмите [E], чтобы убрать."
 
 msgid "All tips will show again the first time you meet them."
-msgstr ""
+msgstr "Все подсказки появятся снова при первой встрече с ними."
 
 msgid "At the till: click each item on the belt to scan it, then take the payment. [Esc] leaves the till."
-msgstr ""
+msgstr "На кассе: щёлкайте по каждому товару на ленте, чтобы пробить его, затем примите оплату. [Esc] — выйти из кассы."
 
 msgid "Card payments only need the total confirmed. Customers do not like to wait."
-msgstr ""
+msgstr "При оплате картой достаточно подтвердить сумму. Покупатели не любят ждать."
 
 msgid "Cases hold your stock. Carry one to a shelf of the same kind. [G] drops it."
-msgstr ""
+msgstr "В коробках лежит товар. Отнесите её к полке того же типа. [G] — бросить."
 
 msgid "Cash payments need change. \"Suggest change\" fills it in for you, then give it to finish."
-msgstr ""
+msgstr "При оплате наличными нужна сдача. «Подсказать сдачу» заполнит её за вас, затем отдайте."
 
 msgid "Customers asked for something you do not sell. Your phone keeps a short wish list."
-msgstr ""
+msgstr "Покупатели просили то, чего вы не продаёте. В телефоне ведётся короткий список пожеланий."
 
 msgid "Daily challenge complete! Each one pays a small reward. Check them on the Today tab of your phone."
-msgstr ""
+msgstr "Задание дня выполнено! За каждое дают небольшую награду. Они на вкладке «Сегодня» в телефоне."
 
 msgid "Day over! Sleep from your phone [Tab] to start the next morning. [F5] saves the game."
-msgstr ""
+msgstr "День закончен! Ложитесь спать через телефон [Tab], чтобы начать следующее утро. [F5] — сохранить игру."
 
 msgid "Drop case"
-msgstr ""
+msgstr "Бросить коробку"
 
 msgid "Got it"
-msgstr ""
+msgstr "Понятно"
 
 msgid "Help customer"
-msgstr ""
+msgstr "Помочь клиенту"
 
 msgid "Label at market price"
-msgstr ""
+msgstr "Ценник по рыночной цене"
 
 msgid "Leave till"
-msgstr ""
+msgstr "Выйти из кассы"
 
 msgid "Level up! New products unlock as your store grows. Order them in SupplyNet."
-msgstr ""
+msgstr "Новый уровень! Новые товары открываются по мере роста магазина. Заказывайте их в SupplyNet."
 
 msgid "Menu"
-msgstr ""
+msgstr "Меню"
 
 msgid "Next case"
-msgstr ""
+msgstr "Следующая коробка"
 
 msgid "Order placed! It arrives on the back-room pallet at 07:00 the next day. Express costs extra."
-msgstr ""
+msgstr "Заказ оформлен! Он приедет на поддон в подсобке на следующий день в 07:00. Экспресс стоит дороже."
 
 msgid "Pick up case"
-msgstr ""
+msgstr "Взять коробку"
 
 msgid "Rainy day! Fewer shoppers come, but umbrellas and soup sell better."
-msgstr ""
+msgstr "Дождливый день! Покупателей меньше, но зонты и супы продаются лучше."
 
 msgid "Replay all tips"
-msgstr ""
+msgstr "Показать все подсказки снова"
 
 msgid "Scan item"
-msgstr ""
+msgstr "Пробить товар"
 
 msgid "Scanned! Keep clicking items until the belt is empty."
-msgstr ""
+msgstr "Пробито! Продолжайте щёлкать по товарам, пока лента не опустеет."
 
 msgid "Set price"
-msgstr ""
+msgstr "Задать цену"
 
 msgid "Shelf stocked! Hold [E] to keep placing items. [RMB] takes one back."
-msgstr ""
+msgstr "Полка заполнена! Удерживайте [E], чтобы продолжать выкладывать. [ПКМ] — забрать один."
 
 msgid "Show tips"
-msgstr ""
+msgstr "Показывать подсказки"
 
 msgid "Some food went off. Fresh items expire, so sell older stock first or lower its price."
-msgstr ""
+msgstr "Часть продуктов испортилась. Свежее портится: продавайте старое первым или снизьте цену."
 
 msgid "Someone tried to steal! A security camera makes thieves think twice."
-msgstr ""
+msgstr "Кто-то пытался своровать! Камера наблюдения заставит воров задуматься."
 
 msgid "Stock shelf"
-msgstr ""
+msgstr "Выложить на полку"
 
 msgid "Take back"
-msgstr ""
+msgstr "Забрать"
 
 msgid "The price you set is what customers pay. Too high and they walk away, too low and you earn less. The market price is a fair start."
-msgstr ""
+msgstr "Ваша цена — это то, что платят покупатели. Слишком высокая — уйдут, слишком низкая — заработаете меньше. Рыночная цена — хорошее начало."
 
 msgid "The store got bigger! There is room for more shelves now."
-msgstr ""
+msgstr "Магазин стал больше! Теперь есть место для новых полок."
 
 msgid "The store is open. Customers fill their baskets and queue at the till. Stand behind it and press [E] to serve them."
-msgstr ""
+msgstr "Магазин открыт. Покупатели набирают корзины и встают в очередь на кассе. Встаньте за кассу и нажмите [E], чтобы обслужить."
 
 msgid "Tip"
-msgstr ""
+msgstr "Совет"
 
 msgid "You hired someone. Wages are paid every day, so keep an eye on your cash."
-msgstr ""
+msgstr "Вы наняли сотрудника. Зарплата выплачивается каждый день, следите за деньгами."
 
 msgid "Your first sale! Your money is at the top of the screen. Bills are paid when the day ends."
-msgstr ""
+msgstr "Первая продажа! Ваши деньги — вверху экрана. Счета оплачиваются в конце дня."
 
 msgid "Your flyer is out. The discounted products bring in more shoppers until it expires."
-msgstr ""
+msgstr "Ваша листовка вышла. Товары со скидкой привлекут больше покупателей, пока она действует."
 
 msgid "Restock %d different products while open"
 msgstr "Пополните запасы %d разных товаров в часы работы магазина"
@@ -2485,3 +2485,54 @@ msgstr "Продайте %d единиц товара"
 
 msgid "Serve %d customers"
 msgstr "Обслужите %d покупателей"
+
+msgid "%d customers"
+msgstr "клиентов: %d"
+
+msgid "%d items, %s"
+msgstr "товаров: %d, %s"
+
+msgid "Best seller"
+msgstr "Лидер продаж"
+
+msgid "Biggest basket"
+msgstr "Самая большая корзина"
+
+msgid "Busiest hour"
+msgstr "Самый загруженный час"
+
+msgid "Challenges"
+msgstr "Задания"
+
+msgid "Customer wish list"
+msgstr "Пожелания покупателей"
+
+msgid "Fills the cart with what you ordered yesterday. You can still change it."
+msgstr "Заполняет корзину вчерашним заказом. Его всё ещё можно изменить."
+
+msgid "Market price plus a small margin. You can always ignore it."
+msgstr "Рыночная цена плюс небольшая наценка. Можно не учитывать."
+
+msgid "Profit vs yesterday"
+msgstr "Прибыль к вчера"
+
+msgid "Reorder yesterday"
+msgstr "Повторить вчерашний заказ"
+
+msgid "Running low: %s"
+msgstr "Заканчивается: %s"
+
+msgid "Streak: %d"
+msgstr "Серия: %d"
+
+msgid "Suggest price: %s"
+msgstr "Предложить цену: %s"
+
+msgid "There was no order yesterday to repeat."
+msgstr "Вчера не было заказа, который можно повторить."
+
+msgid "Today's highlights"
+msgstr "Итоги дня"
+
+msgid "Unlock these products as you level up to make shoppers happy."
+msgstr "Открывайте эти товары с ростом уровня, чтобы порадовать покупателей."

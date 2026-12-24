@@ -54,3 +54,9 @@ static func rows(p: Player, till: bool) -> Array:
 			out.append([key("cycle_case"), t.translate("Next case")])
 		return out
 	return [phone, _r("pause", t.translate("Menu"))]
+
+
+## The widest bar the game can show (three pairs), for layout checks.
+static func rows_for_preview() -> Array:
+	var t := TranslationServer
+	return [_r("interact", t.translate("Label at market price")), ["RMB", t.translate("Take back")], _r("drop", t.translate("Drop case"))]

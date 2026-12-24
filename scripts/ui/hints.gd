@@ -216,6 +216,14 @@ func replay_all() -> void:
 	_save_seen()
 
 
+## Screenshot and layout tools: show a tip right now, whatever is queued.
+func preview(id: String) -> void:
+	if current != "":
+		_hide_current()
+	force_blocked = false
+	_show(id)
+
+
 func seen_count() -> int:
 	return seen.size()
 
@@ -307,6 +315,13 @@ func _connect_signals() -> void:
 			trigger("first_loan"))
 	Sim.promotions.flyer_published.connect(func(_d: Dictionary) -> void: trigger("first_flyer"))
 	Sim.expansion.stage_bought.connect(func(_s: int) -> void: trigger("first_expand"))
+	Sim.low_stock_changed.connect(func() -> void:
+		if not Sim.low_stock().is_empty():
+			trigger("first_low_stock"))
+	Sim.challenges.completed.connect(func(_i: String, _c: int) -> void: trigger("first_challenge"))
+	Sim.wishes.changed.connect(func() -> void:
+		if not Sim.wishes.top(1).is_empty():
+			trigger("first_wish"))
 	Sim.incidents.spill_spawned.connect(func(_i: int, _p: Vector3) -> void: trigger("first_spill"))
 	Sim.incidents.theft_attempt.connect(func(_v: String, _p: String, _s: bool) -> void: trigger("first_theft"))
 

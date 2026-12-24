@@ -15,6 +15,7 @@ var _delta_acc := 0
 var _delta_t := 0.0
 var _keys: HBoxContainer
 var _keys_key := ""
+var _keys_frozen := false
 var _stars: Label
 var _weather: Label
 var _prompt: Label
@@ -35,6 +36,8 @@ var _promo: PanelContainer
 var _promo_lbl: Label
 var _loan: PanelContainer
 var _loan_lbl: Label
+var _low: PanelContainer
+var _low_lbl: Label
 var _cash_shown := -1
 var _till_on := false
 var _slow := 0.0
@@ -128,6 +131,19 @@ func _ready() -> void:
 	_loan_lbl = UIKit.wrapl(UIKit.label("", UIKit.T_CAPTION + 1, Color("ffd9a0")), 300)
 	_loan.add_child(_loan_lbl)
 	left.add_child(_loan)
+	# low-stock alert: a few products nearly out on the shelf that you can still restock
+	_low = PanelContainer.new()
+	_low.add_theme_stylebox_override("panel", UIKit.dark_pill(0.74, 12))
+	_low.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_low.visible = false
+	var lrow := UIKit.hbox(UIKit.S2)
+	lrow.add_child(Icons.rect("alert", 24))
+	_low_lbl = UIKit.wrapl(UIKit.label("", UIKit.T_CAPTION + 1, Color("ffd9a0")), 240)
+	lrow.add_child(_low_lbl)
+	_low.add_child(lrow)
+	left.add_child(_low)
+	Sim.low_stock_changed.connect(_refresh_low)
+	_refresh_low()
 	# promotion banner, top centre
 	_promo = PanelContainer.new()
 	var psb := UIKit._flat(Color(UIKit.GOLD, 0.95), 14)
@@ -237,6 +253,8 @@ func set_till_mode(on: bool) -> void:
 
 ## Rebuilds the key bar when the rows change (a few times a second at most, never per frame).
 func _refresh_keys() -> void:
+	if _keys_frozen:
+		return
 	var rows := KeyHints.rows(player, _till_on) if player != null and is_instance_valid(player) and player.input_enabled or _till_on else []
 	var key := str(rows)
 	if key == _keys_key:
@@ -250,6 +268,19 @@ func _refresh_keys() -> void:
 		var l := UIKit.label(str(r[1]), UIKit.T_BODY - 1, Color(1, 1, 1, 0.95))
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		item.add_child(l)
+		_keys.add_child(item)
+
+
+## Layout tool: show these rows instead of the live ones.
+func preview_keys(rows: Array) -> void:
+	_keys_frozen = true
+	_keys_key = str(rows)
+	UIKit.clear(_keys)
+	_hint_pill.visible = true
+	for r: Array in rows:
+		var item := UIKit.hbox(UIKit.S2)
+		item.add_child(_keycap(str(r[0])))
+		item.add_child(UIKit.label(str(r[1]), UIKit.T_BODY - 1, Color(1, 1, 1, 0.95)))
 		_keys.add_child(item)
 
 
@@ -326,6 +357,18 @@ func _tick_delta(d: float) -> void:
 		_cash_delta.modulate.a = clampf(_delta_t / 0.6, 0.0, 1.0)
 		if _delta_t <= 0.0:
 			_delta_acc = 0
+
+
+func _refresh_low() -> void:
+	var rows := Sim.low_stock()
+	_low.visible = not rows.is_empty()
+	if rows.is_empty():
+		return
+	var names := PackedStringArray()
+	for r in rows.slice(0, 3):
+		names.append(tr(str(Catalog.get_product(str(r.product_id)).get("name", r.product_id))))
+	var more := rows.size() - names.size()
+	_low_lbl.text = tr("Running low: %s") % ", ".join(names) + ("  +%d" % more if more > 0 else "")
 
 
 func _on_cash(_c: int, delta: int, reason: String) -> void:

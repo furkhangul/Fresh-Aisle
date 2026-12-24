@@ -286,6 +286,13 @@ func open_price_editor(pid: String) -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row2.add_child(b)
 	body.add_child(row2)
+	var sugg := Pricing.suggest(pid)
+	if sugg > 0:
+		var sb := UIKit.button(tr("Suggest price: %s") % Money.fmt(sugg), func() -> void:
+			price[0] = sugg
+			refresh.call(), 0, "secondary")
+		sb.tooltip_text = tr("Market price plus a small margin. You can always ignore it.")
+		body.add_child(sb)
 	# Typed prices go through Money.parse_checked: an unclear amount is never printed.
 	edit.text_changed.connect(func(t: String) -> void:
 		if t.strip_edges() == "":
@@ -575,6 +582,7 @@ func open_day_report(r: Dictionary) -> void:
 			var t: Dictionary = top[i]
 			names.append("%s ×%d" % [tr(str(Catalog.get_product(str(t.get("id", ""))).get("name", t.get("id", "")))), int(t.get("qty", 0))])
 		body.add_child(UIKit.wrapl(UIKit.label(tr("Best sellers: %s") % ", ".join(names), UIKit.T_BODY, UIKit.GREEN_D)))
+	_add_highlights(body)
 	var go := UIKit.button(tr("Start the next day  →"), func() -> void:
 		pop()
 		SaveGame.save_game(UIRoot.slot))
@@ -582,6 +590,42 @@ func open_day_report(r: Dictionary) -> void:
 	body.add_child(go)
 	Sfx.play("receipt_print", Vector3.INF, -8.0, 0.0)
 	push(w["root"], true)
+
+
+## "Today's highlights" card on the day report: best seller, busiest hour, biggest basket, reviews, profit change.
+func _add_highlights(body: VBoxContainer) -> void:
+	var hl := Sim.daily_highlights()
+	if hl.is_empty():
+		return
+	var c := UIKit.card(UIKit.S3 + 2)
+	var v := UIKit.vbox(UIKit.S1 + 1)
+	c.add_child(v)
+	v.add_child(UIKit.heading(tr("Today's highlights"), UIKit.T_BODY + 1))
+	var bs: Dictionary = hl.get("best_seller", {})
+	if not bs.is_empty():
+		v.add_child(UIKit.kv(tr("Best seller"), "%s ×%d" % [tr(str(Catalog.get_product(str(bs.get("id", ""))).get("name", bs.get("id", "")))), int(bs.get("qty", 0))]))
+	var bh: Dictionary = hl.get("busiest_hour", {})
+	if not bh.is_empty():
+		var hr := int(bh.get("hour", 0))
+		v.add_child(UIKit.kv(tr("Busiest hour"), "%02d:00  (%s)" % [hr, tr("%d customers") % int(bh.get("customers", 0))]))
+	var bb: Dictionary = hl.get("biggest_basket", {})
+	if not bb.is_empty():
+		v.add_child(UIKit.kv(tr("Biggest basket"), tr("%d items, %s") % [int(bb.get("qty", 0)), Money.fmt(int(bb.get("revenue", 0)))]))
+	var pc: Variant = hl.get("profit_change")
+	if pc != null:
+		v.add_child(UIKit.kv(tr("Profit vs yesterday"), UIKit.signed(int(pc)), UIKit.good() if int(pc) >= 0 else UIKit.bad()))
+	var happy: Dictionary = hl.get("happiest_review", {})
+	var angry: Dictionary = hl.get("angriest_review", {})
+	if not happy.is_empty():
+		v.add_child(UIKit.wrapl(UIKit.label("★ " + _review_line(happy), UIKit.T_BODY - 1, UIKit.GREEN_D)))
+	if not angry.is_empty() and angry != happy:
+		v.add_child(UIKit.wrapl(UIKit.label("☆ " + _review_line(angry), UIKit.T_BODY - 1, UIKit.RED)))
+	if v.get_child_count() > 1:
+		body.add_child(c)
+
+
+func _review_line(r: Dictionary) -> String:
+	return "%s: “%s”" % [str(r.get("name", "")), tr(str(r.get("text", "")))]
 
 
 ## Shot-tool helpers: the New Game / Load windows with sample slots, and the credits.
