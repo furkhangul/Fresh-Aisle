@@ -2347,3 +2347,15 @@ msgstr "⚠ 値段のせいで%d個の商品が戻されました。"
 
 msgid "⚠ %d sales lost to empty shelves today."
 msgstr "⚠ 今日は品切れで%d件の販売機会を逃しました。"
+
+msgid "Restock %d different products while open"
+msgstr "営業時間中に%d種類の商品を補充する"
+
+msgid "Sell %d different products"
+msgstr "%d種類の商品を売る"
+
+msgid "Sell %d items"
+msgstr "商品を%d点売る"
+
+msgid "Serve %d customers"
+msgstr "お客様を%d人接客する"

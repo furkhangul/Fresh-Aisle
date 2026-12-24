@@ -2347,3 +2347,15 @@ msgstr "⚠ Artículos devueltos al estante por el precio: %d."
 
 msgid "⚠ %d sales lost to empty shelves today."
 msgstr "⚠ Ventas perdidas hoy por estantes vacíos: %d."
+
+msgid "Restock %d different products while open"
+msgstr "Repón %d productos distintos en horario de apertura"
+
+msgid "Sell %d different products"
+msgstr "Vende %d productos distintos"
+
+msgid "Sell %d items"
+msgstr "Vende %d artículos"
+
+msgid "Serve %d customers"
+msgstr "Atiende a %d clientes"

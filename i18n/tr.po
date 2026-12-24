@@ -2347,3 +2347,15 @@ msgstr "⚠ Yüksek fiyat nedeniyle %d ürün rafa geri bırakıldı."
 
 msgid "⚠ %d sales lost to empty shelves today."
 msgstr "⚠ Bugün boş raflar yüzünden %d satış kaçtı."
+
+msgid "Restock %d different products while open"
+msgstr "Mağaza açıkken %d farklı ürünü rafa yerleştir"
+
+msgid "Sell %d different products"
+msgstr "%d farklı ürün sat"
+
+msgid "Sell %d items"
+msgstr "Toplam %d ürün sat"
+
+msgid "Serve %d customers"
+msgstr "%d müşteriye hizmet ver"

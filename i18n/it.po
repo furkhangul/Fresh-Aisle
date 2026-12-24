@@ -2347,3 +2347,15 @@ msgstr "⚠ Articoli rimessi sullo scaffale per il prezzo alto: %d."
 
 msgid "⚠ %d sales lost to empty shelves today."
 msgstr "⚠ Vendite perse oggi per gli scaffali vuoti: %d."
+
+msgid "Restock %d different products while open"
+msgstr "Rifornisci %d prodotti diversi durante l’orario di apertura"
+
+msgid "Sell %d different products"
+msgstr "Vendi %d prodotti diversi"
+
+msgid "Sell %d items"
+msgstr "Vendi %d articoli"
+
+msgid "Serve %d customers"
+msgstr "Servi %d clienti"

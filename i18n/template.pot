@@ -377,7 +377,7 @@ msgstr ""
 msgid "Cabbage Kimchi 300 g"
 msgstr ""
 
-#: scripts/autoload/save_game.gd:58
+#: scripts/autoload/save_game.gd:59
 msgid "Cannot open the save file."
 msgstr ""
 
@@ -577,7 +577,7 @@ msgstr ""
 msgid "Continue"
 msgstr ""
 
-#: scripts/autoload/economy.gd:98
+#: scripts/autoload/economy.gd:102
 msgid "Contract Penalty"
 msgstr ""
 
@@ -769,7 +769,7 @@ msgstr ""
 msgid "Empty case"
 msgstr ""
 
-#: scripts/autoload/orders.gd:36
+#: scripts/autoload/orders.gd:41
 msgid "Empty order"
 msgstr ""
 
@@ -805,7 +805,7 @@ msgstr ""
 msgid "Excuse me, where can I find %s?"
 msgstr ""
 
-#: scripts/autoload/economy.gd:138
+#: scripts/autoload/economy.gd:144
 msgid "Expired"
 msgstr ""
 
@@ -817,7 +817,7 @@ msgstr ""
 msgid "Express delivery (2 h, store hours only)"
 msgstr ""
 
-#: scripts/autoload/orders.gd:55
+#: scripts/autoload/orders.gd:60
 msgid "Express delivery must fit within store hours"
 msgstr ""
 
@@ -1225,7 +1225,7 @@ msgstr ""
 msgid "In the Black"
 msgstr ""
 
-#: scripts/autoload/orders.gd:69
+#: scripts/autoload/orders.gd:74
 msgid "Insufficient funds"
 msgstr ""
 
@@ -1261,11 +1261,11 @@ msgstr ""
 msgid "Invalid market."
 msgstr ""
 
-#: scripts/autoload/orders.gd:42
+#: scripts/autoload/orders.gd:47
 msgid "Invalid or locked product or quantity"
 msgstr ""
 
-#: scripts/autoload/orders.gd:39
+#: scripts/autoload/orders.gd:44
 msgid "Invalid order line"
 msgstr ""
 
@@ -1289,19 +1289,19 @@ msgstr ""
 msgid "Invalid save contents."
 msgstr ""
 
-#: scripts/autoload/save_game.gd:81
+#: scripts/autoload/save_game.gd:82
 msgid "Invalid save data for %s."
 msgstr ""
 
-#: scripts/autoload/save_game.gd:63
+#: scripts/autoload/save_game.gd:64
 msgid "Invalid save file."
 msgstr ""
 
-#: scripts/sim/save_schema.gd:84
+#: scripts/sim/save_schema.gd:90
 msgid "Invalid save provider."
 msgstr ""
 
-#: scripts/sim/save_schema.gd:86
+#: scripts/sim/save_schema.gd:92
 msgid "Invalid scene data."
 msgstr ""
 
@@ -1313,7 +1313,7 @@ msgstr ""
 msgid "Invalid stock or prices."
 msgstr ""
 
-#: scripts/sim/save_schema.gd:56 scripts/sim/save_schema.gd:67 scripts/sim/save_schema.gd:70 scripts/sim/save_schema.gd:74 scripts/sim/save_schema.gd:78 scripts/sim/save_schema.gd:81
+#: scripts/sim/save_schema.gd:56 scripts/sim/save_schema.gd:67 scripts/sim/save_schema.gd:70 scripts/sim/save_schema.gd:73 scripts/sim/save_schema.gd:76 scripts/sim/save_schema.gd:80 scripts/sim/save_schema.gd:84 scripts/sim/save_schema.gd:87
 msgid "Invalid store services."
 msgstr ""
 
@@ -1421,7 +1421,7 @@ msgstr ""
 msgid "Long Grain Rice 1 kg"
 msgstr ""
 
-#: scripts/autoload/economy.gd:142
+#: scripts/autoload/economy.gd:148
 msgid "Long checkout line"
 msgstr ""
 
@@ -1433,7 +1433,7 @@ msgstr ""
 msgid "Low stock first"
 msgstr ""
 
-#: scripts/autoload/economy.gd:98
+#: scripts/autoload/economy.gd:102
 msgid "Loyalty"
 msgstr ""
 
@@ -1501,7 +1501,7 @@ msgstr ""
 msgid "Missing or invalid system %s."
 msgstr ""
 
-#: scripts/autoload/save_game.gd:77
+#: scripts/autoload/save_game.gd:78
 msgid "Missing scene data."
 msgstr ""
 
@@ -1765,7 +1765,7 @@ msgstr ""
 msgid "Order stock on the computer"
 msgstr ""
 
-#: scripts/autoload/economy.gd:144
+#: scripts/autoload/economy.gd:150
 msgid "Other"
 msgstr ""
 
@@ -1773,11 +1773,11 @@ msgstr ""
 msgid "Out of %s today."
 msgstr ""
 
-#: scripts/autoload/economy.gd:137
+#: scripts/autoload/economy.gd:143
 msgid "Out of stock"
 msgstr ""
 
-#: scripts/autoload/economy.gd:139
+#: scripts/autoload/economy.gd:145
 msgid "Over budget"
 msgstr ""
 
@@ -1937,7 +1937,7 @@ msgstr ""
 msgid "Prevent a shoplifting attempt."
 msgstr ""
 
-#: scripts/autoload/market.gd:101
+#: scripts/autoload/market.gd:106
 msgid "Price index %.2f%%"
 msgstr ""
 
@@ -1945,7 +1945,7 @@ msgstr ""
 msgid "Price label · %s"
 msgstr ""
 
-#: scripts/autoload/economy.gd:141
+#: scripts/autoload/economy.gd:147
 msgid "Price too high"
 msgstr ""
 
@@ -2009,7 +2009,7 @@ msgstr ""
 msgid "Put the case down before working the till."
 msgstr ""
 
-#: scripts/autoload/orders.gd:46
+#: scripts/autoload/orders.gd:51
 msgid "Quantity too large"
 msgstr ""
 
@@ -2095,6 +2095,10 @@ msgstr ""
 
 #: scripts/ui/controls_screen.gd:85
 msgid "Reset to defaults"
+msgstr ""
+
+#: scripts/autoload/challenges.gd:48
+msgid "Restock %d different products while open"
 msgstr ""
 
 #: scripts/ui/ui_root.gd:324
@@ -2205,7 +2209,7 @@ msgstr ""
 msgid "Save & quit to main menu"
 msgstr ""
 
-#: scripts/autoload/save_game.gd:70
+#: scripts/autoload/save_game.gd:71
 msgid "Save checksum failed."
 msgstr ""
 
@@ -2241,6 +2245,14 @@ msgstr ""
 msgid "Security guard"
 msgstr ""
 
+#: scripts/autoload/challenges.gd:47
+msgid "Sell %d different products"
+msgstr ""
+
+#: scripts/autoload/challenges.gd:46
+msgid "Sell %d items"
+msgstr ""
+
 #: data/achievements.json
 msgid "Sell 100 items in one day."
 msgstr ""
@@ -2251,6 +2263,10 @@ msgstr ""
 
 #: data/achievements.json
 msgid "Sell your first item."
+msgstr ""
+
+#: scripts/autoload/challenges.gd:45
+msgid "Serve %d customers"
 msgstr ""
 
 #: data/achievements.json
@@ -2461,7 +2477,7 @@ msgstr ""
 msgid "Store expansion"
 msgstr ""
 
-#: scripts/autoload/economy.gd:143
+#: scripts/autoload/economy.gd:149
 msgid "Store full"
 msgstr ""
 
@@ -2733,11 +2749,11 @@ msgstr ""
 msgid "Tomatoes (each)"
 msgstr ""
 
-#: scripts/autoload/market.gd:111
+#: scripts/autoload/market.gd:116
 msgid "Tomorrow · %s"
 msgstr ""
 
-#: scripts/autoload/economy.gd:140
+#: scripts/autoload/economy.gd:146
 msgid "Too close to expiry"
 msgstr ""
 
@@ -2801,7 +2817,7 @@ msgstr ""
 msgid "Unload the %s first ([G] drops the selected case)."
 msgstr ""
 
-#: scripts/autoload/save_game.gd:67
+#: scripts/autoload/save_game.gd:68
 msgid "Unsupported or missing save version."
 msgstr ""
 
