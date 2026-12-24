@@ -5,7 +5,7 @@ extends Node
 
 const VERSION := 1
 const V4_SERVICES := ["Trade", "Loyalty", "Pickups", "Stats"]
-const V5_SERVICES := ["Highlights", "Wishes"]
+const V5_SERVICES := ["Highlights", "Wishes", "Challenges"]
 const Schema := preload("res://scripts/sim/save_schema.gd")
 var _providers := {}
 
